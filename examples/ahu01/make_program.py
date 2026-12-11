@@ -433,6 +433,16 @@ def g_fan(B):
              "min": B.econ(f"{pre}_Ctrl_Min_SP", 20, "%"), "max": B.econ(f"{pre}_Ctrl_Max_SP", 60, "%"),
              "stroke": B.econ(f"{pre}_StrokeTime", 20, "s")}
         pset = B.sp(p, "PVR", f"{pre}_Pressure_Set", set_, "Pa", F, "20 ... 400")
+        if pre == "Supply":
+            # duct pressure reset from outside (a floor's VAV dampers): RI Supply_Pressure_Ext, used while BI
+            # Pressure_Reset_En is on and held inside Reset_Min ... Reset_Max; otherwise the operator's set value.
+            # Both inputs unbound read 0: the unit then works as before.
+            ext = B.blk(p, "RI", "Supply_Pressure_Ext", [], module=F, public=True, unit="Pa")
+            ren = B.blk(p, "BI", "Pressure_Reset_En", [], module=F, public=True)
+            rmin = B.sp(p, "PVR", "Reset_Min", 50, "Pa", F, "20 ... 400")
+            rmax = B.sp(p, "PVR", "Reset_Max", 150, "Pa", F, "20 ... 400")
+            pset = B.xp(p, "XPR", "e?(A<B?B:(A>C?C:A)):D", {"e": ren, "A": ext, "B": rmin, "C": rmax, "D": pset},
+                        "Supply_Pressure_Active", F, unit="Pa")
         gain = B.sp(p, "PVR", f"{pre}_Gain", 0.05, "%/Pa", F, "0.001 ... 1")
         ti = B.sp(p, "PVR", f"{pre}_Integral_T", 60, "s", F, "5 ... 600")
         td = B.sp(p, "PVR", f"{pre}_Deriv_Time", 0, "s", F, "0 ... 60")

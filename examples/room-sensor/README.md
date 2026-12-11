@@ -1,5 +1,7 @@
 # Room sensor faceplate: a page of its own and a click-open box
 
+Prompt to reproduce this with the skill: [PROMPT.md](PROMPT.md)
+
 One drawing (`roomface.py`) used twice:
 
 - `make_hmi.py` writes `RoomSensor.tgml`, a page for one sensor: temperature with a thermometer whose colour runs

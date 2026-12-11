@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet ExportMode="Special" Note="TypesFirst" Version="7.1.1.132">
+  <MetaInformation>
+    <ExportMode Value="Special" />
+    <RuntimeVersion Value="7.1.1.132" />
+    <SourceVersion Value="7.1.1.132" />
+    <ServerFullPath Value="/Server 1" />
+  </MetaInformation>
+  <ExportedObjects>
+    <OI NAME="Logs" TYPE="system.base.Folder">
+      <OI NAME="T" TYPE="trend.TLog">
+        <PI Name="Interval" Value="10000" />
+        <PI Name="LogSize" Value="20000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Room/Inputs" Retransmit="0" TransferRate="10" Property="T" />
+        </PI>
+      </OI>
+      <OI NAME="CO2" TYPE="trend.TLog">
+        <PI Name="Interval" Value="10000" />
+        <PI Name="LogSize" Value="20000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Room/Inputs" Retransmit="0" TransferRate="10" Property="CO2" />
+        </PI>
+      </OI>
+      <OI NAME="Chart" TYPE="trend.view.GraphicalTrendView">
+        <PI Name="NOTE1" Value="Room temperature and CO2" />
+        <OI NAME="T Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../T" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+        <OI NAME="CO2 Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../CO2" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+      </OI>
+    </OI>
+  </ExportedObjects>
+</ObjectSet>

@@ -1,0 +1,823 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet ExportMode="Special" Note="TypesFirst" Version="7.1.1.132">
+  <MetaInformation>
+    <ExportMode Value="Special" />
+    <RuntimeVersion Value="7.1.1.132" />
+    <SourceVersion Value="7.1.1.132" />
+    <ServerFullPath Value="/Server 1" />
+  </MetaInformation>
+  <ExportedObjects>
+    <OI NAME="Floor1_IoT" TYPE="iot.IoTInterface">
+      <OI NAME="Mqtt" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="SubscriptionTopic" Value="confroom/cmd" />
+        <PI Name="JsonPtrPointID" Value="/pointId" />
+        <PI Name="JsonPtrValue" Value="/value" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="In1" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="H_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="C_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="H_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="C_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="H_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="C_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="CO2_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="CO2_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="RH_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Ovr_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="HV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="CV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="HV_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="CHW_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="CO2_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Temp_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Mode_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Flat_Band_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Flat_Band_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Flat_Band_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="P_Duct_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Sens_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Latch_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Q_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Q_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Q_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="Gain_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="RH_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="Freeze" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="T_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="RH_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="CO2_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="Link_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Room" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Room" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="H_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="C_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="H_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="C_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="H_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="C_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="CO2_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="CO2_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="RH_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Ovr_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="HV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="CV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="HV_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="CHW_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="CO2_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Temp_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Mode_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Flat_Band_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Flat_Band_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Flat_Band_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="P_Duct_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Sens_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Latch_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Q_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Q_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Q_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="Gain_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="RH_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="Freeze" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="T_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="RH_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="CO2_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="Link_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Room" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Room" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="H_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="C_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="H_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="C_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="H_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="C_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="CO2_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="CO2_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="RH_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Ovr_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="HV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="CV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="HV_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="CHW_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="CO2_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Temp_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Mode_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Flat_Band_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Flat_Band_RH" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+        <OI NAME="In2" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Flat_Band_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="P_Duct_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Sens_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Latch_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Q_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Q_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Q_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="Gain_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="RH_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="Freeze" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="T_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="RH_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="CO2_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="Link_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Room" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Room" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="H_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="C_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="H_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="C_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="H_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="C_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="CO2_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="CO2_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="RH_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Ovr_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="HV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="CV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="HV_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="CHW_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="CO2_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Temp_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Mode_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Flat_Band_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Flat_Band_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Flat_Band_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="P_Duct_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Sens_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Latch_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Q_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Q_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Q_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="Gain_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="RH_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="Freeze" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="T_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="RH_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="CO2_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="Link_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Room" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Room" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="H_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="C_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="H_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="C_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="H_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="C_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="CO2_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="CO2_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="RH_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Ovr_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="HV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="CV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="HV_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="CHW_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="CO2_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Temp_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Mode_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Flat_Band_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Flat_Band_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Flat_Band_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="P_Duct_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Sens_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Latch_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Q_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Q_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Q_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="Gain_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="RH_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="Freeze" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="T_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="RH_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="CO2_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="Link_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Room" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Room" Property="Q_Max" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+        <OI NAME="In3" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="H_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="C_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="H_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="C_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="H_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="C_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="CO2_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="CO2_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="RH_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Ovr_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="HV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="CV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="HV_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="CHW_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="CO2_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Temp_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Mode_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Flat_Band_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Flat_Band_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Flat_Band_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="P_Duct_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Sens_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Latch_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Q_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Q_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Q_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="Gain_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="RH_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="Freeze" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="T_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="RH_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="CO2_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="Link_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Room" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Room" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="H_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="C_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="H_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="C_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="H_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="C_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="CO2_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="CO2_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="RH_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Ovr_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="HV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="CV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="HV_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="CHW_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="CO2_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Temp_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Mode_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Flat_Band_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Flat_Band_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Flat_Band_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="P_Duct_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Sens_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Latch_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Q_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Q_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Q_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="Gain_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="RH_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="Freeze" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="T_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="RH_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="CO2_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="Link_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Room" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Room" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="H_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="C_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="H_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="C_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="H_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="C_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="CO2_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="CO2_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="RH_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Ovr_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="HV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="CV_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="HV_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="CHW_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="CO2_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Temp_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Mode_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Flat_Band_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Flat_Band_RH" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+        <OI NAME="In4" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Flat_Band_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="P_Duct_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Sens_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Latch_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Q_Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Q_Stby" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Q_Unocc" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="Gain_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="RH_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="Freeze" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="T_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="RH_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="CO2_StBad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="Link_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Room" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Room" Property="Q_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Env" Property="OT" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Env" Property="RH_Base" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Env" Property="CO2_Out" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="Sched_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="Run_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Reset_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Step_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Settle_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Respond" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Trim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Band_Lo" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Band_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="P_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="P_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/ST" Property="SP_Y1" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/ST" Property="SP_Y2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/SIM/TEST" Property="Reset_Press" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+        <OI NAME="Tr_CR101" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Inputs" Property="Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Inputs" Property="Damper" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Inputs" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="T_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="CO2_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="RH_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="T_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="HV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="CV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Air" Property="VAV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Alarms" Property="Rogue" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Alarms" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Alarms" Property="Flow_Dev" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Alarms" Property="Damper_Pinned" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Alarms" Property="Damper_Pinned_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+        <OI NAME="Tr_CR102" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="Damper" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="T_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="CO2_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="RH_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="T_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="HV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="CV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Air" Property="VAV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Alarms" Property="Rogue" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Alarms" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Alarms" Property="Flow_Dev" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Alarms" Property="Damper_Pinned" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Alarms" Property="Damper_Pinned_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+        <OI NAME="Tr_CR103" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="Damper" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="T_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="CO2_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="RH_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="T_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="HV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="CV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Air" Property="VAV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Alarms" Property="Rogue" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Alarms" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Alarms" Property="Flow_Dev" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Alarms" Property="Damper_Pinned" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Alarms" Property="Damper_Pinned_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+        <OI NAME="Tr_CR104" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="Damper" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="T_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="CO2_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="RH_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="T_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="HV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="CV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Air" Property="VAV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Alarms" Property="Rogue" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Alarms" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Alarms" Property="Flow_Dev" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Alarms" Property="Damper_Pinned" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Alarms" Property="Damper_Pinned_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+        <OI NAME="Tr_CR105" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="Damper" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="T_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="CO2_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="RH_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="T_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="HV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="CV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Air" Property="VAV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Alarms" Property="Rogue" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Alarms" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Alarms" Property="Flow_Dev" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Alarms" Property="Damper_Pinned" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Alarms" Property="Damper_Pinned_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+        <OI NAME="Tr_CR106" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="Damper" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="T_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="CO2_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="RH_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="T_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="HV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="CV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Air" Property="VAV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Alarms" Property="Rogue" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Alarms" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Alarms" Property="Flow_Dev" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Alarms" Property="Damper_Pinned" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Alarms" Property="Damper_Pinned_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+        <OI NAME="Tr_CR107" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="Damper" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="T_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="CO2_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="RH_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="T_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="HV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="CV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Air" Property="VAV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Alarms" Property="Rogue" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Alarms" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Alarms" Property="Flow_Dev" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Alarms" Property="Damper_Pinned" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Alarms" Property="Damper_Pinned_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+        <OI NAME="Tr_CR108" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="Damper" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Occ" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="T_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="CO2_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="RH_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="T_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="HV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="CV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Air" Property="VAV_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Alarms" Property="Rogue" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Alarms" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Alarms" Property="Flow_Dev" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Alarms" Property="Damper_Pinned" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Alarms" Property="Damper_Pinned_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+        <OI NAME="Tr_Floor" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="T_Avg" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="T_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="T_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="CO2_Avg" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="CO2_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="CO2_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="RH_Avg" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="RH_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="RH_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="N_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="N_CO2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="N_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="N_Rooms" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="Flow_Total" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="Flow_SP_Total" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="Damper_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="Damper_Max_Used" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="Occupied" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="In_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="Rogue_Zones" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="Building" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="Sched_Eff" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="Sched_Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="Any_Occupied" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="AHU_Request" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="After_Hours" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="Occ_RunOn" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Sched" Property="Run_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="AHU_Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="AHU_Settled" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Step_Timer" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Step" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="P_Reset_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Reset_Active" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Reset_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Step_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Reset" Property="Settle_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Env" Property="OT" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/ST" Property="SP_Y1" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/ST" Property="SP_Y2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/Inputs" Property="TE2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/Inputs" Property="PE1" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/Operation" Property="Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/Operation" Property="Time_Schedule" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/FAN" Property="Supply_Pressure_Active" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/FAN" Property="Pressure_Reset_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../AHU01/AHU/FAN" Property="Supply_Pressure_Ext" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+      </OI>
+    </OI>
+  </ExportedObjects>
+</ObjectSet>

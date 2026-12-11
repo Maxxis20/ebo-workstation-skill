@@ -526,6 +526,13 @@ Sources: 256 files of the shipped macro library
   signal; with TSg left at a constant 0 the output sits at one step (a few percent) and never integrates. With the
   output fed back it behaves as a PI controller. A controller that must give 0 % while disabled: mode 3 (forced to
   UMin = 0), not mode 0, since TSg now carries the output. `aut.py` routes the self-wire.
+- **PIDA with TSg = the FINAL valve command of the cycle before** (through a DELR, so an interlock / manual /
+  release that zeroes the valve is tracked) did not work (2026-12-10, conference room floor): in a no-demand state
+  the output flickered between 0 and ~78 % from one published value to the next, and a 3 s sensor spike (the
+  measurement itself held, never seen by the block) moved it from 43 to 78 % although the trace showed its MV (the held last good value) unchanged. Cause not found. The expression form below replaced it and is proven on the bench (conference room
+  runs 6-7: `seq`, `spike`, `condensation`, `override_interlock`, `status` pass on it). For a loop that must track an
+  external final value, write the velocity-form PI as expressions: `u = prev_final + G*(e - e_prev) +
+  G*e*dt/Ti`, clamped 0..100, `e_prev` through a DELR (see `examples/confroom/make_room.py`).
 - SR toggles each cycle when set and reset are both true.
 - Wires: `>src:0 = {{dst,pin}}` direct; `{{x,y;x,y;dst,pin}}` with corner points; fan-out
   `{{jx,jy{branch}{branch}}}` where each branch is points and a destination. A wire point is drawn one cell
@@ -1096,3 +1103,126 @@ creating and exporting are proven, live values are not.
 - **Age of a polled value**: a device without COV or time stamps gives no "last updated". A small program with
   `DELR` (value of the cycle before), `TCYC` and an expression counts the seconds since any watched value
   changed (worked example: `examples/room-sensor`, `make_age.py`).
+
+## Conference room floor: copies, bindings, MQTT test lane (2026-12-09)
+
+Worked example `examples/confroom` (one room program copied per room, floor program, AHU01 as supply).
+
+- **An RI may read another program's RI** (proven live): a room's `Inputs/T_Sup` bound to AHU01 `AHU/Inputs/TE2`
+  showed the same 19.60 degC; `P_Duct` <- `PE1` likewise. Readers outside still get public pass-through copies
+  (`Meas/T` = XPR "A") in this example, which are proven too.
+- **MQTT commands write program parameters directly**: a subscribed message `{"pointId": "/Server 1/Floor1/CR103/
+  Room/Set/Mode_Ovr", "value": 1}` (the full path of a public PVR / PVB, no `/Value`) changes it while the program
+  runs, when the point is in a Data Group with Allow subscription. No server values in between are needed.
+- **A Data Group publishes changes only, also with the interval on**: a point that has not moved since the group
+  was imported is never published (14 of 76 never showed). `PublishAllOnCOV` = 1 on the group publishes all its
+  points whenever any one changes; with one live (changing) point in the group, every point arrives. Data Group
+  parameters: `definitions\iot\DataGroup.xml` (also Delta, PublishOnStatusChange, Prefix, PathSectionCount).
+- **`Ws-Bind` with ONE pair needs the unary comma**: `@(,@('point','/target'))`; `@(@('a','b'))` unrolls to two
+  strings ("binding points not found: F, /"). Several pairs: `@(,@(...),@(...))` also works.
+- **The log-on form keeps the Domain box** of the last log-on: a local `admin` after a domain user failed as
+  "Wrong user name or password". `Ws-Logon` now empties the box when no domain is given.
+- **One room folder exported (Special) and copied per room imports as many rooms** (`clone.py`): the copies share
+  the program type; each has its own values (PVR values written into its copy) and its relative bindings resolve
+  inside its own folder. Outside bindings go into one Special export of the floor with `ebox.py bind`, then
+  delete and import. A Link target (an object, no property) is written as `path/` (`ebox.py bind` now writes a
+  Reference without Property).
+- **The command channel can time out in the middle of a long deploy** (the remote command ends with a timeout
+  while the editor saved): the object may be half made (editor processes `tam32` left without windows). Make deploy scripts
+  resumable at a step, kill stray `tam32`, delete the half object, go on.
+- **Never edit a bash deploy script while it runs**: bash reads the file as it goes.
+- Calendar and holiday exception from a file (`schedule.NSPCalendar` with hidden `DateCalendarEntry` /
+  `DateRangeCalendarEntry` children, year 255 = any; a `SpecialEvent` child of the week schedule with a
+  `CalendarReferencePeriod` and an OnOff TVP 0 at 00:00): **imported without error, not yet seen acting**.
+- **Velocity PI that tracks the valve, with a release rule** (`examples/confroom/make_room.py`, proven runs 6-7).
+  `u = u_final(previous cycle) + G*(e - e_prev) + G*e*dt/Ti`, clamped 0..100, where `u_final` is the command
+  AFTER the interlock / guard / fault position / manual level, through a DELR: a held valve has nothing to wind up
+  and the loop starts from what the valve really got. Release rule in the same expression as the manual level:
+  `HV_Req = Man>=0 ? Man : (T_Bad ? FaultPos : (T_Good > H_SP + 0.3 ? 0 : PI))`, cooling mirrored below
+  `C_SP - 0.3`: a valve steps closed at once without demand, never steps open (it integrates up from the 0). A
+  release at the middle of the dead band let the cooling open below its set value (P kicks of 0.2 K measurement
+  steps). After a held reading the P step is skipped for one cycle (`T_Good` jumps from the held to the live value).
+- **Range checks and not-a-number**: every comparison with NaN is false, so `(A<lo)|(A>hi)` calls a NaN reading
+  good. Write `!((A>=lo)&(A<=hi))`. (That the XPB follows IEEE for NaN is not proven on the server.)
+- **An input reads 0 before its binding is live**: after a deploy the rooms read T = 0 degC for the first seconds
+  (each room's own first-minute record: largest loop error 16 K). A range that admits 0 does not see it; what a
+  binding to a source that has gone away reads was not measured. Ranges for linked inputs should exclude 0 where
+  0 is not a real value, or a stale check is needed.
+- **The same after an Enterprise Server restart, and worse**: with the service restarted (2026-12-10) every one
+  of the 8 rooms drove its heating valve to 100 % in the first minute: T read 0 before the bindings were live, 0
+  was inside the range 0..50, so the loop saw a 19 K error with a valid sensor. A deploy alone had only shown a
+  1 % blip. Two things fixed it, proven by a second restart (2026-12-11: heating and cooling max 0.0 % in the
+  first minute in all 8 rooms, `examples/confroom/results/startup-after-restart.txt`): ranges that exclude 0
+  (T 5..50, RH 1..100, CO2 200..5000), and a **start hold**: an up-time counter in the program, valves 0 while it
+  is below 20 s. Let the program record its own first minute (largest valve command, largest error, up-time):
+  a test reads the record later, no sampling race with the restart. **Test a restart of the server, not only a
+  deploy**, before calling a program with linked inputs done.
+- **Server memory growth and a WorkStation that hangs at log-on** (2026-12-10, after two days of deploys, about
+  ten delete + import rounds of 8 rooms, and test runs commanding points over MQTT): the Enterprise Server
+  process grew from 1.4 to 2.2 GB in 25 minutes, and WorkStation's log-on stood at "Loading object information"
+  for more than 6 minutes (normally seconds). Cause not found (not looked for). **Way out**: stop any test run,
+  `Restart-Service 'Building Operation 7.1 Enterprise Server'` on the EBO machine (as administrator), wait about a minute,
+  `ebo.sh logon`. Programs come back running with their operator values (set values, delay times, manual
+  commands as last saved by the server); bindings and the MQTT harness are intact; timers, latches and
+  integrators start from zero, so expect the start-up behaviour above. Check `(Get-Process | sort WS -desc |
+  select -first 4)` before a long run when the server has been up for days of imports.
+- **A long `ebo.sh sys` command does nothing and says nothing** (2026-12-11): one command of 53 000 characters
+  (221 MQTT writes, the restore of 8 rooms) came back with empty output and wrote no value; 10 writes in one
+  command work. Every floor test then started on the floor the test before had left, and six tests failed in a row
+  for 2 h before anyone looked. Send in pieces (7000 characters worked), end each piece with a word the caller
+  checks for (`'sent'`), raise when it is missing (`examples/confroom/benchlib.py` `set`). And look at the first
+  test of a set when it ends, not at the set.
+- **Alarm objects stay in state 3** (reset: cause gone, not acknowledged) until acknowledged; `AlarmState >= 1`
+  then reads an old alarm as active. Active = 1 or 2, or read the program's own alarm condition.
+- **An MQTT trace for tests** (`mosquitto_sub` on the EBO machine into a file, read back over the command channel): it lags its cause
+  (a flag can arrive before the valve it moves: judge each effect with its own wait); a value can stand unchanged
+  in it for 30 s to 2 min while the program counts (a delay timer read `49` for 123 s, then `183`): judge delays
+  loosely by wall time, not by the traced timer; and the file grows (81 MB after 2 h, a whole-file read took 35 s
+  and turned "3 s" samples into 35 s ones): read `Get-Content -Tail 20000` (8000 missed points that rarely
+  change) and start a fresh file per test. Worked harness: `examples/confroom/benchlib.py`.
+- **Room humidity in a plant model follows temperature**: moisture content as the RH it would give at 20 degC
+  (`RH_20`, a lag of base + people / airflow), `RH = RH_20 * EXP(1.3393 - 17.62*T/(243.12+T))` (Magnus ratio,
+  1.3393 = 17.62*20/263.12). A warming room keeps its dew point; with RH from people and airflow alone a
+  condensation guard latches itself in a warming room.
+- **WorkStation can be found logged off**: after hours without a click (seen once, after about four hours), and
+  after every `Fb-Check` (it leaves WorkStation at the log-on page: log on again before the next `Ws-*`).
+  `Ws-Open` / `Ws-Export` then fail with "You cannot call a method on a null-valued expression" at `Ws-TreeItem`: no
+  tree. Take a screenshot before the first `Ws-*` call of a session, and `ebo.sh logon` when it shows the log-on
+  page.
+- **Screenshots of a page with blinking lamps**: an unacknowledged alarm lamp (`alarm_state`) is grey in its off
+  phase, so one shot can show "ALARM" in the header and no lamp lit. Take three shots in a row and pick one;
+  compare a lamp pixel between them to tell.
+- **Pictures for a README**: stage the states first over the test lane (one room with a forced mode, both valves
+  in manual, a broken sensor gives forced / interlock / rogue / ALARM / manual at once), wait a minute, `Ws-Open`
+  the graphic, `ebo.sh shot`, crop to the page with PIL (1600 x 1200 screen: the page starts at about x 268,
+  y 293), write the values back and read them back.
+- **Test stages that failed while the program was right** (floor tests, each cost a run): (1) a plant model
+  without limits: 60 people and no airflow gave CO2 93 000 ppm within minutes, past the sensor range, so the
+  program did the right thing for a sensor fault and the test waited for something else. Stage a fault so that
+  the other inputs stay plausible (one person: 3000 ppm). (2) A room model's state outlives the test: the next
+  run started with the last run's CO2 (lag 300 s). Wait for the start condition in the test, do not assume
+  `base()` gives it. (3) A wait shorter than a hold time the program has on purpose (15 min run-on against a
+  10 min wait; an alarm inhibit of 300 s after a fan start against 120 s). List the program's own timers next to
+  every wait when writing a test. When a wait is running out, read the live values at once: the cause was
+  visible in one read each time.
+- **Deleting an object drops every binding that pointed into it, and importing it again does not bring them
+  back** (2026-12-11): the floor program was exported (Special), one public signal renamed in the export file,
+  the program deleted and imported. Its own input bindings and operator values came back with the file; the
+  plan page then showed `--` for every value of that program, while its values from the rooms stayed live. So
+  after delete + import of a program: bind again everything that READS it (other programs' inputs, graphics,
+  the AHU's inputs), from the same list the first deploy used. `examples/confroom/deploy_add.sh` does this now.
+  **Do not rename a public signal by editing the export**: the export holds the program text gzipped (and
+  base64) apart from the readable "Public Signals" list. Renaming only in the list leaves the block in the
+  program under its old name and the new signal fed by nothing: it reads 0 for ever, with no error anywhere
+  (seen: `Reset_Hold` 0 while the block behind it, still under its old name, was 1; the test caught it, not the
+  import). Rename in the generator and `Fb-Load` the program, carrying operator values over with
+  `keep_values.py`; `deploy_add.sh` with no room names does exactly that. A program already spoiled this way
+  does not take a load: the editor imports and compiles, then Save ends in "Save Error / Parameter pathEnd cannot
+  be null." Export its values first, delete it, load into a new object (`FRESH=1 deploy_add.sh`). That failed
+  save also restarted the Enterprise Server service; WorkStation then sat at "Trying to connect to: Server 1",
+  `ebo.sh logon` still reported "already logged on" and every export failed with "export file not written".
+  Stop the WorkStation process and `ebo.sh logon` again. `ebox.py unpack` + `gunzip` shows the
+  program text inside an export.
+- **The Graphics Editor's first start of a session can take more than a minute** (splash on screen, no window
+  yet): `Gfx-Load` waits 60 s and then says "Graphics Editor did not open". Look at the screen, let it finish
+  starting, close it and call `Gfx-Load` again.

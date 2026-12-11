@@ -1,0 +1,16 @@
+      4s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 1, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'Floor/Env/OT': -5, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
+      8s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 1}
+     16s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 0}
+     26s  PASS  start state: room empty, latch reset 0 (within 90 s)
+     36s  PASS  room empty for 40 s (within 90 s)
+     39s    set {'CR103/Room/Set/PIR_Delay': 30}
+     62s  PASS  off-delay raised 1 -> 30 s after 40 s empty: stays empty
+     66s    set {'CR103/Room/Set/PIR_Delay': 1}
+     69s    set {'CR103/Sim/Test/People': 2}
+     79s  PASS  heating in control (within 900 s)
+    807s  PASS  heating settled (less than 0.5 % in 60 s) (within 1800 s)
+    897s  FAIL  heating stayed within 2 % of 42.3, no fault declared: [(12, {'CR103/Room/Ctrl/HV_Cmd': 77.33873748779297, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.1156005859375}), (31, {'CR103/Room/Ctrl/HV_Cmd': 43.032005310058594, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.075342178344727}), (48, {'CR103/Room/Ctrl/HV_Cmd': 43.41286849975586, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.032306671142578}), (65, {'CR103/Room/Ctrl/HV_Cmd': 43.61128616333008, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.00887680053711})]
+    897s  PASS  the loops never saw the spike (T_Good near 21.15)
+    900s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 900, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
+    912s  PASS  restore read back: Mode_Ovr=0.0, Offset=0.0, HV_Man=-1.0, CV_Man=-1.0, PIR_Delay=900.0, CO2_Alm_Delay=600.0, Flat_Time=28800.0, Latch_Reset=0.0, People=0.0, T_Broken=0.0, Freeze=0.0, CO2_StBad=0.0, OT=0.0, Sched_Ovr=1.0
+spike: FAILED

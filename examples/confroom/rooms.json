@@ -1,0 +1,221 @@
+{
+ "floor": "Floor1",
+ "title": "Floor 1  conference rooms",
+ "server": "/Server 1",
+ "schedule": {
+  "week": {
+   "mon-fri": [
+    [
+     "07:00",
+     "18:00"
+    ]
+   ]
+  },
+  "holidays": [
+   {
+    "name": "New Year",
+    "date": [
+     1,
+     1
+    ]
+   },
+   {
+    "name": "May Day",
+    "date": [
+     5,
+     1
+    ]
+   },
+   {
+    "name": "Christmas",
+    "range": [
+     [
+      12,
+      24
+     ],
+     [
+      12,
+      26
+     ]
+    ]
+   }
+  ]
+ },
+ "ahu": {
+  "folder": "AHU01",
+  "program": "AHU",
+  "t_sup": "Inputs/TE2",
+  "p_duct": "Inputs/PE1",
+  "run": "Operation/Run",
+  "schedule_input": "Time_Schedule",
+  "pressure_ext": "Supply_Pressure_Ext",
+  "reset_enable": "Pressure_Reset_En"
+ },
+ "env": {
+  "OT": 0.0,
+  "RH_Base": 35.0,
+  "CO2_Out": 420.0
+ },
+ "defaults": {
+  "bindings": {
+   "T": "sim",
+   "RH": "sim",
+   "CO2": "sim",
+   "PIR": "sim",
+   "Flow": "sim",
+   "Damper": "sim",
+   "T_Sup": "ahu:t_sup",
+   "Sched": "floor",
+   "HV_Fault": "none",
+   "CV_Fault": "none",
+   "P_Duct": "ahu:p_duct",
+   "AHU_Run": "ahu:run", "T_St": "sim", "RH_St": "sim", "CO2_St": "sim"
+  }
+ },
+ "rooms": [
+  {
+   "name": "CR101",
+   "label": "Fjord",
+   "size": "boardroom",
+   "people": 20,
+   "area": 60,
+   "q_max": 240,
+   "q_occ": 96,
+   "q_stby": 30,
+   "q_unocc": 0,
+   "plan": [
+    24,
+    120,
+    280,
+    196
+   ],
+   "bindings": {}
+  },
+  {
+   "name": "CR102",
+   "label": "Lake",
+   "size": "large",
+   "people": 16,
+   "area": 45,
+   "q_max": 192,
+   "q_occ": 77,
+   "q_stby": 23,
+   "q_unocc": 0,
+   "plan": [
+    304,
+    120,
+    224,
+    196
+   ],
+   "bindings": {}
+  },
+  {
+   "name": "CR103",
+   "label": "Pine",
+   "size": "medium",
+   "people": 8,
+   "area": 24,
+   "q_max": 96,
+   "q_occ": 38,
+   "q_stby": 12,
+   "q_unocc": 0,
+   "plan": [
+    528,
+    120,
+    200,
+    196
+   ],
+   "bindings": {}
+  },
+  {
+   "name": "CR104",
+   "label": "Birch",
+   "size": "medium",
+   "people": 8,
+   "area": 24,
+   "q_max": 96,
+   "q_occ": 38,
+   "q_stby": 12,
+   "q_unocc": 0,
+   "plan": [
+    24,
+    596,
+    200,
+    196
+   ],
+   "bindings": {}
+  },
+  {
+   "name": "CR105",
+   "label": "Moss",
+   "size": "small",
+   "people": 4,
+   "area": 12,
+   "q_max": 48,
+   "q_occ": 20,
+   "q_stby": 6,
+   "q_unocc": 0,
+   "plan": [
+    224,
+    596,
+    140,
+    196
+   ],
+   "bindings": {}
+  },
+  {
+   "name": "CR106",
+   "label": "Stone",
+   "size": "small",
+   "people": 4,
+   "area": 12,
+   "q_max": 48,
+   "q_occ": 20,
+   "q_stby": 6,
+   "q_unocc": 0,
+   "plan": [
+    364,
+    596,
+    140,
+    196
+   ],
+   "bindings": {}
+  },
+  {
+   "name": "CR107",
+   "label": "Aurora",
+   "size": "medium",
+   "people": 10,
+   "area": 30,
+   "q_max": 120,
+   "q_occ": 48,
+   "q_stby": 15,
+   "q_unocc": 0,
+   "plan": [
+    504,
+    596,
+    224,
+    196
+   ],
+   "bindings": {}
+  },
+  {
+   "name": "CR108",
+   "label": "Reef",
+   "size": "small",
+   "people": 6,
+   "area": 16,
+   "q_max": 72,
+   "q_occ": 29,
+   "q_stby": 8,
+   "q_unocc": 0,
+   "plan": [
+    24,
+    356,
+    140,
+    200
+   ],
+   "bindings": {}
+  }
+ ]
+}

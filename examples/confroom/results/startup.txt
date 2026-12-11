@@ -1,0 +1,9 @@
+      4s  PASS  CR101: first minute heating max 0.0, cooling max 0.0, largest error -0.4819488525390625 K -> limit 1.0 % (up 196.0 s)
+      4s  PASS  CR102: first minute heating max 0.0, cooling max 0.0, largest error -0.4819488525390625 K -> limit 1.0 % (up 191.0 s)
+      4s  PASS  CR103: first minute heating max 0.0, cooling max 0.0, largest error -0.4819488525390625 K -> limit 1.0 % (up 182.0 s)
+      4s  PASS  CR104: first minute heating max 0.0, cooling max 0.0, largest error -0.4819488525390625 K -> limit 1.0 % (up 191.0 s)
+      4s  PASS  CR105: first minute heating max 0.0, cooling max 0.0, largest error -0.4819488525390625 K -> limit 1.0 % (up 191.0 s)
+      4s  PASS  CR106: first minute heating max 0.0, cooling max 0.0, largest error -0.4819488525390625 K -> limit 1.0 % (up 178.0 s)
+      4s  PASS  CR107: first minute heating max 0.0, cooling max 0.0, largest error -0.4819488525390625 K -> limit 1.0 % (up 181.0 s)
+      4s  PASS  CR108: first minute heating max 0.0, cooling max 0.0, largest error -0.4819488525390625 K -> limit 1.0 % (up 183.0 s)
+startup: PASSED

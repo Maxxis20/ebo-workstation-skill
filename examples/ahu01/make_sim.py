@@ -208,7 +208,12 @@ def build():
         sensor(tag, m, "P", noise, off)
         return raw, m
 
-    press("PE1", PAR["k_ps"], ns, n1, PAR["off_pe"])
+    # a floor of VAV rooms on the supply duct (examples/confroom): its mean damper opening (0..100 %, RI
+    # Floor_Damper, unbound = 0 = the fitted duct) changes the duct's resistance: open dampers, less pressure at
+    # the same fan speed (factor 1.3 shut ... 0.7 all open), so the fan has to work for the floor's airflow
+    fd = p.block("RI", "Floor_Damper", params=[0], unit="%", public=True, module="IN")
+    duct = X("A<=0?1:1.3-0.006*A", {"A": fd}, "Duct_Factor", True)
+    press("PE1", PAR["k_ps"], ns, n1, PAR["off_pe"], duct)
     press("PE2", PAR["k_pe"], ne, n2, PAR["off_pe"])
     _, pd10 = press("PDE10", PAR["k_fs"], ns, n2, PAR["off_pd"])
     dfe, pd20 = press("PDE20", PAR["k_fe"], ne, n1, PAR["off_pd"])

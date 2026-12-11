@@ -1,5 +1,7 @@
 # AHU01: a generic air handling unit for EBO
 
+Prompt to reproduce this with the skill: [PROMPT.md](PROMPT.md)
+
 Supply and extract fan with duct pressure control, rotary heat recovery, heating coil with pump, cooling coil,
 filters, freeze and frost protection, night cooling and night heating. Everything is generated from Python and
 loaded into EcoStruxure Building Operation 7.1 by script (skill `ebo-workstation`).

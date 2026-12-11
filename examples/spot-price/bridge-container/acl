@@ -1,0 +1,9 @@
+# spotd publishes the prices, the others only read them
+user spotd
+topic write spot/#
+
+user relay
+topic read spot/#
+
+user ebo
+topic read spot/#

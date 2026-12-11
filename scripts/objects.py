@@ -138,10 +138,12 @@ class ObjectSet:
         self.path[id(sc)] = self.path[id(self.top if where is None else where)] + "/" + name
         return sc
 
-    def mqtt_group(self, where, name, targets, seconds=10, event_driven=True):
+    def mqtt_group(self, where, name, targets, seconds=10, event_driven=True, publish_all=False):
         """Data group of an MQTT client (iot.DataGroup): the points it publishes. targets: absolute paths
         '/Server 1/Program/MODULE/Signal'. Import below the MQTT client: ObjectSet(parent='/Server 1/IoT/Broker'),
-        where=None. Each point goes out under the topic of its own path, on change and every `seconds`."""
+        where=None. Each point goes out under the topic of its own path, on change and every `seconds`.
+        publish_all: every point of the group on any change (PublishAllOnCOV); without it a point that never
+        changes is never published, also with the interval on. Use it for test traces."""
         e = self.obj(where, "iot.DataGroup", name)
         me = self.path[id(e)]
         dp = ET.SubElement(e, "PI", {"Name": "DataPoints"})
@@ -151,6 +153,8 @@ class ObjectSet:
                                             "Property": t_prop, "Retransmit": "0", "TransferRate": str(seconds)})
         for k, v in (("EnableInterval", 1), ("EventDriven", int(event_driven)), ("Interval", seconds)):
             ET.SubElement(e, "PI", {"Name": k, "Value": str(v)})
+        if publish_all:
+            ET.SubElement(e, "PI", {"Name": "PublishAllOnCOV", "Value": "1"})
         return e
 
     def mqtt_subscriber(self, where, name, host, topic, target, value_ptr, id_ptr="/pointId", group="In"):

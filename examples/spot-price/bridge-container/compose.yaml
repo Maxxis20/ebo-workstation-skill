@@ -1,5 +1,6 @@
-# spot price bridge beside the EBO container es1 (host network like es1). Broker on loopback only: nothing is
-# exposed to the LAN; es1 (host network) reaches it at 127.0.0.1:1883.
+# spot price bridge beside an EBO server container (host network like it). Broker: loopback anonymous for the
+# EBO container, LAN listener with logins and an ACL. Files beside this one: mosquitto.conf, acl, passwd (made by
+# mosquitto_passwd, not in version control), spotd.env (SPOT_MQTT_PASSWORD=..., not in version control), config.json.
 services:
   mosquitto:
     image: eclipse-mosquitto:2.0.20
@@ -7,11 +8,14 @@ services:
     restart: unless-stopped
     volumes:
       - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./acl:/mosquitto/config/acl:ro
+      - ./passwd:/mosquitto/config/passwd:ro
   spotd:
     build: .
     image: local/spotd:1
     network_mode: host
     restart: unless-stopped
     depends_on: [mosquitto]
+    env_file: [./spotd.env]
     volumes:
       - ./config.json:/cfg/config.json:ro

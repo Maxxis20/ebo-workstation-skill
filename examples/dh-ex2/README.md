@@ -1,5 +1,7 @@
 # DH-ex2: district heating substation, worked example
 
+Prompt to reproduce this with the skill: [PROMPT.md](PROMPT.md)
+
 Domestic hot water and heating, one control valve and one pump each, after example connection 2 of Finnish
 Energy's publication K1/2013 (District heating of buildings, regulations and guidelines). An AI agent wrote the
 first version with this skill from `DESCRIPTION.md` alone, in 18 minutes 39 seconds. Afterwards, on the

@@ -19,7 +19,8 @@ function Ws-Server {
 # -First is for a server nobody has logged on to yet (fresh database, new container): the product's default
 # password (same as the user name) is typed, the server answers with 'Change Password', and the given password
 # is set as the new one. A fresh server also asks for a default workspace: Engineering is picked.
-function Ws-Logon($user = 'admin', $server = 'localhost', [switch]$First) {
+# -Domain fills the Domain box (a domain user); without it the box is emptied.
+function Ws-Logon($user = 'admin', $server = 'localhost', [switch]$First, $Domain = '') {
   Ws-Front; $r = Ws-Root
   $b = Ui-ById $r 'LogOnButton' 3; if (-not $b) { return 'already logged on' }
   $f = 'C:\agentwork\ebo\.pw'; if (-not (Test-Path $f)) { throw 'no password file' }
@@ -29,6 +30,8 @@ function Ws-Logon($user = 'admin', $server = 'localhost', [switch]$First) {
   $edits = Ui-Find $r $null $CT::Edit 3 -All
   Ui-Click $edits[0]; Start-Sleep -Milliseconds 300; Keys '^a'; Text $user; Keys '{TAB}'; Start-Sleep -Milliseconds 200
   if ($First) { Text $user } else { Text $pw; $pw = $null }
+  # the box keeps the last domain typed: clear it for a local user (else the next local log-on fails as a wrong password)
+  Keys '{TAB}'; Start-Sleep -Milliseconds 200; Keys '^a'; if ($Domain) { Text $Domain } else { Keys '{DELETE}' }
   Keys '{ENTER}'; $changed = $false
   $t = [Diagnostics.Stopwatch]::StartNew()
   while ($t.Elapsed.TotalSeconds -lt 60) {
@@ -68,7 +71,7 @@ function Cert-Dialog($server = 'localhost') {
 }
 # Make sure WorkStation runs and is logged on to $server: start it if needed, log off
 # first when it is connected to another server, then Ws-Logon.
-function Ws-Ensure($user = 'admin', $server = 'localhost', [switch]$First) {
+function Ws-Ensure($user = 'admin', $server = 'localhost', [switch]$First, $Domain = '') {
   if (-not (Ws-Proc)) {
     $ws = 'C:\Program Files (x86)\Schneider Electric EcoStruxure\Building Operation 7.1\WorkStation'
     Start-Process "$ws\SE.SBO.WorkStation.exe" -WorkingDirectory $ws
@@ -88,7 +91,7 @@ function Ws-Ensure($user = 'admin', $server = 'localhost', [switch]$First) {
     if (-not (Ui-ById (Ws-Root) 'LogOnButton' 1)) { throw "log-off from $now did not reach the log-on screen; foreground: $(Fg-Title)" }
   }
   Web-Back                                                   # a window kept on top would lie over the log-on form
-  "$(Ws-Logon $user $server -First:$First) to $server"
+  "$(Ws-Logon $user $server -First:$First -Domain $Domain) to $server"
 }
 
 # System Tree item by path under the server, e.g. '/Server 1/Folder/Program'. Tree item names are '/' + object name.
@@ -379,9 +382,14 @@ function Ws-Bind($path, $pairs) {
     $point, $target = $p[0], $p[1]
     Ui-Click $filter; Keys '^a'; Text $point; Start-Sleep -Milliseconds 700
     $hit = $null
-    foreach ($it in (Ui-Find $list $null $CT::DataItem 3 -All)) {
-      $n = Ui-ById $it 'DisplayName' 0.2
-      if ($n -and $n.Current.Name -eq $point) { $hit = $it; break }
+    # a long list can take more than 0.7 s to refilter (seen: one input of eight reported missing, bound fine on a
+    # second call): look twice before calling the point missing
+    foreach ($look in 1..2) {
+      foreach ($it in (Ui-Find $list $null $CT::DataItem 3 -All)) {
+        $n = Ui-ById $it 'DisplayName' 0.2
+        if ($n -and $n.Current.Name -eq $point) { $hit = $it; break }
+      }
+      if ($hit) { break }; Start-Sleep -Milliseconds 2000
     }
     if (-not $hit) { $missing += $point; continue }
     $e = Ui-ById $hit 'PART_tbPathText' 1; if (-not $e) { $missing += $point; continue }

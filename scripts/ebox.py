@@ -243,8 +243,11 @@ def bind(src, dst, pairs, parent="/Server 1"):
         for r in pi.findall("Reference"):
             pi.remove(r)
         pi.attrib.pop("Value", None)
-        ET.SubElement(pi, "Reference", {"DeltaFilter": "0", "Object": rel, "Property": t_prop, "Retransmit": "0",
-                                        "TransferRate": "10"})
+        if t_prop:
+            ET.SubElement(pi, "Reference", {"DeltaFilter": "0", "Object": rel, "Property": t_prop, "Retransmit": "0",
+                                            "TransferRate": "10"})
+        else:                                   # a target written 'path/' is an object (a graphic's Link): no property
+            ET.SubElement(pi, "Reference", {"Object": rel})
     for tag in ("ExportMode",):                                 # a Standard file would be read without outside targets
         root.set(tag, "Special")
         m = root.find("MetaInformation/" + tag)

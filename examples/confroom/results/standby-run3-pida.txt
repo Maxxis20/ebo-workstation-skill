@@ -1,0 +1,19 @@
+      3s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 1, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
+      6s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 1}
+     14s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 0}
+     21s  PASS  start state: room empty, latch reset 0 (within 90 s)
+     27s  PASS  room empty for 40 s (within 90 s)
+     30s    set {'CR103/Room/Set/PIR_Delay': 30}
+     48s  PASS  off-delay raised 1 -> 30 s after 40 s empty: stays empty
+     51s    set {'CR103/Room/Set/PIR_Delay': 1}
+     54s    set {'CR103/Room/Set/PIR_Delay': 60, 'CR103/Sim/Test/People': 3}
+     80s  PASS  occupied (within 40 s)
+     84s    set {'CR103/Sim/Test/People': 0}
+     91s  PASS  PIR off (within 30 s)
+    138s  PASS  still occupied for 35 s of the 60 s off-delay: [(7, {'CR103/Room/Ctrl/Occ': 1.0, 'CR103/Room/Ctrl/Occ_T': 12.0}), (18, {'CR103/Room/Ctrl/Occ': 1.0, 'CR103/Room/Ctrl/Occ_T': 21.0}), (30, {'CR103/Room/Ctrl/Occ': 1.0, 'CR103/Room/Ctrl/Occ_T': 28.0}), (42, {'CR103/Room/Ctrl/Occ': 1.0, 'CR103/Room/Ctrl/Occ_T': 48.0})]
+    162s  PASS  standby after the off-delay (within 90 s)
+    162s  PASS  standby after 79 s (off-delay 60 s, trace every 10 s)
+    162s  FAIL  standby set values 19 / 26
+    166s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 900, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
+    177s  PASS  restore read back: Mode_Ovr=0.0, Offset=0.0, HV_Man=-1.0, CV_Man=-1.0, PIR_Delay=900.0, CO2_Alm_Delay=600.0, Flat_Time=28800.0, Latch_Reset=0.0, People=0.0, T_Broken=0.0, Freeze=0.0, CO2_StBad=0.0, OT=0.0, Sched_Ovr=1.0
+standby: FAILED

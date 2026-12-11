@@ -1,2 +1,58 @@
-{"tz": "Europe/Helsinki", "source": "spot-hinta", "areas": [{"area": "FI"}],
- "mqtt": {"host": "127.0.0.1", "port": 1883, "prefix": "spot"}}
+{
+ "tz": "Europe/Helsinki",
+ "source": "spot-hinta",
+ "areas": [
+  {
+   "area": "FI"
+  },
+  {
+   "area": "EE"
+  },
+  {
+   "area": "LV"
+  },
+  {
+   "area": "LT"
+  },
+  {
+   "area": "SE1"
+  },
+  {
+   "area": "SE2"
+  },
+  {
+   "area": "SE3"
+  },
+  {
+   "area": "SE4"
+  },
+  {
+   "area": "NO1"
+  },
+  {
+   "area": "NO2"
+  },
+  {
+   "area": "NO3"
+  },
+  {
+   "area": "NO4"
+  },
+  {
+   "area": "NO5"
+  },
+  {
+   "area": "DK1"
+  },
+  {
+   "area": "DK2"
+  }
+ ],
+ "mqtt": {
+  "host": "<LAN address>",
+  "port": 1883,
+  "user": "spotd",
+  "password_env": "SPOT_MQTT_PASSWORD",
+  "prefix": "spot"
+ }
+}

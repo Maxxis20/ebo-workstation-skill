@@ -82,6 +82,28 @@ never read it from anywhere yourself.** Classic Mode must be on (the driver swit
 To check a generated file without the server, start the editor alone and use `File > Open`, then
 `Options > Simulate` (findings, "Started alone").
 
+Control and test traps from the conference room floor (findings, "Conference room floor"): a loop whose valve can
+be held by something after it (interlock, guard, fault position, manual) is written as a **velocity PI in
+expressions** that starts from the final command of the cycle before, not as a PIDA; a range check is written
+`!((A>=lo)&(A<=hi))` so not-a-number counts as bad, and its range must exclude 0 when a dead or not-yet-live
+binding reads 0, and the program holds its valves at 0 for its first 20 s (after a server restart every linked
+input reads 0 for some seconds: test a restart, not only a deploy); an alarm object stays in state 3 (reset, not acknowledged) after its cause is gone, so "active"
+is state 1 or 2. An MQTT test trace lags its cause, can hold a value unchanged for a minute or more, and grows
+without end: read it with `Get-Content -Tail`, start a fresh one per test, judge each effect with its own wait,
+and judge delays and ramps loosely against the real read interval. WorkStation can be found logged off (after hours alone, and after every `Fb-Check`): take a shot before the first `Ws-*` call and
+`ebo.sh logon` if it shows the log-on page. Screenshots of pages with blinking alarm lamps: three shots, pick
+one. When a test wait is running out, read the live values at once, and write every test wait against the
+program's own hold times and a plant model that stays inside the sensor ranges.
+
+## Growing a copied set
+
+A set of copies (rooms, apartments) grows without touching the existing ones: export the program that reads them
+(Special), `Fb-Load` the regenerated one, carry its operator values over from the old export
+(`examples/confroom/keep_values.py`: every PI with a Value in a module of the old export written into the
+new), bind again, import only the new copy. `examples/confroom/deploy_add.sh` is the worked pattern. Write
+long deploy scripts as numbered steps that can be restarted at a step (`RESUME_ROOM=1` style): the command channel can
+time out in the middle, and a half-made object is deleted and made again.
+
 ## Files
 
 - `scripts/aut.py`: Function Block program generator (blocks, constants, wires, layout, routing).
@@ -108,6 +130,11 @@ To check a generated file without the server, start the editor alone and use `Fi
 - `examples/ahu01/`: larger worked example (air handling unit: hierarchical blocks, staged PID controllers, alarms,
   simulation, animated graphic with info boxes and season colours, schedules, dashboard, MP-C controller, MQTT /
   FUXA); `deploy.sh` there is the pattern for loading a whole set and binding it from one file.
+- `examples/confroom/`: a floor of conference rooms: one room program (sensor checks, heating / cooling sequence
+  as velocity PI, VAV airflow, alarms with delays) with its plant model, copied per room from `rooms.json`; a floor
+  program (aggregates over good sensors, schedule, AHU request with run-on, duct pressure reset with rogue zones);
+  a floor plan and one pop-up drawing for all rooms; scripted tests over an MQTT test lane; `deploy_add.sh` adds a
+  room to a running floor (findings, "Conference room floor").
 - `examples/fan-sequence/`: start / stop sequence as a step chain (fan and damper, five steps, requirements with
   settle and supervision times, sequence alarm naming step and requirement, trip, step durations), a steps list on
   the graphic, and four tests driven by MQTT with timelines and screenshots (findings, "Step chain").

@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet ExportMode="Special" Note="TypesFirst" Version="7.1.1.132">
+  <MetaInformation>
+    <ExportMode Value="Special" />
+    <RuntimeVersion Value="7.1.1.132" />
+    <SourceVersion Value="7.1.1.132" />
+    <ServerFullPath Value="/Server 1" />
+  </MetaInformation>
+  <ExportedObjects>
+    <OI NAME="Schedules" TYPE="system.base.Folder">
+      <OI NAME="Holidays" TYPE="schedule.NSPCalendar">
+        <OI NAME="CE00001" TYPE="system.schedulecommon.propertytypes.calentry.DateCalendarEntry" hidden="1">
+          <PI Name="EntryName" Value="New Year" />
+          <PI Name="Year" Value="255" />
+          <PI Name="Month" Value="1" />
+          <PI Name="DayOfMonth" Value="1" />
+          <PI Name="DayOfWeek" Value="255" />
+        </OI>
+        <OI NAME="CE00002" TYPE="system.schedulecommon.propertytypes.calentry.DateCalendarEntry" hidden="1">
+          <PI Name="EntryName" Value="May Day" />
+          <PI Name="Year" Value="255" />
+          <PI Name="Month" Value="5" />
+          <PI Name="DayOfMonth" Value="1" />
+          <PI Name="DayOfWeek" Value="255" />
+        </OI>
+        <OI NAME="CE00003" TYPE="system.schedulecommon.propertytypes.calentry.DateRangeCalendarEntry" hidden="1">
+          <PI Name="EntryName" Value="Christmas" />
+          <PI Name="StartYear" Value="255" />
+          <PI Name="StartMonth" Value="12" />
+          <PI Name="StartDayOfMonth" Value="24" />
+          <PI Name="StartDayOfWeek" Value="255" />
+          <PI Name="EndYear" Value="255" />
+          <PI Name="EndMonth" Value="12" />
+          <PI Name="EndDayOfMonth" Value="26" />
+          <PI Name="EndDayOfWeek" Value="255" />
+        </OI>
+      </OI>
+      <OI NAME="Building" TYPE="schedule.NSPDigitalSchedule" DESCR="Conference floor in use">
+        <OI NAME="WS00001" TYPE="system.schedulecommon.propertytypes.DailySchedule" DESCR="Monday" declared="1" hidden="1">
+          <PI Name="DayOfWeek" Value="1" />
+          <OI NAME="TVP00001" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="7" />
+            <PI Name="Value" Value="1" />
+          </OI>
+          <OI NAME="TVP00002" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="18" />
+            <PI Name="Value" Null="1" />
+          </OI>
+        </OI>
+        <OI NAME="WS00002" TYPE="system.schedulecommon.propertytypes.DailySchedule" DESCR="Tuesday" declared="1" hidden="1">
+          <PI Name="DayOfWeek" Value="2" />
+          <OI NAME="TVP00001" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="7" />
+            <PI Name="Value" Value="1" />
+          </OI>
+          <OI NAME="TVP00002" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="18" />
+            <PI Name="Value" Null="1" />
+          </OI>
+        </OI>
+        <OI NAME="WS00003" TYPE="system.schedulecommon.propertytypes.DailySchedule" DESCR="Wednesday" declared="1" hidden="1">
+          <PI Name="DayOfWeek" Value="3" />
+          <OI NAME="TVP00001" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="7" />
+            <PI Name="Value" Value="1" />
+          </OI>
+          <OI NAME="TVP00002" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="18" />
+            <PI Name="Value" Null="1" />
+          </OI>
+        </OI>
+        <OI NAME="WS00004" TYPE="system.schedulecommon.propertytypes.DailySchedule" DESCR="Thursday" declared="1" hidden="1">
+          <PI Name="DayOfWeek" Value="4" />
+          <OI NAME="TVP00001" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="7" />
+            <PI Name="Value" Value="1" />
+          </OI>
+          <OI NAME="TVP00002" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="18" />
+            <PI Name="Value" Null="1" />
+          </OI>
+        </OI>
+        <OI NAME="WS00005" TYPE="system.schedulecommon.propertytypes.DailySchedule" DESCR="Friday" declared="1" hidden="1">
+          <PI Name="DayOfWeek" Value="5" />
+          <OI NAME="TVP00001" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="7" />
+            <PI Name="Value" Value="1" />
+          </OI>
+          <OI NAME="TVP00002" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="18" />
+            <PI Name="Value" Null="1" />
+          </OI>
+        </OI>
+        <OI NAME="WS00006" TYPE="system.schedulecommon.propertytypes.DailySchedule" DESCR="Saturday" declared="1" hidden="1">
+          <PI Name="DayOfWeek" Value="6" />
+        </OI>
+        <OI NAME="WS00007" TYPE="system.schedulecommon.propertytypes.DailySchedule" DESCR="Sunday" declared="1" hidden="1">
+          <PI Name="DayOfWeek" Value="7" />
+        </OI>
+        <OI NAME="SE00001" TYPE="system.schedulecommon.propertytypes.SpecialEvent" hidden="1">
+          <PI Name="EventName" Value="Holidays closed" />
+          <PI Name="EventPriority" Value="10" />
+          <PI Name="EventIndex" Value="0" />
+          <OI NAME="SP00001" TYPE="system.schedulecommon.propertytypes.CalendarReferencePeriod" hidden="1">
+            <PI Name="Value">
+              <Reference Object="../../../Holidays" />
+            </PI>
+          </OI>
+          <OI NAME="TVP00001" TYPE="system.schedulecommon.propertytypes.tvp.OnOffTimeValuePair" hidden="1">
+            <PI Name="Hour" Value="0" />
+            <PI Name="Value" Value="0" />
+          </OI>
+        </OI>
+      </OI>
+    </OI>
+  </ExportedObjects>
+</ObjectSet>

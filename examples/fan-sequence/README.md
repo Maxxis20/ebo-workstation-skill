@@ -1,5 +1,7 @@
 # Fan start / stop sequence (step chain) for EBO
 
+Prompt to reproduce this with the skill: [PROMPT.md](PROMPT.md)
+
 A small, self-contained example of the step chain pattern: one fan with a shut-off damper, five steps, simulated
 feedbacks so it runs without I/O, fault injection, and a graphic that lists every step with its live status.
 Everything is generated from Python and loaded into EcoStruxure Building Operation 7.1 by script (skill

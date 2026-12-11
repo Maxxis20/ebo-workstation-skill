@@ -421,6 +421,111 @@ class Graphic:
             f'<Bind Attribute="Fill" Name="{name}"><ConvertValue AttributeValue="{below}" SignalLessOrEqualTo="{limit}"/>'
             f'<ConvertValue AttributeValue="{above}" SignalMoreOrEqualTo="{limit + 0.001}"/></Bind></Ellipse>')
 
+    # --- several signals in one element, visibility, navigation (2026-12-09, offline; see findings) ------------
+    @staticmethod
+    def visible_by(name, on=1):
+        """Bind element for inside a shape or component: Visible while the signal is `on` or more, else Hidden.
+        Give the element Visibility="Hidden" so it stays hidden until a value comes."""
+        return (f'<Bind Attribute="Visibility" Name="{name}"><ConvertValue AttributeValue="Hidden" '
+                f'SignalLessOrEqualTo="{on - 0.5}"/><ConvertValue AttributeValue="Visible" SignalMoreOrEqualTo="{on}"/></Bind>')
+
+    def multi(self, x, y, w, h, names, items, js, init=None, clip=False):
+        """Component that follows SEVERAL signals: names = {"A": bind name, ...}. Each value is kept in an
+        attribute SigA, SigB ... of the component (binaries as 0 / 1), and after every change `js` runs with
+        A, B ... as numbers, c = the component and el(tag, i) = its i-th child element of that tag. `items` are the
+        drawn children, in coordinates of the component (0, 0 = x, y). init = {"A": start value}."""
+        init = init or {}
+        attrs = " ".join(f'Sig{k}="{init.get(k, 0)}"' for k in names)
+        head = ("var c=evt.getTarget().getParentNode();var v=evt.getValue();"
+                "v=(v===true||v==\"true\")?1:((v===false||v==\"false\")?0:Number(v));")
+        loads = "".join(f'var {k}=parseFloat(c.getAttribute("Sig{k}"));' for k in names)
+        tail = (f'function el(t,i){{return c.getElementsByTagName(t).item(i);}}{loads}{js}')
+        binds = ""
+        for k, n in names.items():
+            self._bind(n)
+            binds += (f'<Bind Name="{n}"><Script OnSignalChange="signal"><![CDATA[function signal(evt){{{head}'
+                      f'c.setAttribute("Sig{k}",String(v));{tail}}}]]></Script></Bind>')
+        self.items.append(f'<Component Clip="{clip}" ContentHeight="{h}" ContentWidth="{w}" Height="{h}" Left="{x}" '
+                          f'Top="{y}" Width="{w}" {attrs}>{"".join(items)}{binds}</Component>')
+
+    def value_or_fault(self, x, y, name, bad, decimals=1, unit="", size=15, colour="#0B57D0", fault="fault",
+                       fault_colour="#B3261E", bold=True, align="Left", w=120, bad2=None):
+        """Number that follows `name`, replaced by the word `fault` (in fault_colour) while the binary `bad` is 1:
+        a faulted sensor never shows a plausible-looking wrong number. bad2 = a second binary that does the same
+        (a value computed from two sensors, e.g. a dew point from temperature and humidity)."""
+        u = (" " + unit).replace("\\", "\\\\").replace('"', '\\"') if unit else ""
+        ax = {"Left": 0, "Center": w / 2, "Right": w}[align]
+        t = (f'<Text FontFamily="{FONT}" FontSize="{size}" FontWeight="{"Bold" if bold else "Normal"}" '
+             f'HorizontalAlign="{align}" Left="{ax}" Stroke="{colour}" Top="0">--</Text>')
+        names = {"A": name, "B": bad, **({"C": bad2} if bad2 else {})}
+        self.multi(x, y, w, size + 6, names, [t],
+                   f'var t=el("Text",0);if(B>=0.5{"||C>=0.5" if bad2 else ""}){{t.setAttribute("Content","{fault}");t.setAttribute("Stroke","{fault_colour}");}}'
+                   f'else{{t.setAttribute("Content",A.toFixed({decimals})+"{u}");t.setAttribute("Stroke","{colour}");}}')
+
+    def bar_scaled(self, x, y, name, full, w=120, h=10, colour="#1A73E8", mark=None, mark_colour="#202124"):
+        """Horizontal bar 0 .. the value of the signal `full` (e.g. the room's own maximum airflow), not a fixed
+        number; mark = a second signal (its set value) drawn as a tick on the same scale."""
+        names = {"A": name, "F": full}
+        items = [f'<Rectangle Fill="#FFFFFF" Height="{h}" Left="0" Stroke="#5F6368" StrokeWidth="1" Top="0" Width="{w}"/>',
+                 f'<Rectangle Fill="{colour}" Height="{h - 2}" Left="1" Stroke="None" Top="1" Width="1"/>']
+        js = f'var k=F>0?A/F:0;if(k<0)k=0;if(k>1)k=1;el("Rectangle",1).setAttribute("Width",Math.max(1,k*{w - 2}));'
+        if mark:
+            names["M"] = mark
+            items.append(f'<Line Stroke="{mark_colour}" StrokeWidth="2.5" X1="0" X2="0" Y1="-3" Y2="{h + 3}"/>')
+            js += (f'var m=F>0?M/F:0;if(m<0)m=0;if(m>1)m=1;var l=el("Line",0);l.setAttribute("X1",m*{w});'
+                   f'l.setAttribute("X2",m*{w});')
+        self.multi(x, y, w, h, names, items, js)
+
+    def damper(self, cx, cy, name, r=8, flow="v", ring="#5F6368", open_colour="#1E8E3E", shut_colour="#5F6368"):
+        """Damper blade in a duct, centred on cx, cy, turned by the position (0..100 %): across the air at 0 %,
+        along it at 100 %. flow: "v" (duct runs up / down) or "h". The blade is green above 5 %, grey below."""
+        self._bind(name)
+        self.items.append(f'<Ellipse Fill="#FFFFFF" Height="{2 * r + 4}" Left="{cx - r - 2}" Stroke="{ring}" '
+                          f'StrokeWidth="1" Top="{cy - r - 2}" Width="{2 * r + 4}"/>')
+        a0 = "90*k" if flow == "v" else "90*(1-k)"                     # blade angle from the horizontal
+        x0, y0, x1, y1 = (cx - r, cy, cx + r, cy) if flow == "v" else (cx, cy - r, cx, cy + r)
+        self.items.append(
+            f'<Line Stroke="{shut_colour}" StrokeWidth="3" X1="{x0}" X2="{x1}" Y1="{y0}" Y2="{y1}"><Bind Name="{name}">'
+            f'<Script OnSignalChange="signal"><![CDATA[function signal(evt){{var l=evt.getTarget().getParentNode();'
+            f'var k=new Number(evt.getValue())/100;if(k<0)k=0;if(k>1)k=1;var a=({a0})*Math.PI/180;'
+            f'var dx={r}*Math.cos(a),dy={r}*Math.sin(a);l.setAttribute("X1",{cx}-dx);l.setAttribute("X2",{cx}+dx);'
+            f'l.setAttribute("Y1",{cy}+dy);l.setAttribute("Y2",{cy}-dy);'
+            f'l.setAttribute("Stroke",k>0.05?"{open_colour}":"{shut_colour}");}}]]></Script></Bind></Line>')
+
+    def chip(self, x, y, w, h, name, label, fill="#B3261E", ink="#FFFFFF", size=11, on=1):
+        """Small label (rounded box with a word) shown only while the signal is `on` or more."""
+        self._bind(name)
+        self.items.append(
+            f'<Component Clip="False" ContentHeight="{h}" ContentWidth="{w}" Height="{h}" Left="{x}" Top="{y}" '
+            f'Visibility="Hidden" Width="{w}">{self.visible_by(name, on)}'
+            f'<Rectangle Fill="{fill}" Height="{h}" Left="0" RadiusX="3" RadiusY="3" Stroke="None" Top="0" Width="{w}"/>'
+            f'<Text FontFamily="{FONT}" FontSize="{size}" FontWeight="Bold" HorizontalAlign="Center" Left="{w / 2}" '
+            f'Stroke="{ink}" Top="{(h - size) / 2 - 1:.1f}">{escape(label)}</Text></Component>')
+
+    def outline_by(self, x, y, w, h, name, colour, sw=3, off="None", radius=0):
+        """Frame (no fill) whose stroke is `colour` while the signal is 1 or more, `off` (default: none) at 0."""
+        self.items.append(f'<Rectangle Fill="None" Height="{h}" Left="{x}" RadiusX="{radius}" RadiusY="{radius}" '
+                          f'Stroke="{off}" StrokeWidth="{sw}" Top="{y}" Width="{w}">{self._alt((name, colour), off)}'
+                          f'</Rectangle>')
+
+    def link(self, x, y, w, h, name, label, command="ViewObject", size=13, fill="#FFFFFF", ink="#0B57D0",
+             stroke="#5F6368"):
+        """Button that opens another object (a graphic, a trend chart ...): `<Link Name=name/>` is a binding point
+        for an OBJECT, bound like a value. command: "ViewObject", "OpenInNewWindow", "OpenInSelf" (script with
+        invoke()); None = no script, the plain click on a component with a Link opens the object (the form WorkStation itself writes)."""
+        self._bind(name)
+        scr = "" if not command else (
+            f'<Script OnMouseClick="clk"><![CDATA[function clk(evt){{evt.preventDefault();'
+            f'var l=evt.getCurrentTarget().getElementsByTagName("Link").item(0);'
+            f'invoke(l.getFullBindName(),"{command}");}}]]></Script>')
+        self.items.append(
+            f'<Component Clip="False" ContentHeight="{h}" ContentWidth="{w}" Height="{h}" Left="{x}" Top="{y}" '
+            f'Width="{w}"><Link Name="{name}"/>'
+            f'<Rectangle Fill="{fill}" Height="{h}" Left="0" RadiusX="4" RadiusY="4" Stroke="{stroke}" StrokeWidth="1" '
+            f'Top="0" Width="{w}"/>'
+            f'<Text FontFamily="{FONT}" FontSize="{size}" FontWeight="Bold" HorizontalAlign="Center" Left="{w / 2}" '
+            f'Stroke="{ink}" Top="{(h - size) / 2 - 1:.1f}">{escape(label)}</Text>{scr}</Component>')
+
     @classmethod
     def from_svg(cls, path):
         """Read the plain shapes of an SVG file (path, rect, circle, ellipse, line, polygon, polyline with fill /

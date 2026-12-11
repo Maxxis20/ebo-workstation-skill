@@ -106,6 +106,8 @@
    "Low_Speed_Temp_SP": -10.0,
    "Low_Speed_Deviation": 2.0,
    "Supply_Pressure_Set": 80.0,
+   "Reset_Min": 50.0,
+   "Reset_Max": 150.0,
    "Supply_Gain": 0.05,
    "Supply_Integral_T": 60.0,
    "Supply_Deriv_Time": 0.0,
@@ -154,10 +156,10 @@
   }
  },
  "stats": {
-  "blocks": 598,
-  "wires": 251,
+  "blocks": 603,
+  "wires": 256,
   "constants": 72,
-  "public": 285,
+  "public": 290,
   "modules": [
    "Alarms",
    "FAN",

@@ -1,5 +1,7 @@
 # lora-mqtt: LoRaWAN sensor values from an MQTT broker into EBO
 
+Prompt to reproduce this with the skill: [PROMPT.md](PROMPT.md)
+
 Import files that make EBO 7.1 subscribe to a broker fed by a LoRaWAN network server in ChirpStack (v4) format and
 write the sensor's values into server values with units, plus an alarm for "the sensor stopped reporting". Proven
 2026-11-23/24 on an Enterprise Server (skill findings, section "MQTT subscription: values from a broker into EBO").

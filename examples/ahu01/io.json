@@ -466,6 +466,20 @@
    "range": "20 ... 400"
   },
   {
+   "path": "FAN/Reset_Min",
+   "default": 50,
+   "unit": "Pa",
+   "type": "PVR",
+   "range": "20 ... 400"
+  },
+  {
+   "path": "FAN/Reset_Max",
+   "default": 150,
+   "unit": "Pa",
+   "type": "PVR",
+   "range": "20 ... 400"
+  },
+  {
    "path": "FAN/Supply_Gain",
    "default": 0.05,
    "unit": "%/Pa",
@@ -1463,6 +1477,12 @@
    "kind": "analog",
    "block": "CURVE",
    "meaning": "CURVE"
+  },
+  {
+   "path": "FAN/Supply_Pressure_Active",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
   },
   {
    "path": "FAN/Supply_Released",

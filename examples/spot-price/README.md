@@ -1,5 +1,7 @@
 # Spot price load for EBO
 
+Prompt to reproduce this with the skill: [PROMPT.md](PROMPT.md)
+
 A load (a storage heater, say) run by the day-ahead electricity price: the price now, a graph of the upcoming
 hours, and settings to use them, among them "the cheapest N hours in a row". The prices come from a small spot
 price bridge over MQTT; the bridge, which fetches day-ahead prices for the Nordic and Baltic bidding zones and
