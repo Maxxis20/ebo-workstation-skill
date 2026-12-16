@@ -1,0 +1,25 @@
+    1.2s  set 118 values
+    1.2s  set {'Site/Env/OT_Set': -20}
+    1.2s  PASS  outdoor -20: set value 96.0 Pa (want 96)
+    1.2s  set {'Site/Env/OT_Set': -27}
+    1.2s  PASS  outdoor -27: set value 72.0 Pa (want 72)
+    1.2s  set {'Site/Env/OT_Set': -24}
+    1.3s  PASS  outdoor -24: set value 72.0 Pa (want 72)
+    1.3s  set {'Site/Env/OT_Set': -22}
+    1.3s  PASS  outdoor -22: set value 96.0 Pa (want 96)
+    1.3s  set {'Site/Env/OT_Set': -14}
+    1.3s  PASS  outdoor -14: set value 96.0 Pa (want 96)
+    1.3s  set {'Site/Env/OT_Set': -12}
+    1.3s  PASS  outdoor -12: set value 120.0 Pa (want 120)
+    1.3s  set {'Site/Env/OT_Set': 0}
+    1.3s  PASS  pressure follows: 118.6 Pa
+    1.3s  PASS  cooking boost at 16.533 h: 160 Pa
+    1.3s  PASS  night: low 70 Pa (70.0)
+    1.3s  set {'FanB/FanSim/Test/Belt_Break': 1}
+    1.3s  PASS  belt break: fault after 193.0 s real (180 s)
+    1.3s  set {'FanB/FanSim/Test/Belt_Break': 0, 'FanB/Fan/Set/Fault_Reset': 1}
+    1.3s  set {'FanB/Fan/Set/Fault_Reset': 0}
+    1.3s  PASS  reset: fault cleared
+    1.3s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+cycles 613 (= 10 min real time on the server)
+vent: PASSED

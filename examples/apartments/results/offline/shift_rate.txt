@@ -1,0 +1,8 @@
+    2.5s  set 1363 values
+    2.6s  set 30 values
+    3.7s  PASS  fastest fall 1.000 K/h (limit 1)
+    3.7s  PASS  stops at -6: lowest -6.000
+    3.7s  PASS  started near 0 (0.49)
+    3.8s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+cycles 1033 (= 17 min real time on the server)
+shift_rate: PASSED

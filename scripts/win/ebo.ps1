@@ -441,11 +441,11 @@ function Gfx-Load($parent, $name, $file) {
 }
 
 # ---- property pages, MQTT (IoT Interface > MQTT client > Data Group) --------------------------------------------
-# Labels of a property page are not exposed to UI Automation, so fields are taken by kind and order (seen 2026-11-21).
+# Labels of a property page are not exposed to UI Automation, so fields are taken by kind and order (seen).
 function Prop-Grid {
   $g = Ui-ById (Ws-Root) 'PropertyGridContainer' 5; if ($g) { return $g }
   # A page that opened into a fresh work area tab is drawn but not exposed to UI Automation. Going to another
-  # object and back in the same tab exposes it (seen 2026-11-21), so do that with the System Tree selection.
+  # object and back in the same tab exposes it (seen), so do that with the System Tree selection.
   $ti = New-Object System.Windows.Automation.PropertyCondition($A::ControlTypeProperty, $CT::TreeItem)
   foreach ($try in 1..3) {
     $items = @((Ws-Root).FindAll($TS::Descendants, $ti))

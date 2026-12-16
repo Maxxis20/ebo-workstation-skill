@@ -1,0 +1,19 @@
+    1.2s  set 116 values
+    1.2s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+    1.2s  set {'Apts/A11/Sim/Test/T_Force': 19.5}
+    1.3s  PASS  sensor reads 19.52
+    1.3s  PASS  too cold alarm (60.0 min delay; none at 50.0 min): after 60.1 min (allowed 50.0 min .. 63.2 min)
+    1.3s  PASS  Any_Alarm follows
+    1.3s  set {'Apts/A11/Sim/Test/T_Force': -99}
+    1.3s  PASS  too cold: back to normal, alarm cleared
+    1.3s  set {'Apts/A11/Sim/Test/T_Force': 25.5}
+    1.3s  PASS  sensor reads 25.60
+    1.4s  PASS  too warm alarm (60.0 min delay; none at 50.0 min): after 58.8 min (allowed 50.0 min .. 63.2 min)
+    1.4s  PASS  Any_Alarm follows
+    1.4s  set {'Apts/A11/Sim/Test/T_Force': -99}
+    1.4s  PASS  too warm: back to normal, alarm cleared
+    1.4s  set {'Substation/Sub/TV1/Heat_Enable': 0, 'Apts/A11/Sim/Test/T_Force': 19.5}
+    1.4s  PASS  heating off: 19.5 degC for 2.00 h gives no too-cold alarm
+    1.4s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+cycles 1908 (= 32 min real time on the server)
+cold: PASSED

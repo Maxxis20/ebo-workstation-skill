@@ -1,0 +1,18 @@
+    1.2s  set 116 values
+    1.3s  set {'Site/Env/OT_Set': 16}
+    1.3s  PASS  24 h mean 16 (between 15 and 17): heating stays on
+    1.3s  set {'Site/Env/OT_Set': 20}
+    1.3s  PASS  24 h mean above 17 -> summer: after 6.75 h (allowed 3.00 h .. 25.00 h)
+    1.3s  PASS  summer: heating off, pump off, valve shut
+    1.3s  PASS  exercise from 10:00 for 5 min: 5 samples, hours [10.017, 10.033, 10.05]..
+    1.3s  PASS  pump on during the exercise
+    1.3s  PASS  valve full stroke: open, then shut
+    1.3s  PASS  after the exercise: pump off
+    1.3s  PASS  no exercise on a Tuesday
+    1.3s  set {'Site/Env/OT_Set': 16}
+    1.3s  PASS  24 h mean 16: summer holds (hysteresis)
+    1.3s  set {'Site/Env/OT_Set': 10}
+    1.4s  PASS  24 h mean below 15 -> heating back: after 4.42 h (allowed 60.0 min .. 25.00 h)
+    1.4s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+cycles 1081 (= 18 min real time on the server)
+summer: PASSED

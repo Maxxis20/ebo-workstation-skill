@@ -1,0 +1,28 @@
+    1.3s  set 116 values
+    1.3s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+    1.3s  set {'Site/Clock/Real_Clock': 1}
+    1.3s  set {'Site/Clock/Set_Year': 2027, 'Site/Clock/Set_Now': 1}
+    1.3s  set {'Site/Clock/Set_Now': 0}
+    1.3s  PASS  last Sunday of March 02:59:50 -> 04:00:10 (DST on): hour 4.003 weekday 7 date 28.3 (want 4.0, 7, 28.3), new days 0 (want 0), new months 0 (want 0)
+    1.3s  set {'Site/Clock/Set_Year': 2027, 'Site/Clock/Set_Now': 1}
+    1.3s  set {'Site/Clock/Set_Now': 0}
+    1.3s  PASS  last Sunday of October 03:59:50 -> 03:00:10 (DST off): hour 3.002 weekday 7 date 31.10 (want 3.0, 7, 31.10), new days 0 (want 0), new months 0 (want 0)
+    1.3s  set {'Site/Clock/Set_Year': 2027, 'Site/Clock/Set_Now': 1}
+    1.3s  set {'Site/Clock/Set_Now': 0}
+    1.3s  PASS  Sunday 28 Feb 23:59:50 -> Monday 1 March: hour 0.003 weekday 1 date 1.3 (want 0.0, 1, 1.3), new days 1 (want 1), new months 1 (want 1)
+    1.3s  set {'Site/Clock/Set_Year': 2026, 'Site/Clock/Set_Now': 1}
+    1.3s  set {'Site/Clock/Set_Now': 0}
+    1.3s  PASS  31 December 23:59:50 -> Friday 1 January: hour 0.003 weekday 5 date 1.1 (want 0.0, 5, 1.1), new days 1 (want 1), new months 1 (want 1)
+    1.3s  PASS  New Year: year 2027 (want 2027)
+    1.3s  set {'Site/Clock/Set_Year': 2028, 'Site/Clock/Set_Now': 1}
+    1.3s  set {'Site/Clock/Set_Now': 0}
+    1.3s  PASS  leap year: 28 Feb 2028 23:59:50 -> Tuesday 29 Feb: hour 0.003 weekday 2 date 29.2 (want 0.0, 2, 29.2), new days 1 (want 1), new months 0 (want 0)
+    1.3s  set {'Site/Clock/Set_Year': 2028, 'Site/Clock/Set_Now': 1}
+    1.3s  set {'Site/Clock/Set_Now': 0}
+    1.3s  PASS  UTC midnight under local 29 Feb 01:59:50 -> 02:00:10: no new day: hour 2.002 weekday 2 date 29.2 (want 2.0, 2, 29.2), new days 0 (want 0), new months 0 (want 0)
+    1.3s  set {'Site/Clock/Real_Clock': 0}
+    1.3s  PASS  simulated clock set to another hour of the same date: no new day
+    1.3s  PASS  simulated clock set to the next date: one new day
+    1.3s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+cycles 327 (= 5 min real time on the server)
+clock: PASSED

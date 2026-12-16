@@ -1,0 +1,23 @@
+   71.4s  set 116 values
+  146.1s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+ 3046.6s  PASS  normal use 48 h (showers, flushes, taps, dishwasher, laundry; 420 l on the busiest day): no leak alarm (none sampled, Leak_Since unchanged)
+ 3069.2s  set {'Apts/A11/Sim/Test/Leak': 2}
+ 3313.4s  PASS  running toilet 6 l/h detected: after 2.76 h (allowed 2.75 h .. 3.38 h)
+ 3327.3s  set {'Apts/A11/Sim/Test/Leak': 0}
+ 3389.3s  PASS  running toilet stopped: alarm clears
+ 3426.5s  set {'Apts/A11/Sim/Test/Leak': 3}
+ 3516.3s  PASS  burst 25 l/min detected: after 5.3 min (allowed 4.0 min .. 8.0 min)
+ 3681.9s  PASS  litres lost since detection counted: 278 l in 10.7 min = 26.1 l/min (25), 25 l when first seen
+ 3704.4s  set {'Apts/A11/Sim/Test/Leak': 0}
+ 4626.4s  set {'Apts/A11/Sim/Test/Use_Lpm': 15}
+ 4798.2s  set {'Apts/A11/Sim/Test/Use_Lpm': 0}
+ 5708.6s  PASS  bath fill 15 l/min for 10 min: no burst alarm
+ 5728.6s  set {'Apts/A11/Sim/Test/Wet': 1}
+ 5738.0s  PASS  wet leak sensor: immediate (within two observations of the write): after 0.7 min (allowed 0.0 min .. 2.0 min)
+ 5758.7s  set {'Apts/A11/Sim/Test/Wet': 0}
+ 7472.0s  PASS  night count 0 after a clean night
+ 7493.5s  set {'Apts/A11/Sim/Test/Leak': 1}
+ 9620.2s  PASS  drip 3 l/h: night flow on the 3rd night (05:00): after 69.52 h (allowed 68.32 h .. 70.82 h)
+ 9620.2s  PASS  drip never taken for a running toilet (gaps > 15 min)
+ 9670.0s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+leaks: PASSED

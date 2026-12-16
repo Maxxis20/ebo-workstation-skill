@@ -1,0 +1,10 @@
+    2.5s  set 1363 values
+    5.7s  set {'Apts/A42/Sim/Test/Drop': 1}
+    6.4s  set {'Apts/A42/Sim/Test/Drop': 0}
+   11.7s  wrote results/offline/monthly_report.csv
+   11.7s  PASS  hours in February 671.9 (672)
+   11.7s  PASS  sum of the bands = hours x availability in every row
+   11.7s  PASS  A42 with 2 days of drop-out: availability 92.9 %
+   11.7s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+cycles 8119 (= 135 min real time on the server)
+monthly: PASSED

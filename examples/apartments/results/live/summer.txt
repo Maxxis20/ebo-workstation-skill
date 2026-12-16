@@ -1,0 +1,18 @@
+   79.9s  set 116 values
+  248.4s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  300.0s  set {'Site/Env/OT_Set': 16}
+  666.7s  PASS  24 h mean 16 (between 15 and 17): heating stays on
+  691.8s  set {'Site/Env/OT_Set': 20}
+  763.5s  PASS  24 h mean above 17 -> summer: after 5.00 h (allowed 3.00 h .. 25.00 h)
+  796.0s  PASS  summer: heating off, pump off, valve shut
+ 1342.3s  PASS  exercise from 10:00 for 5 min: 4 samples, hours [10.02, 10.031, 10.053]..
+ 1342.3s  PASS  pump on during the exercise
+ 1342.3s  PASS  valve full stroke: open, then shut
+ 1342.3s  PASS  after the exercise: pump off
+ 1917.1s  PASS  no exercise on a Tuesday
+ 1979.0s  set {'Site/Env/OT_Set': 16}
+ 2335.5s  PASS  24 h mean 16: summer holds (hysteresis)
+ 2347.6s  set {'Site/Env/OT_Set': 10}
+ 2418.9s  PASS  24 h mean below 15 -> heating back: after 5.83 h (allowed 60.0 min .. 25.00 h)
+ 2470.7s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+summer: PASSED

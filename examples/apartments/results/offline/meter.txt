@@ -1,0 +1,18 @@
+    1.3s  set 116 values
+    1.3s  PASS  cold meter running: 141 l
+    1.3s  set {'Apts/A11/Sim/Test/Meter_Swap': 1}
+    1.3s  set {'Apts/A11/Sim/Test/Meter_Swap': 0}
+    1.3s  PASS  Cold_Total never falls across the swap (141 -> 141 l)
+    1.3s  PASS  offset taken: 141 l
+    1.3s  PASS  day litres keep counting: 141 -> 141 l
+    1.3s  set {'Apts/A11/Sim/Test/Batt_Force': 15}
+    1.3s  PASS  battery 15 % (< 20): battery low at the next report: after 11.0 min (allowed 0.0 min .. 12.0 min)
+    1.3s  set {'Apts/A11/Sim/Test/Batt_Force': -1, 'Apts/A11/Sim/Test/T_Force': 22.07}
+    1.3s  set {'Apts/A11/Sim/Test/Stuck': 1, 'Apts/A11/Sim/Test/T_Force': -99}
+    1.3s  PASS  stuck value (reports go on): flat-line fault after 6.00 h: after 6.00 h (allowed 5.67 h .. 6.35 h)
+    1.3s  PASS  flat: value not used, though not stale
+    1.3s  set {'Apts/A11/Sim/Test/Stuck': 0}
+    1.3s  PASS  value moves again: flat-line fault clears by itself
+    1.3s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+cycles 970 (= 16 min real time on the server)
+meter: PASSED

@@ -1,0 +1,364 @@
+# Apartment block on EBO 7.1: room-compensated heating, leak watch, water metering, ventilation
+
+Schneider EcoStruxure Building Operation 7.1, Enterprise Server alone, Function Block programs generated from
+Python, plant models in Function Block programs too, TGML pages. The task: the full prompt in [PROMPT.md](PROMPT.md),
+with the requirements and the pass limits this README, the tests and the results cite.
+
+**State**: only stage **S1 ran on the server** (EBO 7.1 Enterprise Server: the site, the substation and its model,
+the building aggregate and one apartment, A11, with its model, the four pages and the pop-up): all six S1 programs
+compile and load, and the 11 S1 tests pass live against the server (EBO column of the test table). Stages **S2..S4**
+(30 apartments, fans) ran **only in the offline simulator** `autsim.py` (NOT EBO, see "Offline model check"); they
+have never been loaded on a server. Offline: 21 of 21 tests pass.
+
+## What is built
+
+| Program | Where (below `/Server 1/Block`) | Blocks | What |
+|---|---|---|---|
+| `Site.aut` | `Site` | 56 | simulated clock with a time warp (`Clock/Warp`), set by test or following the server clock (`Real_Clock`); hour, weekday, day / month counters, `Sim_S`; outdoor test conditions, sun, outdoor absolute humidity |
+| `Sub.aut` | `Substation/Sub` | 331 | radiator circuit TV1 (curve + shift, supply PI, high limit latched, sensor fault, manual, summer shut-off on a full 24 h mean, Monday exercise, primary return watch), DHW (58 degC PI, legionella alarms, weekly thermal disinfection with log), water main (flow, day / month, night minimum, building burst, optional main valve) |
+| `SubSim.aut` | `Substation/SubSim` | 186 | substation model: valve dead time 15 s + lag 90 s, building return, DHW exchanger, six riser returns, main and DHW meters |
+| `Bldg.aut` | `Bldg` | 696 (30 apts) | aggregates over the apartments and the room compensation of the curve (generated from `apartments.json`) |
+| `Apt.aut` | `Apts/<id>/Apt` | 386 | THE apartment unit: sensor health, window, comfort and moisture alarms, water metering, leak watch, monthly figures. Identical in every apartment |
+| `Sim.aut` | `Apts/<id>/Sim` | 121 | apartment model: heat and moisture balance, wireless sensor, water use and injectable leaks; its `Apt/*` values per apartment (written by `clone.py`) |
+| `Fan.aut`, `FanSim.aut` | `Fan<A|B|C>/Fan`, `/FanSim` | 66, 12 | extract fan per stairwell: duct pressure PI on the VFD, time programme, frost reduction, belt / VFD fault; fan model |
+| `Overview.tgml` | `Pages/Overview` | 369 binds | building elevation, building card, ventilation strip |
+| `Popup.tgml` | `Apts/<id>/Popup` | 44 binds | the apartment pop-up, one source, copied with the apartment folder, bound relative to it |
+
+Generators: `make_apt.py` (Apt, Sim), `make_substation.py` (Site, Sub, SubSim), `make_building.py` (Bldg),
+`make_fan.py`, `make_iot.py` (MQTT harness, trend logs, real sensor path), `make_hmi.py` (pages and previews),
+`make_binds.py` (every binding), `clone.py` (apartment copies), `keep_values.py` (operator values over a redeploy),
+`deploy.sh` (all of it on the server), `test.py` + `benchlib.py` (tests, offline or live), `aptlib.py` (helpers
+over the skill's `aut.py`), `autsim.py` (offline interpreter), `tgml_live_preview.py` (previews, copied from the
+confroom example). Data: `apartments.json` (30 apartments, generic ids, risers, placeholder device EUIs).
+
+## Control description
+
+Time: every slow timer, filter and accumulator runs on the warped clock, `dt = cycle (1 s) x Warp` (`Site/Clock/
+Warp`, bound into every program); the fast loops (supply PI, DHW PI, fan PI, valve dead time, fan belt fault
+3 min) run on real time. `Warp = 1` and `Real_Clock = 1` is normal operation on the server clock: minute,
+weekday, date and month are then read from the server's clock blocks EVERY cycle (local time with daylight saving
+time, leap years, no drift; `WDay_Ofs` corrects the WDAY block's numbering to 1 = Monday). `Real_Clock = 0`: the
+simulated clock, set by `Set_Now` 0 -> 1 and advanced by `dt`. `Day_Num` / `Month_Num` count a change of the DATE
+(never a clock set to the same date or a daylight saving jump: before 2026-12-10 every resync made a false new day
+and a false new month, which latched the monthly figures; test `clock`).
+
+**Apartment (`Apt`)**
+- Sensor age: seconds since the report counter (`Seq`, the LoRaWAN frame counter on a real sensor) last changed.
+  `Stale` age > 45 min (`Stale_Time`), `Missing` > 6 h; out of range `!((T>=5)&(T<=40))`, RH 5..100 (a NaN fails
+  both comparisons, so it counts as bad); **flat line**: not moved by 0.05 K / 0.2 %RH for 6 h while reports
+  arrive (reference taken only when the value leaves the band, so it is not refreshed while the fault is on; clears
+  when the value moves). Battery low < 20 %. `T_Valid = ready & !stale & !bad`. A stale value stays on the input
+  (display) but `T_Use = -99` and no statistics or control use it.
+- Window: the highest of four 5-min samples (20 min) minus the present value > 1.5 K -> `Window` for 60 min from
+  the moment it is seen; `T_Use = -99` meanwhile.
+- Comfort (only while the substation's `Heat_On`): too cold < 20.0 for 6 h, too warm > 25.0 for 6 h; humidity
+  high = 7-day mean of daily means > 60 % (only on 7 full days) or > 75 % for 24 h; moisture excess = 7-day mean of
+  (indoor - outdoor absolute humidity) > 4 g/m3, AH = 6.112 e^(17.67 T/(T+243.5)) RH 2.1674 / (273.15 + T).
+- Water: cumulative litres in, `Total = raw + automatic offset + operator offset`; the automatic offset adds the
+  last reading when the raw count drops by more than 5 l (meter swap). Hour / day / month litres from totals held
+  at each period change (period = a change of the Site's `Hour_Num` / `Day_Num` / `Month_Num`; the last seen counter
+  is kept in a backup SHR so a restart is not a new period). Flow l/min = the litres of the last full 60 s bucket
+  (warped); not a lag of the pulse rate, which at real time needed 3 min to show 24 of 25 l/min and pushed the
+  burst detection past 6 min (found by `test.py --live-like` at warp 4; at warp 60 the lag did nothing). The burst
+  delays count 60 s less for the bucket.
+- Leak watch: running = flow never without a 15-min gap for 3 h; night = more than 5 l between 02:00 and 05:00 on
+  3 nights in a row; burst = > 12 l/min for 30 min or > 24 l/min for 5 min (see deviations); wet sensor at once.
+  `Leak_Type` 4 wet / 3 burst / 2 running / 1 night, `Leak_Lost` litres since detection, `Leak_Since`.
+- Monthly: time-weighted sums from the month change: mean, min, max T and RH, hours < 20 / 20..25 / > 25 degC,
+  hours > 60 %RH, availability % (time valid / time), cold / hot m3; latched as `Month/Last_*` at the change.
+- Alarms (ALARM blocks, objects below `Apt/Alarms`): too cold, too warm, humidity, moisture, sensor silent (missing
+  only), sensor fault (range / flat), battery low, leak wet, night flow, running, burst. `Any_Alarm` is computed
+  from the conditions, not from the alarm blocks (their output is an alarm state).
+
+**Building (`Bldg`)** over the apartments' `T_Use` (-99 = not valid):
+- `N_Valid`; median by a tracker (each cycle the estimate moves 0.2 K x (above - below) / valid: no sort network
+  in a 60-character expression language; it settles in a few dozen cycles, the inputs move over hours); the mean
+  of the valid apartments within 2.5 K of the median is taken every 10 min as `T_Bldg`; coldest / warmest with the
+  index of the apartment, `N_Below` 20.0, alarm / leak counts, water today / month, billing difference to the main
+  meter. An aggregate with no valid apartment shows -99 ("no value"), never 0.
+- Shift: `target = 3 K/K x (21.5 - T_Bldg)` while `N_Valid >= 60 %` (else 0 and alarm `Few_Valid`); first-order
+  filter tau 2 h; limits -6..+6 K; rate limit 1 K/h; **guard**: while 3 or more valid apartments are below 20.0 the
+  rate-limited shift may not step down (hold or rise).
+- Solar: south mean - north mean > 1.0 K between 10:00 and 17:00 with the north mean >= 21.0, held 30 min ->
+  `-3 K x clip(dS - 1, 0..1)`, rate limited 1 K/h (released at 1 K/h), also held by the guard. One line only (the
+  data file declares no separately balanced lines, `"lines": []`).
+- Night setback (off by default): 23..05 -4 K, blocked below -15 degC outdoor and by the guard; morning boost
+  `min(8, 0.3 (15 - Tout))` 05..07.
+- `Shift = comp + solar + night` -> `Sub/Inputs/Shift`.
+
+**Substation (`Sub`)**
+- `OT_F` = outdoor through a lag tau 2 h; `OT_24h` = mean of 24 hourly means (shift register, backup); summer when
+  the full 24 h mean > 17, back < 15.
+- `TS_SP = CURVE(OT_F) + Shift + Shift_Man`, limits 20..70. Curve -26/64, -20/59, -10/50, 0/41, +10/30, +20/20.
+- Supply PIDA (Kp 2 %/K, Ti 60 s). The measurement is the last good TS (held while TS is out of 0..120); after 5 s
+  bad the valve goes to `TV1_FaultPos` (30 %). The PI's TSg is the last cycle's **final** command `TV1_Cmd`, and its
+  mode is 1 only while it controls (heat on, no high limit, no sensor fault, no manual), else 0 = follow TSg: so
+  manual, high limit, exercise and fault positions hand back without a jump (test `curve`, step after reset 0.2 %).
+- `TV1_Req = manual >= 0 ? manual : (heat ? (TS bad ? fault pos : PI) : (exercise ? stroke : 0))`, then the **high
+  limit acts last**, on the value that leaves the program: `TV1_Cmd = HL ? 0 : clamp(TV1_Req)`. HL = TS > 75 latched
+  until `HL_Reset`; `HL_Acting` shows when it overrides a request.
+- Exercise while summer: Monday 10:00, pump 5 min, valve 100 % the first half, then 0.
+- Primary return > 45 for 1 h in the heating season: alarm.
+- DHW: PI on TDHW to 58 (65 while disinfecting), sensor fault -> DHW valve shut, same tracking. Legionella: lowest
+  riser return < 55 for 1 h; < 50 for 30 min (priority 1). Disinfection (Sunday 03:00 by default, or `Dis_Start`):
+  65 degC until every return > 60 for 10 min (pass) or 2 h (fail); log `Dis_Last_Start / End / Low / Result`,
+  `Dis_Count`, `Dis_State` (1 heating up, 2 holding, 3 last passed, 4 last failed) and a scald warning on the page.
+- Water: flow l/h, day / month litres, lowest 15-min flow between 02:00 and 05:00 (`Night_Min`), alarm when > 30 l/h
+  on 3 nights in a row; building burst > 2.0 l/s for 10 min; main valve shuts only if `Main_Valve_En`, latched until
+  `Main_Valve_Reset`; never from an apartment alarm.
+
+**Extract fan (`Fan`)**: set value by the time programme (low 23..06 70 Pa, boost 16:30..19:00 160 Pa, normal 120)
+or `Mode_Ovr` (only 1..4 accepted, else auto); frost x0.8 below -15 / x0.6 below -25, off 2 K higher; PI on the
+last good pressure, fault speed 60 % after 5 s of a bad reading, tracking the final speed; belt fault = running and
+< 30 Pa for 3 min (real time), or VFD fault, latched until reset.
+
+## Plant model (equations)
+
+Per apartment (`Sim`), warped time, per m2 floor area A:
+`C dT/dt = UA_rad (Ts - T) - (UA_env + UA_win) (T - Tout) + Q_sun + Q_int`, C = 0.2 MJ/K/m2,
+UA_env = 0.67 W/K/m2 x 1.3 (top / end), **UA_rad = 0.73 W/K/m2 x balance (0.8..1.2) x 1.3 (top / end)** (radiators
+sized to the losses, see deviations), x 0.3 when turned down, UA_win = 100 W/K with a window open,
+Q_int = 3 W/m2 + occupant offset (W), Q_sun = (10 south / 2 north) W/m2 x Sun, Sun = Sunny x sin((h - 9) pi / 8)
+between 09 and 17.
+Moisture: `dAH/dt = g / (2.5 A) - 0.5 1/h x vent x (AH - AH_out)`, g = 50 g/h per occupant + 1500 g/h while
+showering, vent = sqrt(duct pressure / 120 Pa) (1 without fans).
+Sensor: a report every 10 min (`Seq` + 1), noise +-0.1 K / +-0.5 %RH (a logistic-map sequence seeded per apartment),
+battery 0.05 %/day; test inputs `T_Force`, `RH_Force` (with the same noise), `Drop`, `Stuck`, `Batt_Force`, `Wet`,
+`Window`, `Turned_Down`, `Leak` (1 drip 3 l/h, 2 toilet 6 l/h, 3 burst 25 l/min), `Use_Lpm`, `Use_Off`, `Meter_Swap`.
+Water: per occupant one 12-min shower at 10 l/min (half the household in the morning 06:30.., half in the evening
+20:00..), six 6 l flushes, taps, dishwasher, laundry; hot share showers 60 %, taps 50 %; shifted per apartment by
+`Use_Shift`.
+Substation (`SubSim`, real time): valve 15 s dead time, `Ts -> Tr + v (85 - Tr)` lag 90 s while the pump runs,
+`Tr = Tb + 0.5 (Ts - Tb)`, Tb = mean of the apartments; TDHW = 10 + 0.7 x TV2 (lag 40 s); riser return =
+TDHW - loss (x2 with `Stuck_<riser>`), lag 5 min; main meter = apartments x (1 + 3 % common use), x 0.9 under
+2 l/min (low-flow under-registration), 0.1 l resolution; DHW meter = sum of hot. Test values: `TS_Ofs`,
+`TS_Spike` (the supply reading is -40 degC for that many REAL seconds from the moment it is set: the model makes
+the spike, so its length does not depend on how fast a bench writes), `TV1_Stuck`, `TRP_Add`, `Loss_<riser>`,
+`Stuck_<riser>`. Fans: p = 250 Pa x (speed/100)^2
+through a 10 s lag; `Belt_Break`, `VFD_Fault`.
+
+## Binding scheme
+
+```
+/Server 1/Block
+  Site                         clock, warp, outdoor             <- tests (MQTT)
+  Substation/Sub   Inputs/OT, TS, TR, TRP, TDHW, R_<riser>, Main_M, DHW_M <- SubSim, Site; Shift <- Bldg/Comp/Shift
+  Substation/SubSim Inputs/TV1, TV2, P1, P2 <- Sub/TV1/TV1_Cmd ...; T_<id>, F_<id>, H_<id> <- Apts/<id>/Sim/...
+  Bldg             Apts/<id>_T, _Alm, _Leak, _WD, _WM <- Apts/<id>/Apt/Bldg/T_Use, Any_Alarm, Leak, W_Day, W_Month
+  Fan<x>/Fan       Inputs/P <- FanSim/Model/P; OT, Hour, Warp <- Site
+  Apts/<id>/Apt    Inputs/T, RH, Seq, Batt, Cold, Hot, Leak_Wet <- ../Sim/Sensor/* | ../Sensor/*/Value (MQTT)
+                   Heat_On <- Sub/TV1/Heat_On; AH_Out <- Site/Env; Hour, Hour_Num, Day_Num, Month_Num, Warp <- Site
+  Apts/<id>/Sim    Inputs/TS <- SubSim/Model/TS_True; OT, Sun, AH_Out, Hour, Warp <- Site; Duct_P <- Fan<stair>/FanSim
+  Apts/<id>/Popup  every bind relative to its own folder (Apt/..., Sim/..., Logs/Chart)
+  Apts/<id>/Logs   T, RH (10 min), Cold, Hot (1 h), Chart
+  Pages/Overview   per apartment and building / substation / fans, absolute
+/Server 1/Block_IoT/Harness    MQTT: commands on apartments/cmd, trace groups Tr_*
+```
+
+Every binding goes to a public computed signal or a parameter of another program, never to an output block and
+never to another program's input block (`autsim.py` refuses both kinds). `make_binds.py` writes them all (2812 for
+S4, 267 for S1, pages included); `deploy.sh` writes them into one Special export with `ebox.py bind` and imports it.
+
+Real sensors (`"bindings": {"sensor": "mqtt"}` on an apartment): `clone.py` adds the folder `Apts/<id>/Sensor` with
+values `T, RH, battery, fcnt, cold, hot, leak` whose Foreign address is the apartment's device EUI; `Sensors-iot.xml`
+(written by `make_iot.py` only when an apartment is set to `mqtt`; none is in `apartments.json`, so the file is not
+in this folder) has ONE MQTT client per quantity for the whole block (topic `application/+/device/+/event/up`, point
+id pointer `/deviceInfo/devEui`), four clients per IoT Interface. The age comes from `fcnt`, which changes with every uplink.
+
+## Add an apartment
+
+1. Add one entry to `apartments.json` (id, stair, floor, side, area, riser, top / end, occupants, balance,
+   occupant offset, use shift, battery, `dev_eui`, bindings).
+2. `./deploy.sh` (or `--stage S2`). The site is there, so deploy saves every operator value first (Special export,
+   `keep_values.py save`), leaves the existing apartment folders alone (their trend logs keep their history),
+   clones the new apartment from an existing one, binds and imports it, regenerates `Bldg` and `SubSim` (their
+   inputs follow the list), reloads them, binds them again (a reload drops a program's own input bindings), and at
+   the end writes the operator values back and reads them back (`keep_values.py restore`).
+3. The overview tile appears where stair / floor / side put it (the elevation is fixed at 3 x 5 x 2; another
+   layout means a change in `make_hmi.py`).
+
+## Load order on the server (Fb-Check each first)
+
+Regenerate for the stage first (`python3 make_substation.py --stage S1; python3 make_building.py --stage S1`:
+`Bldg.aut` and `SubSim.aut` in this folder are the 30-apartment ones), or let `deploy.sh --check-only --stage S1`
+do generation, upload and checks. Order: `Site.aut`, `Sub.aut`, `SubSim.aut`, `Bldg.aut`, `Apt.aut`, `Sim.aut`,
+then (S4) `Fan.aut`, `FanSim.aut`. `Bldg.aut` (696 blocks, 83 kB) and `Apt.aut` (386 blocks) are the big ones.
+First things to look at in the compiler's answer: `INT(...)` on an expression (only `INT(X)` on a signal was
+compiled before, ahu01), `%` on reals (Site weekday), the size of `Bldg` (696 blocks, 154 RI / BI; the largest
+program compiled so far had 490). Negative literals: after `?`, `:`, `<`, `(` they are in programs that compiled
+(confroom, spot-price, dh-ex2, ahu01); after `>`, `>=`, `=` `aptlib.unary_safe` writes `(-50)`. Every feedback loop
+goes through a DELR / DELB / DELI (offline pre-check 2026-12-10).
+
+## Tests
+
+`python3 test.py [--live] [--short | --full] [--live-like] [s1|s2|s4|all|<name> ...]`. Each test sets its own
+start (`base()`: EVERY operator value and test input of Site/Env, Sub, SubSim, Bldg, Apt and Sim/Test to its
+generator default, plus the clock and the warp), injects through the model's test values,
+judges on simulated time (`Site/Clock/Sim_S`) with a lower AND an upper bound on every delay, restores all of them
+and reads the restore back. Offline a fresh bench is built per test; one bench cycle is one real second on EBO, the
+result files say how many each test needs.
+
+Judging delays on a bench that is only looked at every ~15 s (live): every write waits until it reads back
+(`set_confirm`, a stimulus is timed from the moment it is there); every judged delay is approached at the normal
+warp and then watched at a LOWER warp, so that one observation is a fraction of its window (`T.near`, `T.fine`);
+the multi-day parts (7-day humidity, 24 h means, the drip's three nights) run at warp 120..300. `--live-like` runs
+the same offline but observed only every `APT_LIVE_RES` (15) cycles, to prove that this timing holds before a live
+run. `--short` (default with `--live`, `--full` keeps the task's values) shortens the long hold delays through
+their operator values (`SHORT_DELAYS` in `test.py`: Missing 2 h, too cold / warm 1 h, RH peak 2 h, flat line 1 h,
+primary return 30 min); the windows follow the delay in force, the task's values are proven by the offline `--full`
+run and are what restore() writes back and reads back.
+Results: `results/offline/` (full delays), `results/offline-short/`, `results/offline-livelike-short/` (what the live
+run will do), `results/live/`; one file per test, ending in `<test>: PASSED`; `results/offline/monthly_report.csv`.
+(A run also appends its verdicts to a running log in its folder, every try with its time; not included here.)
+
+S1 offline: 11 of 11 pass in all three modes (full, short, short live-like).
+Live S1 needs about 8 h of server time at the live-like pace (leaks 2 h 30, curve 1 h 35, humid 50 min,
+dhw 45 min, summer 30 min, cold 30 min, stale 25 min, window 20 min, meter 15 min, retn 10 min, clock 5 min), plus
+the MQTT round trips.
+
+| # | Test | Pass condition (short) | Offline (autsim) | EBO (live, S1) |
+|---|---|---|---|---|
+| A6 | `clock` | DST on / off (last Sundays of March, October), Monday 1 March, 31 Dec -> Fri 1 Jan, leap day: hour, weekday, date right, new days / months only on a date change; sim clock set to the same date: no new day. Live: the Site clock = the server machine's local time, WDay_Ofs found | passed | passed (hour, date, weekday = the server's local time) |
+| 1 | `stale` | stale seen at age 45..46 min, missing at 6 h (2 h short); consistent at every sample; while stale: value held, T_Use -99, N_Valid 0, no alarm; missing -> alarm; back within 11 min | passed | passed (stale at 46.2 min, missing at 2.02 h) |
+| 2 | `window` | 2 K drop -> flag within 20 min, off 59..61 min later (1 min resolution), T_Use -99 | passed | passed (flag after 2 min, off after 58 min) |
+| 3 | `cold` | 19.5 degC: alarm between delay - 10 min and delay + 2 min (6 h; 1 h short); too warm 25.5 the same; none with the heating off | passed | passed (57.5 / 56.7 min of 60) |
+| 4 | `humid` | 2 h at 85 %: none; 65 % -> 7-day alarm at the 7th midnight (-30 min .. +1 h), none before; moisture excess with it (8.6 g/m3); 80 % -> peak alarm after the delay (-10 .. +12 min) | passed | passed (100 min at 85 %: none; 7-day alarm at 164.7 h; moisture 8.7 g/m3; peak after 2.06 h) |
+| 5 | `leaks` | 48 h normal: none (Leak_Since unchanged); toilet 6 l/h 2 h 45..3 h 15; burst 4..7 min (5.0 min at warp 60, 6.1 min at warp 4), 250 l lost in 10 min; bath 15 l/min 10 min: none; wet at once; drip: night rule on the 3rd night, never "running" | passed | passed (toilet 2.76 h; burst 5.3 min, 26.1 l/min counted; bath none; wet 0.7 min; drip 3rd night) |
+| - | `meter` | meter swap: total never falls and counts on; battery 15 % -> low at next report; stuck value -> flat fault delay -20 .. +20 min, clears | passed | passed (flat fault at 58.1 min of 60) |
+| 6 | `curve` | -20 / 0 / +10 -> SP and supply 59 / 41 / 30 +-1 for 10 min; +5 K step settles in 84 s real (limit 600); 3 s spike of -40 degC: valve moves 0.01 % (<= 2), no fault; manual 60 % -> auto: no rise, closes; HL trips, beats manual 60 %, latched, bumpless reset | passed | passed (59.0 / 41.0 / 30.0; step settles in 80 s; spike 0.34 %; bumpless; HL latched) |
+| A2 | `retn` | primary return 50 degC: alarm after the delay +-2 min (1 h; 30 min short); heating off: none | passed | passed (30.0 min of 30; velocity PI build) |
+| 7 | `summer` | mean 16: stays on; 20 -> summer, pump off, valve 0; Monday 10:00 exercise 5 min, valve 100 then 0; none Tuesday; 16 holds; 10 -> back | passed | passed (exercise 10:00 for 5 min, pump on, valve 100 then 0; none Tuesday; hysteresis) |
+| 8 | `dhw` | riser 52 degC: alarm 60..90 min; 48: high 30..45 min; disinfection passes, log row; stuck riser fails at 2 h (-2 .. +3 min) | passed | passed (63.3 / 36.7 min; disinfection 16.4 min with log row; stuck riser fails at 119.3 min) |
+| 9 | `bldg_mean` | one window, one stale: 28 of 30, T_Bldg within 0.2 K of the others' mean | passed | offline only (needs S2..S4) |
+| A1 | `agg_fault` | -40 degC sensor: 29 of 30, coldest / warmest / mean of the others; all silent: -99, no compensation, alarm | passed | offline only (needs S2..S4) |
+| 10 | `shift_rate` | all 23.5: fastest fall <= 1 K/h over any 30 min, stops at -6.000 | passed | offline only (needs S2..S4) |
+| 11 | `guard` | 3 at 19.5, others 22: guard on, target < 0, shift never below its start; 2 cold: falls | passed | offline only (needs S2..S4) |
+| 12 | `solar` | 7 sunny days: south - north up to 1.2 K, solar term -0.6 K, north >= 21 while it acts | passed | offline only (needs S2..S4) |
+| 13 | `bldg_leaks` | 7 days x 30: no leak alarm; toilet, burst, wet in random apartments within limits; drip: 3rd night, building night minimum 0 -> 2.6 l/h | passed | offline only (needs S2..S4) |
+| 14 | `billing` | January: main vs apartments 2.9 % (0..5 %) | passed | offline only (needs S2..S4) |
+| 15 | `vent` | -20 96 Pa, -27 72, -24 72, -22 96, -14 96, -12 120; boost at 16:30 160 Pa; night 70; belt fault 170..200 s real | passed (194 s) | offline only (needs S2..S4) |
+| 16 | `disinf` | starts Sunday 03:00 (not before), log row start = that time, pass; Saturday: none | passed | offline only (needs S2..S4) |
+| 17 | `monthly` | February: 671.9 h, bands = hours x availability in all 30 rows, 2-day drop-out -> 92.9 % | passed | offline only (needs S2..S4) |
+
+Not tested live: the stages S2..S4 (30 apartments, fans), the MQTT sensor path. Not tested at all: night setback and morning boost, building burst and main valve, DST on the server itself (offline
+on autsim's clock blocks only; live compares the clock once),
+operator force of a final output, restart / backup behaviour, the redeploy that keeps values (`keep_values.py` was
+only run on a hand-made export).
+
+## Offline model check (autsim.py)
+
+`autsim.py` parses the generated `.aut` text (block lines, wires with their pin numbers, constants) and runs the
+programs once per 1 s cycle, bound by the same list `make_binds.py` writes for the server, a binding giving the
+source's value of the cycle before. Semantics assumed (each to confirm on EBO): blocks in data-flow order, a delay
+(DELR / DELB / DELI) gives last cycle's input, C precedence in expressions, division by zero = 0, PIDA velocity
+form `u = TSg + G (de + e dt / Ti)` clamped, mode 0 follows TSg, 2 / 3 forced to UMax / UMin; ALARM blocks pass
+their input. It cannot show compiler rules, the real PIDA, the editor's execution order, binding latency or
+32-bit rounding. It found two real faults while this example was built: the 1 s dead-time chain plus a PI that read
+a two-cycle-old tracking value oscillated (an ordering fault in the first `autsim.py`: delays ran after their
+readers; fixed), and the task's numbers (riser losses, top / end radiators) gave a plant in permanent alarm.
+
+## HMI
+
+Previews (rendered by `tgml_live_preview.py` with values of the offline model after two simulated days with a
+window in A21, a stale sensor in B32, a burst in C41, a low battery in A52 and a -40 degC fault in B11, 2026-12-09
+after the last change of `make_hmi.py`): `Overview_preview.png` (style 1, filled tiles, the default),
+`Overview_preview_style2.png` (style 2, white tiles with a coloured band) for the style choice,
+`Popup_preview_A21.png` and `Popup_preview_C41.png` (two apartments, their own values). Not screenshots of EBO.
+
+Heating, water and DHW pages: `Heating.tgml` (the curve as a line
+with the shifted curve and the present point, the shift and its parts, guard, the substation schematic with the
+plate exchanger, TV1 as a bow-tie, P1, flow marks only while the pump / valve runs, high limit, summer, exercise,
+alarms), `Water.tgml` (main meter, billing difference, night minimum, building burst and main valve, the leak list
+of the apartments of the stage), `DHW.tgml` (six risers with their returns coloured against 55 / 50 degC, P2,
+legionella alarms, disinfection state and scald warning, the last log row). A button row on all four pages moves
+between them. Previews `Heating_preview.png`, `Water_preview.png`, `DHW_preview.png`: after the two days a
+disinfection run to its end, then the faults above, the building burst limit lowered to 0.4 l/s with the main valve
+enabled (preview only, so the morning peak trips it), and a second disinfection started 15 min before.
+Trends: TGML has no trend element; the pages have buttons that open trend charts in `<site>/Logs` (`SiteLogs.xml`
+from `make_iot.py`: main flow 5 min, night minimum by change of value, outdoor / supply / set value, DHW supply /
+lowest return, and the charts `WaterChart`, `NightChart`, `HeatChart`, `DhwChart`).
+
+### Live pages (EBO 7.1, stage S1)
+
+Taken 2026-12-13 on the server in normal operation (Warp 1, server clock) right after the live S1 tests, so the
+pages show what those tests left: A11's night-flow leak from the drip test (it clears after the next clean night,
+05:00), the last disinfection run FAILED (the stuck-riser test) and its log row. Only A11 is built at S1; the other
+tiles say "not built", and the fans (S4) show no values.
+
+![Overview](img/overview.png)
+
+![Apartment pop-up, A11](img/popup-A11.png)
+
+![Heating](img/heating.png)
+
+![Water](img/water.png)
+
+![Domestic hot water](img/dhw.png)
+
+## Deviations (what EBO, or this build, does differently from the task)
+
+- **No time warp in EBO**: the programs carry their own clock (`Site`) with `Warp`; slow parts run on `cycle x
+  Warp`, fast loops on real time. Delays in tests are measured on the simulated clock.
+- **Monthly CSV file**: a Function Block program cannot write files. The figures are latched in `Month/Last_*`
+  (and can be trend-logged); `test.py monthly` writes `monthly_report.csv` from them (offline now; `--live` reads the
+  same signals from the trace). A file at month end on the server itself would need a Script program or the
+  Reports server, neither tried.
+- **Shared pop-up**: one generated `Popup.tgml`, loaded once into the template and copied with every apartment
+  folder; the copies share the graphic type and bind relative to their own folder, so a write lands in its own
+  apartment. Not one object with a runtime target.
+- **Trend in the pop-up**: no trend element is known in TGML; a button opens the apartment's trend chart
+  (`Logs/Chart`). The "day bar chart" is today and yesterday as bars; longer history in the hourly water logs.
+- **Acknowledge from the pop-up**: not built (no proven TGML call); the lamps show the alarm state (alarm,
+  acknowledged, gone not acknowledged) and acknowledging is done in the alarm view.
+- **Role for apartment views**: not configured (EBO folder permissions for a user group, no script for it yet).
+- **Median**: a tracker, not a sort (see Building).
+- **Numbers changed** (each stated in `apartments.json` or here): riser losses 2.0..2.6 K, not 2..4 (a 4 K riser at
+  58 degC supply returns 54, in permanent legionella alarm); radiators sized x1.3 for top / end apartments like
+  their losses (with the task's literal UA_rad the block spread 18.7..25.7 degC and the guard was always on);
+  burst limit 24 l/min (the task's "> 25" would never see its own 25 l/min test leak); the building main meter is
+  a 0.1 l bus value (1 l pulses cannot show a 3 l/h drip in 15-min buckets).
+- **Window test** uses the sensor force (a 2 K step); the heavy room model cools only ~0.9 K/h with a window open.
+- **Monthly report page, per-riser valves, exhaust air heat pump**: not built.
+- **Trends on the water page** (24 h flow, 30 nights of night minimum): no trend element in TGML; buttons open
+  trend charts (`Logs/WaterChart`, `Logs/NightChart`), as the pop-up does. Operator writes that need a pulse
+  (`Main_Valve_Reset`, `Dis_Start`) have no button: a button can write 1 but cannot drop it back to 0.
+- **Pages on a site that is already there**: `deploy.sh` loads the pages and `SiteLogs.xml` only when it builds
+  a new site; on a later deploy they are not reloaded.
+- **32-bit reals**: assumed; meter totals in whole litres (0.1 l main) grow to 10^7 l over years, where a 32-bit
+  real has a 1 l step. To check on the server.
+- An operator could force a final signal (`TV1_Cmd`) in WorkStation past the high limit, if a public expression can
+  be forced at all (inferred, not proven). Valves are meant to be driven only
+  through `TV1_Man`; proving what a force does needs the server.
+
+## S1 deploy checklist (live)
+
+Work folder on the EBO machine: `C:\agentwork\ebo\apt`; env `EBO_SERVER_PATH` for another server; one caller of
+the driver at a time. All commands from this folder (`examples/apartments`). `APT_LIVE_RES` (default 15) = real seconds between two
+observations of the live bench; raise it if step 4 shows a slower trace.
+
+0. Offline green first: `python3 test.py s1` and `python3 test.py s1 --short --live-like` -> 11 of 11 PASSED each
+   (the last line of each `results/offline*/<test>.txt`). WorkStation logged on (`deploy.sh` calls `ebo.sh logon`).
+1. `./deploy.sh --stage S1 --check-only` - generates for S1 (Bldg and SubSim for A11 only, harness with a 10 s
+   apartment trace), uploads, Fb-Check of Site, Sub, SubSim, Bldg, Apt, Sim in that order. Look at each program's
+   compiler line. First suspects: `INT(expr)` (Site `Hour_Num`, Sub night bucket, Sim showers), `%` on a real
+   (Site `WDay`), `s?-40:` (SubSim spike), `!=` on reals (Site `Day_Num`, `Month_Num`), the size of Apt (392
+   blocks). A failure: fix the generator, regenerate, run 0 and 1 again. Stops at the first failure.
+2. `./deploy.sh --stage S1` - folder `Block`, the programs, apartment A11 (Apt, Sim, Popup, logs) cloned and bound,
+   the harness. Look: the last line `deploy: done. ... stage S1, apartments: A11`; no `deploy: stopped at this step`.
+3. Bindings and trace: `python3 -c "from benchlib import Live; b=Live(); print({k: b.get(k) for k in
+   ['Site/Clock/Sim_S', 'Apts/A11/Apt/Inputs/T', 'Apts/A11/Apt/Sensor/Age', 'Substation/Sub/TV1/TS_Good',
+   'Substation/SubSim/Model/TS', 'Bldg/Agg/N_Valid']})"` twice, a minute apart. Look: Sim_S grows by about 60
+   (Warp 1), T about 21 (not 0: the Apt input is bound), Age below 600 s, TS_Good = SubSim TS, N_Valid 1.
+   A value missing from the trace: `make_iot.py` TRACE lists / the harness import.
+4. Harness writes: `python3 -c "from benchlib import Live; b=Live(); print(b.set_confirm({'Site/Clock/Warp': 60}))"`
+   -> `{}`; time how long it took and how often Sim_S changes in `trace.txt` in the work folder (that is `APT_LIVE_RES`).
+5. `python3 test.py --live clock` (5 min). Look: hour and date PASS. Weekday FAIL: the log says which `WDay_Ofs`
+   to write (`b.set_confirm({'Site/Clock/WDay_Ofs': n})`), then `clock` again. WDay_Ofs is not reset by the tests.
+6. The tests, in blocks that fit the session (each block can run alone; every test sets its own start):
+   `python3 test.py --live stale window cold meter retn` (1 h 40), `python3 test.py --live humid dhw summer`
+   (2 h 10), `python3 test.py --live curve` (1 h 35), `python3 test.py --live leaks` (2 h 30); or all at once
+   `python3 test.py --live s1` (about 8 h). Look after each: `results/live/<test>.txt` - every line PASS, the last
+   check `restore read back (116 ...)`; a FAIL names the value and its window. Compare with
+   `results/offline-livelike-short/<test>.txt` (same steps, same windows).
+7. After the last block the printed summary ends with `normal operation (Warp 1, Real_Clock 1): read back` (a run that
+   stopped early: `b.set_confirm({'Site/Clock/Warp': 1, 'Site/Clock/Real_Clock': 1})` by hand).

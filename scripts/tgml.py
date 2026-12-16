@@ -421,7 +421,7 @@ class Graphic:
             f'<Bind Attribute="Fill" Name="{name}"><ConvertValue AttributeValue="{below}" SignalLessOrEqualTo="{limit}"/>'
             f'<ConvertValue AttributeValue="{above}" SignalMoreOrEqualTo="{limit + 0.001}"/></Bind></Ellipse>')
 
-    # --- several signals in one element, visibility, navigation (2026-12-09, offline; see findings) ------------
+    # --- several signals in one element, visibility, navigation (offline; see findings) ------------------------
     @staticmethod
     def visible_by(name, on=1):
         """Bind element for inside a shape or component: Visible while the signal is `on` or more, else Hidden.

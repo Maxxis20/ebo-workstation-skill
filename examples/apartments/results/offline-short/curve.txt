@@ -1,0 +1,30 @@
+    1.2s  set 116 values
+    1.3s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+    1.3s  set {'Site/Env/OT_Set': -20}
+    1.3s  PASS  outdoor -20: set value 59.0, supply 59.0 (want 59 +-1 for 10 min)
+    1.3s  set {'Site/Env/OT_Set': 0}
+    1.4s  PASS  outdoor 0: set value 41.0, supply 41.0 (want 41 +-1 for 10 min)
+    1.4s  set {'Site/Env/OT_Set': 10}
+    1.5s  PASS  outdoor 10: set value 30.0, supply 30.0 (want 30 +-1 for 10 min)
+    1.5s  set {'Site/Env/OT_Set': 0}
+    1.6s  set {'Substation/Sub/TV1/Shift_Man': 5}
+    1.6s  PASS  +5 K step: supply within 1 K of 46.0 after 85 s real (limit 600 s); overshoot 0.9 K
+    1.6s  set {'Substation/Sub/TV1/Shift_Man': 0}
+    1.7s  set {'Substation/SubSim/Test/TS_Spike': 3}
+    1.7s  set {'Substation/SubSim/Test/TS_Spike': 0}
+    1.7s  PASS  3 s spike of -40 degC: valve moved 0.31 % (<= 2), no sensor fault, the loop saw only good values (lowest 41.0)
+    1.7s  set {'Substation/Sub/TV1/TV1_Man': 60}
+    1.7s  set {'Substation/Sub/TV1/TV1_Man': -1}
+    1.7s  PASS  manual 60 % -> automatic: starts at 58.4 %, largest rise -0.11 % per sample, closes towards the set value (0.4 % after 2 min)
+    1.7s  set {'Substation/SubSim/Test/TS_Ofs': 40}
+    1.7s  PASS  supply reading above 75: high limit trips
+    1.7s  set {'Substation/Sub/TV1/TV1_Man': 60}
+    1.7s  PASS  manual 60 % while tripped: valve command 0, HL_Acting shown
+    1.7s  set {'Substation/Sub/TV1/TV1_Man': -1, 'Substation/SubSim/Test/TS_Ofs': 0}
+    1.7s  PASS  reading normal again: still latched, valve 0
+    1.7s  set {'Substation/Sub/TV1/HL_Reset': 1}
+    1.7s  set {'Substation/Sub/TV1/HL_Reset': 0}
+    1.7s  PASS  reset: released, no valve step above 10 % (largest 0.2 % per second)
+    1.7s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+cycles 5751 (= 96 min real time on the server)
+curve: PASSED

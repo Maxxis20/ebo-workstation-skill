@@ -1,0 +1,29 @@
+   59.4s  set 116 values
+  240.8s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  249.3s  set {'Site/Env/OT_Set': -20}
+ 1391.1s  PASS  outdoor -20: set value 59.0, supply 59.0 (want 59 +-1 for 10 min)
+ 1399.6s  set {'Site/Env/OT_Set': 0}
+ 2572.9s  PASS  outdoor 0: set value 41.0, supply 41.0 (want 41 +-1 for 10 min)
+ 2582.5s  set {'Site/Env/OT_Set': 10}
+ 3732.3s  PASS  outdoor 10: set value 30.0, supply 30.0 (want 30 +-1 for 10 min)
+ 3739.9s  set {'Site/Env/OT_Set': 0}
+ 4294.5s  set {'Substation/Sub/TV1/Shift_Man': 5}
+ 5213.3s  PASS  +5 K step: supply within 1 K of 46.0 after 80 s real (limit 600 s); overshoot 0.9 K
+ 5221.9s  set {'Substation/Sub/TV1/Shift_Man': 0}
+ 5599.6s  set {'Substation/SubSim/Test/TS_Spike': 3}
+ 5680.0s  set {'Substation/SubSim/Test/TS_Spike': 0}
+ 5680.0s  PASS  3 s spike of -40 degC: valve moved 0.34 % (<= 2), no sensor fault, the loop saw only good values (lowest 41.1)
+ 5696.1s  set {'Substation/Sub/TV1/TV1_Man': 60}
+ 5841.2s  set {'Substation/Sub/TV1/TV1_Man': -1}
+ 5972.9s  PASS  manual 60 % -> automatic: starts at 44.4 %, largest rise 0.00 % per sample, closes towards the set value (0.0 % after 2 min)
+ 6281.4s  set {'Substation/SubSim/Test/TS_Ofs': 40}
+ 6290.9s  PASS  supply reading above 75: high limit trips
+ 6307.6s  set {'Substation/Sub/TV1/TV1_Man': 60}
+ 6339.6s  PASS  manual 60 % while tripped: valve command 0, HL_Acting shown
+ 6349.9s  set {'Substation/Sub/TV1/TV1_Man': -1, 'Substation/SubSim/Test/TS_Ofs': 0}
+ 6369.9s  PASS  reading normal again: still latched, valve 0
+ 6379.7s  set {'Substation/Sub/TV1/HL_Reset': 1}
+ 6400.0s  set {'Substation/Sub/TV1/HL_Reset': 0}
+ 6440.1s  PASS  reset: released, no valve step above 10 % (largest 0.3 % per second)
+ 6499.9s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+curve: PASSED

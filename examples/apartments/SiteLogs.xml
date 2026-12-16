@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet ExportMode="Special" Note="TypesFirst" Version="7.1.1.132">
+  <MetaInformation>
+    <ExportMode Value="Special" />
+    <RuntimeVersion Value="7.1.1.132" />
+    <SourceVersion Value="7.1.1.132" />
+    <ServerFullPath Value="/Server 1" />
+  </MetaInformation>
+  <ExportedObjects>
+    <OI NAME="Logs" TYPE="system.base.Folder">
+      <OI NAME="Flow" TYPE="trend.TLog">
+        <PI Name="Interval" Value="300000" />
+        <PI Name="LogSize" Value="20000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Substation/Sub/Water" Retransmit="0" TransferRate="10" Property="Main_Flow" />
+        </PI>
+      </OI>
+      <OI NAME="NightMin" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.1" />
+        <PI Name="LogSize" Value="2000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Substation/Sub/Water" Retransmit="0" TransferRate="10" Property="Night_Min" />
+        </PI>
+      </OI>
+      <OI NAME="OT_F" TYPE="trend.TLog">
+        <PI Name="Interval" Value="600000" />
+        <PI Name="LogSize" Value="8000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Substation/Sub/Outdoor" Retransmit="0" TransferRate="10" Property="OT_F" />
+        </PI>
+      </OI>
+      <OI NAME="TS" TYPE="trend.TLog">
+        <PI Name="Interval" Value="600000" />
+        <PI Name="LogSize" Value="8000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Substation/Sub/TV1" Retransmit="0" TransferRate="10" Property="TS_Good" />
+        </PI>
+      </OI>
+      <OI NAME="TS_SP" TYPE="trend.TLog">
+        <PI Name="Interval" Value="600000" />
+        <PI Name="LogSize" Value="8000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Substation/Sub/TV1" Retransmit="0" TransferRate="10" Property="TS_SP" />
+        </PI>
+      </OI>
+      <OI NAME="TDHW" TYPE="trend.TLog">
+        <PI Name="Interval" Value="600000" />
+        <PI Name="LogSize" Value="8000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Substation/Sub/DHW" Retransmit="0" TransferRate="10" Property="TDHW_Good" />
+        </PI>
+      </OI>
+      <OI NAME="R_Min" TYPE="trend.TLog">
+        <PI Name="Interval" Value="600000" />
+        <PI Name="LogSize" Value="8000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Substation/Sub/DHW" Retransmit="0" TransferRate="10" Property="R_Min" />
+        </PI>
+      </OI>
+      <OI NAME="WaterChart" TYPE="trend.view.GraphicalTrendView">
+        <PI Name="NOTE1" Value="Building water flow (main meter)" />
+        <OI NAME="Flow Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../Flow" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+      </OI>
+      <OI NAME="NightChart" TYPE="trend.view.GraphicalTrendView">
+        <PI Name="NOTE1" Value="Building night minimum flow, one value per night" />
+        <OI NAME="NightMin Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../NightMin" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+      </OI>
+      <OI NAME="HeatChart" TYPE="trend.view.GraphicalTrendView">
+        <PI Name="NOTE1" Value="Outdoor (filtered), supply and supply set value" />
+        <OI NAME="OT_F Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../OT_F" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+        <OI NAME="TS Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../TS" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+        <OI NAME="TS_SP Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../TS_SP" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+      </OI>
+      <OI NAME="DhwChart" TYPE="trend.view.GraphicalTrendView">
+        <PI Name="NOTE1" Value="DHW supply and lowest circulation return" />
+        <OI NAME="TDHW Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../TDHW" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+        <OI NAME="R_Min Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../R_Min" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+      </OI>
+    </OI>
+  </ExportedObjects>
+</ObjectSet>

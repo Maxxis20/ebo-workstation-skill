@@ -1,0 +1,699 @@
+{
+ "server": "/Server 1",
+ "site": "Block",
+ "apartments_folder": "Apts",
+ "note": "Generic example data. Ids stair + floor + number, number 1 = north side, 2 = south side. Riser losses 2.0..2.6 K: a balanced circulation keeps every return >= 55 degC at 58 degC supply (the task's 2..4 K would put a 4 K riser at 54).",
+ "lines": [],
+ "risers": {
+  "A-N": {
+   "loss_k": 2.4
+  },
+  "A-S": {
+   "loss_k": 2.6
+  },
+  "B-N": {
+   "loss_k": 2.0
+  },
+  "B-S": {
+   "loss_k": 2.5
+  },
+  "C-N": {
+   "loss_k": 2.2
+  },
+  "C-S": {
+   "loss_k": 2.6
+  }
+ },
+ "stairs": [
+  "A",
+  "B",
+  "C"
+ ],
+ "mqtt": {
+  "sensor_topic": "application/+/device/+/event/up",
+  "point_id": "/deviceInfo/devEui",
+  "note": "bindings.sensor = 'mqtt': the apartment's Apt inputs bind to Apts/<id>/Sensor/{T,RH,battery,fcnt,cold,hot,leak}/Value, fed by make_iot.py Sensors*.xml; dev_eui values are placeholders"
+ },
+ "apartments": [
+  {
+   "id": "A11",
+   "stair": "A",
+   "floor": 1,
+   "number": 1,
+   "side": "N",
+   "area_m2": 42,
+   "riser": "A-N",
+   "top": false,
+   "end": true,
+   "occupants": 2,
+   "balance": 0.94,
+   "occupant_offset_w": 60,
+   "use_shift_h": 0.47,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556601"
+  },
+  {
+   "id": "A12",
+   "stair": "A",
+   "floor": 1,
+   "number": 2,
+   "side": "S",
+   "area_m2": 64,
+   "riser": "A-S",
+   "top": false,
+   "end": true,
+   "occupants": 1,
+   "balance": 0.83,
+   "occupant_offset_w": 30,
+   "use_shift_h": 0.17,
+   "battery_start_pct": 72,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556602"
+  },
+  {
+   "id": "A21",
+   "stair": "A",
+   "floor": 2,
+   "number": 1,
+   "side": "N",
+   "area_m2": 42,
+   "riser": "A-N",
+   "top": false,
+   "end": true,
+   "occupants": 4,
+   "balance": 0.94,
+   "occupant_offset_w": 60,
+   "use_shift_h": -0.12,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556603"
+  },
+  {
+   "id": "A22",
+   "stair": "A",
+   "floor": 2,
+   "number": 2,
+   "side": "S",
+   "area_m2": 72,
+   "riser": "A-S",
+   "top": false,
+   "end": true,
+   "occupants": 3,
+   "balance": 0.82,
+   "occupant_offset_w": 0,
+   "use_shift_h": 0.25,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556604"
+  },
+  {
+   "id": "A31",
+   "stair": "A",
+   "floor": 3,
+   "number": 1,
+   "side": "N",
+   "area_m2": 42,
+   "riser": "A-N",
+   "top": false,
+   "end": true,
+   "occupants": 2,
+   "balance": 1.13,
+   "occupant_offset_w": 60,
+   "use_shift_h": 0.39,
+   "battery_start_pct": 72,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556605"
+  },
+  {
+   "id": "A32",
+   "stair": "A",
+   "floor": 3,
+   "number": 2,
+   "side": "S",
+   "area_m2": 42,
+   "riser": "A-S",
+   "top": false,
+   "end": true,
+   "occupants": 3,
+   "balance": 0.96,
+   "occupant_offset_w": 30,
+   "use_shift_h": -0.3,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556606"
+  },
+  {
+   "id": "A41",
+   "stair": "A",
+   "floor": 4,
+   "number": 1,
+   "side": "N",
+   "area_m2": 56,
+   "riser": "A-N",
+   "top": false,
+   "end": true,
+   "occupants": 4,
+   "balance": 0.86,
+   "occupant_offset_w": -60,
+   "use_shift_h": -0.09,
+   "battery_start_pct": 80,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556607"
+  },
+  {
+   "id": "A42",
+   "stair": "A",
+   "floor": 4,
+   "number": 2,
+   "side": "S",
+   "area_m2": 64,
+   "riser": "A-S",
+   "top": false,
+   "end": true,
+   "occupants": 4,
+   "balance": 0.81,
+   "occupant_offset_w": -30,
+   "use_shift_h": -0.13,
+   "battery_start_pct": 100,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556608"
+  },
+  {
+   "id": "A51",
+   "stair": "A",
+   "floor": 5,
+   "number": 1,
+   "side": "N",
+   "area_m2": 56,
+   "riser": "A-N",
+   "top": true,
+   "end": true,
+   "occupants": 2,
+   "balance": 1.04,
+   "occupant_offset_w": -30,
+   "use_shift_h": -0.09,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556609"
+  },
+  {
+   "id": "A52",
+   "stair": "A",
+   "floor": 5,
+   "number": 2,
+   "side": "S",
+   "area_m2": 35,
+   "riser": "A-S",
+   "top": true,
+   "end": true,
+   "occupants": 1,
+   "balance": 1.07,
+   "occupant_offset_w": 90,
+   "use_shift_h": 0.5,
+   "battery_start_pct": 100,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455660a"
+  },
+  {
+   "id": "B11",
+   "stair": "B",
+   "floor": 1,
+   "number": 1,
+   "side": "N",
+   "area_m2": 72,
+   "riser": "B-N",
+   "top": false,
+   "end": false,
+   "occupants": 1,
+   "balance": 1.05,
+   "occupant_offset_w": 0,
+   "use_shift_h": 0.06,
+   "battery_start_pct": 80,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455660b"
+  },
+  {
+   "id": "B12",
+   "stair": "B",
+   "floor": 1,
+   "number": 2,
+   "side": "S",
+   "area_m2": 56,
+   "riser": "B-S",
+   "top": false,
+   "end": false,
+   "occupants": 4,
+   "balance": 1.14,
+   "occupant_offset_w": 0,
+   "use_shift_h": -0.31,
+   "battery_start_pct": 88,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455660c"
+  },
+  {
+   "id": "B21",
+   "stair": "B",
+   "floor": 2,
+   "number": 1,
+   "side": "N",
+   "area_m2": 42,
+   "riser": "B-N",
+   "top": false,
+   "end": false,
+   "occupants": 2,
+   "balance": 0.91,
+   "occupant_offset_w": -30,
+   "use_shift_h": 0.18,
+   "battery_start_pct": 100,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455660d"
+  },
+  {
+   "id": "B22",
+   "stair": "B",
+   "floor": 2,
+   "number": 2,
+   "side": "S",
+   "area_m2": 64,
+   "riser": "B-S",
+   "top": false,
+   "end": false,
+   "occupants": 2,
+   "balance": 1.14,
+   "occupant_offset_w": 30,
+   "use_shift_h": -0.01,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455660e"
+  },
+  {
+   "id": "B31",
+   "stair": "B",
+   "floor": 3,
+   "number": 1,
+   "side": "N",
+   "area_m2": 42,
+   "riser": "B-N",
+   "top": false,
+   "end": false,
+   "occupants": 4,
+   "balance": 1.16,
+   "occupant_offset_w": 90,
+   "use_shift_h": -0.33,
+   "battery_start_pct": 100,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455660f"
+  },
+  {
+   "id": "B32",
+   "stair": "B",
+   "floor": 3,
+   "number": 2,
+   "side": "S",
+   "area_m2": 64,
+   "riser": "B-S",
+   "top": false,
+   "end": false,
+   "occupants": 2,
+   "balance": 1.1,
+   "occupant_offset_w": 0,
+   "use_shift_h": -0.54,
+   "battery_start_pct": 80,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556610"
+  },
+  {
+   "id": "B41",
+   "stair": "B",
+   "floor": 4,
+   "number": 1,
+   "side": "N",
+   "area_m2": 72,
+   "riser": "B-N",
+   "top": false,
+   "end": false,
+   "occupants": 2,
+   "balance": 1.19,
+   "occupant_offset_w": 90,
+   "use_shift_h": -0.21,
+   "battery_start_pct": 72,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556611"
+  },
+  {
+   "id": "B42",
+   "stair": "B",
+   "floor": 4,
+   "number": 2,
+   "side": "S",
+   "area_m2": 72,
+   "riser": "B-S",
+   "top": false,
+   "end": false,
+   "occupants": 3,
+   "balance": 0.92,
+   "occupant_offset_w": -60,
+   "use_shift_h": 0.29,
+   "battery_start_pct": 88,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556612"
+  },
+  {
+   "id": "B51",
+   "stair": "B",
+   "floor": 5,
+   "number": 1,
+   "side": "N",
+   "area_m2": 72,
+   "riser": "B-N",
+   "top": true,
+   "end": false,
+   "occupants": 1,
+   "balance": 1.08,
+   "occupant_offset_w": 30,
+   "use_shift_h": -0.56,
+   "battery_start_pct": 88,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556613"
+  },
+  {
+   "id": "B52",
+   "stair": "B",
+   "floor": 5,
+   "number": 2,
+   "side": "S",
+   "area_m2": 35,
+   "riser": "B-S",
+   "top": true,
+   "end": false,
+   "occupants": 1,
+   "balance": 1.03,
+   "occupant_offset_w": 90,
+   "use_shift_h": 0.15,
+   "battery_start_pct": 88,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556614"
+  },
+  {
+   "id": "C11",
+   "stair": "C",
+   "floor": 1,
+   "number": 1,
+   "side": "N",
+   "area_m2": 80,
+   "riser": "C-N",
+   "top": false,
+   "end": true,
+   "occupants": 4,
+   "balance": 0.91,
+   "occupant_offset_w": -30,
+   "use_shift_h": 0.37,
+   "battery_start_pct": 100,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556615"
+  },
+  {
+   "id": "C12",
+   "stair": "C",
+   "floor": 1,
+   "number": 2,
+   "side": "S",
+   "area_m2": 72,
+   "riser": "C-S",
+   "top": false,
+   "end": true,
+   "occupants": 4,
+   "balance": 0.98,
+   "occupant_offset_w": 0,
+   "use_shift_h": -0.46,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556616"
+  },
+  {
+   "id": "C21",
+   "stair": "C",
+   "floor": 2,
+   "number": 1,
+   "side": "N",
+   "area_m2": 48,
+   "riser": "C-N",
+   "top": false,
+   "end": true,
+   "occupants": 3,
+   "balance": 0.84,
+   "occupant_offset_w": -60,
+   "use_shift_h": -0.21,
+   "battery_start_pct": 88,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556617"
+  },
+  {
+   "id": "C22",
+   "stair": "C",
+   "floor": 2,
+   "number": 2,
+   "side": "S",
+   "area_m2": 80,
+   "riser": "C-S",
+   "top": false,
+   "end": true,
+   "occupants": 3,
+   "balance": 0.95,
+   "occupant_offset_w": 0,
+   "use_shift_h": -0.24,
+   "battery_start_pct": 72,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556618"
+  },
+  {
+   "id": "C31",
+   "stair": "C",
+   "floor": 3,
+   "number": 1,
+   "side": "N",
+   "area_m2": 64,
+   "riser": "C-N",
+   "top": false,
+   "end": true,
+   "occupants": 2,
+   "balance": 1.17,
+   "occupant_offset_w": 30,
+   "use_shift_h": 0.24,
+   "battery_start_pct": 100,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "0011223344556619"
+  },
+  {
+   "id": "C32",
+   "stair": "C",
+   "floor": 3,
+   "number": 2,
+   "side": "S",
+   "area_m2": 56,
+   "riser": "C-S",
+   "top": false,
+   "end": true,
+   "occupants": 4,
+   "balance": 1.0,
+   "occupant_offset_w": 90,
+   "use_shift_h": 0.16,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455661a"
+  },
+  {
+   "id": "C41",
+   "stair": "C",
+   "floor": 4,
+   "number": 1,
+   "side": "N",
+   "area_m2": 72,
+   "riser": "C-N",
+   "top": false,
+   "end": true,
+   "occupants": 2,
+   "balance": 1.19,
+   "occupant_offset_w": 90,
+   "use_shift_h": -0.58,
+   "battery_start_pct": 80,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455661b"
+  },
+  {
+   "id": "C42",
+   "stair": "C",
+   "floor": 4,
+   "number": 2,
+   "side": "S",
+   "area_m2": 56,
+   "riser": "C-S",
+   "top": false,
+   "end": true,
+   "occupants": 3,
+   "balance": 1.07,
+   "occupant_offset_w": 90,
+   "use_shift_h": -0.05,
+   "battery_start_pct": 95,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455661c"
+  },
+  {
+   "id": "C51",
+   "stair": "C",
+   "floor": 5,
+   "number": 1,
+   "side": "N",
+   "area_m2": 42,
+   "riser": "C-N",
+   "top": true,
+   "end": true,
+   "occupants": 3,
+   "balance": 0.88,
+   "occupant_offset_w": 30,
+   "use_shift_h": -0.17,
+   "battery_start_pct": 72,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455661d"
+  },
+  {
+   "id": "C52",
+   "stair": "C",
+   "floor": 5,
+   "number": 2,
+   "side": "S",
+   "area_m2": 56,
+   "riser": "C-S",
+   "top": true,
+   "end": true,
+   "occupants": 2,
+   "balance": 1.08,
+   "occupant_offset_w": 60,
+   "use_shift_h": 0.43,
+   "battery_start_pct": 100,
+   "bindings": {
+    "sensor": "sim",
+    "meters": "sim",
+    "leak": "sim"
+   },
+   "dev_eui": "001122334455661e"
+  }
+ ]
+}

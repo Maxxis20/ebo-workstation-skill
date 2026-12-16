@@ -119,7 +119,7 @@ EBO 7.1. The example builds on the AHU01 example (`../ahu01`), which supplies th
 ## What the prompt alone did not produce
 
 - The first build came from the short prompt plus follow-ups (AHU01 as the supply, the duct pressure reset, a real
-  schedule object, the animated plan). A review of the first build then added
+  schedule object, the animated plan). A second look at the first build then added
   most of the full prompt's requirements: interlock on the final commands, inhibits on the alarms, the crowded
   room that is not a stuck sensor, tracking loops with a release rule, the fail-safe guard, the ramp guards,
   operator values that survive adding a room, tests that set their own stage.

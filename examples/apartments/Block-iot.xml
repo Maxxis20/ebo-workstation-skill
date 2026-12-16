@@ -1,0 +1,1107 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet ExportMode="Special" Note="TypesFirst" Version="7.1.1.132">
+  <MetaInformation>
+    <ExportMode Value="Special" />
+    <RuntimeVersion Value="7.1.1.132" />
+    <SourceVersion Value="7.1.1.132" />
+    <ServerFullPath Value="/Server 1" />
+  </MetaInformation>
+  <ExportedObjects>
+    <OI NAME="Block_IoT" TYPE="iot.IoTInterface">
+      <OI NAME="Harness" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="SubscriptionTopic" Value="apartments/cmd" />
+        <PI Name="JsonPtrPointID" Value="/pointId" />
+        <PI Name="JsonPtrValue" Value="/value" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="In1" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Warp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Now" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Hour" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_WDay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_MDay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Real_Clock" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="WDay_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Tz_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="DST_Auto" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Year" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_Set" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_Swing" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="Sunny" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="Summer_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="Summer_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Heat_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Shift_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Ex_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="DHW_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="P2_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Hi_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Hi_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Hour" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Pass_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Count" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Burst_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Burst_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TV1_Stuck" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TS_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TRP_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Common_Use" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_AN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_AS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_BN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_BS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_CN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_CS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_AN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_AS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_BN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_BS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_CN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_CS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TS_Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Outlier_K" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Guard_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Guard_Count" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="T_Target" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Comp_Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Valid_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Rate" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Comp_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Diff" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_North_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Setback_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Stale_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Missing_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="T_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="T_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Batt_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Win_Drop" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Win_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Warm_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Warm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Mean_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Peak_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Peak_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Moist_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Run_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Quiet_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Night_Litres" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Night_Nights" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Fast_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Fast_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Hot_Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="History_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_T_Band" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_RH_Band" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Index" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Top_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Balance" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Occupants" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+        <OI NAME="In2" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Occ_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="South" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Use_Shift" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Batt_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Seed" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Window" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Turned_Down" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="T_Force" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="RH_Force" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Drop" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Stuck" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Batt_Force" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Leak" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Wet" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Use_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Use_Lpm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Meter_Swap" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+      </OI>
+      <OI NAME="Trace_Bldg1" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_Bldg1" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Warp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="dt" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Ready" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Now" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Hour" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_WDay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_MDay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Real_Clock" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="WDay_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Tz_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="DST_Auto" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Year" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="UTC_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="UTC_WDay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Past_Last_Sun" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="DST" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Local_Ahead" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Real_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Leap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Clock_Set" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Min_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Midnight" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="WDay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Days_In_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="MDay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Year" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Day_Num" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Month_Num" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Hour" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Hour_Num" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Week_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_Set" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_Swing" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="Sunny" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="Sun" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="AH_Out" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Inputs" Property="dt" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Inputs" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Inputs" Property="Ready" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_F" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="New_Hour" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_Hour_Mean" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_24h_N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_24h_Full" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_24h" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="Summer_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="Summer_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="Summer" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Heat_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Heat_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Curve_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Shift_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Max" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+        </OI>
+        <OI NAME="Sn_Bldg1" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Warp" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="dt" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Up_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Ready" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Now" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Hour" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_WDay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_MDay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Real_Clock" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="WDay_Ofs" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Tz_Ofs" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="DST_Auto" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Set_Year" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="UTC_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="UTC_WDay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Past_Last_Sun" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="DST" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Local_Ahead" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Real_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Leap" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Clock_Set" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Min_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Midnight" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="WDay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Days_In_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="MDay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Year" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Day_Num" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Month_Num" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Hour" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Hour_Num" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Week_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_Set" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_Swing" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="Sunny" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="OT_RH" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="Sun" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Env" Property="AH_Out" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Inputs" Property="dt" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Inputs" Property="Up_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Inputs" Property="Ready" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_F" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="New_Hour" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_Hour_Mean" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_24h_N" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_24h_Full" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="OT_24h" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="Summer_On" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="Summer_Off" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Outdoor" Property="Summer" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Heat_Enable" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Heat_On" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Curve_SP" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Shift_Man" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Max" Retransmit="0" TransferRate="60" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="60" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="snap/" />
+        </OI>
+      </OI>
+      <OI NAME="Trace_Bldg2" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_Bldg2" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_SP_Raw" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Ex_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Ex_Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Ex_Valve" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Trip" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Bad_Now" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Bad_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Good" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Man" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_FaultPos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_PI" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Req" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Acting" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="P1_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_High_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_High" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="DHW_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_SP" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="P2_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="R_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Hi_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Hi_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Risk_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Risk" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Risk_Hi_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Risk_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Hour" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Pass_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Due" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Run_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Hold_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Pass_Now" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Fail_Now" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Begin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Active" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Sim_Time_H" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Last_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Last_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Last_Low" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Last_Result" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Count" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_State" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+        </OI>
+        <OI NAME="Sn_Bldg2" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_SP_Raw" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_SP" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Ex_Time" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Ex_Run" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="Ex_Valve" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Reset" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Trip" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Bad_Now" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Bad_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Bad" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TS_Good" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Gain" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Ti" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Man" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_FaultPos" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Mode" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_PI" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Req" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TV1_Cmd" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="HL_Acting" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="P1_Cmd" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_High_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/TV1" Property="TRP_High" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="DHW_SP" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_SP" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="P2_Enable" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="R_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Hi_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Hi_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Risk_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Risk" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Risk_Hi_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Leg_Risk_Hi" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Enable" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Hour" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Start" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Max" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Hold" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Pass_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Due" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Run_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Hold_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Pass_Now" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Fail_Now" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Begin" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Active" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_End" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Sim_Time_H" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Last_Start" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Last_End" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Last_Low" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Last_Result" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_Count" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="Dis_State" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="60" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="60" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="snap/" />
+        </OI>
+      </OI>
+      <OI NAME="Trace_Bldg3" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_Bldg3" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="DHW_SP_Act" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TDHW_Bad_Now" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TDHW_Bad_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TDHW_Bad" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TDHW_Good" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_PI" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="P2_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="New_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="New_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Last_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="DHW_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Bucket_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Bucket_Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Begin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Min_Now" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Count" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Nights_High" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Min_High" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Burst_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Burst_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Burst_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Burst" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_Shut" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Inputs" Property="dt" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TV1_Stuck" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TS_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TRP_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Common_Use" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_AN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_AS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_BN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_BS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_CN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_CS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_AN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_AS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_BN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_BS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_CN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_CS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Valve_Pos" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TR" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TS_Target" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TS_True" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TS_Spike" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Spike_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TRP" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+        </OI>
+        <OI NAME="Sn_Bldg3" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="DHW_SP_Act" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TDHW_Bad_Now" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TDHW_Bad_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TDHW_Bad" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TDHW_Good" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_Gain" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_Ti" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_PI" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="TV2_Cmd" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/DHW" Property="P2_Cmd" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="New_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="New_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Flow" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Last_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="DHW_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Bucket_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Bucket_Flow" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Begin" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_End" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Min_Now" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Count" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Nights_High" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Night_Min_High" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Burst_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Burst_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Burst_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Burst" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_En" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_Reset" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_Shut" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/Sub/Water" Property="Main_Valve_Cmd" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Inputs" Property="dt" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TV1_Stuck" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TS_Ofs" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TRP_Add" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Common_Use" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_AN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_AS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_BN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_BS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_CN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Loss_CS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_AN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_AS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_BN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_BS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_CN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="Stuck_CS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Valve_Pos" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TR" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TS_Target" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TS_True" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Test" Property="TS_Spike" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Spike_On" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TRP" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="60" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="60" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="snap/" />
+        </OI>
+      </OI>
+    </OI>
+    <OI NAME="Block_IoT2" TYPE="iot.IoTInterface">
+      <OI NAME="Trace_Bldg4" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_Bldg4" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TDHW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_AN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_AS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_BN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_BS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_CN" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_CS" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Flow_Apts" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Flow_Main" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Main_M" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Flow_Hot" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="DHW_M" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Inputs" Property="dt" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Inputs" Property="Up_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Inputs" Property="Ready" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Outlier_K" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Guard_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Guard_Count" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Valid" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Valid_Pct" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Median_Balance" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Median" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Kept" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Kept_Mean" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="T_Bldg" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="T_Coldest" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Coldest_Idx" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="T_Warmest" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Warmest_Idx" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Below" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Guard" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Valid_N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="T_Mean_N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Leak" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="W_Day_Apts" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="W_Month_Apts" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Billing_Diff" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="T_Target" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Comp_Gain" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Valid_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Rate" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Comp_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Comp_OK" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Target" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Filt" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Comp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Diff" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_North_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_dT" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Hold_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Target" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Solar" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Setback_Enable" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+        </OI>
+        <OI NAME="Sn_Bldg4" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="TDHW" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_AN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_AS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_BN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_BS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_CN" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="R_CS" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Flow_Apts" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Flow_Main" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Main_M" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="Flow_Hot" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Substation/SubSim/Model" Property="DHW_M" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Inputs" Property="dt" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Inputs" Property="Up_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Inputs" Property="Ready" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Outlier_K" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Guard_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Guard_Count" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Valid" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Valid_Pct" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Median_Balance" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Median" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Kept" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Kept_Mean" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="T_Bldg" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="T_Coldest" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Coldest_Idx" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="T_Warmest" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Warmest_Idx" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Below" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Guard" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Valid_N" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="T_Mean_N" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Alarm" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="N_Leak" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="W_Day_Apts" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="W_Month_Apts" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Agg" Property="Billing_Diff" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="T_Target" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Comp_Gain" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Valid_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Max" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Rate" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Comp_Enable" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Comp_OK" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Target" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Filt" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Lim" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Comp" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Enable" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Diff" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Max" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_North_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_dT" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Hold_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Hold" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Solar_Target" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Solar" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Setback_Enable" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="60" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="60" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="snap/" />
+        </OI>
+      </OI>
+      <OI NAME="Trace_Bldg5" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_Bldg5" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Setback_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Boost_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Night" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Alarms" Property="Few_Valid" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+        </OI>
+        <OI NAME="Sn_Bldg5" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Setback_On" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Boost_On" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift_Night" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Comp" Property="Shift" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Bldg/Alarms" Property="Few_Valid" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="60" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="60" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="snap/" />
+        </OI>
+      </OI>
+      <OI NAME="Trace_A11" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_A11" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Inputs" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Inputs" Property="Batt" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Age" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Stale" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Missing" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="T_Valid" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="RH_Valid" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Window" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Sensor_Fault" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Batt_Low" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="T_Flat" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="T_Use" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="T_State" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="Any_Alarm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="Leak" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="W_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="W_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Too_Cold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Too_Cold_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Too_Warm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Humid_High" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_7d" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_7d_Full" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_Mean_High" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_Peak_High" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Moist_Excess" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Running" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Burst" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Night" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Type" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Lost" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Since" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Wet_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Nights_Flow" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Flow_Lpm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Hot_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Hot_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Last_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Hot_Last_Month" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Total" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Hot_Total" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Swap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Auto_Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="AH_7d" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="New_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_Day_Mean" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_7d_N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="AH_Day_Mean" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="AH_7d_N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="AH_Excess" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_T_Mean" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_T_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_T_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_RH_Mean" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_RH_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_RH_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_H_Lo" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+        </OI>
+        <OI NAME="Sn_A11" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Inputs" Property="T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Inputs" Property="RH" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Inputs" Property="Batt" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Age" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Stale" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Missing" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="T_Valid" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="RH_Valid" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Window" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Sensor_Fault" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="Batt_Low" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Sensor" Property="T_Flat" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="T_Use" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="T_State" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="Any_Alarm" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="Leak" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="W_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Bldg" Property="W_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Too_Cold" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Too_Cold_T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Too_Warm" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Humid_High" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_7d" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_7d_Full" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_Mean_High" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_Peak_High" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="Moist_Excess" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Running" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Burst" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Night" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Type" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Lost" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Since" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Leak_Wet_On" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Leak" Property="Nights_Flow" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Flow_Lpm" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Hot_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Hot_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Last_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Hot_Last_Month" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Total" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Hot_Total" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Swap" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Water" Property="Cold_Auto_Offset" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="AH_7d" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="New_Day" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_Day_Mean" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="RH_7d_N" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="AH_Day_Mean" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="AH_7d_N" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Comfort" Property="AH_Excess" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_T_Mean" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_T_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_T_Max" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_RH_Mean" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_RH_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_RH_Max" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_H_Lo" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="60" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="60" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="snap/" />
+        </OI>
+      </OI>
+      <OI NAME="Trace_A11_2" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_A11_2" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_H_Mid" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_H_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_H_RH60" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_Hours" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_Avail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_Cold_m3" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_Hot_m3" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Model" Property="T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Model" Property="RH" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Water" Property="F" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Stale_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Missing_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="T_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="T_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Batt_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Win_Drop" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Win_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Warm_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Warm_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Mean_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Peak_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Peak_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Moist_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Run_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Quiet_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Night_Litres" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Night_Nights" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Fast_Limit" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Fast_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Hot_Offset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="History_Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_Time" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_T_Band" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_RH_Band" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Index" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Area" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Top_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Balance" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Occupants" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Occ_W" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="South" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Use_Shift" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Batt_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Seed" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Window" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Turned_Down" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="T_Force" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="RH_Force" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Drop" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Stuck" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Batt_Force" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Leak" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Wet" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+        </OI>
+        <OI NAME="Sn_A11_2" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_H_Mid" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_H_Hi" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_H_RH60" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_Hours" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_Avail" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_Cold_m3" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Month" Property="Last_Hot_m3" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Model" Property="T" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Model" Property="RH" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Water" Property="F" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Stale_Time" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Missing_Time" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="T_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="T_Max" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Min" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Max" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Batt_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Win_Drop" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Win_Hold" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Warm_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Warm_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Mean_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Peak_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="RH_Peak_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Moist_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Run_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Quiet_Time" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Night_Litres" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Night_Nights" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Fast_Limit" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Burst_Fast_Delay" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Cold_Offset" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Hot_Offset" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="History_Reset" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_Time" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_T_Band" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Apt/Set" Property="Flat_RH_Band" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Index" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Area" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Top_End" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Balance" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Occupants" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Occ_W" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="South" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Use_Shift" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Batt_Start" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Apt" Property="Seed" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Window" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Turned_Down" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="T_Force" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="RH_Force" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Drop" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Stuck" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Batt_Force" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Leak" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Wet" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="60" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="60" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="snap/" />
+        </OI>
+      </OI>
+    </OI>
+    <OI NAME="Block_IoT3" TYPE="iot.IoTInterface">
+      <OI NAME="Trace_A11_3" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_A11_3" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Use_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Use_Lpm" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Meter_Swap" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="1" />
+          <PI Name="Interval" Value="10" />
+        </OI>
+        <OI NAME="Sn_A11_3" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Use_Off" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Use_Lpm" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Apts/A11/Sim/Test" Property="Meter_Swap" Retransmit="0" TransferRate="60" />
+            <Reference DeltaFilter="0" Object="../../../Block/Site/Clock" Property="Sim_S" Retransmit="0" TransferRate="60" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="60" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="snap/" />
+        </OI>
+      </OI>
+    </OI>
+  </ExportedObjects>
+</ObjectSet>

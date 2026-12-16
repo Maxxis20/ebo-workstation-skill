@@ -1,0 +1,11 @@
+    1.3s  set 116 values
+    1.3s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+    1.3s  set {'Apts/A11/Sim/Test/T_Force': 19.06}
+    1.3s  PASS  window flag after a 2 K drop: after 10.0 min (allowed 0.0 min .. 21.0 min)
+    1.3s  PASS  window open: T_Use -99 (left out of the building temperature)
+    1.3s  PASS  window flag off (held 60 min): after 60.0 min (allowed 59.0 min .. 62.0 min)
+    1.3s  set {'Apts/A11/Sim/Test/T_Force': -99}
+    1.3s  PASS  temperature back up: no new window flag
+    1.3s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+cycles 294 (= 5 min real time on the server)
+window: PASSED

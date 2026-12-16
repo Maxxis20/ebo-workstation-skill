@@ -1,0 +1,12 @@
+    2.6s  set 1363 values
+    2.8s  set {'Apts/A32/Sim/Test/T_Force': -40}
+    2.8s  PASS  count 29 of 30: 29
+    2.8s  PASS  coldest 20.77 / warmest 21.40 = min 20.77 / max 21.40 of the 29
+    2.8s  PASS  building 21.10
+    2.8s  PASS  sensor fault shown on the apartment
+    2.8s  set 30 values
+    2.8s  PASS  no valid apartment: coldest -99 (no value), not 0
+    2.8s  PASS  below 60 % valid: no compensation, alarm
+    2.9s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+cycles 269 (= 4 min real time on the server)
+agg_fault: PASSED

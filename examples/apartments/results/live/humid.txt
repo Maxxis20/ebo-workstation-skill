@@ -1,0 +1,17 @@
+  189.6s  set 116 values
+  276.0s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  288.6s  set {'Apts/A11/Apt/Set/History_Reset': 1}
+  309.0s  set {'Apts/A11/Apt/Set/History_Reset': 0}
+  359.4s  set {'Apts/A11/Sim/Test/RH_Force': 85}
+  657.8s  PASS  100.0 min at 85 %RH: no humidity or moisture alarm
+  679.0s  set {'Apts/A11/Sim/Test/RH_Force': 65}
+ 2725.6s  PASS  7-day mean above 60 %RH (at the 7th midnight): after 164.67 h (allowed 163.68 h .. 165.43 h)
+ 2725.6s  PASS  no mean alarm before 7 full days
+ 2730.4s  PASS  65 % is below the 75 % peak limit: no peak alarm
+ 2746.0s  PASS  moisture excess with the 7-day mean: 8.6 g/m3 (limit 4)
+ 2798.6s  set {'Apts/A11/Sim/Test/RH_Force': 80}
+ 3570.4s  PASS  80 %RH -> peak alarm after 2.00 h: after 2.14 h (allowed 110.0 min .. 2.24 h)
+ 3634.8s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+ 3651.4s  set {'Apts/A11/Apt/Set/History_Reset': 1}
+ 3688.2s  set {'Apts/A11/Apt/Set/History_Reset': 0}
+humid: PASSED

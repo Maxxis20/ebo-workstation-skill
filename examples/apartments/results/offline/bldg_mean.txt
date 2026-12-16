@@ -1,0 +1,9 @@
+    2.7s  set 1363 values
+    3.1s  set {'Apts/B42/Sim/Test/Drop': 1}
+    3.2s  set {'Apts/A22/Sim/Test/T_Force': 18.49}
+    3.2s  PASS  A22 window, B42 stale
+    3.2s  PASS  valid apartments 28 of 30
+    3.2s  PASS  building 21.50 vs mean of the 28 others 21.50
+    3.2s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+cycles 460 (= 8 min real time on the server)
+bldg_mean: PASSED

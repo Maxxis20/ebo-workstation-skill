@@ -1,0 +1,5 @@
+    2.5s  set 1363 values
+   12.5s  PASS  January: main 491517 l, apartments 477266 l, difference 2.90 %
+   12.5s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+cycles 8981 (= 150 min real time on the server)
+billing: PASSED

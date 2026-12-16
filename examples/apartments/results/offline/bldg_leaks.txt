@@ -1,0 +1,19 @@
+    2.7s  set 1363 values
+   14.0s  PASS  7 days, 30 apartments, normal use: no leak alarm
+   14.0s  set {'Apts/B11/Sim/Test/Leak': 2}
+   14.2s  PASS  running toilet in B11: after 3.00 h (allowed 0.0 min .. 3.25 h)
+   14.2s  PASS  building count of leaks 1
+   14.2s  set {'Apts/B11/Sim/Test/Leak': 0}
+   14.3s  set {'Apts/A31/Sim/Test/Leak': 3}
+   14.3s  PASS  burst in A31: after 6.0 min (allowed 0.0 min .. 7.0 min)
+   14.3s  PASS  building count of leaks 1
+   14.3s  set {'Apts/A31/Sim/Test/Leak': 0}
+   14.5s  set {'Apts/B21/Sim/Test/Wet': 1}
+   14.5s  PASS  wet sensor in B21
+   14.5s  set {'Apts/B21/Sim/Test/Wet': 0}
+   14.5s  set {'Apts/C11/Sim/Test/Leak': 1}
+   18.8s  PASS  drip in C11: night flow on the 3rd night: after 65.02 h (allowed 63.00 h .. 66.00 h)
+   18.8s  PASS  building night minimum 0.0 -> 3.0 l/h with a 3 l/h drip
+   18.8s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+cycles 14447 (= 241 min real time on the server)
+bldg_leaks: PASSED

@@ -1226,3 +1226,52 @@ Worked example `examples/confroom` (one room program copied per room, floor prog
 - **The Graphics Editor's first start of a session can take more than a minute** (splash on screen, no window
   yet): `Gfx-Load` waits 60 s and then says "Graphics Editor did not open". Look at the screen, let it finish
   starting, close it and call `Gfx-Load` again.
+
+## Apartment block on the bench: clock, MQTT trace limits, test timing (2026-12-12)
+
+Worked example: `examples/apartments` (site clock with a time warp, substation, one apartment unit, harness
+`make_iot.py` + `benchlib.py`).
+- **Compiler (7.1) accepts**: `INT(expr)` on an expression, `%` on reals, `s?-40:...`, `!=` on reals, negative
+  literals after `?`, `:`, `(`; a program of 392 blocks (Apt) and one of 331 (Sub) compiled at the first try.
+- **An SHR shows its sample one cycle later; a DELR delays exactly one cycle** (experiments on the server
+  2026-12-12): a counter through a DELR outside its loop differs by 1 whatever the block order; a chain
+  SHR -> DELR -> SHR taking every cycle differs by 2 (the SHR adds a cycle); a "new period" pulse made as
+  `counter != DELR(SHR(counter, pulse))` stayed true for 2..3 cycles, so a period mean was taken again just after
+  its reset and stored -1 (a 24 h and a 7-day mean never filled; offline, with an immediate SHR, all was well).
+  Compare a period counter with a DELR (backup flag for restarts), never with an SHR; read an SHR log value at least
+  one cycle after its take. `examples/apartments/autsim.py` models this now.
+- **The PIDA rule above holds**: a DHW supply PIDA with TSg = the final command through a DELR swung between 0 and
+  100 % every cycle (the supply crept to 45 degC for a 58 set value). `aut.py` `check()` now refuses a PIDA / PIDP
+  whose TSg does not come from its own output.
+- **The clock blocks give UTC**: HOUR showed 05:53 while Windows showed 07:53 (EET, winter); DATE, MONTH and
+  WDAY are UTC too. WDAY numbers Monday as 1. There is no YEAR block. Local time is the program's job: an offset
+  in hours, the EU summer time rule from DATE / MONTH / WDAY / minute (from the last Sunday of March 01:00 UTC to
+  the last Sunday of October 01:00 UTC: `(D - W%7 >= 25) & ((W%7 > 0) | (min >= 60))` = past that Sunday's
+  01:00), the local date rolled on when the local day is ahead of UTC, and a year counter (set by the operator,
+  +1 at New Year) for 29 February. Worked: `examples/apartments` `make_substation.py` `site()`.
+- **One MQTT client sends only about 88 points per round** (Data Groups below it together). Past that it queues:
+  (1) in a group of 120 with PublishAllOnCOV the points that never change arrived only up to about the 88th;
+  (2) all event groups of a 360-point trace on one client: a point that changes every cycle arrived every ~100 s
+  real (a test read a sensor age 80 simulated minutes old); (3) several PublishAllOnCOV snapshot groups on one
+  client replayed values ~30 min old (the traced clock ran backwards). A group that is not event driven sends a
+  changed point only in its own round (a flag and the OR of it looked 67 simulated minutes apart at warp 60).
+  Layout that works: the trace in chunks of at most 60 points, each chunk on ITS OWN MQTT client (4 clients per IoT
+  Interface) with two groups: events (EventDriven, TransferRate 10 s: a change arrives in ~9 s end to end) and a
+  snapshot (PublishAllOnCOV, 60 s, the always-changing simulated clock in it, topic `Prefix` `snap/`); the reader
+  takes a snapshot value only for a point with no event value. The commands (subscription) on a client of their
+  own. A fresh trace holds every point only after ~60 s: keep the subscriber running between test runs.
+- **Writes over MQTT get lost now and then** (1 of a burst of 116): write, read back, send the missing ones again
+  after 30 s. **A read of the trace can come back short or odd** (empty, or one value from long ago): read again
+  before believing a missing point or a clock that runs backwards.
+- **The driver can answer empty for a step that worked** (Fb-Check once, Fb-Load once): judge by a positive word
+  (`compiles`) or by reading the result back, never by the absence of an error.
+- **Timing a delay on a live bench**: change the warp BEFORE the stimulus (a warp write at warp 60 takes ~10 s
+  real = 10 simulated minutes); a flag and the timer beside it come from different trace rounds, so allow one
+  observation on the early side too; a "held 60 min" measured from when the flag was SEEN is short by up to one
+  observation; a flat-line (stuck value) test starts from a clear step, because noise of +-0.1 K inside a band of
+  0.05 K can leave the reference several reports back.
+- **Time a stimulus from the write, not from its read-back**: the read-back over the trace comes 10..20 s real
+  later, minutes of simulated time at warp 60 in which the effect already runs (a 60 min alarm seen after 56.7 min,
+  a 100 min hold that ran 127 min and tripped a 2 h delay, a clock jump that was past its event when the test
+  slowed down). Take the simulated time just before the write as the start; lower the warp before a clock jump
+  too; judge a counter by its rate over measured simulated time (`examples/apartments` `test.py`, `near`).

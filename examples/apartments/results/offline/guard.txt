@@ -1,0 +1,12 @@
+    2.6s  set 1363 values
+    2.6s  set 30 values
+    2.7s  set 30 values
+    2.7s  set 30 values
+    3.3s  PASS  guard on: 3 apartments below 20
+    3.3s  PASS  compensation wants to fall: target -0.72 K, building 21.74
+    3.3s  PASS  shift held at 0.098 (lowest 0.098)
+    3.3s  set {'Apts/A11/Sim/Test/T_Force': 22.0}
+    3.5s  PASS  two cold left: guard off, shift falls to -1.19
+    3.5s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+cycles 886 (= 15 min real time on the server)
+guard: PASSED

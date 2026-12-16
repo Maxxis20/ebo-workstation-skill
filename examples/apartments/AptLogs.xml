@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet ExportMode="Special" Note="TypesFirst" Version="7.1.1.132">
+  <MetaInformation>
+    <ExportMode Value="Special" />
+    <RuntimeVersion Value="7.1.1.132" />
+    <SourceVersion Value="7.1.1.132" />
+    <ServerFullPath Value="/Server 1" />
+  </MetaInformation>
+  <ExportedObjects>
+    <OI NAME="Logs" TYPE="system.base.Folder">
+      <OI NAME="T" TYPE="trend.TLog">
+        <PI Name="Interval" Value="600000" />
+        <PI Name="LogSize" Value="8000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Apt/Inputs" Retransmit="0" TransferRate="10" Property="T" />
+        </PI>
+      </OI>
+      <OI NAME="RH" TYPE="trend.TLog">
+        <PI Name="Interval" Value="600000" />
+        <PI Name="LogSize" Value="8000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Apt/Inputs" Retransmit="0" TransferRate="10" Property="RH" />
+        </PI>
+      </OI>
+      <OI NAME="Cold" TYPE="trend.TLog">
+        <PI Name="Interval" Value="3600000" />
+        <PI Name="LogSize" Value="20000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Apt/Water" Retransmit="0" TransferRate="10" Property="Cold_Total" />
+        </PI>
+      </OI>
+      <OI NAME="Hot" TYPE="trend.TLog">
+        <PI Name="Interval" Value="3600000" />
+        <PI Name="LogSize" Value="20000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Apt/Water" Retransmit="0" TransferRate="10" Property="Hot_Total" />
+        </PI>
+      </OI>
+      <OI NAME="Chart" TYPE="trend.view.GraphicalTrendView">
+        <PI Name="NOTE1" Value="Apartment temperature and humidity" />
+        <OI NAME="T Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../T" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+        <OI NAME="RH Series" TYPE="trend.view.TrendLogSeriesProperties" hidden="1">
+          <PI Name="DisplayLog">
+            <Reference DeltaFilter="0" Object="../../RH" Retransmit="0" TransferRate="10" />
+          </PI>
+        </OI>
+      </OI>
+    </OI>
+  </ExportedObjects>
+</ObjectSet>

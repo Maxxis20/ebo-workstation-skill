@@ -1,0 +1,8 @@
+    2.6s  set 1363 values
+    5.8s  set {'Site/Env/Sunny': 1}
+   17.0s  south - north up to 1.20 K, solar term down to -0.60 K
+   17.0s  PASS  south warmer by more than 1 K and the solar term acts
+   17.0s  PASS  north mean while it acts >= 21 (lowest 22.01, 0.1 K for the held-30-min condition)
+   17.0s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+cycles 12973 (= 216 min real time on the server)
+solar: PASSED

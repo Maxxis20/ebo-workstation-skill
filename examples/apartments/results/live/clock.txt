@@ -1,0 +1,10 @@
+  168.3s  set 116 values
+  234.0s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  272.2s  set {'Site/Clock/Real_Clock': 1}
+  297.7s  Windows 08:22 weekday 1 19.1; Site hour 8.369 weekday 1.0 19.1
+  297.7s  PASS  Site hour = the server's local time (DST included)
+  297.7s  PASS  Site date = the server's
+  297.7s  PASS  Site weekday = the server's (1 Monday .. 7 Sunday)
+  313.5s  set {'Site/Clock/Real_Clock': 0}
+  435.1s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+clock: PASSED
