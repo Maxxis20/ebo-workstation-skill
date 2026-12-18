@@ -1,0 +1,357 @@
+{
+ "_comment": "Smoke / fire dampers, one DAMPER program instance each. commissioning = measured travel times (s) the supervision and the periodic test judge against; model = the plant model's travel times. io: 'sim' = bound to the damper's model program, or an absolute EBO path of a real I/O point. index = position in the periodic test order (1..N).",
+ "dampers": [
+  {
+   "id": "S1A",
+   "index": 1,
+   "zone": "Z1A",
+   "kind": "supply",
+   "riser": "A",
+   "ahu": "AH1",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "S2A",
+   "index": 2,
+   "zone": "Z2A",
+   "kind": "supply",
+   "riser": "A",
+   "ahu": "AH1",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "S3A",
+   "index": 3,
+   "zone": "Z3A",
+   "kind": "supply",
+   "riser": "A",
+   "ahu": "AH1",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "S4A",
+   "index": 4,
+   "zone": "Z4A",
+   "kind": "supply",
+   "riser": "A",
+   "ahu": "AH1",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "S1B",
+   "index": 5,
+   "zone": "Z1B",
+   "kind": "supply",
+   "riser": "B",
+   "ahu": "AH2",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "S2B",
+   "index": 6,
+   "zone": "Z2B",
+   "kind": "supply",
+   "riser": "B",
+   "ahu": "AH2",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "S3B",
+   "index": 7,
+   "zone": "Z3B",
+   "kind": "supply",
+   "riser": "B",
+   "ahu": "AH2",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "S4B",
+   "index": 8,
+   "zone": "Z4B",
+   "kind": "supply",
+   "riser": "B",
+   "ahu": "AH2",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "X1A",
+   "index": 9,
+   "zone": "Z1A",
+   "kind": "extract",
+   "riser": "A",
+   "ahu": "AH1",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "X2A",
+   "index": 10,
+   "zone": "Z2A",
+   "kind": "extract",
+   "riser": "A",
+   "ahu": "AH1",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "X3A",
+   "index": 11,
+   "zone": "Z3A",
+   "kind": "extract",
+   "riser": "A",
+   "ahu": "AH1",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "X4A",
+   "index": 12,
+   "zone": "Z4A",
+   "kind": "extract",
+   "riser": "A",
+   "ahu": "AH1",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "X1B",
+   "index": 13,
+   "zone": "Z1B",
+   "kind": "extract",
+   "riser": "B",
+   "ahu": "AH2",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "X2B",
+   "index": 14,
+   "zone": "Z2B",
+   "kind": "extract",
+   "riser": "B",
+   "ahu": "AH2",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "X3B",
+   "index": 15,
+   "zone": "Z3B",
+   "kind": "extract",
+   "riser": "B",
+   "ahu": "AH2",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  },
+  {
+   "id": "X4B",
+   "index": 16,
+   "zone": "Z4B",
+   "kind": "extract",
+   "riser": "B",
+   "ahu": "AH2",
+   "commissioning": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "model": {
+    "t_open": 45.0,
+    "t_close": 15.0
+   },
+   "io": {
+    "cmd": "sim",
+    "open_ls": "sim",
+    "closed_ls": "sim",
+    "power_ok": "sim"
+   }
+  }
+ ]
+}

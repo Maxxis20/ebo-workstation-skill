@@ -1,0 +1,13 @@
+   150.1s  live reset: 112 fault and test inputs back to their deployed values
+   224.3s  set {'Fire/Plant/Panel/Reset': 1}
+   268.0s  set {'Fire/Plant/Panel/Reset': 0}
+   401.7s  live reset: normal after 402 s
+   452.1s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   464.6s  duct pressure AH1 147 Pa, AH2 147 Pa
+   506.1s  set {'Fire/DTest/Set/Start_All': 0}
+   545.1s  alarm Z1B during the test of S1A
+   573.4s  row Z1B active (the cause time) at +28.3 s
+   682.0s  PASS  T11 test of S1A aborted (verdict ABORTED, reopened)
+   701.8s  PASS  T11 sequencer stopped, no further damper (S2A never started closing)
+   850.1s  PASS  row after the abort: all 29 effects as row Z1B of matrix.csv, confirmed
+T11: PASSED

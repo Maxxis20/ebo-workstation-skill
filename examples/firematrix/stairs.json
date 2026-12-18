@@ -1,0 +1,11 @@
+{
+"note": "Stretch: stair pressurisation per stair (the task, end of section 3). One entry per stair: its fan (an effect of effects.json); the set values hold for every stair. Adding a stair = one entry, a regenerate and a deploy.",
+"stairs": [
+  {"id": "A", "fan": "PFA", "label": "Stair A, west"},
+  {"id": "B", "fan": "PFB", "label": "Stair B, east"}
+],
+"set": {"sp_pa": 45, "max_pa": 60, "door_step_pct": 40, "start_pct": 50, "gain": 0.5, "ti_s": 5,
+        "over_gain": 2, "alarm_low_pa": 30, "alarm_s": 60, "over_alarm_s": 5},
+"model": {"p_full_pa": 80, "door_div": 8, "tau_s": 3},
+"why": {"sp_pa": "rule of thumb: 45 Pa across closed doors keeps smoke out of the stair", "max_pa": "rule of thumb: above about 60 Pa a door becomes too heavy to open (door force)", "door_step_pct": "the brief: a door contact steps the speed +40 % ahead of the PI", "model": "the brief: p = 80 Pa x (speed / 100)^2, / 8 with a door open, first order 3 s"}
+}

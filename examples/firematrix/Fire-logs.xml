@@ -1,0 +1,1653 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet ExportMode="Special" Note="TypesFirst" Version="7.1.1.132">
+  <MetaInformation>
+    <ExportMode Value="Special" />
+    <RuntimeVersion Value="7.1.1.132" />
+    <SourceVersion Value="7.1.1.132" />
+    <ServerFullPath Value="/Server 1" />
+  </MetaInformation>
+  <ExportedObjects>
+    <OI NAME="Log" TYPE="system.base.Folder">
+      <OI NAME="Cause_Zones_K1" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="K1" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_K2" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="K2" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_K3" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="K3" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_K4" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="K4" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_K5" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="K5" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_K6" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="K6" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_K7" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="K7" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_K8" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="K8" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_First" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="First" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Zones_First_TOD" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Zones" Retransmit="0" TransferRate="10" Property="First_TOD" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Restart_Step" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Restart" Retransmit="0" TransferRate="10" Property="Step" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Panel_Reset_Refused" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Panel" Retransmit="0" TransferRate="10" Property="Reset_Refused" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Panel_Common_Fault" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Panel" Retransmit="0" TransferRate="10" Property="Common_Fault" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Panel_Silenced" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Panel" Retransmit="0" TransferRate="10" Property="Silenced" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_FF_FF" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/FF" Retransmit="0" TransferRate="10" Property="FF" />
+        </PI>
+      </OI>
+      <OI NAME="Cause_Drill_Drill_St" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Cause/Drill" Retransmit="0" TransferRate="10" Property="Drill_St" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_AH1_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/AH1/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_AH1_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/AH1/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_AH1_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/AH1/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_AH1_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/AH1/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_AH2_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/AH2/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_AH2_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/AH2/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_AH2_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/AH2/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_AH2_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/AH2/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S1A_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S1A/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S1A_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S1A/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S1A_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S1A/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S1A_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S1A/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S2A_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S2A/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S2A_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S2A/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S2A_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S2A/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S2A_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S2A/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S3A_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S3A/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S3A_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S3A/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S3A_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S3A/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S3A_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S3A/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S4A_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S4A/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S4A_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S4A/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S4A_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S4A/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S4A_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S4A/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S1B_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S1B/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S1B_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S1B/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S1B_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S1B/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S1B_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S1B/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S2B_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S2B/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S2B_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S2B/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S2B_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S2B/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S2B_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S2B/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S3B_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S3B/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S3B_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S3B/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S3B_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S3B/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S3B_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S3B/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S4B_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S4B/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S4B_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S4B/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S4B_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S4B/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_S4B_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/S4B/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X1A_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X1A/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X1A_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X1A/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X1A_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X1A/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X1A_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X1A/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X2A_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X2A/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X2A_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X2A/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X2A_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X2A/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X2A_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X2A/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X3A_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X3A/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X3A_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X3A/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X3A_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X3A/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X3A_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X3A/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X4A_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X4A/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X4A_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X4A/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X4A_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X4A/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X4A_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X4A/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X1B_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X1B/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X1B_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X1B/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X1B_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X1B/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X1B_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X1B/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X2B_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X2B/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X2B_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X2B/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X2B_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X2B/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X2B_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X2B/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X3B_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X3B/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X3B_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X3B/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X3B_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X3B/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X3B_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X3B/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X4B_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X4B/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X4B_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X4B/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X4B_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X4B/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_X4B_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/X4B/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_EFA_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/EFA/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_EFA_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/EFA/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_EFA_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/EFA/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_EFA_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/EFA/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_EFB_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/EFB/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_EFB_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/EFB/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_EFB_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/EFB/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_EFB_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/EFB/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_PFA_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/PFA/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_PFA_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/PFA/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_PFA_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/PFA/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_PFA_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/PFA/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_PFB_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/PFB/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_PFB_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/PFB/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_PFB_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/PFB/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_PFB_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/PFB/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D1_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D1/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D1_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D1/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D1_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D1/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D1_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D1/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D2_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D2/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D2_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D2/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D2_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D2/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D2_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D2/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D3_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D3/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D3_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D3/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D3_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D3/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D3_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D3/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D4_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D4/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D4_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D4/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D4_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D4/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_D4_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/D4/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_L1_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/L1/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_L1_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/L1/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_L1_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/L1/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_L1_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/L1/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_L2_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/L2/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_L2_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/L2/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_L2_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/L2/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_L2_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/L2/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_ACR_Effect_Out_Cmd" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/ACR/Effect/Out" Retransmit="0" TransferRate="10" Property="Cmd" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_ACR_Effect_Out_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/ACR/Effect/Out" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_ACR_Effect_Out_Failed" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/ACR/Effect/Out" Retransmit="0" TransferRate="10" Property="Failed" />
+        </PI>
+      </OI>
+      <OI NAME="Effects_ACR_Effect_Out_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Effects/ACR/Effect/Out" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S1A_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S1A/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S1A_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S1A/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S1A_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S1A/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S1A_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S1A/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S2A_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S2A/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S2A_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S2A/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S2A_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S2A/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S2A_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S2A/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S3A_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S3A/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S3A_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S3A/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S3A_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S3A/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S3A_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S3A/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S4A_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S4A/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S4A_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S4A/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S4A_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S4A/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S4A_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S4A/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S1B_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S1B/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S1B_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S1B/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S1B_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S1B/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S1B_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S1B/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S2B_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S2B/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S2B_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S2B/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S2B_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S2B/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S2B_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S2B/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S3B_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S3B/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S3B_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S3B/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S3B_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S3B/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S3B_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S3B/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S4B_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S4B/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S4B_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S4B/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S4B_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S4B/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_S4B_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/S4B/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X1A_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X1A/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X1A_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X1A/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X1A_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X1A/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X1A_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X1A/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X2A_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X2A/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X2A_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X2A/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X2A_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X2A/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X2A_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X2A/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X3A_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X3A/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X3A_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X3A/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X3A_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X3A/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X3A_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X3A/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X4A_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X4A/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X4A_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X4A/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X4A_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X4A/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X4A_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X4A/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X1B_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X1B/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X1B_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X1B/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X1B_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X1B/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X1B_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X1B/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X2B_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X2B/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X2B_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X2B/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X2B_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X2B/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X2B_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X2B/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X3B_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X3B/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X3B_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X3B/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X3B_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X3B/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X3B_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X3B/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X4B_Damper_State_State" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X4B/Damper/State" Retransmit="0" TransferRate="10" Property="State" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X4B_Damper_Arb_Source" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X4B/Damper/Arb" Retransmit="0" TransferRate="10" Property="Source" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X4B_Damper_Test_Phase" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X4B/Damper/Test" Retransmit="0" TransferRate="10" Property="Phase" />
+        </PI>
+      </OI>
+      <OI NAME="Dampers_X4B_Damper_Test_Verdict" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Dampers/X4B/Damper/Test" Retransmit="0" TransferRate="10" Property="Verdict" />
+        </PI>
+      </OI>
+      <OI NAME="DTest_Seq_Test_Idx" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../DTest/Seq" Retransmit="0" TransferRate="10" Property="Test_Idx" />
+        </PI>
+      </OI>
+      <OI NAME="DTest_Seq_Test_Abort" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../DTest/Seq" Retransmit="0" TransferRate="10" Property="Test_Abort" />
+        </PI>
+      </OI>
+      <OI NAME="DTest_Seq_Skipped_N" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../DTest/Seq" Retransmit="0" TransferRate="10" Property="Skipped_N" />
+        </PI>
+      </OI>
+      <OI NAME="Stairs_A_Stair_Ctrl_Door_Step_On" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Stairs/A/Stair/Ctrl" Retransmit="0" TransferRate="10" Property="Door_Step_On" />
+        </PI>
+      </OI>
+      <OI NAME="Stairs_A_Stair_Alarms_Over" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Stairs/A/Stair/Alarms" Retransmit="0" TransferRate="10" Property="Over" />
+        </PI>
+      </OI>
+      <OI NAME="Stairs_A_Stair_Alarms_Low" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Stairs/A/Stair/Alarms" Retransmit="0" TransferRate="10" Property="Low" />
+        </PI>
+      </OI>
+      <OI NAME="Stairs_B_Stair_Ctrl_Door_Step_On" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Stairs/B/Stair/Ctrl" Retransmit="0" TransferRate="10" Property="Door_Step_On" />
+        </PI>
+      </OI>
+      <OI NAME="Stairs_B_Stair_Alarms_Over" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Stairs/B/Stair/Alarms" Retransmit="0" TransferRate="10" Property="Over" />
+        </PI>
+      </OI>
+      <OI NAME="Stairs_B_Stair_Alarms_Low" TYPE="trend.TLogChangeOfValue">
+        <PI Name="DeltaValue" Value="0.5" />
+        <PI Name="LogSize" Value="1000" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="LogPoint">
+          <Reference DeltaFilter="0" Object="../../Stairs/B/Stair/Alarms" Retransmit="0" TransferRate="10" Property="Low" />
+        </PI>
+      </OI>
+    </OI>
+  </ExportedObjects>
+</ObjectSet>

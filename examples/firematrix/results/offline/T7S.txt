@@ -1,0 +1,7 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    50.0s  PASS  T7S weekly test started at 02:00 on the test weekday
+    51.0s  set {'Fire/DTest/Set/Stop': 1}
+   112.0s  set {'Fire/Plant/Panel/Line_4': 2}
+   125.0s  PASS  T7S with a line fault active the scheduled test is skipped and counted
+T7S: PASSED

@@ -1,0 +1,6 @@
+     1.0s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+     1.1s  PASS  stage: damper OPEN
+     6.3s  PASS  D5 MISMATCH after the open limit is lost (> 5 s): 5.2 s (allowed 5.0 .. 6.0 s)
+     7.3s  set {'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0}
+     8.3s  PASS  D5 back to OPEN when the limit returns
+D5: PASSED

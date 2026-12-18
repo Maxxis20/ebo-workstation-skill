@@ -1,0 +1,9 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+   190.0s  PASS  stair A: 45.0 Pa after 150 s (45 +- 3), speed 75 %
+   190.0s  PASS  stair A: settled (within 45 +- 3 Pa for good) after its fan's run feedback: 20.5 s (allowed 0.0 .. 60.0 s)
+   190.0s  PASS  stair A: highest 45.0 Pa (<= 60)
+   190.0s  PASS  stair B: 45.0 Pa after 150 s (45 +- 3), speed 75 %
+   190.0s  PASS  stair B: settled (within 45 +- 3 Pa for good) after its fan's run feedback: 20.5 s (allowed 0.0 .. 60.0 s)
+   190.0s  PASS  stair B: highest 45.0 Pa (<= 60)
+ST1: PASSED

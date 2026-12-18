@@ -1,0 +1,19 @@
+   152.9s  live reset: 112 fault and test inputs back to their deployed values
+   203.8s  set {'Fire/Plant/Panel/Reset': 1}
+   251.9s  set {'Fire/Plant/Panel/Reset': 0}
+   525.0s  live reset: normal after 525 s
+   589.7s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   609.4s  duct pressure AH1 147 Pa, AH2 147 Pa
+   614.3s  alarm Z1A
+   842.2s  read X1A/Damper/State/State=2, EFA/Fb=1
+   842.2s  PASS  T10 Z1A: X1A open, EFA runs
+   850.7s  set {'Fire/Cause/FF/Enable': 1, 'Fire/Cause/FF/Extract_On_2': 1}
+   850.7s  firefighter: extract on Z2A
+   945.0s  PASS  T10 X2A opens, X1A closes
+   945.0s  PASS  T10 source override on X2A
+   945.0s  PASS  T10 EFA runs on throughout
+   984.2s  set {'Fire/Cause/FF/Extract_On_2': 0, 'Fire/Cause/FF/Enable': 0}
+   984.2s  auto
+  1099.5s  read X1A/Damper/State/State=2, X2A/Damper/State/State=0, EFA/Fb=1, X1A/Damper/Arb/Source=3
+  1099.5s  PASS  T10 auto: the matrix state returns (X1A open, X2A closed, EFA)
+T10: PASSED

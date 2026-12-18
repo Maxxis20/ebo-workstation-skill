@@ -138,5 +138,13 @@ time out in the middle, and a half-made object is deleted and made again.
 - `examples/fan-sequence/`: start / stop sequence as a step chain (fan and damper, five steps, requirements with
   settle and supervision times, sequence alarm naming step and requirement, trip, step durations), a steps list on
   the graphic, and four tests driven by MQTT with timelines and screenshots (findings, "Step chain").
+- `examples/spot-price/`: a load run by the day-ahead electricity price from an MQTT bridge (price now, upcoming
+  hours, cheapest N hours in a row).
+- `examples/apartments/`: an apartment block: substation with room-compensated curve, DHW legionella watch, one
+  apartment program copied per apartment, leak watch and water metering, block clock with time warp, tests.
+- `examples/firematrix/`: fire mode, BMS side: smoke damper program with travel supervision (16 copies), a
+  cause-and-effect matrix as data run by one generic engine, staged restart, damper test, drill, pages filled into
+  one import file without the Graphics Editor (`ebox.fill_graphics`), live tests over MQTT. A demonstration, not a
+  certified life-safety system.
 
 The WorkStation automation API needs an SDK licence key; do not work around it.

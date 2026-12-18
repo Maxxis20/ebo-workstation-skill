@@ -1,0 +1,7 @@
+   137.9s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+   147.5s  PASS  stage: damper OPEN
+   155.0s  PASS  D6 LS_FAULT with both limits made (> 2 s): 4.7 s (allowed -8.0 .. 33.0 s)
+   161.8s  set {'Fire/Dampers/S1A/Sim/Set/LS_Both': 0}
+   169.3s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+   180.8s  PASS  stage: damper OPEN
+D6: PASSED

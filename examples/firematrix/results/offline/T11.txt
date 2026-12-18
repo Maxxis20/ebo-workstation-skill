@@ -1,0 +1,9 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    41.0s  set {'Fire/DTest/Set/Start_All': 1}
+    46.1s  alarm Z1B during the test of S1A
+    48.1s  row Z1B active (the cause time) at +2.0 s
+    48.3s  PASS  T11 test of S1A aborted (verdict ABORTED, reopened): 0.2 s (allowed 0.0 .. 2.0 s)
+    50.1s  PASS  T11 sequencer stopped, no further damper (2 s hold so the damper sees the abort): 2.0 s (allowed 0.0 .. 4.0 s)
+   170.1s  PASS  row after the abort: all 29 effects as row Z1B of matrix.csv, confirmed
+T11: PASSED

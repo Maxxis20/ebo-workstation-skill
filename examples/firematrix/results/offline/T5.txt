@@ -1,0 +1,11 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    41.0s  set {'Fire/Dampers/S3A/Sim/Set/Stuck': 1}
+    41.0s  S3A stuck open
+    41.0s  alarm Z3A
+   161.1s  PASS  T5 S3A failed after its close command (22.5 +- 1 s): 23.0 s (allowed 21.5 .. 23.5 s)
+   161.1s  PASS  T5 S3A cell state failed (4)
+   161.1s  PASS  T5 S3A TRAVEL_FAULT in the log
+   161.1s  PASS  T5 the rest of row Z3A confirmed
+   162.1s  set {'Fire/Dampers/S3A/Sim/Set/Stuck': 0}
+T5: PASSED

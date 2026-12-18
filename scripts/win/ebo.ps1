@@ -317,13 +317,24 @@ function Ws-Import($parent, $file) {
     $msg = ((Ui-Find (Fg-Root) '' $CT::Text 2 -All) | % { $_.Current.Name } | ? { $_ -and $_.Length -gt 25 } | select -First 6) -join ' | '
     Ui-Invoke (Ui-ById (Fg-Root) 'buttonCancel' 3); throw "import refused: $err : $msg"
   }
-  Ui-Invoke $b
+  # A large import (thousands of bindings) keeps WorkStation busy: the Invoke call itself can fail with
+  # "Unrecognized error" while the import runs on. Wait for the Close button instead of trusting the call.
+  try { Ui-Invoke $b } catch { Log "import button: $($_.Exception.Message) (waiting for the result)" }
   $t0 = [Diagnostics.Stopwatch]::StartNew(); $c = $null
-  while ($t0.Elapsed.TotalSeconds -lt 120 -and -not $c) { Start-Sleep 1; $c = Ui-ById (Fg-Root) 'btnClose' 1 }
+  # The Close button is there (disabled) while the import runs: wait for the result text, then take it.
+  $fin = { try { [bool]((Ui-Find (Fg-Root) '' $CT::Text 2 -All) | ? { $_.Current.Name -match '^(Finished|Import failed|Failed)' }) } catch { $false } }
+  while ($t0.Elapsed.TotalSeconds -lt 1800 -and -not (& $fin)) { Start-Sleep 3 }
+  try { $c = Ui-ById (Fg-Root) 'btnClose' 2 } catch {}
   if (-not $c) { throw "import did not finish; foreground: $(Fg-Title)" }
   $done = [bool]((Ui-Find (Fg-Root) '' $CT::Text 2 -All) | ? { $_.Current.Name -like 'Finished Importing*' })
   $all = ((Ui-Find (Fg-Root) '' $CT::Text 2 -All) | % { $_.Current.Name } | ? { $_ }) -join ' | '
-  Ui-Invoke $c; Start-Sleep 1
+  if ($all -match 'warnings') {               # keep the warning list next to the import file
+    try { Ui-Invoke (Ui-ById (Fg-Root) 'btnCopyClipoard' 2); Start-Sleep 1; Add-Type -AssemblyName System.Windows.Forms
+          $w = [System.Windows.Forms.Clipboard]::GetText(); [IO.File]::WriteAllText("$file.warnings.txt", $w)
+          Log "import warnings: $(($w -split "`n" | ? { $_ -match 'WARNING' }).Count) lines in $file.warnings.txt" } catch {}
+  }
+  foreach ($try in 1..5) { try { Ui-Invoke $c; break } catch { Start-Sleep 3; $c = Ui-ById (Fg-Root) 'btnClose' 2 } }
+  Start-Sleep 1
   if (-not $done) { throw "import: $all" }
   "imported $file below $parent"
 }
@@ -413,7 +424,18 @@ function Gfx-Load($parent, $name, $file) {
   if (-not (Ws-TreeItem "$parent/$name")) { Log (Ws-New $parent 'Graphic' $name) }
   [void](Ws-Select "$parent/$name"); Keys '^e'
   $t = [Diagnostics.Stopwatch]::StartNew(); $w = $null
-  while ($t.Elapsed.TotalSeconds -lt 60 -and -not $w) { $w = Gfx-Proc $name; Start-Sleep -Milliseconds 500 }
+  # the editor's first start of a session can take over a minute (component library load): wait up to 200 s
+  $again = $true
+  while ($t.Elapsed.TotalSeconds -lt 200 -and -not $w) {
+    $w = Gfx-Proc $name; Start-Sleep -Milliseconds 500
+    # Seen on a freshly made graphic: the editor comes up blank, titled only "Graphics Editor" (no document):
+    # close it and open the graphic once more.
+    $blank = Find-Window 'Graphics Editor' 'SE.Graphics.Editor'
+    if (-not $w -and $again -and $blank -and $blank.MainWindowTitle -eq 'Graphics Editor' -and $t.Elapsed.TotalSeconds -gt 90) {
+      Log 'graphics editor came up without the graphic: closed, opening again'; $again = $false
+      Stop-Process -Id $blank.Id -Force; Start-Sleep 3; Ws-Front; [void](Ws-Select "$parent/$name"); Keys '^e'
+    }
+  }
   if (-not $w) { throw "Graphics Editor did not open for $parent/$name" }
   Start-Sleep 3; Log "graphics editor open $([int]$sw.Elapsed.TotalSeconds) s"
   if (-not (Activate "Graphic: $name - " 'SE.Graphics.Editor')) { throw 'Graphics Editor not brought to front' }
@@ -437,6 +459,9 @@ function Gfx-Load($parent, $name, $file) {
     Start-Sleep -Milliseconds 500
   }
   if (Gfx-Proc $name) { throw "Graphics Editor still open; foreground: $(Fg-Title)" }
+  # The editor process can stay alive after its window closed; the next Ctrl+E then gives a blank editor without
+  # the graphic. Saved already, so stop it: every Gfx-Load starts a fresh editor.
+  Start-Sleep 2; Get-Process SE.Graphics.Editor -ea 0 | Stop-Process -Force
   Log "graphics editor closed $([int]$sw.Elapsed.TotalSeconds) s"
 }
 

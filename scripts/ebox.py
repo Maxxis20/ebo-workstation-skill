@@ -11,6 +11,10 @@
                                                write bindings into an export, for Ws-Import. binds.json:
                                                [["FB/MODULE", "TE1_IN", "/Server 1/Other/MOD/TE1"], ...]
                                                (object path inside the file, binding point, absolute target)
+    ebox.py gfx    in.xml out.xml pages.json   put drawings into graphics of an export, for Ws-Import, without the
+                                               Graphics Editor. pages.json: {"Folder/Page": "Page.tgml", ...}; each
+                                               object must exist (Ws-New ... 'Graphic'); one filled graphic type in
+                                               the file (or base.xml as a 4th argument) serves as the pattern
 
 As a library: Export(path).objects() / .files() / .binds(), parse_aut(text), bind(...).
 Format facts: ../reference/findings.md, sections "File formats" and "Production exports".
@@ -263,6 +267,93 @@ def bind(src, dst, pairs, parent="/Server 1"):
     return len(pairs)
 
 
+# ---- graphics without the editor ----------------------------------------------------------------------------
+def tgml_points(tgml):
+    """(value points, link points) of a drawing: the Name of every <Bind> and <Link>, as the editor declares them."""
+    txt = tgml.decode("utf-8") if isinstance(tgml, bytes) else tgml
+    vals = sorted(set(re.findall(r'<Bind\b[^>]*?\bName="([^"]+)"', txt)))
+    links = sorted(set(re.findall(r'<Link\b[^>]*?\bName="([^"]+)"', txt)))
+    return vals, links
+
+
+def _declare(t, values, links):
+    common = {"Description": "", "Visibility": "Normal", "Optional": "0", "ReadOnly": "0", "Static": "0",
+              "RTWriteable": "0", "Scope": "Sys", "Copy": "1", "Nullable": "1"}
+    for tabname, tag, names in (("Bindings", "PropertyReference", values), ("Links", "ObjectReference", links)):
+        tab = next((x for x in t.findall("PropertyTab") if x.get("Name") == tabname), None)
+        if tab is not None:
+            t.remove(tab)
+        if not names:
+            continue
+        g = ET.SubElement(ET.SubElement(t, "PropertyTab", {"Name": tabname}), "PropertyGroup", {"Name": tabname})
+        for nm in names:
+            if tag == "PropertyReference":
+                pr = ET.SubElement(g, tag, {"Name": nm, "DisplayName": nm, **common, "ObjectFilter": "",
+                                            "ParameterFlags": "12"})
+                ET.SubElement(pr, "Type", {"Configurable": "No", "Value": "system.pt.Simple"})
+                ET.SubElement(pr, "Unit", {"Configurable": "No", "Value": "0x10001"})
+            else:
+                pr = ET.SubElement(g, tag, {"Name": nm, "DisplayName": nm, **common, "ParameterFlags": "12"})
+                ET.SubElement(pr, "Type", {"Configurable": "No", "Value": "system.Object"})
+            ET.SubElement(pr, "InitReference")
+
+
+def fill_graphics(root, pages, base_root=None):
+    """Write drawings into graphic objects of a parsed export (findings, "Fire matrix on the bench").
+
+    pages: {object path inside the file ('Fire/Matrix'): TGML bytes}. A graphic's drawing is the FILE parameter of
+    its type (base64 of the gzipped TGML, Size = length of the base64 text); its binding points are declared in the
+    type (values: tab Bindings, PropertyReference; links: tab Links, ObjectReference). A graphic made empty with
+    Ws-New has a type without FILE: it becomes a copy of a filled graphic type (from this file or base_root).
+    Returns the number of graphics written."""
+    import copy
+    types_el = root.find("Types"); types = {t.get("Name"): t for t in types_el}
+    has_file = lambda t: any(p.get("Name") == "FILE" for p in t.iter("Parameter"))
+    pool = list(types.values()) + (list(base_root.find("Types")) if base_root is not None else [])
+    base = next((t for t in pool if t.get("Base") == "tgml.TGML" and has_file(t)), None)
+    if base is None:
+        raise SystemExit("no filled graphic type to copy: load one graphic with Gfx-Load, or give a base export")
+    idx = {}
+
+    def walk(e, path):
+        for c in e.findall("OI"):
+            p = path + "/" + c.get("NAME"); idx[p] = c; walk(c, p)
+    walk(root.find("ExportedObjects"), "")
+    for path, tgml in pages.items():
+        oi = idx.get("/" + path.strip("/"))
+        if oi is None:
+            raise KeyError(f"no graphic object {path} in the file (make it first: Ws-New ... 'Graphic')")
+        name = oi.get("TYPE"); t = types[name]
+        if t.get("Base") != "tgml.TGML":
+            raise ValueError(f"{path} is not a graphic ({t.get('Base')})")
+        if not has_file(t):
+            # A NEW type name: the empty type of the Ws-New graphic stays on the server under its old name (deleting
+            # the object does not delete it), and an import under that name gave a page that draws but never shows a
+            # live value in WorkStation (seen on every page of the fire matrix; the same page under a fresh type
+            # name was live). The name is derived from the drawing, so the same drawing gets the same name.
+            import hashlib
+            tg = tgml if isinstance(tgml, bytes) else tgml.encode("utf-8")
+            tag = base64.b32encode(hashlib.sha1(tg + name.encode()).digest()).decode().lower()[:12]
+            name = name[:-12] + tag; oi.set("TYPE", name)
+            new = copy.deepcopy(base); new.set("Name", name)
+            types_el.insert(list(types_el).index(t), new); types_el.remove(t); t = types[name] = new
+        b64 = base64.b64encode(gzip.compress(tgml if isinstance(tgml, bytes) else tgml.encode("utf-8"), mtime=0)).decode()
+        fc = next(p for p in t.iter("Parameter") if p.get("Name") == "FILE").find("InitValue/FileContents")
+        fc.text = b64; fc.set("Size", str(len(b64)))
+        _declare(t, *tgml_points(tgml))
+    return len(pages)
+
+
+def write_export(tree, dst):
+    """Write a parsed export back for Ws-Import (embedded files in CDATA sections, as the import needs)."""
+    import io
+    buf = io.BytesIO(); tree.write(buf, encoding="UTF-8", xml_declaration=True)
+    text = re.sub(r"(<FileContents\b[^>]*>)([^<]+)(</FileContents>)", r"\1<![CDATA[\2]]>\3", buf.getvalue().decode("utf-8"))
+    text = re.sub(r"(<Script\b[^>]*>)([^<]*?)(</Script>)", r"\1<![CDATA[\2]]>\3", text)
+    with open(dst, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 # ---- server backup ---------------------------------------------------------------------------------------------
 def xbk_unpack(path, out, only=""):
     """A backup (.xbk) is a zip. Program text and graphics are members UDT/pu/udt/<a>/<b>___AutFile.cdata and
@@ -322,6 +413,11 @@ def main(a):
     if cmd == "bind":
         n = bind(a[1], a[2], json.load(open(a[3])), a[4] if len(a) > 4 else "/Server 1")
         print(f"{n} bindings written to {a[2]}"); return 0
+    if cmd == "gfx":
+        tree = ET.parse(a[1]); here = os.path.dirname(os.path.abspath(a[3]))
+        pages = {k: open(os.path.join(here, v), "rb").read() for k, v in json.load(open(a[3])).items()}
+        n = fill_graphics(tree.getroot(), pages, ET.parse(a[4]).getroot() if len(a) > 4 else None)
+        write_export(tree, a[2]); print(f"{n} graphics written to {a[2]}"); return 0
     ex = Export(a[1])
     if cmd == "tree":
         print(f"{os.path.basename(a[1])}: mode {ex.meta.get('ExportMode')}, version {ex.meta.get('SourceVersion')}, "

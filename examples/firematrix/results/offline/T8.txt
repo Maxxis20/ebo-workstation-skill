@@ -1,0 +1,9 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    41.0s  set {'Fire/Cause/Drill/Zone': 8, 'Fire/Cause/Drill/Mode': 1}
+    42.0s  set {'Fire/Cause/Drill/Start': 1}
+   162.0s  PASS  T8 every effect shows row Z4B, marked DRILL
+   162.0s  PASS  T8 physical outputs before and after identical (29)
+   163.0s  set {'Fire/Cause/Drill/Stop': 1}
+   165.0s  PASS  T8 drill ended on demand; simulated drill needs no restart
+T8: PASSED

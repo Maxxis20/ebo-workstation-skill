@@ -1119,7 +1119,9 @@ Worked example `examples/confroom` (one room program copied per room, floor prog
   points whenever any one changes; with one live (changing) point in the group, every point arrives. Data Group
   parameters: `definitions\iot\DataGroup.xml` (also Delta, PublishOnStatusChange, Prefix, PathSectionCount).
 - **`Ws-Bind` with ONE pair needs the unary comma**: `@(,@('point','/target'))`; `@(@('a','b'))` unrolls to two
-  strings ("binding points not found: F, /"). Several pairs: `@(,@(...),@(...))` also works.
+  strings ("binding points not found: F, /"). Several pairs WITHOUT the comma: `@(@(...),@(...),@(...))`. With
+  the comma and three pairs (`@(,@(a),@(b),@(c))`) the first pair was dropped ("binding points not found") and the
+  third bound to a nonsense path, reported as "bound 2" (2026-12-16): read the bindings back after a `Ws-Bind`.
 - **The log-on form keeps the Domain box** of the last log-on: a local `admin` after a domain user failed as
   "Wrong user name or password". `Ws-Logon` now empties the box when no domain is given.
 - **One room folder exported (Special) and copied per room imports as many rooms** (`clone.py`): the copies share
@@ -1275,3 +1277,77 @@ Worked example: `examples/apartments` (site clock with a time warp, substation, 
   a 100 min hold that ran 127 min and tripped a 2 h delay, a clock jump that was past its event when the test
   slowed down). Take the simulated time just before the write as the start; lower the warp before a clock jump
   too; judge a counter by its rate over measured simulated time (`examples/apartments` `test.py`, `near`).
+
+## Fire matrix on the bench: graphics without the editor, reserved names, big imports (2026-12-16)
+
+Worked example: `examples/firematrix` (68 programs, 1679 bindings, 5 graphic types, one import).
+
+- **A public signal named `Path` is refused on save** ("Property name 'Path' is not valid. Choose another name for
+  your property.", Fb-Load save error). `Fb-Check` passes it. Avoid object property names as signal names.
+- `Fb-Check` accepts `INT(expression)`, `%` on reals, `**`, `SQRT`, `PVI`, the clock blocks and 8-input
+  expressions (nine programs up to 267 blocks compiled).
+- **The Graphics Editor is the weak link for many pages.** After the first page of a WorkStation session the editor
+  came up blank (title only "Graphics Editor", no document) for every further page, also after killing it and after
+  a server restart; its first start took 60 to 160 s. `Gfx-Load` now waits 200 s, retries a blank editor once and
+  stops the editor process after saving, but the reliable way is to not use the editor at all:
+- **Graphics straight into an import file.** A graphic's drawing is the `FILE` parameter of its type in the
+  `Types` part: `<InitValue DataType="6" Null="0"><FileContents Size="N">` base64 of the gzipped TGML, `Size` =
+  length of the base64 text. A graphic made empty with `Ws-New ... 'Graphic'` has a type WITHOUT that parameter:
+  copy a filled graphic type (one page loaded the normal way), give it the empty type's name, put the drawing in.
+  Its binding points must be declared in the type as the editor would: values in `PropertyTab Bindings` /
+  `PropertyGroup Bindings` as `PropertyReference` (`Type system.pt.Simple`, `Unit 0x10001`, `Scope Sys`, `Copy 1`,
+  `Nullable 1`, `ParameterFlags 12`, `<InitReference/>`), links (`<Link Name=...>`) in `PropertyTab Links` as
+  `ObjectReference` (`Type system.Object`, no Unit). Undeclared points are dropped on import ("Discarding property
+  ... not defined in owning object"), a link declared as a value is ignored ("was an object reference type ...").
+  `scripts/ebox.py gfx` (`fill_graphics()`, used by `examples/firematrix/clone.py`); unpack of the result gives
+  the .tgml back byte for byte. Every page reloads with each deploy, no editor.
+- **Give a filled page a NEW type name** (2026-12-18). The first look at the fire matrix pages on the server: every
+  page drawn, every value "--", every lamp grey, while the editor-loaded pop-up next to them was live. The export
+  was in order (104 of 104 points declared and bound). The empty type of a `Ws-New` graphic stays on the server
+  after its object is deleted, and the filled drawing imported under that same type name never shows a live value
+  in WorkStation. The same export under a fresh type name was live at once, Links and all. A delete and re-import
+  under the old name stayed dead. `fill_graphics()` now gives each filled page a type name derived from its drawing.
+  Look at one page live before calling a set of pages done; an offline preview cannot show this.
+- **`%` computes in 16-bit signed integers, and an XPI output saturates at 32767** (probe on the server, PVR A
+  into XPRs): A = 100973 gave `A%100000` = -30099 and `A%10` = -9; A = 65535 gave `A%10` = -1; `XPI {A}` read
+  32767 for both; `INT(A)` = 100973 and `A-INT(A/100000)*100000` = 973 were right. The compiler accepts `%` on
+  reals, but the value is wrong past 32767: the fire matrix's delay test `A%100000>=d` (A = kind x 100000 +
+  seconds) was false for ever, so no matrix cell ever acted live while the offline interpreter passed. Write a
+  remainder as `x-INT(x/n)*n` (`examples/firematrix/firelib.py` `no_mod()` does it for every expression), and
+  keep an XPI to small codes; counts, times and packed words go in XPR.
+- **An integer wired into a real block arrives as raw bits, not converted** (probe on the server): an XPI
+  latch `A=1?1:(B>0?B:0)` with B through a DELR read `K_Prev` = 1.4e-45 (the bits of integer 1 as a float);
+  `B>0` still held, but the XPI made 0 of it, so every row latch of the fire matrix fell back as soon as its line
+  went normal, while the offline interpreter (no types) latched. Expression inputs convert; plain blocks (DELR,
+  SHR, ...) do not. Every real loop XPR -> DELR (all timers) works, so an expression that feeds a one-cycle delay
+  or a sample is made an XPR (small codes are exact in a real) and keeps its DELR / SHR
+  (`examples/firematrix/firelib.py` `retype()`); DELI / SHI were not proven on the server.
+- **The share copy served an OLD file of the same name and size**: `sput` copied through the file share under the
+  file's own name and checked only the size; the server machine kept reading a cached earlier file of that name, and a fix
+  that changes `XPI` to `XPR` does not change the size. Three fire matrix programs of a first deploy stayed through
+  four redeploys. `sput` now copies through a name used once and checks SHA-256; the fire matrix deploy compares
+  SHA-256 of every file on both sides (`examples/firematrix/deploy.sh` step 1). Check a copy by its hash. `aut.py` `check()` refuses an integer output on a real input of a non-expression block and the
+  other way round.
+- **`Ws-Import` of a big file**: the import runs inside the click on Import; the Close button is there (disabled)
+  the whole time and invoking it early fails with "Unrecognized error". The driver now waits for the
+  "Finished Importing" text, keeps the warning list as `<file>.warnings.txt` (Copy to clipboard), then closes.
+  Read the warnings: a clean import says "Finished Importing!" without "with warnings".
+- The file share used by `sput` / `sget` failed for a whole working session; the slow copy over the command channel works but takes
+  minutes for a 1.7 MB file.
+- MQTT trace read over the command channel: one poll costs about 5 to 10 s and the trace lags its cause; a 5 s wait
+  for a command echo sees nothing. Live tests count from the write time when the echo is late, judge times with
+  -10 / +30 s, and a write meant "3 s into a movement" is made before the movement instead.
+- Later live runs (2026-12-18, the whole T set) moved the window to -10 / +75 s and showed what the trace keeps:
+  - A state shorter than a publish round is dropped (restart steps of 2 s, a 10 s `Reset_Refused`): judge from
+    states that last (row, damper state, feedback) or from the point's whole history in the trace
+    (`benchlib.Live.history`: events and snapshots, repeats dropped, no times).
+  - A delay counts from the poll that first shows the stimulus's echo in the same trace, not from the write
+    (`test.py T.delay`): both lags fall out. It needs the stimulus in the trace in time: ST1 counted from the
+    fan's run feedback; T3's write showed no echo before the alarm and was counted from the write.
+  - Clients publish out of phase. One signal of all copies (16 dampers' limit switches) goes on ONE client, or a
+    comparison across copies sees a stale copy (T7 "one damper away at most" read two). `make_iot.py` groups points
+    by signal with the copy name masked, a group never split over two clients.
+  - A poll of a 40 000-line trace over the command channel takes tens of seconds: a 150 s run gave 2 rows, so a
+    settle time from polled rows is meaningless; take a delay with `T.delay` and an extreme from the history.
+  - A point the offline recording never read (a fan feedback the model only uses inside) is not in the trace set:
+    list it in `make_iot.py` `live_extra`.

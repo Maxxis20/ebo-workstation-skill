@@ -1,0 +1,15 @@
+   152.0s  live reset: 112 fault and test inputs back to their deployed values
+   197.8s  set {'Fire/Plant/Panel/Reset': 1}
+   233.5s  set {'Fire/Plant/Panel/Reset': 0}
+   457.5s  live reset: normal after 457 s
+   510.2s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   531.8s  duct pressure AH1 147 Pa, AH2 147 Pa
+   622.6s  stimulus seen in the trace at +62.6 s, effect at +82.2 s
+   622.6s  PASS  stair A: within 45 +- 3 Pa after its fan's run feedback: 19.7 s (allowed -10.0 .. 135.0 s)
+   634.2s  stimulus seen in the trace at +93.8 s, effect at +93.8 s
+   634.2s  PASS  stair B: within 45 +- 3 Pa after its fan's run feedback: 0.0 s (allowed -10.0 .. 135.0 s)
+   695.2s  PASS  stair A: 45.0 Pa at the end (+155 s; 45 +- 3), speed 75 %
+   703.9s  PASS  stair A: highest 45.0 Pa in the trace (<= 60; 21 distinct values)
+   703.9s  PASS  stair B: 45.0 Pa at the end (+155 s; 45 +- 3), speed 75 %
+   713.8s  PASS  stair B: highest 45.0 Pa in the trace (<= 60; 21 distinct values)
+ST1: PASSED

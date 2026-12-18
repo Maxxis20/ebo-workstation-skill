@@ -1,0 +1,6 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    41.1s  PASS  T3 panel common fault alarm: 1.1 s (allowed 0.0 .. 2.0 s)
+   101.1s  PASS  T3 no output moved (29 physical outputs compared)
+   101.1s  PASS  T3 no row active
+T3: PASSED

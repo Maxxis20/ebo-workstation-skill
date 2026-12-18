@@ -351,6 +351,25 @@ class Program:
                         if ok and ok != k:
                             bad.append(f"{label}: input {i} wants {'binary' if k == 'b' else 'analog'}, "
                                        f"gets {'binary' if ok == 'b' else 'analog'} from {_b(got[i]).typ} {_b(got[i]).full_name}")
+            # integer vs real on a block that is not an expression: the server passes the raw bits, no conversion
+            # (seen live: XPI 1 -> DELR read 1.4e-45, so a latch through it fell back to 0; offline models miss it).
+            # Feed delays and samples from XPR (real loops are proven live; DELI / SHI were not tried).
+            if os.path.exists(CATALOGUE) and b.typ not in EXPR and not isinstance(b, HFB):
+                num = getattr(Program, "_num", None)
+                if num is None:
+                    num = Program._num = {}
+                    for blk in ET.parse(CATALOGUE).getroot().iter("block"):
+                        num[blk.get("name")] = ([i.get("type") for i in blk.findall(".//input")],
+                                                [o.get("type") for o in blk.findall(".//output")])
+                ins_t = num.get(b.typ, ([], []))[0]
+                for i, s in got.items():
+                    sb = _b(s)
+                    if isinstance(sb, HFB) or i >= len(ins_t):
+                        continue
+                    o = "integer" if sb.typ == "XPI" else "real" if sb.typ == "XPR" else (num.get(sb.typ, ([], [None]))[1] or [None])[0]
+                    if {o, ins_t[i]} == {"integer", "real"}:
+                        bad.append(f"{label}: input {i} is {ins_t[i]}, gets {o} from {sb.typ} {sb.full_name or '(no name)'} "
+                                   f"(raw bits, no conversion: make the source an XPR and keep DELR / SHR)")
             if b.typ in ("PIDA", "PIDP") and os.path.exists(CATALOGUE):
                 # TSg from anything but the block's own output (a DELR of a final command after an interlock /
                 # manual level): on EBO the output swings between its limits every cycle (seen: conference room floor,

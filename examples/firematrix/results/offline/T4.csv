@@ -1,0 +1,30 @@
+case,effect,cell,on a line fault,expected,cmd,verdict
+Z2B open circuit,AH1,-,not acted,1,1,ok
+Z2B open circuit,AH2,S,safe cell: acts,0,0,ok
+Z2B open circuit,S1A,-,not acted,1,1,ok
+Z2B open circuit,S2A,-,not acted,1,1,ok
+Z2B open circuit,S3A,-,not acted,1,1,ok
+Z2B open circuit,S4A,-,not acted,1,1,ok
+Z2B open circuit,S1B,C,safe cell: acts,0,0,ok
+Z2B open circuit,S2B,C,safe cell: acts,0,0,ok
+Z2B open circuit,S3B,C,safe cell: acts,0,0,ok
+Z2B open circuit,S4B,C,safe cell: acts,0,0,ok
+Z2B open circuit,X1A,-,not acted,1,1,ok
+Z2B open circuit,X2A,-,not acted,1,1,ok
+Z2B open circuit,X3A,-,not acted,1,1,ok
+Z2B open circuit,X4A,-,not acted,1,1,ok
+Z2B open circuit,X1B,C,safe cell: acts,0,0,ok
+Z2B open circuit,X2B,O,not acted,1,1,ok
+Z2B open circuit,X3B,C,safe cell: acts,0,0,ok
+Z2B open circuit,X4B,C,safe cell: acts,0,0,ok
+Z2B open circuit,EFA,-,not acted,0,0,ok
+Z2B open circuit,EFB,R,not acted,0,0,ok
+Z2B open circuit,PFA,R+5,not acted,0,0,ok
+Z2B open circuit,PFB,R,not acted,0,0,ok
+Z2B open circuit,D1,-,not acted,1,1,ok
+Z2B open circuit,D2,X,safe cell: acts,0,0,ok
+Z2B open circuit,D3,X,safe cell: acts,0,0,ok
+Z2B open circuit,D4,-,not acted,1,1,ok
+Z2B open circuit,L1,L,not acted,0,0,ok
+Z2B open circuit,L2,L,not acted,0,0,ok
+Z2B open circuit,ACR,X,not acted,0,0,ok

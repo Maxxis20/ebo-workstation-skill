@@ -1,0 +1,465 @@
+when,zone,effect,cell,expected,cmd,confirmed,verdict
+after 120 s,Z1A,AH1,S,0,0,1,ok
+after 120 s,Z1A,AH2,-,1,1,1,ok
+after 120 s,Z1A,S1A,C,0,0,1,ok
+after 120 s,Z1A,S2A,C,0,0,1,ok
+after 120 s,Z1A,S3A,C,0,0,1,ok
+after 120 s,Z1A,S4A,C,0,0,1,ok
+after 120 s,Z1A,S1B,-,1,1,1,ok
+after 120 s,Z1A,S2B,-,1,1,1,ok
+after 120 s,Z1A,S3B,-,1,1,1,ok
+after 120 s,Z1A,S4B,-,1,1,1,ok
+after 120 s,Z1A,X1A,O,1,1,1,ok
+after 120 s,Z1A,X2A,C,0,0,1,ok
+after 120 s,Z1A,X3A,C,0,0,1,ok
+after 120 s,Z1A,X4A,C,0,0,1,ok
+after 120 s,Z1A,X1B,-,1,1,1,ok
+after 120 s,Z1A,X2B,-,1,1,1,ok
+after 120 s,Z1A,X3B,-,1,1,1,ok
+after 120 s,Z1A,X4B,-,1,1,1,ok
+after 120 s,Z1A,EFA,R,1,1,1,ok
+after 120 s,Z1A,EFB,-,0,0,1,ok
+after 120 s,Z1A,PFA,R,1,1,1,ok
+after 120 s,Z1A,PFB,R+5,1,1,1,ok
+after 120 s,Z1A,D1,X,0,0,1,ok
+after 120 s,Z1A,D2,X,0,0,1,ok
+after 120 s,Z1A,D3,-,1,1,1,ok
+after 120 s,Z1A,D4,-,1,1,1,ok
+after 120 s,Z1A,L1,L,1,1,1,ok
+after 120 s,Z1A,L2,L,1,1,1,ok
+after 120 s,Z1A,ACR,X,1,1,1,ok
+"input back to normal, latched",Z1A,AH1,S,0,0,1,ok
+"input back to normal, latched",Z1A,AH2,-,1,1,1,ok
+"input back to normal, latched",Z1A,S1A,C,0,0,1,ok
+"input back to normal, latched",Z1A,S2A,C,0,0,1,ok
+"input back to normal, latched",Z1A,S3A,C,0,0,1,ok
+"input back to normal, latched",Z1A,S4A,C,0,0,1,ok
+"input back to normal, latched",Z1A,S1B,-,1,1,1,ok
+"input back to normal, latched",Z1A,S2B,-,1,1,1,ok
+"input back to normal, latched",Z1A,S3B,-,1,1,1,ok
+"input back to normal, latched",Z1A,S4B,-,1,1,1,ok
+"input back to normal, latched",Z1A,X1A,O,1,1,1,ok
+"input back to normal, latched",Z1A,X2A,C,0,0,1,ok
+"input back to normal, latched",Z1A,X3A,C,0,0,1,ok
+"input back to normal, latched",Z1A,X4A,C,0,0,1,ok
+"input back to normal, latched",Z1A,X1B,-,1,1,1,ok
+"input back to normal, latched",Z1A,X2B,-,1,1,1,ok
+"input back to normal, latched",Z1A,X3B,-,1,1,1,ok
+"input back to normal, latched",Z1A,X4B,-,1,1,1,ok
+"input back to normal, latched",Z1A,EFA,R,1,1,1,ok
+"input back to normal, latched",Z1A,EFB,-,0,0,1,ok
+"input back to normal, latched",Z1A,PFA,R,1,1,1,ok
+"input back to normal, latched",Z1A,PFB,R+5,1,1,1,ok
+"input back to normal, latched",Z1A,D1,X,0,0,1,ok
+"input back to normal, latched",Z1A,D2,X,0,0,1,ok
+"input back to normal, latched",Z1A,D3,-,1,1,1,ok
+"input back to normal, latched",Z1A,D4,-,1,1,1,ok
+"input back to normal, latched",Z1A,L1,L,1,1,1,ok
+"input back to normal, latched",Z1A,L2,L,1,1,1,ok
+"input back to normal, latched",Z1A,ACR,X,1,1,1,ok
+after 120 s,Z2A,AH1,S,0,0,1,ok
+after 120 s,Z2A,AH2,-,1,1,1,ok
+after 120 s,Z2A,S1A,C,0,0,1,ok
+after 120 s,Z2A,S2A,C,0,0,1,ok
+after 120 s,Z2A,S3A,C,0,0,1,ok
+after 120 s,Z2A,S4A,C,0,0,1,ok
+after 120 s,Z2A,S1B,-,1,1,1,ok
+after 120 s,Z2A,S2B,-,1,1,1,ok
+after 120 s,Z2A,S3B,-,1,1,1,ok
+after 120 s,Z2A,S4B,-,1,1,1,ok
+after 120 s,Z2A,X1A,C,0,0,1,ok
+after 120 s,Z2A,X2A,O,1,1,1,ok
+after 120 s,Z2A,X3A,C,0,0,1,ok
+after 120 s,Z2A,X4A,C,0,0,1,ok
+after 120 s,Z2A,X1B,-,1,1,1,ok
+after 120 s,Z2A,X2B,-,1,1,1,ok
+after 120 s,Z2A,X3B,-,1,1,1,ok
+after 120 s,Z2A,X4B,-,1,1,1,ok
+after 120 s,Z2A,EFA,R,1,1,1,ok
+after 120 s,Z2A,EFB,-,0,0,1,ok
+after 120 s,Z2A,PFA,R,1,1,1,ok
+after 120 s,Z2A,PFB,R+5,1,1,1,ok
+after 120 s,Z2A,D1,-,1,1,1,ok
+after 120 s,Z2A,D2,X,0,0,1,ok
+after 120 s,Z2A,D3,X,0,0,1,ok
+after 120 s,Z2A,D4,-,1,1,1,ok
+after 120 s,Z2A,L1,L,1,1,1,ok
+after 120 s,Z2A,L2,L,1,1,1,ok
+after 120 s,Z2A,ACR,X,1,1,1,ok
+"input back to normal, latched",Z2A,AH1,S,0,0,1,ok
+"input back to normal, latched",Z2A,AH2,-,1,1,1,ok
+"input back to normal, latched",Z2A,S1A,C,0,0,1,ok
+"input back to normal, latched",Z2A,S2A,C,0,0,1,ok
+"input back to normal, latched",Z2A,S3A,C,0,0,1,ok
+"input back to normal, latched",Z2A,S4A,C,0,0,1,ok
+"input back to normal, latched",Z2A,S1B,-,1,1,1,ok
+"input back to normal, latched",Z2A,S2B,-,1,1,1,ok
+"input back to normal, latched",Z2A,S3B,-,1,1,1,ok
+"input back to normal, latched",Z2A,S4B,-,1,1,1,ok
+"input back to normal, latched",Z2A,X1A,C,0,0,1,ok
+"input back to normal, latched",Z2A,X2A,O,1,1,1,ok
+"input back to normal, latched",Z2A,X3A,C,0,0,1,ok
+"input back to normal, latched",Z2A,X4A,C,0,0,1,ok
+"input back to normal, latched",Z2A,X1B,-,1,1,1,ok
+"input back to normal, latched",Z2A,X2B,-,1,1,1,ok
+"input back to normal, latched",Z2A,X3B,-,1,1,1,ok
+"input back to normal, latched",Z2A,X4B,-,1,1,1,ok
+"input back to normal, latched",Z2A,EFA,R,1,1,1,ok
+"input back to normal, latched",Z2A,EFB,-,0,0,1,ok
+"input back to normal, latched",Z2A,PFA,R,1,1,1,ok
+"input back to normal, latched",Z2A,PFB,R+5,1,1,1,ok
+"input back to normal, latched",Z2A,D1,-,1,1,1,ok
+"input back to normal, latched",Z2A,D2,X,0,0,1,ok
+"input back to normal, latched",Z2A,D3,X,0,0,1,ok
+"input back to normal, latched",Z2A,D4,-,1,1,1,ok
+"input back to normal, latched",Z2A,L1,L,1,1,1,ok
+"input back to normal, latched",Z2A,L2,L,1,1,1,ok
+"input back to normal, latched",Z2A,ACR,X,1,1,1,ok
+after 120 s,Z3A,AH1,S,0,0,1,ok
+after 120 s,Z3A,AH2,-,1,1,1,ok
+after 120 s,Z3A,S1A,C,0,0,1,ok
+after 120 s,Z3A,S2A,C,0,0,1,ok
+after 120 s,Z3A,S3A,C,0,0,1,ok
+after 120 s,Z3A,S4A,C,0,0,1,ok
+after 120 s,Z3A,S1B,-,1,1,1,ok
+after 120 s,Z3A,S2B,-,1,1,1,ok
+after 120 s,Z3A,S3B,-,1,1,1,ok
+after 120 s,Z3A,S4B,-,1,1,1,ok
+after 120 s,Z3A,X1A,C,0,0,1,ok
+after 120 s,Z3A,X2A,C,0,0,1,ok
+after 120 s,Z3A,X3A,O,1,1,1,ok
+after 120 s,Z3A,X4A,C,0,0,1,ok
+after 120 s,Z3A,X1B,-,1,1,1,ok
+after 120 s,Z3A,X2B,-,1,1,1,ok
+after 120 s,Z3A,X3B,-,1,1,1,ok
+after 120 s,Z3A,X4B,-,1,1,1,ok
+after 120 s,Z3A,EFA,R,1,1,1,ok
+after 120 s,Z3A,EFB,-,0,0,1,ok
+after 120 s,Z3A,PFA,R,1,1,1,ok
+after 120 s,Z3A,PFB,R+5,1,1,1,ok
+after 120 s,Z3A,D1,-,1,1,1,ok
+after 120 s,Z3A,D2,-,1,1,1,ok
+after 120 s,Z3A,D3,X,0,0,1,ok
+after 120 s,Z3A,D4,X,0,0,1,ok
+after 120 s,Z3A,L1,L,1,1,1,ok
+after 120 s,Z3A,L2,L,1,1,1,ok
+after 120 s,Z3A,ACR,X,1,1,1,ok
+"input back to normal, latched",Z3A,AH1,S,0,0,1,ok
+"input back to normal, latched",Z3A,AH2,-,1,1,1,ok
+"input back to normal, latched",Z3A,S1A,C,0,0,1,ok
+"input back to normal, latched",Z3A,S2A,C,0,0,1,ok
+"input back to normal, latched",Z3A,S3A,C,0,0,1,ok
+"input back to normal, latched",Z3A,S4A,C,0,0,1,ok
+"input back to normal, latched",Z3A,S1B,-,1,1,1,ok
+"input back to normal, latched",Z3A,S2B,-,1,1,1,ok
+"input back to normal, latched",Z3A,S3B,-,1,1,1,ok
+"input back to normal, latched",Z3A,S4B,-,1,1,1,ok
+"input back to normal, latched",Z3A,X1A,C,0,0,1,ok
+"input back to normal, latched",Z3A,X2A,C,0,0,1,ok
+"input back to normal, latched",Z3A,X3A,O,1,1,1,ok
+"input back to normal, latched",Z3A,X4A,C,0,0,1,ok
+"input back to normal, latched",Z3A,X1B,-,1,1,1,ok
+"input back to normal, latched",Z3A,X2B,-,1,1,1,ok
+"input back to normal, latched",Z3A,X3B,-,1,1,1,ok
+"input back to normal, latched",Z3A,X4B,-,1,1,1,ok
+"input back to normal, latched",Z3A,EFA,R,1,1,1,ok
+"input back to normal, latched",Z3A,EFB,-,0,0,1,ok
+"input back to normal, latched",Z3A,PFA,R,1,1,1,ok
+"input back to normal, latched",Z3A,PFB,R+5,1,1,1,ok
+"input back to normal, latched",Z3A,D1,-,1,1,1,ok
+"input back to normal, latched",Z3A,D2,-,1,1,1,ok
+"input back to normal, latched",Z3A,D3,X,0,0,1,ok
+"input back to normal, latched",Z3A,D4,X,0,0,1,ok
+"input back to normal, latched",Z3A,L1,L,1,1,1,ok
+"input back to normal, latched",Z3A,L2,L,1,1,1,ok
+"input back to normal, latched",Z3A,ACR,X,1,1,1,ok
+after 120 s,Z4A,AH1,S,0,0,1,ok
+after 120 s,Z4A,AH2,-,1,1,1,ok
+after 120 s,Z4A,S1A,C,0,0,1,ok
+after 120 s,Z4A,S2A,C,0,0,1,ok
+after 120 s,Z4A,S3A,C,0,0,1,ok
+after 120 s,Z4A,S4A,C,0,0,1,ok
+after 120 s,Z4A,S1B,-,1,1,1,ok
+after 120 s,Z4A,S2B,-,1,1,1,ok
+after 120 s,Z4A,S3B,-,1,1,1,ok
+after 120 s,Z4A,S4B,-,1,1,1,ok
+after 120 s,Z4A,X1A,C,0,0,1,ok
+after 120 s,Z4A,X2A,C,0,0,1,ok
+after 120 s,Z4A,X3A,C,0,0,1,ok
+after 120 s,Z4A,X4A,O,1,1,1,ok
+after 120 s,Z4A,X1B,-,1,1,1,ok
+after 120 s,Z4A,X2B,-,1,1,1,ok
+after 120 s,Z4A,X3B,-,1,1,1,ok
+after 120 s,Z4A,X4B,-,1,1,1,ok
+after 120 s,Z4A,EFA,R,1,1,1,ok
+after 120 s,Z4A,EFB,-,0,0,1,ok
+after 120 s,Z4A,PFA,R,1,1,1,ok
+after 120 s,Z4A,PFB,R+5,1,1,1,ok
+after 120 s,Z4A,D1,-,1,1,1,ok
+after 120 s,Z4A,D2,-,1,1,1,ok
+after 120 s,Z4A,D3,-,1,1,1,ok
+after 120 s,Z4A,D4,X,0,0,1,ok
+after 120 s,Z4A,L1,L,1,1,1,ok
+after 120 s,Z4A,L2,L,1,1,1,ok
+after 120 s,Z4A,ACR,X,1,1,1,ok
+"input back to normal, latched",Z4A,AH1,S,0,0,1,ok
+"input back to normal, latched",Z4A,AH2,-,1,1,1,ok
+"input back to normal, latched",Z4A,S1A,C,0,0,1,ok
+"input back to normal, latched",Z4A,S2A,C,0,0,1,ok
+"input back to normal, latched",Z4A,S3A,C,0,0,1,ok
+"input back to normal, latched",Z4A,S4A,C,0,0,1,ok
+"input back to normal, latched",Z4A,S1B,-,1,1,1,ok
+"input back to normal, latched",Z4A,S2B,-,1,1,1,ok
+"input back to normal, latched",Z4A,S3B,-,1,1,1,ok
+"input back to normal, latched",Z4A,S4B,-,1,1,1,ok
+"input back to normal, latched",Z4A,X1A,C,0,0,1,ok
+"input back to normal, latched",Z4A,X2A,C,0,0,1,ok
+"input back to normal, latched",Z4A,X3A,C,0,0,1,ok
+"input back to normal, latched",Z4A,X4A,O,1,1,1,ok
+"input back to normal, latched",Z4A,X1B,-,1,1,1,ok
+"input back to normal, latched",Z4A,X2B,-,1,1,1,ok
+"input back to normal, latched",Z4A,X3B,-,1,1,1,ok
+"input back to normal, latched",Z4A,X4B,-,1,1,1,ok
+"input back to normal, latched",Z4A,EFA,R,1,1,1,ok
+"input back to normal, latched",Z4A,EFB,-,0,0,1,ok
+"input back to normal, latched",Z4A,PFA,R,1,1,1,ok
+"input back to normal, latched",Z4A,PFB,R+5,1,1,1,ok
+"input back to normal, latched",Z4A,D1,-,1,1,1,ok
+"input back to normal, latched",Z4A,D2,-,1,1,1,ok
+"input back to normal, latched",Z4A,D3,-,1,1,1,ok
+"input back to normal, latched",Z4A,D4,X,0,0,1,ok
+"input back to normal, latched",Z4A,L1,L,1,1,1,ok
+"input back to normal, latched",Z4A,L2,L,1,1,1,ok
+"input back to normal, latched",Z4A,ACR,X,1,1,1,ok
+after 120 s,Z1B,AH1,-,1,1,1,ok
+after 120 s,Z1B,AH2,S,0,0,1,ok
+after 120 s,Z1B,S1A,-,1,1,1,ok
+after 120 s,Z1B,S2A,-,1,1,1,ok
+after 120 s,Z1B,S3A,-,1,1,1,ok
+after 120 s,Z1B,S4A,-,1,1,1,ok
+after 120 s,Z1B,S1B,C,0,0,1,ok
+after 120 s,Z1B,S2B,C,0,0,1,ok
+after 120 s,Z1B,S3B,C,0,0,1,ok
+after 120 s,Z1B,S4B,C,0,0,1,ok
+after 120 s,Z1B,X1A,-,1,1,1,ok
+after 120 s,Z1B,X2A,-,1,1,1,ok
+after 120 s,Z1B,X3A,-,1,1,1,ok
+after 120 s,Z1B,X4A,-,1,1,1,ok
+after 120 s,Z1B,X1B,O,1,1,1,ok
+after 120 s,Z1B,X2B,C,0,0,1,ok
+after 120 s,Z1B,X3B,C,0,0,1,ok
+after 120 s,Z1B,X4B,C,0,0,1,ok
+after 120 s,Z1B,EFA,-,0,0,1,ok
+after 120 s,Z1B,EFB,R,1,1,1,ok
+after 120 s,Z1B,PFA,R+5,1,1,1,ok
+after 120 s,Z1B,PFB,R,1,1,1,ok
+after 120 s,Z1B,D1,X,0,0,1,ok
+after 120 s,Z1B,D2,X,0,0,1,ok
+after 120 s,Z1B,D3,-,1,1,1,ok
+after 120 s,Z1B,D4,-,1,1,1,ok
+after 120 s,Z1B,L1,L,1,1,1,ok
+after 120 s,Z1B,L2,L,1,1,1,ok
+after 120 s,Z1B,ACR,X,1,1,1,ok
+"input back to normal, latched",Z1B,AH1,-,1,1,1,ok
+"input back to normal, latched",Z1B,AH2,S,0,0,1,ok
+"input back to normal, latched",Z1B,S1A,-,1,1,1,ok
+"input back to normal, latched",Z1B,S2A,-,1,1,1,ok
+"input back to normal, latched",Z1B,S3A,-,1,1,1,ok
+"input back to normal, latched",Z1B,S4A,-,1,1,1,ok
+"input back to normal, latched",Z1B,S1B,C,0,0,1,ok
+"input back to normal, latched",Z1B,S2B,C,0,0,1,ok
+"input back to normal, latched",Z1B,S3B,C,0,0,1,ok
+"input back to normal, latched",Z1B,S4B,C,0,0,1,ok
+"input back to normal, latched",Z1B,X1A,-,1,1,1,ok
+"input back to normal, latched",Z1B,X2A,-,1,1,1,ok
+"input back to normal, latched",Z1B,X3A,-,1,1,1,ok
+"input back to normal, latched",Z1B,X4A,-,1,1,1,ok
+"input back to normal, latched",Z1B,X1B,O,1,1,1,ok
+"input back to normal, latched",Z1B,X2B,C,0,0,1,ok
+"input back to normal, latched",Z1B,X3B,C,0,0,1,ok
+"input back to normal, latched",Z1B,X4B,C,0,0,1,ok
+"input back to normal, latched",Z1B,EFA,-,0,0,1,ok
+"input back to normal, latched",Z1B,EFB,R,1,1,1,ok
+"input back to normal, latched",Z1B,PFA,R+5,1,1,1,ok
+"input back to normal, latched",Z1B,PFB,R,1,1,1,ok
+"input back to normal, latched",Z1B,D1,X,0,0,1,ok
+"input back to normal, latched",Z1B,D2,X,0,0,1,ok
+"input back to normal, latched",Z1B,D3,-,1,1,1,ok
+"input back to normal, latched",Z1B,D4,-,1,1,1,ok
+"input back to normal, latched",Z1B,L1,L,1,1,1,ok
+"input back to normal, latched",Z1B,L2,L,1,1,1,ok
+"input back to normal, latched",Z1B,ACR,X,1,1,1,ok
+after 120 s,Z2B,AH1,-,1,1,1,ok
+after 120 s,Z2B,AH2,S,0,0,1,ok
+after 120 s,Z2B,S1A,-,1,1,1,ok
+after 120 s,Z2B,S2A,-,1,1,1,ok
+after 120 s,Z2B,S3A,-,1,1,1,ok
+after 120 s,Z2B,S4A,-,1,1,1,ok
+after 120 s,Z2B,S1B,C,0,0,1,ok
+after 120 s,Z2B,S2B,C,0,0,1,ok
+after 120 s,Z2B,S3B,C,0,0,1,ok
+after 120 s,Z2B,S4B,C,0,0,1,ok
+after 120 s,Z2B,X1A,-,1,1,1,ok
+after 120 s,Z2B,X2A,-,1,1,1,ok
+after 120 s,Z2B,X3A,-,1,1,1,ok
+after 120 s,Z2B,X4A,-,1,1,1,ok
+after 120 s,Z2B,X1B,C,0,0,1,ok
+after 120 s,Z2B,X2B,O,1,1,1,ok
+after 120 s,Z2B,X3B,C,0,0,1,ok
+after 120 s,Z2B,X4B,C,0,0,1,ok
+after 120 s,Z2B,EFA,-,0,0,1,ok
+after 120 s,Z2B,EFB,R,1,1,1,ok
+after 120 s,Z2B,PFA,R+5,1,1,1,ok
+after 120 s,Z2B,PFB,R,1,1,1,ok
+after 120 s,Z2B,D1,-,1,1,1,ok
+after 120 s,Z2B,D2,X,0,0,1,ok
+after 120 s,Z2B,D3,X,0,0,1,ok
+after 120 s,Z2B,D4,-,1,1,1,ok
+after 120 s,Z2B,L1,L,1,1,1,ok
+after 120 s,Z2B,L2,L,1,1,1,ok
+after 120 s,Z2B,ACR,X,1,1,1,ok
+"input back to normal, latched",Z2B,AH1,-,1,1,1,ok
+"input back to normal, latched",Z2B,AH2,S,0,0,1,ok
+"input back to normal, latched",Z2B,S1A,-,1,1,1,ok
+"input back to normal, latched",Z2B,S2A,-,1,1,1,ok
+"input back to normal, latched",Z2B,S3A,-,1,1,1,ok
+"input back to normal, latched",Z2B,S4A,-,1,1,1,ok
+"input back to normal, latched",Z2B,S1B,C,0,0,1,ok
+"input back to normal, latched",Z2B,S2B,C,0,0,1,ok
+"input back to normal, latched",Z2B,S3B,C,0,0,1,ok
+"input back to normal, latched",Z2B,S4B,C,0,0,1,ok
+"input back to normal, latched",Z2B,X1A,-,1,1,1,ok
+"input back to normal, latched",Z2B,X2A,-,1,1,1,ok
+"input back to normal, latched",Z2B,X3A,-,1,1,1,ok
+"input back to normal, latched",Z2B,X4A,-,1,1,1,ok
+"input back to normal, latched",Z2B,X1B,C,0,0,1,ok
+"input back to normal, latched",Z2B,X2B,O,1,1,1,ok
+"input back to normal, latched",Z2B,X3B,C,0,0,1,ok
+"input back to normal, latched",Z2B,X4B,C,0,0,1,ok
+"input back to normal, latched",Z2B,EFA,-,0,0,1,ok
+"input back to normal, latched",Z2B,EFB,R,1,1,1,ok
+"input back to normal, latched",Z2B,PFA,R+5,1,1,1,ok
+"input back to normal, latched",Z2B,PFB,R,1,1,1,ok
+"input back to normal, latched",Z2B,D1,-,1,1,1,ok
+"input back to normal, latched",Z2B,D2,X,0,0,1,ok
+"input back to normal, latched",Z2B,D3,X,0,0,1,ok
+"input back to normal, latched",Z2B,D4,-,1,1,1,ok
+"input back to normal, latched",Z2B,L1,L,1,1,1,ok
+"input back to normal, latched",Z2B,L2,L,1,1,1,ok
+"input back to normal, latched",Z2B,ACR,X,1,1,1,ok
+after 120 s,Z3B,AH1,-,1,1,1,ok
+after 120 s,Z3B,AH2,S,0,0,1,ok
+after 120 s,Z3B,S1A,-,1,1,1,ok
+after 120 s,Z3B,S2A,-,1,1,1,ok
+after 120 s,Z3B,S3A,-,1,1,1,ok
+after 120 s,Z3B,S4A,-,1,1,1,ok
+after 120 s,Z3B,S1B,C,0,0,1,ok
+after 120 s,Z3B,S2B,C,0,0,1,ok
+after 120 s,Z3B,S3B,C,0,0,1,ok
+after 120 s,Z3B,S4B,C,0,0,1,ok
+after 120 s,Z3B,X1A,-,1,1,1,ok
+after 120 s,Z3B,X2A,-,1,1,1,ok
+after 120 s,Z3B,X3A,-,1,1,1,ok
+after 120 s,Z3B,X4A,-,1,1,1,ok
+after 120 s,Z3B,X1B,C,0,0,1,ok
+after 120 s,Z3B,X2B,C,0,0,1,ok
+after 120 s,Z3B,X3B,O,1,1,1,ok
+after 120 s,Z3B,X4B,C,0,0,1,ok
+after 120 s,Z3B,EFA,-,0,0,1,ok
+after 120 s,Z3B,EFB,R,1,1,1,ok
+after 120 s,Z3B,PFA,R+5,1,1,1,ok
+after 120 s,Z3B,PFB,R,1,1,1,ok
+after 120 s,Z3B,D1,-,1,1,1,ok
+after 120 s,Z3B,D2,-,1,1,1,ok
+after 120 s,Z3B,D3,X,0,0,1,ok
+after 120 s,Z3B,D4,X,0,0,1,ok
+after 120 s,Z3B,L1,L,1,1,1,ok
+after 120 s,Z3B,L2,L,1,1,1,ok
+after 120 s,Z3B,ACR,X,1,1,1,ok
+"input back to normal, latched",Z3B,AH1,-,1,1,1,ok
+"input back to normal, latched",Z3B,AH2,S,0,0,1,ok
+"input back to normal, latched",Z3B,S1A,-,1,1,1,ok
+"input back to normal, latched",Z3B,S2A,-,1,1,1,ok
+"input back to normal, latched",Z3B,S3A,-,1,1,1,ok
+"input back to normal, latched",Z3B,S4A,-,1,1,1,ok
+"input back to normal, latched",Z3B,S1B,C,0,0,1,ok
+"input back to normal, latched",Z3B,S2B,C,0,0,1,ok
+"input back to normal, latched",Z3B,S3B,C,0,0,1,ok
+"input back to normal, latched",Z3B,S4B,C,0,0,1,ok
+"input back to normal, latched",Z3B,X1A,-,1,1,1,ok
+"input back to normal, latched",Z3B,X2A,-,1,1,1,ok
+"input back to normal, latched",Z3B,X3A,-,1,1,1,ok
+"input back to normal, latched",Z3B,X4A,-,1,1,1,ok
+"input back to normal, latched",Z3B,X1B,C,0,0,1,ok
+"input back to normal, latched",Z3B,X2B,C,0,0,1,ok
+"input back to normal, latched",Z3B,X3B,O,1,1,1,ok
+"input back to normal, latched",Z3B,X4B,C,0,0,1,ok
+"input back to normal, latched",Z3B,EFA,-,0,0,1,ok
+"input back to normal, latched",Z3B,EFB,R,1,1,1,ok
+"input back to normal, latched",Z3B,PFA,R+5,1,1,1,ok
+"input back to normal, latched",Z3B,PFB,R,1,1,1,ok
+"input back to normal, latched",Z3B,D1,-,1,1,1,ok
+"input back to normal, latched",Z3B,D2,-,1,1,1,ok
+"input back to normal, latched",Z3B,D3,X,0,0,1,ok
+"input back to normal, latched",Z3B,D4,X,0,0,1,ok
+"input back to normal, latched",Z3B,L1,L,1,1,1,ok
+"input back to normal, latched",Z3B,L2,L,1,1,1,ok
+"input back to normal, latched",Z3B,ACR,X,1,1,1,ok
+after 120 s,Z4B,AH1,-,1,1,1,ok
+after 120 s,Z4B,AH2,S,0,0,1,ok
+after 120 s,Z4B,S1A,-,1,1,1,ok
+after 120 s,Z4B,S2A,-,1,1,1,ok
+after 120 s,Z4B,S3A,-,1,1,1,ok
+after 120 s,Z4B,S4A,-,1,1,1,ok
+after 120 s,Z4B,S1B,C,0,0,1,ok
+after 120 s,Z4B,S2B,C,0,0,1,ok
+after 120 s,Z4B,S3B,C,0,0,1,ok
+after 120 s,Z4B,S4B,C,0,0,1,ok
+after 120 s,Z4B,X1A,-,1,1,1,ok
+after 120 s,Z4B,X2A,-,1,1,1,ok
+after 120 s,Z4B,X3A,-,1,1,1,ok
+after 120 s,Z4B,X4A,-,1,1,1,ok
+after 120 s,Z4B,X1B,C,0,0,1,ok
+after 120 s,Z4B,X2B,C,0,0,1,ok
+after 120 s,Z4B,X3B,C,0,0,1,ok
+after 120 s,Z4B,X4B,O,1,1,1,ok
+after 120 s,Z4B,EFA,-,0,0,1,ok
+after 120 s,Z4B,EFB,R,1,1,1,ok
+after 120 s,Z4B,PFA,R+5,1,1,1,ok
+after 120 s,Z4B,PFB,R,1,1,1,ok
+after 120 s,Z4B,D1,-,1,1,1,ok
+after 120 s,Z4B,D2,-,1,1,1,ok
+after 120 s,Z4B,D3,-,1,1,1,ok
+after 120 s,Z4B,D4,X,0,0,1,ok
+after 120 s,Z4B,L1,L,1,1,1,ok
+after 120 s,Z4B,L2,L,1,1,1,ok
+after 120 s,Z4B,ACR,X,1,1,1,ok
+"input back to normal, latched",Z4B,AH1,-,1,1,1,ok
+"input back to normal, latched",Z4B,AH2,S,0,0,1,ok
+"input back to normal, latched",Z4B,S1A,-,1,1,1,ok
+"input back to normal, latched",Z4B,S2A,-,1,1,1,ok
+"input back to normal, latched",Z4B,S3A,-,1,1,1,ok
+"input back to normal, latched",Z4B,S4A,-,1,1,1,ok
+"input back to normal, latched",Z4B,S1B,C,0,0,1,ok
+"input back to normal, latched",Z4B,S2B,C,0,0,1,ok
+"input back to normal, latched",Z4B,S3B,C,0,0,1,ok
+"input back to normal, latched",Z4B,S4B,C,0,0,1,ok
+"input back to normal, latched",Z4B,X1A,-,1,1,1,ok
+"input back to normal, latched",Z4B,X2A,-,1,1,1,ok
+"input back to normal, latched",Z4B,X3A,-,1,1,1,ok
+"input back to normal, latched",Z4B,X4A,-,1,1,1,ok
+"input back to normal, latched",Z4B,X1B,C,0,0,1,ok
+"input back to normal, latched",Z4B,X2B,C,0,0,1,ok
+"input back to normal, latched",Z4B,X3B,C,0,0,1,ok
+"input back to normal, latched",Z4B,X4B,O,1,1,1,ok
+"input back to normal, latched",Z4B,EFA,-,0,0,1,ok
+"input back to normal, latched",Z4B,EFB,R,1,1,1,ok
+"input back to normal, latched",Z4B,PFA,R+5,1,1,1,ok
+"input back to normal, latched",Z4B,PFB,R,1,1,1,ok
+"input back to normal, latched",Z4B,D1,-,1,1,1,ok
+"input back to normal, latched",Z4B,D2,-,1,1,1,ok
+"input back to normal, latched",Z4B,D3,-,1,1,1,ok
+"input back to normal, latched",Z4B,D4,X,0,0,1,ok
+"input back to normal, latched",Z4B,L1,L,1,1,1,ok
+"input back to normal, latched",Z4B,L2,L,1,1,1,ok
+"input back to normal, latched",Z4B,ACR,X,1,1,1,ok

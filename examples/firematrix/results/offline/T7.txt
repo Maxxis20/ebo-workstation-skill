@@ -1,0 +1,14 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    41.0s  set {'Fire/Dampers/S2B/Sim/Set/Slow': 1.8}
+    41.0s  S2B slow x 1.8
+    42.0s  set {'Fire/DTest/Set/Start_All': 1}
+  1655.6s  test took 1614 s
+  1655.6s  PASS  T7 16 report lines (got 16)
+  1655.6s  PASS  T7 15 PASS, S2B FAIL (PASS 15, FAIL ['S2B'])
+  1655.6s  PASS  T7 S2B maintenance alarm (Alarms/Test_Fail, priority 3)
+  1655.6s  PASS  T7 never more than one damper away from normal (max 1)
+  1655.6s  PASS  T7 duct pressure <= 450 Pa throughout (max 55 Pa)
+  1658.6s  PASS  T7 AHUs back at 70 % after the test
+  1659.6s  set {'Fire/Dampers/S2B/Sim/Set/Slow': 1}
+T7: PASSED

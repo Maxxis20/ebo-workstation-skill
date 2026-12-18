@@ -1,0 +1,34 @@
+{
+"Stair": {
+"Inputs/Run": "BI",
+"Inputs/DP": "RI",
+"Inputs/Door": "BI",
+"Set/SP": "PVR",
+"Set/P_Max": "PVR",
+"Set/Door_Step": "PVR",
+"Set/Start": "PVR",
+"Set/Gain": "PVR",
+"Set/Ti": "PVR",
+"Set/Over_Gain": "PVR",
+"Set/Low_Alarm": "PVR",
+"Ctrl/PI": "XPR",
+"Ctrl/Over_Cut": "XPR",
+"Ctrl/Speed": "XPR",
+"Ctrl/Door_Step_On": "XPB",
+"Alarms/Over_T": "XPR",
+"Alarms/Over": "XPB",
+"Alarms/Low_T": "XPR",
+"Alarms/Low": "XPB"
+},
+"StairSim": {
+"Inputs/Speed": "RI",
+"Inputs/Fan_Fb": "RI",
+"Set/P_Full": "PVR",
+"Set/Door_Div": "PVR",
+"Set/Tau": "PVR",
+"Test/Door_Open": "PVB",
+"Model/P_Target": "XPR",
+"Model/DP": "XPR",
+"Model/Door": "XPB"
+}
+}

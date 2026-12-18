@@ -1,0 +1,101 @@
+{
+ "_comment": "Fire zones (causes). Order = the zone slot order of the engine (slot 1..8). 'line': hard-wired (supervised enum input) or bus (heartbeat, effects.json site.bus).",
+ "zones": [
+  {
+   "id": "Z1A",
+   "floor": 1,
+   "side": "A",
+   "ahu": "AH1",
+   "supply": "S1A",
+   "extract": "X1A",
+   "extract_fan": "EFA",
+   "stair": "PFA",
+   "riser": "A",
+   "line": "hard-wired"
+  },
+  {
+   "id": "Z2A",
+   "floor": 2,
+   "side": "A",
+   "ahu": "AH1",
+   "supply": "S2A",
+   "extract": "X2A",
+   "extract_fan": "EFA",
+   "stair": "PFA",
+   "riser": "A",
+   "line": "hard-wired"
+  },
+  {
+   "id": "Z3A",
+   "floor": 3,
+   "side": "A",
+   "ahu": "AH1",
+   "supply": "S3A",
+   "extract": "X3A",
+   "extract_fan": "EFA",
+   "stair": "PFA",
+   "riser": "A",
+   "line": "hard-wired"
+  },
+  {
+   "id": "Z4A",
+   "floor": 4,
+   "side": "A",
+   "ahu": "AH1",
+   "supply": "S4A",
+   "extract": "X4A",
+   "extract_fan": "EFA",
+   "stair": "PFA",
+   "riser": "A",
+   "line": "hard-wired"
+  },
+  {
+   "id": "Z1B",
+   "floor": 1,
+   "side": "B",
+   "ahu": "AH2",
+   "supply": "S1B",
+   "extract": "X1B",
+   "extract_fan": "EFB",
+   "stair": "PFB",
+   "riser": "B",
+   "line": "hard-wired"
+  },
+  {
+   "id": "Z2B",
+   "floor": 2,
+   "side": "B",
+   "ahu": "AH2",
+   "supply": "S2B",
+   "extract": "X2B",
+   "extract_fan": "EFB",
+   "stair": "PFB",
+   "riser": "B",
+   "line": "hard-wired"
+  },
+  {
+   "id": "Z3B",
+   "floor": 3,
+   "side": "B",
+   "ahu": "AH2",
+   "supply": "S3B",
+   "extract": "X3B",
+   "extract_fan": "EFB",
+   "stair": "PFB",
+   "riser": "B",
+   "line": "hard-wired"
+  },
+  {
+   "id": "Z4B",
+   "floor": 4,
+   "side": "B",
+   "ahu": "AH2",
+   "supply": "S4B",
+   "extract": "X4B",
+   "extract_fan": "EFB",
+   "stair": "PFB",
+   "riser": "B",
+   "line": "hard-wired"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+   151.0s  live reset: 112 fault and test inputs back to their deployed values
+   212.3s  set {'Fire/Plant/Panel/Reset': 1}
+   247.5s  set {'Fire/Plant/Panel/Reset': 0}
+   300.0s  set {'Fire/Cause/Restart/Restart': 1}
+   465.4s  live reset: normal after 465 s
+   517.2s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   533.9s  duct pressure AH1 147 Pa, AH2 147 Pa
+   679.0s  before: 45.0 Pa, speed 75.0 %
+   712.3s  PASS  door open: speed up by 40 % (to >= 100 %): 28.3 s (allowed -10.0 .. 77.0 s)
+   752.2s  PASS  PI held while the door is open (75.0 .. 75.0 %)
+   752.2s  door open: 10.0 Pa, speed 100 %
+   901.3s  PASS  door closed: back within 45 +- 3 Pa for good: 52.2 s (allowed -10.0 .. 135.0 s)
+   901.3s  PASS  door closed: highest 45.0 Pa (<= 60, door force)
+ST2: PASSED

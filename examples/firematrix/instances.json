@@ -1,0 +1,1307 @@
+{
+"programs": [
+[
+"Fire/Cause",
+"Cause.aut",
+1.0
+],
+[
+"Fire/Plant",
+"Plant.aut",
+1.0
+],
+[
+"Fire/DTest",
+"DTest.aut",
+0.1
+],
+[
+"Fire/Effects/AH1/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/AH2/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/S1A/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/S2A/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/S3A/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/S4A/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/S1B/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/S2B/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/S3B/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/S4B/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/X1A/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/X2A/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/X3A/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/X4A/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/X1B/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/X2B/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/X3B/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/X4B/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/EFA/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/EFB/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/PFA/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/PFB/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/D1/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/D2/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/D3/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/D4/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/L1/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/L2/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Effects/ACR/Effect",
+"Effect.aut",
+1.0
+],
+[
+"Fire/Dampers/S1A/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/S1A/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/S2A/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/S2A/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/S3A/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/S3A/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/S4A/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/S4A/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/S1B/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/S1B/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/S2B/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/S2B/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/S3B/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/S3B/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/S4B/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/S4B/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/X1A/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/X1A/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/X2A/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/X2A/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/X3A/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/X3A/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/X4A/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/X4A/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/X1B/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/X1B/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/X2B/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/X2B/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/X3B/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/X3B/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Dampers/X4B/Damper",
+"Damper.aut",
+0.1
+],
+[
+"Fire/Dampers/X4B/Sim",
+"DamperSim.aut",
+0.1
+],
+[
+"Fire/Stairs/A/Stair",
+"Stair.aut",
+1.0
+],
+[
+"Fire/Stairs/A/Sim",
+"StairSim.aut",
+1.0
+],
+[
+"Fire/Stairs/B/Stair",
+"Stair.aut",
+1.0
+],
+[
+"Fire/Stairs/B/Sim",
+"StairSim.aut",
+1.0
+]
+],
+"values": {
+"Fire/Effects/AH1/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 1,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 1,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 1,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 1,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 15,
+"Set/Fb_Off_T": 20,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 4
+},
+"Fire/Effects/AH2/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 1,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 1,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 1,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 1,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 15,
+"Set/Fb_Off_T": 20,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 4
+},
+"Fire/Effects/S1A/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 1,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 20,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/S2A/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 1,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 20,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/S3A/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 1,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 20,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/S4A/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 1,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 20,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/S1B/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 1,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 20,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/S2B/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 1,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 20,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/S3B/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 1,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 20,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/S4B/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 1,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 20,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/X1A/Effect": {
+"Matrix/Cell_1": 2,
+"Matrix/FF_1": 2,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 3,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 3,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 3,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 1,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/X2A/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 3,
+"Matrix/Cell_2": 2,
+"Matrix/FF_2": 2,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 3,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 3,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 1,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/X3A/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 3,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 3,
+"Matrix/Cell_3": 2,
+"Matrix/FF_3": 2,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 3,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 1,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/X4A/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 3,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 3,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 3,
+"Matrix/Cell_4": 2,
+"Matrix/FF_4": 2,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 1,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/X1B/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 2,
+"Matrix/FF_5": 2,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 3,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 3,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 3,
+"Set/Merge_First": 1,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/X2B/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 3,
+"Matrix/Cell_6": 2,
+"Matrix/FF_6": 2,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 3,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 3,
+"Set/Merge_First": 1,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/X3B/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 3,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 3,
+"Matrix/Cell_7": 2,
+"Matrix/FF_7": 2,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 3,
+"Set/Merge_First": 1,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/X4B/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 3,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 3,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 3,
+"Matrix/Cell_8": 2,
+"Matrix/FF_8": 2,
+"Set/Merge_First": 1,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 60,
+"Set/Fb_Off_T": 22.5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 3
+},
+"Fire/Effects/EFA/Effect": {
+"Matrix/Cell_1": 2,
+"Matrix/FF_1": 2,
+"Matrix/Cell_2": 2,
+"Matrix/FF_2": 2,
+"Matrix/Cell_3": 2,
+"Matrix/FF_3": 2,
+"Matrix/Cell_4": 2,
+"Matrix/FF_4": 2,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 1,
+"Set/Normal": 0,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 15,
+"Set/Fb_Off_T": 20,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 1,
+"Set/Path_T": 60,
+"Set/Group": 2
+},
+"Fire/Effects/EFB/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 2,
+"Matrix/FF_5": 2,
+"Matrix/Cell_6": 2,
+"Matrix/FF_6": 2,
+"Matrix/Cell_7": 2,
+"Matrix/FF_7": 2,
+"Matrix/Cell_8": 2,
+"Matrix/FF_8": 2,
+"Set/Merge_First": 1,
+"Set/Normal": 0,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 15,
+"Set/Fb_Off_T": 20,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 1,
+"Set/Path_T": 60,
+"Set/Group": 2
+},
+"Fire/Effects/PFA/Effect": {
+"Matrix/Cell_1": 2,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 2,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 2,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 2,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 52,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 52,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 52,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 52,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 0,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 15,
+"Set/Fb_Off_T": 20,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 2
+},
+"Fire/Effects/PFB/Effect": {
+"Matrix/Cell_1": 52,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 52,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 52,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 52,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 2,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 2,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 2,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 2,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 0,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 15,
+"Set/Fb_Off_T": 20,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 2
+},
+"Fire/Effects/D1/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 0,
+"Set/Fb_Off_T": 10,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 6
+},
+"Fire/Effects/D2/Effect": {
+"Matrix/Cell_1": 1,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 0,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 1,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 0,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 0,
+"Set/Fb_Off_T": 10,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 6
+},
+"Fire/Effects/D3/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 1,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 0,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 1,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 0,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 0,
+"Set/Fb_Off_T": 10,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 6
+},
+"Fire/Effects/D4/Effect": {
+"Matrix/Cell_1": 0,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 0,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 1,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 1,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 0,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 0,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 1,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 1,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 1,
+"Set/Drill_Live": 1,
+"Set/Fb_On_T": 0,
+"Set/Fb_Off_T": 10,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 6
+},
+"Fire/Effects/L1/Effect": {
+"Matrix/Cell_1": 2,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 2,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 2,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 2,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 2,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 2,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 2,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 2,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 0,
+"Set/Drill_Live": 0,
+"Set/Fb_On_T": 120,
+"Set/Fb_Off_T": 10,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 6
+},
+"Fire/Effects/L2/Effect": {
+"Matrix/Cell_1": 2,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 2,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 2,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 2,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 2,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 2,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 2,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 2,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 0,
+"Set/Drill_Live": 0,
+"Set/Fb_On_T": 120,
+"Set/Fb_Off_T": 10,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 6
+},
+"Fire/Effects/ACR/Effect": {
+"Matrix/Cell_1": 2,
+"Matrix/FF_1": 0,
+"Matrix/Cell_2": 2,
+"Matrix/FF_2": 0,
+"Matrix/Cell_3": 2,
+"Matrix/FF_3": 0,
+"Matrix/Cell_4": 2,
+"Matrix/FF_4": 0,
+"Matrix/Cell_5": 2,
+"Matrix/FF_5": 0,
+"Matrix/Cell_6": 2,
+"Matrix/FF_6": 0,
+"Matrix/Cell_7": 2,
+"Matrix/FF_7": 0,
+"Matrix/Cell_8": 2,
+"Matrix/FF_8": 0,
+"Set/Merge_First": 0,
+"Set/Normal": 0,
+"Set/Drill_Live": 0,
+"Set/Fb_On_T": 5,
+"Set/Fb_Off_T": 5,
+"Set/Rundown_T": 0,
+"Set/Path_Use": 0,
+"Set/Path_T": 60,
+"Set/Group": 6
+},
+"Fire/Dampers/S1A/Damper": {
+"Set/Index": 1,
+"Set/Zone": 1,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/S1A/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/S2A/Damper": {
+"Set/Index": 2,
+"Set/Zone": 2,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/S2A/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/S3A/Damper": {
+"Set/Index": 3,
+"Set/Zone": 3,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/S3A/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/S4A/Damper": {
+"Set/Index": 4,
+"Set/Zone": 4,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/S4A/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/S1B/Damper": {
+"Set/Index": 5,
+"Set/Zone": 5,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/S1B/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/S2B/Damper": {
+"Set/Index": 6,
+"Set/Zone": 6,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/S2B/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/S3B/Damper": {
+"Set/Index": 7,
+"Set/Zone": 7,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/S3B/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/S4B/Damper": {
+"Set/Index": 8,
+"Set/Zone": 8,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/S4B/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/X1A/Damper": {
+"Set/Index": 9,
+"Set/Zone": 1,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/X1A/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/X2A/Damper": {
+"Set/Index": 10,
+"Set/Zone": 2,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/X2A/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/X3A/Damper": {
+"Set/Index": 11,
+"Set/Zone": 3,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/X3A/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/X4A/Damper": {
+"Set/Index": 12,
+"Set/Zone": 4,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/X4A/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/X1B/Damper": {
+"Set/Index": 13,
+"Set/Zone": 5,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/X1B/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/X2B/Damper": {
+"Set/Index": 14,
+"Set/Zone": 6,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/X2B/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/X3B/Damper": {
+"Set/Index": 15,
+"Set/Zone": 7,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/X3B/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Dampers/X4B/Damper": {
+"Set/Index": 16,
+"Set/Zone": 8,
+"Set/T_Open_C": 45.0,
+"Set/T_Close_C": 15.0
+},
+"Fire/Dampers/X4B/Sim": {
+"Set/T_Open": 45.0,
+"Set/T_Close": 15.0
+},
+"Fire/Stairs/A/Stair": {
+"Set/SP": 45,
+"Set/P_Max": 60
+},
+"Fire/Stairs/A/Sim": {
+"Set/P_Full": 80,
+"Set/Door_Div": 8,
+"Set/Tau": 3
+},
+"Fire/Stairs/B/Stair": {
+"Set/SP": 45,
+"Set/P_Max": 60
+},
+"Fire/Stairs/B/Sim": {
+"Set/P_Full": 80,
+"Set/Door_Div": 8,
+"Set/Tau": 3
+}
+}
+}

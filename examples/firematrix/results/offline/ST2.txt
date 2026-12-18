@@ -1,0 +1,9 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+   160.0s  before: 45.0 Pa, speed 75.0 %
+   161.1s  PASS  door open: speed up by 40 % (to >= 100 %): 1.1 s (allowed 0.0 .. 2.0 s)
+   191.1s  PASS  PI held while the door is open (75.0 .. 75.0 %)
+   191.1s  door open: 10.0 Pa, speed 100 %
+   281.1s  PASS  door closed: back within 45 +- 3 Pa for good: 23.6 s (allowed 0.0 .. 60.0 s)
+   281.1s  PASS  door closed: highest 48.9 Pa (<= 60, door force)
+ST2: PASSED

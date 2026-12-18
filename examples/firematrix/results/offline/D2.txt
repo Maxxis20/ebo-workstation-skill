@@ -1,0 +1,9 @@
+     1.0s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+     1.1s  PASS  stage: damper OPEN
+    15.8s  PASS  D2 closed by the spring after power loss (15 +- 2 s): 14.7 s (allowed 13.0 .. 17.0 s)
+    16.3s  PASS  D2 state POWER_LOSS (got POWER_LOSS)
+    16.3s  PASS  D2 reported closed by power loss (2), not by command (the command is still open)
+    17.3s  set {'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+    18.3s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+    60.5s  PASS  stage: damper OPEN
+D2: PASSED

@@ -1,0 +1,11 @@
+     1.0s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+     1.1s  PASS  stage: damper OPEN
+     2.1s  set {'Fire/Stim/Stim/Mx': 2}
+     2.1s  PASS  D7 matrix says open, source matrix
+     2.3s  set {'Fire/Stim/Stim/Ovr': 1}; command 0 at 2.3
+     2.3s  PASS  D7 override closed wins: command closed, source override (4)
+    17.1s  PASS  D7 damper CLOSED under the override (14.8 s)
+    17.3s  PASS  D7 override released: matrix command (open) back: 0.2 s (allowed 0.0 .. 2.0 s)
+    18.3s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+    61.5s  PASS  stage: damper OPEN
+D7: PASSED

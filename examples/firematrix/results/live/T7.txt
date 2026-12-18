@@ -1,0 +1,20 @@
+   150.8s  live reset: 112 fault and test inputs back to their deployed values
+   226.3s  set {'Fire/Plant/Panel/Reset': 1}
+   261.5s  set {'Fire/Plant/Panel/Reset': 0}
+   325.2s  set {'Fire/Cause/Restart/Restart': 0}
+   470.8s  live reset: normal after 471 s
+   519.9s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   532.4s  duct pressure AH1 147 Pa, AH2 147 Pa
+   579.2s  set {'Fire/Dampers/S2B/Sim/Set/Slow': 1.8}
+   579.2s  S2B slow x 1.8
+   624.3s  set {'Fire/DTest/Set/Start_All': 0}
+  2275.1s  tested by the sequencer index, phases not caught by the polls: ['S3A', 'S2B', 'S3B', 'S4B']
+  2713.3s  test took 2089 s
+  2713.3s  PASS  T7 16 report lines (got 16)
+  2713.3s  PASS  T7 15 PASS, S2B FAIL (PASS 15, FAIL ['S2B'])
+  2723.1s  PASS  T7 S2B maintenance alarm (Alarms/Test_Fail, priority 3)
+  2723.1s  PASS  T7 never more than one damper away from normal (max 1)
+  2723.1s  PASS  T7 duct pressure <= 450 Pa throughout (max 147 Pa)
+  2741.8s  PASS  T7 AHUs back at 70 % after the test
+  2792.9s  set {'Fire/Dampers/S2B/Sim/Set/Slow': 1}
+T7: PASSED

@@ -1,0 +1,137 @@
+   150.2s  live reset: 112 fault and test inputs back to their deployed values
+   225.4s  set {'Fire/Plant/Panel/Reset': 1}
+   283.9s  set {'Fire/Plant/Panel/Reset': 0}
+   385.3s  set {'Fire/Cause/Restart/Restart': 1}
+   529.8s  live reset: normal after 530 s
+   584.8s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   598.6s  duct pressure AH1 147 Pa, AH2 147 Pa
+   603.3s  alarm Z1A
+   742.7s  PASS  after 120 s: all 29 effects as row Z1A of matrix.csv, confirmed
+   742.7s  PASS  order S1A: leaves OPEN at +13.7 s, AH1 off at +13.7 s (or 20 s)
+   742.7s  PASS  order S2A: leaves OPEN at +13.7 s, AH1 off at +13.7 s (or 20 s)
+   742.7s  PASS  order S3A: leaves OPEN at +42.6 s, AH1 off at +13.7 s (or 20 s)
+   742.7s  PASS  order S4A: leaves OPEN at +42.6 s, AH1 off at +13.7 s (or 20 s)
+   749.5s  PASS  order EFA: runs at +13.7 s, its open dampers ['X1A'] proven open
+   766.1s  set {'Fire/Plant/Panel/Line_1': 0}
+   810.5s  PASS  input back to normal, latched: all 29 effects as row Z1A of matrix.csv, confirmed
+   818.3s  PASS  Z1A: row latched after the input is normal
+   847.3s  live reset: 112 fault and test inputs back to their deployed values
+   926.6s  set {'Fire/Plant/Panel/Reset': 1}
+   989.5s  set {'Fire/Plant/Panel/Reset': 0}
+  1069.2s  set {'Fire/Cause/Restart/Restart': 0}
+  1212.8s  live reset: normal after 1213 s
+  1262.9s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+  1278.6s  duct pressure AH1 147 Pa, AH2 147 Pa
+  1283.4s  alarm Z2A
+  1435.4s  PASS  after 120 s: all 29 effects as row Z2A of matrix.csv, confirmed
+  1435.4s  PASS  order S1A: leaves OPEN at +63.1 s, AH1 off at +63.1 s (or 20 s)
+  1435.4s  PASS  order S2A: leaves OPEN at +63.1 s, AH1 off at +63.1 s (or 20 s)
+  1435.4s  PASS  order S3A: leaves OPEN at +63.1 s, AH1 off at +63.1 s (or 20 s)
+  1435.4s  PASS  order S4A: leaves OPEN at +63.1 s, AH1 off at +63.1 s (or 20 s)
+  1440.2s  PASS  order EFA: runs at +39.3 s, its open dampers ['X2A'] proven open
+  1461.6s  set {'Fire/Plant/Panel/Line_2': 0}
+  1509.4s  PASS  input back to normal, latched: all 29 effects as row Z2A of matrix.csv, confirmed
+  1513.1s  PASS  Z2A: row latched after the input is normal
+  1545.1s  live reset: 112 fault and test inputs back to their deployed values
+  1618.8s  set {'Fire/Plant/Panel/Reset': 1}
+  1682.8s  set {'Fire/Plant/Panel/Reset': 0}
+  1767.7s  set {'Fire/Cause/Restart/Restart': 1}
+  1930.2s  live reset: normal after 1930 s
+  1976.4s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+  1988.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+  1992.8s  alarm Z3A
+  2142.1s  PASS  after 120 s: all 29 effects as row Z3A of matrix.csv, confirmed
+  2142.1s  PASS  order S1A: leaves OPEN at +31.5 s, AH1 off at +31.5 s (or 20 s)
+  2142.1s  PASS  order S2A: leaves OPEN at +31.5 s, AH1 off at +31.5 s (or 20 s)
+  2142.1s  PASS  order S3A: leaves OPEN at +41.4 s, AH1 off at +31.5 s (or 20 s)
+  2142.1s  PASS  order S4A: leaves OPEN at +41.4 s, AH1 off at +31.5 s (or 20 s)
+  2149.0s  PASS  order EFA: runs at +31.5 s, its open dampers ['X3A'] proven open
+  2200.1s  set {'Fire/Plant/Panel/Line_3': 0}
+  2226.3s  PASS  input back to normal, latched: all 29 effects as row Z3A of matrix.csv, confirmed
+  2232.1s  PASS  Z3A: row latched after the input is normal
+  2262.1s  live reset: 112 fault and test inputs back to their deployed values
+  2337.0s  set {'Fire/Plant/Panel/Reset': 1}
+  2398.7s  set {'Fire/Plant/Panel/Reset': 0}
+  2477.5s  set {'Fire/Cause/Restart/Restart': 0}
+  2692.5s  live reset: normal after 2693 s
+  2742.9s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+  2753.5s  duct pressure AH1 147 Pa, AH2 147 Pa
+  2758.3s  alarm Z4A
+  2895.1s  PASS  after 120 s: all 29 effects as row Z4A of matrix.csv, confirmed
+  2895.1s  PASS  order S1A: leaves OPEN at +61.1 s, AH1 off at +52.3 s (or 20 s)
+  2895.1s  PASS  order S2A: leaves OPEN at +61.1 s, AH1 off at +52.3 s (or 20 s)
+  2895.1s  PASS  order S3A: leaves OPEN at +61.1 s, AH1 off at +52.3 s (or 20 s)
+  2895.1s  PASS  order S4A: leaves OPEN at +61.1 s, AH1 off at +52.3 s (or 20 s)
+  2902.0s  PASS  order EFA: runs at +37.5 s, its open dampers ['X4A'] proven open
+  2947.9s  set {'Fire/Plant/Panel/Line_4': 0}
+  2998.1s  PASS  input back to normal, latched: all 29 effects as row Z4A of matrix.csv, confirmed
+  3011.0s  PASS  Z4A: row latched after the input is normal
+  3040.9s  live reset: 112 fault and test inputs back to their deployed values
+  3124.6s  set {'Fire/Plant/Panel/Reset': 1}
+  3156.0s  set {'Fire/Plant/Panel/Reset': 0}
+  3241.5s  set {'Fire/Cause/Restart/Restart': 1}
+  3409.7s  live reset: normal after 3410 s
+  3465.4s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+  3475.9s  duct pressure AH1 147 Pa, AH2 147 Pa
+  3480.7s  alarm Z1B
+  3640.4s  PASS  after 120 s: all 29 effects as row Z1B of matrix.csv, confirmed
+  3640.4s  PASS  order S1B: leaves OPEN at +59.9 s, AH2 off at +43.2 s (or 20 s)
+  3640.4s  PASS  order S2B: leaves OPEN at +59.9 s, AH2 off at +43.2 s (or 20 s)
+  3640.4s  PASS  order S3B: leaves OPEN at +59.9 s, AH2 off at +43.2 s (or 20 s)
+  3640.4s  PASS  order S4B: leaves OPEN at +59.9 s, AH2 off at +43.2 s (or 20 s)
+  3645.2s  PASS  order EFB: runs at +43.2 s, its open dampers ['X1B'] proven open
+  3671.7s  set {'Fire/Plant/Panel/Line_5': 0}
+  3725.9s  PASS  input back to normal, latched: all 29 effects as row Z1B of matrix.csv, confirmed
+  3735.7s  PASS  Z1B: row latched after the input is normal
+  3762.8s  live reset: 112 fault and test inputs back to their deployed values
+  3897.5s  set {'Fire/Plant/Panel/Reset': 1}
+  3986.0s  set {'Fire/Plant/Panel/Reset': 0}
+  4041.0s  set {'Fire/Cause/Restart/Restart': 0}
+  4175.5s  live reset: normal after 4176 s
+  4233.1s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+  4251.9s  duct pressure AH1 147 Pa, AH2 147 Pa
+  4256.7s  alarm Z2B
+  4404.5s  PASS  after 120 s: all 29 effects as row Z2B of matrix.csv, confirmed
+  4404.5s  PASS  order S1B: leaves OPEN at +40.3 s, AH2 off at +40.3 s (or 20 s)
+  4404.5s  PASS  order S2B: leaves OPEN at +40.3 s, AH2 off at +40.3 s (or 20 s)
+  4404.5s  PASS  order S3B: leaves OPEN at +51.2 s, AH2 off at +40.3 s (or 20 s)
+  4404.5s  PASS  order S4B: leaves OPEN at +51.2 s, AH2 off at +40.3 s (or 20 s)
+  4416.4s  PASS  order EFB: runs at +40.3 s, its open dampers ['X2B'] proven open
+  4437.7s  set {'Fire/Plant/Panel/Line_6': 0}
+  4550.1s  PASS  input back to normal, latched: all 29 effects as row Z2B of matrix.csv, confirmed
+  4561.0s  PASS  Z2B: row latched after the input is normal
+  4591.1s  live reset: 112 fault and test inputs back to their deployed values
+  4654.8s  set {'Fire/Plant/Panel/Reset': 1}
+  4678.2s  set {'Fire/Plant/Panel/Reset': 0}
+  4766.3s  set {'Fire/Cause/Restart/Restart': 1}
+  4929.0s  live reset: normal after 4929 s
+  4982.1s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+  5001.8s  duct pressure AH1 147 Pa, AH2 147 Pa
+  5006.6s  alarm Z3B
+  5151.7s  PASS  after 120 s: all 29 effects as row Z3B of matrix.csv, confirmed
+  5151.7s  PASS  order S1B: leaves OPEN at +65.2 s, AH2 off at +65.2 s (or 20 s)
+  5151.7s  PASS  order S2B: leaves OPEN at +65.2 s, AH2 off at +65.2 s (or 20 s)
+  5151.7s  PASS  order S3B: leaves OPEN at +65.2 s, AH2 off at +65.2 s (or 20 s)
+  5151.7s  PASS  order S4B: leaves OPEN at +65.2 s, AH2 off at +65.2 s (or 20 s)
+  5156.4s  PASS  order EFB: runs at +55.4 s, its open dampers ['X3B'] proven open
+  5215.4s  set {'Fire/Plant/Panel/Line_7': 0}
+  5264.7s  PASS  input back to normal, latched: all 29 effects as row Z3B of matrix.csv, confirmed
+  5274.5s  PASS  Z3B: row latched after the input is normal
+  5305.6s  live reset: 112 fault and test inputs back to their deployed values
+  5388.0s  set {'Fire/Plant/Panel/Reset': 1}
+  5432.1s  set {'Fire/Plant/Panel/Reset': 0}
+  5507.8s  set {'Fire/Cause/Restart/Restart': 0}
+  5669.3s  live reset: normal after 5669 s
+  5734.5s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+  5748.1s  duct pressure AH1 147 Pa, AH2 147 Pa
+  5752.8s  alarm Z4B
+  5902.0s  PASS  after 120 s: all 29 effects as row Z4B of matrix.csv, confirmed
+  5902.0s  PASS  order S1B: leaves OPEN at +57.3 s, AH2 off at +57.3 s (or 20 s)
+  5902.0s  PASS  order S2B: leaves OPEN at +57.3 s, AH2 off at +57.3 s (or 20 s)
+  5902.0s  PASS  order S3B: leaves OPEN at +57.3 s, AH2 off at +57.3 s (or 20 s)
+  5902.0s  PASS  order S4B: leaves OPEN at +47.6 s, AH2 off at +57.3 s (or 20 s)
+  5914.9s  PASS  order EFB: runs at +36.7 s, its open dampers ['X4B'] proven open
+  5964.1s  set {'Fire/Plant/Panel/Line_8': 0}
+  5998.5s  PASS  input back to normal, latched: all 29 effects as row Z4B of matrix.csv, confirmed
+  6007.4s  PASS  Z4B: row latched after the input is normal
+T1: PASSED

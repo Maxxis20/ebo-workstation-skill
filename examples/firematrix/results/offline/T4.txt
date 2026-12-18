@@ -1,0 +1,7 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    40.0s  open circuit on Z2B
+    41.1s  PASS  T4 line fault Z2B alarm: 1.1 s (allowed 0.0 .. 2.0 s)
+   161.1s  PASS  T4 only the safe cells of row Z2B act (AHU stop, dampers close, magnets release)
+   161.1s  PASS  T4 no EFB, PFA, PFB, lifts or access
+T4: PASSED

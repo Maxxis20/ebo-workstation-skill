@@ -1,0 +1,18 @@
+   150.9s  live reset: 112 fault and test inputs back to their deployed values
+   208.5s  set {'Fire/Plant/Panel/Reset': 1}
+   243.6s  set {'Fire/Plant/Panel/Reset': 0}
+   301.5s  set {'Fire/Cause/Restart/Restart': 1}
+   451.5s  live reset: normal after 452 s
+   502.6s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   522.2s  duct pressure AH1 147 Pa, AH2 147 Pa
+   545.6s  Z1A, 10 s later Z3A
+   685.3s  read Zones/First=1, X1A/Damper/State/State=2, X3A/Damper/State/State=0, EFA/Fb=1
+   685.3s  PASS  first zone Z1A (slot 1)
+   685.3s  PASS  X1A OPEN, X3A CLOSED
+   685.3s  PASS  EFA runs
+   690.1s  then Z2B
+   839.2s  read X2B/Damper/State/State=2, EFB/Fb=1, Zones/First=1, X1B/Damper/State/State=0, X3B/Damper/State/State=0, X4B/Damper/State/State=0
+   839.2s  PASS  X2B OPEN, the other B extract dampers CLOSED
+   839.2s  PASS  EFB runs
+   839.2s  PASS  first zone still Z1A
+T2: PASSED

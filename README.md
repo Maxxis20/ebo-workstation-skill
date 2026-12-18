@@ -29,6 +29,17 @@ What is in the skill:
   with requirements, settle and supervision times, a sequence alarm that names the step and the requirement, an
   ordered stop, a trip, step durations, and an operator graphic that lists every step with its live status. Four
   test scenarios run by MQTT; results and screenshots in `examples/fan-sequence/TESTS.md`.
+- `examples/room-sensor/`: one room sensor faceplate drawn twice, as a page of its own and as a click-open box,
+  with a thermometer coloured by value and a "minutes since the last new value" program.
+- `examples/spot-price/`: a load run by the day-ahead electricity price over MQTT (price now, upcoming hours,
+  "the cheapest N hours in a row"), with its operator graphic.
+- `examples/apartments/`: an apartment block: district heating substation with room-compensated curve, DHW
+  legionella watch, one apartment program copied per apartment (sensor health, comfort and moisture alarms, water
+  metering, leak watch), plant models, scripted tests (stage S1 live on the server, the rest offline).
+- `examples/firematrix/`: the building automation side of fire mode: one smoke damper program with travel
+  supervision in 16 copies, a cause-and-effect matrix kept as data and run by one generic engine, staged restart,
+  damper test, drill, firefighter overrides, five pages, tests offline and live. A demonstration, not a certified
+  life-safety system: do not use it as is in a building.
 
 ![Air handling unit example: the operator graphic](examples/ahu01/AHU01-HMI_preview.png)
 

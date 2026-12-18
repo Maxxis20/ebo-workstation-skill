@@ -1,0 +1,9 @@
+     1.0s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 1, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+    15.0s  PASS  stage: damper CLOSED
+    15.2s  set {'Fire/Stim/Stim/Mx': 2}; command 1 at 15.2
+    59.4s  PASS  D1 OPEN after the open command (45 +- 2 s): 44.2 s (allowed 43.0 .. 47.0 s)
+    59.4s  PASS  D1 last open time recorded: 44.2 s
+    59.4s  PASS  D1 source = fire matrix (3)
+    60.4s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+    60.5s  PASS  stage: damper OPEN
+D1: PASSED

@@ -1,0 +1,12 @@
+   151.2s  live reset: 112 fault and test inputs back to their deployed values
+   222.7s  set {'Fire/Plant/Panel/Reset': 1}
+   303.3s  set {'Fire/Plant/Panel/Reset': 0}
+   367.2s  set {'Fire/Cause/Restart/Restart': 0}
+   547.7s  live reset: normal after 548 s
+   604.1s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   624.8s  duct pressure AH1 147 Pa, AH2 147 Pa
+   629.5s  open circuit on Z2B
+   659.7s  PASS  T4 line fault Z2B alarm: 30.2 s (allowed -10.0 .. 77.0 s)
+  1003.5s  PASS  T4 only the safe cells of row Z2B act (AHU stop, dampers close, magnets release)
+  1007.3s  PASS  T4 no EFB, PFA, PFB, lifts or access
+T4: PASSED

@@ -1,0 +1,9 @@
+     1.0s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 1, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+    15.0s  PASS  stage: damper CLOSED
+    16.0s  set {'Fire/Dampers/S1A/Sim/Set/Slow': 1.8}
+    16.2s  set {'Fire/Stim/Stim/Mx': 2}; command 1 at 16.2
+    76.2s  PASS  D4 TRAVEL_FAULT, opening slow x 1.8 (60 +- 1 s): 60.0 s (allowed 59.0 .. 61.0 s)
+    77.2s  set {'Fire/Dampers/S1A/Sim/Set/Slow': 1}
+    78.2s  set {'Fire/Stim/Stim/Ovr': 0, 'Fire/Stim/Stim/Mx': 0, 'Fire/Stim/Stim/Dr': 0, 'Fire/Stim/Stim/Test_Run': 0, 'Fire/Stim/Stim/Test_Abort': 0, 'Fire/Dampers/S1A/Sim/Set/Stuck': 0, 'Fire/Dampers/S1A/Sim/Set/Slow': 1, 'Fire/Dampers/S1A/Sim/Set/LS_Lost': 0, 'Fire/Dampers/S1A/Sim/Set/LS_Both': 0, 'Fire/Dampers/S1A/Sim/Set/Power_Lost': 0}
+    87.1s  PASS  stage: damper OPEN
+D4: PASSED

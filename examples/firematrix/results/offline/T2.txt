@@ -1,0 +1,11 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    50.0s  Z1A, 10 s later Z3A
+   170.0s  PASS  first zone Z1A (slot 1)
+   170.0s  PASS  X1A OPEN, X3A CLOSED
+   170.0s  PASS  EFA runs
+   170.0s  then Z2B
+   290.0s  PASS  X2B OPEN, the other B extract dampers CLOSED
+   290.0s  PASS  EFB runs
+   290.0s  PASS  first zone still Z1A
+T2: PASSED

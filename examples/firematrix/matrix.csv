@@ -1,0 +1,9 @@
+cause,AH1,AH2,S1A,S2A,S3A,S4A,S1B,S2B,S3B,S4B,X1A,X2A,X3A,X4A,X1B,X2B,X3B,X4B,EFA,EFB,PFA,PFB,D1,D2,D3,D4,L1,L2,ACR
+Z1A,S,-,C,C,C,C,-,-,-,-,O,C,C,C,-,-,-,-,R,-,R,R+5,X,X,-,-,L,L,X
+Z2A,S,-,C,C,C,C,-,-,-,-,C,O,C,C,-,-,-,-,R,-,R,R+5,-,X,X,-,L,L,X
+Z3A,S,-,C,C,C,C,-,-,-,-,C,C,O,C,-,-,-,-,R,-,R,R+5,-,-,X,X,L,L,X
+Z4A,S,-,C,C,C,C,-,-,-,-,C,C,C,O,-,-,-,-,R,-,R,R+5,-,-,-,X,L,L,X
+Z1B,-,S,-,-,-,-,C,C,C,C,-,-,-,-,O,C,C,C,-,R,R+5,R,X,X,-,-,L,L,X
+Z2B,-,S,-,-,-,-,C,C,C,C,-,-,-,-,C,O,C,C,-,R,R+5,R,-,X,X,-,L,L,X
+Z3B,-,S,-,-,-,-,C,C,C,C,-,-,-,-,C,C,O,C,-,R,R+5,R,-,-,X,X,L,L,X
+Z4B,-,S,-,-,-,-,C,C,C,C,-,-,-,-,C,C,C,O,-,R,R+5,R,-,-,-,X,L,L,X

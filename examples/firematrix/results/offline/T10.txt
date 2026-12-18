@@ -1,0 +1,13 @@
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    40.0s  alarm Z1A
+   160.0s  PASS  T10 Z1A: X1A open, EFA runs
+   161.0s  set {'Fire/Cause/FF/Enable': 1, 'Fire/Cause/FF/Extract_On_2': 1}
+   161.0s  firefighter: extract on Z2A
+   251.0s  PASS  T10 X2A opens, X1A closes
+   251.0s  PASS  T10 source override on X2A
+   251.0s  PASS  T10 EFA runs on throughout
+   252.0s  set {'Fire/Cause/FF/Extract_On_2': 0, 'Fire/Cause/FF/Enable': 0}
+   252.0s  auto
+   342.0s  PASS  T10 auto: the matrix state returns (X1A open, X2A closed, EFA)
+T10: PASSED

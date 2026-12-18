@@ -1,0 +1,646 @@
+{
+ "_comment": "Effects (matrix columns). letters: cell letter -> command value (1 = energised: open / run / hold / recall / release). safe = the de-energised action a line fault may still run ('-' = none). normal = the command without any row. merge: 'safe' (the safest due cell of all active rows wins) or 'first' (the row of the zone in alarm first wins). feedback on_s / off_s: seconds to confirm the energised / de-energised state, 0 = not supervised, 'damper' = the damper's own travel limit. prereq: 'rundown' = close only once that AHU's run feedback is off, at the latest max_s after the close request; 'path' = run only once every listed damper its row commands open is proven open (alarm after max_s). restart_step: the step of the staged restart that puts the effect back to normal.",
+ "site": {
+  "server": "/Server 1",
+  "folder": "Fire",
+  "zone_state_scale": 100000,
+  "time_cap_s": 99999,
+  "damper_cycle_ms": 100,
+  "engine_cycle_ms": 1000,
+  "damper_limit": {
+   "factor": 1.5,
+   "max_s": 60,
+   "mismatch_s": 5,
+   "ls_fault_s": 2
+  },
+  "test": {
+   "factor": 1.3,
+   "max_s": 60,
+   "hold_s": 10,
+   "pause_s": 30,
+   "p_max_pa": 450,
+   "hour": 2,
+   "wday": 7,
+   "period": 1
+  },
+  "drill": {
+   "max_s": 900
+  },
+  "bus": {
+   "enabled": false,
+   "heartbeat_lost_s": 10
+  },
+  "plant": {
+   "speed_normal": 70,
+   "speed_night": 40,
+   "p_design_pa": 300,
+   "run_fb_s": 5,
+   "stop_fb_s": 10,
+   "door_close_s": 5,
+   "lift_recall_s": 30,
+   "access_s": 1
+  }
+ },
+ "restart": [
+  {
+   "step": 2,
+   "name": "fans stop",
+   "min_s": 3
+  },
+  {
+   "step": 3,
+   "name": "all dampers open, proven",
+   "min_s": 3
+  },
+  {
+   "step": 4,
+   "name": "AHU01 on",
+   "min_s": 60
+  },
+  {
+   "step": 5,
+   "name": "AHU02 on",
+   "min_s": 3
+  },
+  {
+   "step": 6,
+   "name": "lifts, access, door magnets normal",
+   "min_s": 3
+  }
+ ],
+ "restart_max_s": 120,
+ "effects": [
+  {
+   "id": "AH1",
+   "type": "ahu",
+   "letters": {
+    "S": 0,
+    "R": 1
+   },
+   "safe": "S",
+   "normal": "R",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 15,
+    "off_s": 20
+   },
+   "drill_live": true,
+   "restart_step": 4,
+   "plant": "AH1"
+  },
+  {
+   "id": "AH2",
+   "type": "ahu",
+   "letters": {
+    "S": 0,
+    "R": 1
+   },
+   "safe": "S",
+   "normal": "R",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 15,
+    "off_s": 20
+   },
+   "drill_live": true,
+   "restart_step": 4,
+   "plant": "AH2"
+  },
+  {
+   "id": "S1A",
+   "type": "supply_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "safe",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "S1A",
+   "prereq": {
+    "rundown": "AH1",
+    "max_s": 20
+   }
+  },
+  {
+   "id": "S2A",
+   "type": "supply_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "safe",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "S2A",
+   "prereq": {
+    "rundown": "AH1",
+    "max_s": 20
+   }
+  },
+  {
+   "id": "S3A",
+   "type": "supply_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "safe",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "S3A",
+   "prereq": {
+    "rundown": "AH1",
+    "max_s": 20
+   }
+  },
+  {
+   "id": "S4A",
+   "type": "supply_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "safe",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "S4A",
+   "prereq": {
+    "rundown": "AH1",
+    "max_s": 20
+   }
+  },
+  {
+   "id": "S1B",
+   "type": "supply_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "safe",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "S1B",
+   "prereq": {
+    "rundown": "AH2",
+    "max_s": 20
+   }
+  },
+  {
+   "id": "S2B",
+   "type": "supply_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "safe",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "S2B",
+   "prereq": {
+    "rundown": "AH2",
+    "max_s": 20
+   }
+  },
+  {
+   "id": "S3B",
+   "type": "supply_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "safe",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "S3B",
+   "prereq": {
+    "rundown": "AH2",
+    "max_s": 20
+   }
+  },
+  {
+   "id": "S4B",
+   "type": "supply_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "safe",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "S4B",
+   "prereq": {
+    "rundown": "AH2",
+    "max_s": 20
+   }
+  },
+  {
+   "id": "X1A",
+   "type": "extract_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "first",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "X1A"
+  },
+  {
+   "id": "X2A",
+   "type": "extract_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "first",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "X2A"
+  },
+  {
+   "id": "X3A",
+   "type": "extract_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "first",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "X3A"
+  },
+  {
+   "id": "X4A",
+   "type": "extract_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "first",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "X4A"
+  },
+  {
+   "id": "X1B",
+   "type": "extract_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "first",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "X1B"
+  },
+  {
+   "id": "X2B",
+   "type": "extract_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "first",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "X2B"
+  },
+  {
+   "id": "X3B",
+   "type": "extract_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "first",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "X3B"
+  },
+  {
+   "id": "X4B",
+   "type": "extract_damper",
+   "letters": {
+    "C": 0,
+    "O": 1
+   },
+   "safe": "C",
+   "normal": "O",
+   "merge": "first",
+   "feedback": {
+    "on_s": "damper",
+    "off_s": "damper"
+   },
+   "drill_live": true,
+   "restart_step": 3,
+   "damper": "X4B"
+  },
+  {
+   "id": "EFA",
+   "type": "extract_fan",
+   "letters": {
+    "S": 0,
+    "R": 1
+   },
+   "safe": "S",
+   "normal": "S",
+   "merge": "first",
+   "feedback": {
+    "on_s": 15,
+    "off_s": 20
+   },
+   "drill_live": true,
+   "restart_step": 2,
+   "plant": "EFA",
+   "prereq": {
+    "path": [
+     "X1A",
+     "X2A",
+     "X3A",
+     "X4A"
+    ],
+    "max_s": 60
+   }
+  },
+  {
+   "id": "EFB",
+   "type": "extract_fan",
+   "letters": {
+    "S": 0,
+    "R": 1
+   },
+   "safe": "S",
+   "normal": "S",
+   "merge": "first",
+   "feedback": {
+    "on_s": 15,
+    "off_s": 20
+   },
+   "drill_live": true,
+   "restart_step": 2,
+   "plant": "EFB",
+   "prereq": {
+    "path": [
+     "X1B",
+     "X2B",
+     "X3B",
+     "X4B"
+    ],
+    "max_s": 60
+   }
+  },
+  {
+   "id": "PFA",
+   "type": "stair_fan",
+   "letters": {
+    "S": 0,
+    "R": 1
+   },
+   "safe": "S",
+   "normal": "S",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 15,
+    "off_s": 20
+   },
+   "drill_live": true,
+   "restart_step": 2,
+   "plant": "PFA"
+  },
+  {
+   "id": "PFB",
+   "type": "stair_fan",
+   "letters": {
+    "S": 0,
+    "R": 1
+   },
+   "safe": "S",
+   "normal": "S",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 15,
+    "off_s": 20
+   },
+   "drill_live": true,
+   "restart_step": 2,
+   "plant": "PFB"
+  },
+  {
+   "id": "D1",
+   "type": "door",
+   "letters": {
+    "X": 0,
+    "H": 1
+   },
+   "safe": "X",
+   "normal": "H",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 0,
+    "off_s": 10
+   },
+   "drill_live": true,
+   "restart_step": 6,
+   "plant": "D1"
+  },
+  {
+   "id": "D2",
+   "type": "door",
+   "letters": {
+    "X": 0,
+    "H": 1
+   },
+   "safe": "X",
+   "normal": "H",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 0,
+    "off_s": 10
+   },
+   "drill_live": true,
+   "restart_step": 6,
+   "plant": "D2"
+  },
+  {
+   "id": "D3",
+   "type": "door",
+   "letters": {
+    "X": 0,
+    "H": 1
+   },
+   "safe": "X",
+   "normal": "H",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 0,
+    "off_s": 10
+   },
+   "drill_live": true,
+   "restart_step": 6,
+   "plant": "D3"
+  },
+  {
+   "id": "D4",
+   "type": "door",
+   "letters": {
+    "X": 0,
+    "H": 1
+   },
+   "safe": "X",
+   "normal": "H",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 0,
+    "off_s": 10
+   },
+   "drill_live": true,
+   "restart_step": 6,
+   "plant": "D4"
+  },
+  {
+   "id": "L1",
+   "type": "lift",
+   "letters": {
+    "N": 0,
+    "L": 1
+   },
+   "safe": "-",
+   "normal": "N",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 120,
+    "off_s": 10
+   },
+   "drill_live": false,
+   "restart_step": 6,
+   "plant": "L1"
+  },
+  {
+   "id": "L2",
+   "type": "lift",
+   "letters": {
+    "N": 0,
+    "L": 1
+   },
+   "safe": "-",
+   "normal": "N",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 120,
+    "off_s": 10
+   },
+   "drill_live": false,
+   "restart_step": 6,
+   "plant": "L2"
+  },
+  {
+   "id": "ACR",
+   "type": "access",
+   "letters": {
+    "N": 0,
+    "X": 1
+   },
+   "safe": "-",
+   "normal": "N",
+   "merge": "safe",
+   "feedback": {
+    "on_s": 5,
+    "off_s": 5
+   },
+   "drill_live": false,
+   "restart_step": 6,
+   "plant": "ACR"
+  }
+ ]
+}
