@@ -15,6 +15,22 @@ boxes or valves. Requirements: one line per requirement, grouped by topic, under
 and tested". Where a requirement has no test, the line says so; the list of what is not done is under "Deviations
 and not done".
 
+**Known fault (found 2026-12-27): the test harness floods the server for as long as it is there, also with the broker running.** `deploy.sh` leaves
+it in place: the IoT Interface `Floor1_IoT` with the MQTT client `Mqtt`. The room control, the floor program and the pages do not use it.
+
+- *What happens.* Measured on the bench server with the floor trace, as `deploy.sh` loads it: about 150 messages a second reach the broker, and about 1300 a second are
+  dropped ("Publish MQTT message failed: Buffer full, dropping new message" in the server's `trace.log`, about every five minutes with a count). For each dropped
+  message the server writes an event and alarm records: about 850 events and 1400 alarm records a second, 12 000 small writes and 11 MB a second to the disk,
+  day and night. The history databases stood at 3.4 GB (`event.db`) and 1.9 GB (`alarm.db`). The event log keeps the newest five million records, so
+  for the WHOLE server, not only for this floor, it reached back less than two hours; older events are gone.
+- *Why.* The trace groups (`Tr_<room>`, `Tr_Floor`) are event driven and publish every point of the group whenever one of them changes (`PublishAllOnCOV` in
+  `make_iot.py`). The room models change values in every cycle, so nearly every change puts a whole group in the queue: 31 points for a room, 47 for the floor. That is far more than one client can send.
+- *What to do today.* When the tests are done, delete `Floor1_IoT` in WorkStation; `./set_trace.sh floor` makes it again before the next tests (it deletes and imports
+  the harness each time). That the load is gone after the deletion follows from the cause; it was **not measured yet**. Setting `Enabled` of the client `Mqtt` to off should do the same; **not tested yet**. On a server that other work depends on, do not leave the
+  harness in place overnight.
+- *Repair, not made and not tested yet:* groups that are not event driven, with an interval of 10 s, as in `../heatpump/make_iot.py`. The tests here then read slower
+  and must be run again. Whether the flood was there when the test results below were taken, and what it did to them, was not examined.
+
 | File | What |
 |---|---|
 | `rooms.json` | the floor: schedule and holidays, AHU hooks, model environment, default bindings, one entry per room (name, label, size, seats, area, airflow limits `q_max` / `q_occ` / `q_stby` / `q_unocc`, `plan` rectangle, bindings that differ) |
