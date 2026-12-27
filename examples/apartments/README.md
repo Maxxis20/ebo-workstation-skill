@@ -8,7 +8,12 @@ with the requirements and the pass limits this README, the tests and the results
 the building aggregate and one apartment, A11, with its model, the four pages and the pop-up): all six S1 programs
 compile and load, and the 11 S1 tests pass live against the server (EBO column of the test table). Stages **S2..S4**
 (30 apartments, fans) ran **only in the offline simulator** `autsim.py` (NOT EBO, see "Offline model check"); they
-have never been loaded on a server. Offline: 21 of 21 tests pass.
+have never been loaded on a server. Offline, run again on
+2026-12-27: 20 of 21 tests pass, `leaks` fails at "litres lost since detection counted" (99 l in 10 min, the test wants 240 to 265). The record
+[results/offline/leaks.txt](results/offline/leaks.txt) shows a pass: it is from 12 December, before that check of the test was rewritten the same evening. The
+program is not the cause: with the older check it passes today too. The counter does run at 25 l/min; but in the ONE cycle in which a leak is found
+`Leak_Lost` still shows the litres since an older starting point (151 l here), and the new check takes its start value in just that cycle. Neither
+the program nor the test is repaired here yet; on the server the new check passed.
 
 **Known fault (found 2026-12-27): one wrong supply temperature shuts the heating until someone resets it.** The high
 limit compares the raw sensor value: `TS` above 75 °C for one cycle of 1 s, also a value out of the sensor range such
@@ -33,8 +38,20 @@ interpreter with the substation model (one apartment connected), outdoor -5 °C,
 
 A value above 75 °C latches the high limit instead (above); after `HL_Reset` a minute later the valve starts from 0 % and is more than 1 %
 off for about 5 minutes, the supply up to 8.6 K too cold. **Not measured on the server** (`wrong_supply.py`,
-[results/offline/wrong-supply.txt](results/offline/wrong-supply.txt)). The hot water valve and the extract fan use the same form of
-PI; this test was not made for them. The repair, not made here yet: an integral kept apart from the output.
+[results/offline/wrong-supply.txt](results/offline/wrong-supply.txt)).
+
+**The hot water valve and the extract fan have the same fault.** They use the same form of PI. One wrong cycle of 1 s, beside the same run without it; the last
+column is a plain PI law with the same gain and integral time in the program's place on the same plant model:
+
+| Loop, wrong reading | Output before | Output off, afterwards | More than 1 % off for | Plant off by, at most | Plain PI law |
+|---|---|---|---|---|---|
+| hot water, 0 or 20 °C | 68.6 % | 68.6 % (the valve shuts) | 90 s | 10.9 K too cold | 1.7 %, 11 s |
+| hot water, 90 °C | 68.6 % | 31.1 % too far open | 46 s | 4.5 K too hot | 3.7 %, 26 s |
+| fan, 1000 Pa | 69.3 % | 30.7 % too fast | 119 s | 51 Pa too high | 2.3 %, 7 s |
+| fan, 400 Pa | 69.3 % | 9.0 % too fast | 64 s | 12 Pa too high | 2.3 %, 7 s |
+
+Offline, not measured on a server (`loop_check.py`, [results/offline/loop-check.txt](results/offline/loop-check.txt): wrong readings for 1, 2 and 10 cycles, and
+real events, for all three loops; 29 of 69 cases are more than 2 % further off than the plain law). Not repaired here yet.
 
 ## What is built
 
@@ -343,7 +360,7 @@ tiles say "not built", and the fans (S4) show no values.
   their losses (with the task's literal UA_rad the block spread 18.7..25.7 degC and the guard was always on);
   burst limit 24 l/min (the task's "> 25" would never see its own 25 l/min test leak); the building main meter is
   a 0.1 l bus value (1 l pulses cannot show a 3 l/h drip in 15-min buckets).
-- **Known limit of the PI loops (by reading, not measured)**: the supply valve, the hot water valve and the extract fan start each cycle from their
+- **Known limit of the PI loops (measured offline, known fault at the top)**: the supply valve, the hot water valve and the extract fan start each cycle from their
   final command, so a limit (0 / 100 %, fan 20 / 100 %) that acts for one cycle overwrites the integral. One wrong reading inside the sensor range, 10 K too
   high, leaves the supply valve (2 %/K) at 20 % or more and the hot water valve (3 %/K) at 30 % or more, also where less is needed, until the loop has worked it off.
 - **Each PI loop starts from ONE reading**: the first one after manual, a sensor fault or a switch-on. Offline in the interpreter with the example's own
