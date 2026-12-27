@@ -98,6 +98,14 @@ before the change to automatic. If exactly that reading is wrong, the loop start
   waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
   Three wrong readings in a row will still count as real.
 
+**Known properties, by reading, not measured: what manual heating and a valve fault do not do.**
+
+- *Manual heating (`HV_Man`) goes before everything on the heating side*: before the fault position of a broken temperature sensor, before the release rule and before the 20 s
+  start hold. It has no time limit, unlike the mode override: a forgotten 100 % stays until somebody sets -1.
+- *There is no high limit of the room temperature.* Nothing shuts the heating valve in a room that is too hot when it is in manual; the temperature alarm comes only in occupied and standby mode.
+- *A valve fault (`HV_Fault`, `CV_Fault`) only raises an alarm.* The command stays as it is, and the valve on the other side is not held back.
+- Manual cooling (`CV_Man`) does not go past the interlock and the condensation guard: both act after it.
+
 | File | What |
 |---|---|
 | `rooms.json` | the floor: schedule and holidays, AHU hooks, model environment, default bindings, one entry per room (name, label, size, seats, area, airflow limits `q_max` / `q_occ` / `q_stby` / `q_unocc`, `plan` rectangle, bindings that differ) |
@@ -582,9 +590,9 @@ example.
 - **Operator guards**: built (CO2 limit, not-a-number in the range checks, all-rogue hold,
   "no value" on the card); none driven by a test. The program itself holds 0 in `*_Avg` / `_Min` / `_Max` with no
   good room; only the page turns it into "no value".
-- **Force past the program**: a WorkStation force of `Ctrl/HV_Cmd` / `CV_Cmd` or of the
-  `Outputs` has not been tried; what the interlock does then is not known. Operators are meant to use `HV_Man` /
-  `CV_Man`.
+- **Force past the program**: not tried on this example. On the example `ahu01` (2026-12-27, WorkStation 7.1) computed values, as `Ctrl/HV_Cmd` and `CV_Cmd` are, had no
+  `Force` button, while a program's inputs and output blocks had one. By reading: with the output blocks `HV` or `CV` forced, interlock and condensation
+  guard are lost, because both act before the output. Operators are meant to use `HV_Man` / `CV_Man`.
 - **Condensation guard details**: the RH-fault path of the guard, its hysteresis and its 60 s delays are built, not tested.
 - **Stale status**: the status inputs are bound to the model's test points. There is no
   last-update-time (stale) check in the program, and a binding to a live point does not bring the source's

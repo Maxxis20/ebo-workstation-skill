@@ -25,6 +25,27 @@ takes 0 °C): preheat in the heating season although it is not needed. The tempe
 and fan controllers are the blocks PIDA and PIDP; how these take their start when they are released is not known, and the
 offline interpreter of the other examples cannot run this program.
 
+**What can be forced past the protections (measured 2026-12-27 on the server, WorkStation 7.1 with an administrator).** The eight latches of the critical
+alarms and `Critical_Alarm` are computed values, and none of the three ways that were tried moves them:
+
+- WorkStation shows them greyed out, without a `Force` button; the menu of the value has no such command either.
+- An MQTT message that writes 0 to `Freeze_Latch` changes nothing (the latch stood at 1; a small program that read it once a second never saw it at 0). The same
+  client changed the set value `Freeze_SP` at once.
+- WorkStation refuses to bind the output of another program to `Freeze_Latch` or to `Critical_Alarm`.
+
+Not tried: a binding brought in by an import file, a Script program, the program in a controller.
+
+**The program's inputs and output blocks can be forced, and no protection in the program helps against that.** Each has a `Force` button.
+- *Input.* `FA01` forced to off set `Fire_Latch` (measured). The other way round, `FA01` forced to on hides a fire alarm for as long as the force stands (by reading); the same holds
+  for `SB01`, `HN_Pres_In`, `HN_Temp_In`, `P1_Fdb` and the temperatures.
+- *Output.* `TF01_Cmd_OUT` forced to on stayed on while `Critical_Alarm` stood (measured): a fan bound to that output would run through a fire alarm.
+- WorkStation marks a forced value with a hand and an orange `Unforce` button. Give the right to force to few people, look for forced values
+  before the unit is handed over, and wire fire stop, frost thermostat and emergency stop in hardware as well.
+
+**Known property, by reading, not measured: a fan that does not run only raises an alarm.** `TF01_Fdb` or `PF01_Fdb` missing while the fan is commanded gives an
+alarm after 900 s and nothing else: the command stays, the other fan runs on, and the heating coil, the cooling coil and the heat exchanger go on controlling without air
+in that duct. Until this is changed, look at the fan first when the supply temperature runs away.
+
 | File | What |
 |---|---|
 | `DESCRIPTION.md` | description of operation: plant, I/O list, functions, alarms, setpoints, texts of the info boxes |

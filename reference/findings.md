@@ -1129,6 +1129,14 @@ Worked example `examples/confroom` (one room program copied per room, floor prog
 - **MQTT commands write program parameters directly**: a subscribed message `{"pointId": "/Server 1/Floor1/CR103/
   Room/Set/Mode_Ovr", "value": 1}` (the full path of a public PVR / PVB, no `/Value`) changes it while the program
   runs, when the point is in a Data Group with Allow subscription. No server values in between are needed.
+- **What can be forced or written from outside** (2026-12-27, WorkStation 7.1.1 with an administrator, program on an Enterprise Server). *Computed public signal*
+  (SR, XPB, XPI ...): no. The property page shows it greyed out without `Force`, the value's menu has no force command, an MQTT write through a group with Allow
+  subscription changes nothing (tried on a latch, a step number and a compressor command; a `PVR` in the same group took its value at once), and the Bindings view
+  refuses it as the target of another program's output (red field, not saved). *Input block* (`RI` / `BI`): `Force` button on the tab Inputs, and the forced value goes through the program;
+  an MQTT write does not change a bound input. *Output block* (`RO` / `BO`): `Force` button on the tab Outputs; the forced value stands against the program, also against its
+  protections. Readers bound to the public signal in front of the output block do not see the force. A pressed `Force` holds from Save on; choose the value in the box beside it.
+  Not tried: a binding from an import file, a Script program, a controller. So a memory inside a program cannot be forced away; a protection is lost through its
+  inputs, its limits (`PVR`) or the output block.
 - **A Data Group publishes changes only, also with the interval on**: a point that has not moved since the group
   was imported is never published (14 of 76 never showed). `PublishAllOnCOV` = 1 on the group publishes all its
   points whenever any one changes; with one live (changing) point in the group, every point arrives. Data Group

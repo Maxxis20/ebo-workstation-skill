@@ -541,5 +541,11 @@ time (SPF reset on 1 September only by construction); a 23/25 h day; a server re
   The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
   waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
   Three wrong readings in a row will still count as real.
+- **Three protections of a heat pump are judged only while the step chain says "running"** (by reading, not measured): brine out too cold, condenser out too hot, and no flow
+  during the run. They look at the program's own step of the cycle before, not at the running feedback `Run_Fb`. A unit that runs without the program (switched on at the unit
+  or by a forced output point) has none of the three; `Fb_Missing` looks only for a command without feedback, not for the opposite. The fault contact, the lock-out and
+  a lost sensor are judged in every step, but they too only take away the program's command. The repair, not built: judge on the running feedback.
+- **What can be forced** (measured 2026-12-27 on the server): `Seq/Comp` and `Seq/Step` are computed values; an MQTT message that writes 0 to them changes nothing.
+  The inputs of a program can be forced in WorkStation, and a forced input goes past every protection that reads it (seen on the example `ahu01`, not tried here).
 - **The count of heater turns in test 16 does not tell the old band (`Tap_Band` 0.5) from the new one**; the length of the stretch does.
 - **Lost rows are counted in the judged group of the trace only.** A value of another group can be one round old at an edge.
