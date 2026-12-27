@@ -1,0 +1,44 @@
+Valve loops in rooms of other speed. Offline interpreter with the plant model, not EBO.
+A. No event, cold start: last 4 h of 24 h
+side     time constant s  law      valve %          room degC
+heating              300  program   60.5 ..  65.2    20.91 ..  21.09
+heating              300  plain     60.5 ..  65.2    20.91 ..  21.09
+heating              900  program   60.3 ..  65.4    20.97 ..  21.03
+heating              900  plain     60.3 ..  65.4    20.97 ..  21.03
+heating             1800  program    0.0 ..  83.6    19.73 ..  21.27
+heating             1800  plain     60.5 ..  65.2    20.98 ..  21.02
+heating             3600  program    0.0 ..  90.4    19.98 ..  21.27
+heating             3600  plain     60.6 ..  65.1    20.99 ..  21.01
+heating             7200  program    0.0 ..  96.3    20.21 ..  21.32
+heating             7200  plain     60.7 ..  65.0    21.00 ..  21.00
+cooling              300  program   35.8 ..  39.9    23.89 ..  24.11
+cooling              300  plain     35.8 ..  39.9    23.89 ..  24.11
+cooling              900  program   35.2 ..  40.5    23.95 ..  24.05
+cooling              900  plain     35.2 ..  40.5    23.95 ..  24.05
+cooling             1800  program   35.4 ..  40.2    23.98 ..  24.02
+cooling             1800  plain     35.4 ..  40.2    23.98 ..  24.02
+cooling             3600  program    0.0 ..  54.1    23.76 ..  24.66
+cooling             3600  plain     35.6 ..  40.1    23.99 ..  24.01
+cooling             7200  program    0.0 ..  57.9    23.74 ..  24.51
+cooling             7200  plain     35.7 ..  40.0    23.99 ..  24.01
+heating             1800  program    0.0 ..  83.6    19.73 ..  21.27   last 4 h of 72 h
+B. Heating, set value 21 degC, from a settled loop, the 4 h after the event
+time constant s  event         before %  valve > 10 % off the plain law, s  shut s  cold by K, program / plain
+            300  none              60.5                                   0       0               0.09 / 0.09
+            300  hand 60 s         60.5                                 168      51               2.05 / 0.21
+            300  hand 180 s        60.5                                 207     108               2.06 / 0.54
+            300  hand 600 s        60.5                                 184     176               2.17 / 0.64
+            300  standby 1 h       60.5                                   0       0               2.01 / 2.01
+            300  restart           60.5                                 171      21               2.24 / 0.09
+           1800  none              61.3                                   0       0               0.02 / 0.02
+           1800  hand 60 s         61.3                               11133     504               1.27 / 0.08
+           1800  hand 180 s        61.3                               10749     491               1.28 / 0.21
+           1800  hand 600 s        61.3                               10205     691               1.29 / 0.65
+           1800  standby 1 h       61.3                               10738     435               1.79 / 1.98
+           1800  restart           61.3                               11058     511               1.33 / 0.02
+           3600  none              61.2                                   0       0               0.01 / 0.01
+           3600  hand 60 s         61.2                               12536     661               1.05 / 0.05
+           3600  hand 180 s        61.2                               12442     647               1.04 / 0.13
+           3600  hand 600 s        61.2                               11980     835               1.04 / 0.43
+           3600  standby 1 h       61.2                               11509     660               2.63 / 1.91
+           3600  restart           61.2                               12546     683               1.08 / 0.01

@@ -1164,6 +1164,11 @@ Worked example `examples/confroom` (one room program copied per room, floor prog
   heating valve at 100 % instead of 15 %; "never steps open" holds only while the reading does not step. A spike test with an
   out-of-range value cannot show it (`examples/confroom/wrong_value.py`). Do not copy the form for a loop whose sensor can be
   wrong inside its range; an integral kept apart from the output is the planned repair, not built yet.
+  **Worse, and without any wrong reading (2026-12-27, offline, not on the server)**: the release rule wipes out the integral at every
+  overshoot past 0.3 K, so in a room with a time constant of 30 min or more the heating loop never settles (30 min: valve 0 to 84 %, room
+  19.7 to 21.3 degC; the plain law beside it 60 to 65 %, +-0.02 K). At 300 s, the model of all server tests, and at 900 s it
+  settles. A rule may shut a valve, it must not empty the controller's integral; test a loop with a plant several times slower
+  than the first model, for a day, beside the plain law (`examples/confroom/slow_room.py`).
 - **Range checks and not-a-number**: every comparison with NaN is false, so `(A<lo)|(A>hi)` calls a NaN reading
   good. Write `!((A>=lo)&(A<=hi))`. (That the XPB follows IEEE for NaN is not proven on the server.)
 - **An input reads 0 before its binding is live**: after a deploy the rooms read T = 0 degC for the first seconds

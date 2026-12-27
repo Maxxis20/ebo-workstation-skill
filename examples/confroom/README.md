@@ -9,7 +9,8 @@ the air handling unit's run request and its duct pressure reset; AHU01 (`../ahu0
 is generated from Python and loaded by script (skill `ebo-workstation`).
 
 Status: 17 of the 21 single-room tests pass on build deploy-10; the four fails are about how the test read the
-trace or a criterion sized for faster reads, not about the control (details under "Tests"). Floor tests: see
+trace or a criterion sized for faster reads, not about the control (details under "Tests"). The control has known faults that
+these tests did not show, below: do not take the valve loops into a real room as they are. Floor tests: see
 "Tests". Built and tested on a bench Enterprise Server without I/O; nothing ran on an automation server, real VAV
 boxes or valves. Requirements: one line per requirement, grouped by topic, under "Requirements: how each is built
 and tested". Where a requirement has no test, the line says so; the list of what is not done is under "Deviations
@@ -31,6 +32,33 @@ it in place: the IoT Interface `Floor1_IoT` with the MQTT client `Mqtt`. The roo
 - *Repair, not made and not tested yet:* groups that are not event driven, with an interval of 10 s, as in `../heatpump/make_iot.py`. The tests here then read slower
   and must be run again. Whether the flood was there when the test results below were taken, and what it did to them, was not examined.
 
+**Known fault (found 2026-12-27): in a slow room a valve loop does not settle, without any event.** The heating valve swings between shut and nearly open for
+good. Measured offline in the interpreter `../heatpump/autsim.py` with the example's room model made slower, not on a server.
+
+- *What happens.* Cold start, outdoor 5 degC, set value 21 degC, nothing else done; the last 4 h of 24 h. The plain PI law with the same gain and `Ti` beside it:
+
+  | Time constant of the room | Valve | Room | Valve, plain law | Room, plain law |
+  |---|---|---|---|---|
+  | 300 s and 900 s | 60 to 65 % | 20.9 to 21.1 degC | the same | the same |
+  | 30 min | 0 to 84 % | 19.7 to 21.3 degC | 60 to 65 % | 21.0 degC, +-0.02 K |
+  | 1 h | 0 to 90 % | 20.0 to 21.3 degC | 61 to 65 % | 21.0 degC, +-0.01 K |
+  | 2 h | 0 to 96 % | 20.2 to 21.3 degC | 61 to 65 % | 21.0 degC |
+
+  In the 30 min room it is the same after 72 h. Cooling does it too, at the one load tried (valve about 38 %): from a time constant of 1 h, valve 0 to 54 %,
+  room 23.8 to 24.7 degC; at 30 min it settles.
+- *Why.* The release rule shuts the valve once the room is 0.3 K past the set value. The loop's only memory is the valve command, so the 0 wipes out its integral. The
+  valve starts again from 0, the room gets cold, the loop overshoots, and past 0.3 K it starts over.
+- *After manual.* Settled loop, valve about 61 %, `HV_Man` 100 % for 3 min, then automatic: the 300 s room gets 2.1 K too cold (plain law with its integral kept
+  0.5 K), the 30 min room 1.3 K (0.2 K), and in the 30 min and 1 h rooms the swing starts and is still there 4 h later. A sensor fault
+  whose fault position warms the room past 0.3 K ends in the same rule; that case is by reading.
+- *After a restart.* Both valves are held shut for 20 s by design and the loop then starts from 0, not from the valve position before: 2.2 K too cold in the 300 s room, 1.3 K in the
+  30 min room, less than 0.1 K for the plain law that keeps its integral. That the memory (a `DELR`) goes back to its start value when a real server restarts is
+  inferred: `Up_T` is kept in the same kind of block and counted from 0 after the restart in `results/startup-after-restart.txt`. The valve itself was not looked at.
+- *Why the tests did not show it.* All server tests ran with the 300 s room model, and at 300 s the loop settles.
+- *What to do today.* Do not use this valve loop in a real room: its time constant is not known beforehand and can well be longer than the 15 min at which the loop still settled.
+- *Repair, not made and not tested yet:* the release rule may shut the valve but must not wipe out the integral, which is kept apart from the output.
+- `python3 slow_room.py` makes the tables (`results/slow-room.txt`).
+
 **Known fault (found 2026-12-27): one wrong temperature inside the sensor range upsets a room's valve loop.** After a wrong HIGH value the heating valve
 usually stays too far open, after a wrong LOW one it is left too far shut or shut; cooling is the mirror image.
 
@@ -47,8 +75,8 @@ usually stays too far open, after a wrong LOW one it is left too far shut or shu
   Over 1, 2, 3, 5 and 10 K both ways, 1, 2 and 10 cycles, 15 and 50 % valve, heating and cooling, 90 of 120 cases end more than 1 % from the plain law, 48 too far open and 42 too far shut
   (`python3 wrong_value.py`, table in `results/wrong-value.txt`).
 - *How this was measured.* Offline, the published `Room.aut` in the interpreter `../heatpump/autsim.py`, with the room held at the set value, so the room does not
-  answer the valve. It was not run on the server. In a real room the loop works the error off again at the pace of `Ti`; how far the room temperature moves
-  meanwhile is not measured.
+  answer the valve. It was not run on the server. How far the temperature of a real room moves
+  is not measured; in a slow room such an upset can start the swing described above.
 - *Why.* The loop has no integral of its own: it starts each cycle from the final valve command of the cycle before. A limit that acts for one cycle (0 or 100 %, or the
   release rule 0.3 K past the set value) overwrites what the loop had found, and when the right value is back the whole P step (20 % per K) comes on top of that.
 - *Why the tests did not show it.* The `spike` test writes -40 degC. That is out of range and the program holds the last good value; a wrong value inside
@@ -79,6 +107,7 @@ before the change to automatic. If exactly that reading is wrong, the loop start
 | `clone.py`, `make_binds.py`, `keep_values.py` | copy the template room per entry; all bindings for `ebox.py bind`; carry operator values over a reload |
 | `deploy.sh [--only CR103]`, `deploy_add.sh CR109` | the whole floor onto a server; add rooms to a running floor without touching the others |
 | `wrong_value.py` | offline check of the two valve loops with a wrong temperature inside the sensor range (known fault above) |
+| `slow_room.py` | offline check of the two valve loops in rooms slower than the model, after manual, standby and a restart (known fault above) |
 | `wrong_start.py` | offline check of the PI loops of this and the neighbouring examples with one wrong reading at the release (known property above) |
 | `benchlib.py`, `test.py`, `set_trace.sh` | scripted tests (results in `results/`); `set_trace.sh` switches the harness trace between one room and the floor |
 
@@ -162,7 +191,8 @@ Sched, AHU_Run, HV_Fault, CV_Fault), `Meas` (public copies of the measurements f
 - **Release rule**: an automatic valve whose loop has no demand shuts at once: heating is 0 while `T_Good` is more
   than 0.3 K above `H_SP`, cooling is 0 while it is more than 0.3 K below `C_SP` (`HV_Req`, `CV_Req`). The loop
   tracks the 0 and opens again from there at its own pace, as long as the temperature reading does not step: when it
-  steps back after a wrong value, the valve steps open with it (known fault above). (A
+  steps back after a wrong value, the valve steps open with it (known fault above). In a slow room this rule keeps the
+  loop swinging (first known fault of the valve loops above). (A
   first version cut at the middle of the dead band; the cooling loop then opened below its set value,
   `results/seq-run4.txt`.)
 - **Interlock on the final commands**: the operator level (`HV_Man` / `CV_Man`, any negative value = auto) comes first, then
@@ -285,7 +315,8 @@ weekend; the program's default is 0 = auto):
   (`override_enum`; 14400), `Run_On` 120 s (`night`) and 60 s (`inhibits`; 900), `Flow_Alm_Delay` 120 s
   (`inhibits`) and 30 s (`rogue`; 300), `Rogue_Time` 180 s (`rogue`; 1800), `Mode_Hold` 120 s and
   `Temp_Alm_Delay` 120 s (`inhibits`; 3600 and 900), `Step_T` 20 s and `Settle_T` 30 s (`reset`; 120 and 300).
-  The room model's time constants are 300 s (room temperature, CO2, moisture); valves lag 60 s, airflow 20 s.
+  The room model's time constants are 300 s (room temperature, CO2, moisture); valves lag 60 s, airflow 20 s. A real
+  room can be much slower, and in a slow room the valve loops do not settle (known fault above).
 
 **Delays are tested loosely** (a delay exists and roughly fits; no timing precision is claimed). `delay_proof`
 counts wall time from its call (the condition was just set or just seen; in `rogue` the damper still has to
@@ -388,7 +419,7 @@ or under "Deviations".
 | Heating -> cooling, never both open, dead band; interlock latched, driven heating -> dead band -> cooling -> dead band -> heating | `Heat_PI`, `Cool_PI`, release rule, interlock on `HV_Cmd` / `CV_Cmd`, `Ctrl/Both_Open_Latch`, `Latch_Reset` | `seq` | `seq` pass (run 6, build deploy-10) |
 | Blocked loop does not wind up; guard off -> cooling opens from 0, no step above 10 % | velocity form from the final `CV_Cmd` of the cycle before: nothing to wind up while the guard holds it at 0 | `guard_release` | `guard_release` fail (run 7, build deploy-10: test criterion, the valve ramps at the integral's pace; see Tests) |
 | Manual -> automatic without a step | `HV_Man` / `CV_Man` before the interlock; each PI starts from its final command, so it follows the manual value | `manual_auto` | `manual_auto` fail (run 7, build deploy-10: reads further apart than the check allowed; see Tests) |
-| Release rule: may step closed without demand, never steps open (**not met** when the temperature reading steps back inside the range: known fault above); conditional integration | `HV_Req` = 0 above `H_SP` + 0.3 K, `CV_Req` = 0 below `C_SP` - 0.3 K; velocity form clamped 0..100 from the final command (no integrator state to run past a limit) | indirect: `seq` (dead band with both shut), `guard_release`, `manual_auto` (no rising step). "Steps closed at once" has no test of its own | `seq` pass (run 6, build deploy-10), `guard_release` fail (run 7, build deploy-10: test criterion, the valve ramps at the integral's pace; see Tests), `manual_auto` fail (run 7, build deploy-10: reads further apart than the check allowed; see Tests) |
+| Release rule: may step closed without demand, never steps open (**not met** when the temperature reading steps back inside the range, and the rule makes the loop swing in a slow room: known faults above); conditional integration | `HV_Req` = 0 above `H_SP` + 0.3 K, `CV_Req` = 0 below `C_SP` - 0.3 K; velocity form clamped 0..100 from the final command (no integrator state to run past a limit) | indirect: `seq` (dead band with both shut), `guard_release`, `manual_auto` (no rising step). "Steps closed at once" has no test of its own | `seq` pass (run 6, build deploy-10), `guard_release` fail (run 7, build deploy-10: test criterion, the valve ramps at the integral's pace; see Tests), `manual_auto` fail (run 7, build deploy-10: reads further apart than the check allowed; see Tests) |
 | Release rule on the way back from the fault position and after a deploy | `HV_Req` = 0 when `T_Good` > `H_SP` + 0.3 K, also on the cycle the fault clears (the fault position is left at once, no blend); each PI starts from its final command; both valves shut for the first 20 s after a start (start hold); T / RH / CO2 ranges exclude the 0 an input reads before its binding is live; the program records its first minute (`Up_T`, `Start_*_Max`) | `alarms` (fault clears 1 K above `H_SP`: heating 0 in the same trace message); `startup` (first minute after a restart of the server) | `alarms` fail overall (run 7, build deploy-10: CO2 alarm judged on a stale traced timer, see Tests); its "heating 0 in the same trace message" check passed, pass (after a restart of the server, build deploy-11: heating and cooling at most 0.0 % in every room's first minute, `results/startup-after-restart.txt`) |
 | Room humidity follows temperature | `Sim/Model/RH_20` (moisture content) and the Magnus ratio -> `RH_Room` | no test of its own; `seq` and `guard_release` (room above its cooling set value without the guard latching itself) depend on it | `seq` pass (run 6, build deploy-10), `guard_release` fail (run 7, build deploy-10: test criterion, the valve ramps at the integral's pace; see Tests) |
 

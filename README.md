@@ -23,8 +23,8 @@ What is in the skill:
   format, into EBO server values with units, plus a "sensor stopped reporting" alarm.
 - `examples/confroom/`: a floor of eight conference rooms: one room program copied per room (heating and cooling
   valves, VAV airflow by CO2, sensor checks, alarms), a floor program (schedule, AHU request, duct pressure reset),
-  a floor plan with one shared room pop-up, and scripted tests. How it is built and what was tested:
-  `examples/confroom/README.md`.
+  a floor plan with one shared room pop-up, and scripted tests. Its valve loops have known faults (in a slow room they do not
+  settle). How it is built, what was tested and the faults: `examples/confroom/README.md`.
 - `examples/fan-sequence/`: a start / stop sequence (step chain) for a fan with a shut-off damper: numbered steps
   with requirements, settle and supervision times, a sequence alarm that names the step and the requirement, an
   ordered stop, a trip, step durations, and an operator graphic that lists every step with its live status. Four

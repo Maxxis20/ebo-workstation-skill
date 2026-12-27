@@ -14,8 +14,14 @@ TE2 or TE7 at or above 50 °C, latches a stop in the same way. The description a
 (`DESCRIPTION.md` 4.1, 4.5), so description and program both have to change. The repair, not made and not tested
 yet: a cause has to stand for some seconds before it latches.
 
+The same holds for the other critical inputs, also by reading: one cycle of `HN_Pres_In` or `HN_Temp_In` on, or of `FA01` or `SB01`
+off, latches and stops both fans until Reset. One cycle with `Time_Schedule` off (automatic mode, no `HS10` run-on active, no night mode that takes over) stops
+the unit without a latch: the extract fan is back after 30 s, the supply fan after 60 s.
+
 **Known property, by reading, not measured: some starts rest on ONE reading.** The outdoor temperature in the one cycle in
-which the unit starts decides whether it preheats, and with that whether the rotor is held for 20 minutes. The temperature
+which the unit starts decides whether it preheats, and with that whether the rotor is held for 20 minutes. One reading above
+9 °C on a cold day: no 75 % heating valve at the start and no rotor hold. One reading too cold, or out of range (the program then
+takes 0 °C): preheat in the heating season although it is not needed. The temperature
 and fan controllers are the blocks PIDA and PIDP; how these take their start when they are released is not known, and the
 offline interpreter of the other examples cannot run this program.
 

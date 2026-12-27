@@ -84,8 +84,10 @@ To check a generated file without the server, start the editor alone and use `Fi
 
 Control and test traps from the conference room floor (findings, "Conference room floor"): a loop whose valve can
 be held by something after it (interlock, guard, fault position, manual) is written as a **velocity PI in
-expressions** that starts from the final command of the cycle before, not as a PIDA (known fault: one wrong reading
-inside the sensor range that drives it to a limit for one cycle overwrites its integral; findings); one sample of a
+expressions** that starts from the final command of the cycle before, not as a PIDA (known faults, so do not copy that form as it is:
+one wrong reading inside the sensor range that drives it to a limit for one cycle overwrites its integral, and its release rule
+empties the integral at each overshoot, so in a slow room the loop never settles; an integral kept apart from the output is the planned
+repair; findings); one sample of a
 sensor check or a feedback never enables a controller or sets a latch: hold the last good value at once, declare the fault after a
 delay (known fault of dh-ex2, apartments and ahu01); a range check is written
 `!((A>=lo)&(A<=hi))` so not-a-number counts as bad, and its range must exclude 0 when a dead or not-yet-live
