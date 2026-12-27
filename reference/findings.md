@@ -532,6 +532,8 @@ Sources: 256 files of the shipped macro library
   heating 24 to 76 %, 184 to 310 s. A raw value into a latched limit is worse: apartments, one supply reading of 90 or
   150 degC shuts the heating valve until a reset. The loops that hold the last good value from the first bad sample and
   declare the fault after 5 s (conference room, apartments hot water and fan) do not move at all for 1 or 2 bad samples.
+  The apartments supply loop also has the fault of the conference room's valve loops: one reading of 74 degC, below the limit,
+  leaves its valve 34 % too far open, more than 1 % off for 323 s (offline).
   Not known: whether PIDA takes MV into its memory while it is forced (mode 3); if so, it jumps to 100 % after a high value.
 - **A loop that starts without a bump starts from ONE reading** (2026-12-27, offline in the interpreter, not on a server).
   Where the P step of the release cycle is skipped it is the first reading after the release, else the last one before it.

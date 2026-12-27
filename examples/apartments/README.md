@@ -19,6 +19,23 @@ because it stands beside the limit and not before it. Offline, with the valve at
 and not tested yet: the limit judges only a value inside the sensor range, and only after it has stood for some
 seconds; a value out of range is the sensor fault, which has its own delay and its own valve position.
 
+**Known fault (found 2026-12-27): one wrong supply temperature INSIDE the sensor range moves the heating valve for minutes, also below
+the high limit.** The supply loop starts each cycle from the final valve command. A wrong value that drives the valve to 0 or 100 % for
+one cycle overwrites what the loop had found, and when the right value is back the whole P step comes on top. Offline only, in the
+interpreter with the substation model (one apartment connected), outdoor -5 °C, beside an undisturbed twin, one cycle of 1 s:
+
+| Wrong value | Valve before | Valve off, afterwards | More than 1 % off for | Supply off by, at most |
+|---|---|---|---|---|
+| 74 °C | 23.6 % | 34 % too far open | 323 s | +7.4 K |
+| 70 °C | 23.6 % | 26 % too far open | 309 s | +5.7 K |
+| 0 °C | 23.6 % | 15 % too far shut | 271 s | -3.3 K |
+| 74 °C, 60 s after a restart | 7.7 % | 60 % too far open | 360 s | +13.5 K |
+
+A value above 75 °C latches the high limit instead (above); after `HL_Reset` a minute later the valve starts from 0 % and is more than 1 %
+off for about 5 minutes, the supply up to 8.6 K too cold. **Not measured on the server** (`wrong_supply.py`,
+[results/offline/wrong-supply.txt](results/offline/wrong-supply.txt)). The hot water valve and the extract fan use the same form of
+PI; this test was not made for them. The repair, not made here yet: an integral kept apart from the output.
+
 ## What is built
 
 | Program | Where (below `/Server 1/Block`) | Blocks | What |
