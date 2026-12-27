@@ -84,7 +84,8 @@ To check a generated file without the server, start the editor alone and use `Fi
 
 Control and test traps from the conference room floor (findings, "Conference room floor"): a loop whose valve can
 be held by something after it (interlock, guard, fault position, manual) is written as a **velocity PI in
-expressions** that starts from the final command of the cycle before, not as a PIDA; a range check is written
+expressions** that starts from the final command of the cycle before, not as a PIDA (known fault: one wrong reading
+inside the sensor range that drives it to a limit for one cycle overwrites its integral; findings); a range check is written
 `!((A>=lo)&(A<=hi))` so not-a-number counts as bad, and its range must exclude 0 when a dead or not-yet-live
 binding reads 0, and the program holds its valves at 0 for its first 20 s (after a server restart every linked
 input reads 0 for some seconds: test a restart, not only a deploy); an alarm object stays in state 3 (reset, not acknowledged) after its cause is gone, so "active"

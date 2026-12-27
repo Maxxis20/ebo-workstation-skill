@@ -317,6 +317,9 @@ tiles say "not built", and the fans (S4) show no values.
   their losses (with the task's literal UA_rad the block spread 18.7..25.7 degC and the guard was always on);
   burst limit 24 l/min (the task's "> 25" would never see its own 25 l/min test leak); the building main meter is
   a 0.1 l bus value (1 l pulses cannot show a 3 l/h drip in 15-min buckets).
+- **Known limit of the PI loops (by reading, not measured)**: the supply valve, the hot water valve and the extract fan start each cycle from their
+  final command, so a limit (0 / 100 %, fan 20 / 100 %) that acts for one cycle overwrites the integral. One wrong reading inside the sensor range, 10 K too
+  high, leaves the supply valve (2 %/K) at 20 % or more and the hot water valve (3 %/K) at 30 % or more, also where less is needed, until the loop has worked it off.
 - **Window test** uses the sensor force (a 2 K step); the heavy room model cools only ~0.9 K/h with a window open.
 - **Monthly report page, per-riser valves, exhaust air heat pump**: not built.
 - **Trends on the water page** (24 h flow, 30 nights of night minimum): no trend element in TGML; buttons open

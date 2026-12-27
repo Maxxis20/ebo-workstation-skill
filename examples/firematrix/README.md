@@ -128,6 +128,8 @@ adds +40 % at once, ahead of the PI, and freezes the PI while the door is open (
 door closes: no wind-up to 100 %, which would give 80 Pa). Above 60 Pa (door force) the speed is cut by 2 % per Pa
 over. Alarms: overpressure (> 60 Pa for 5 s), pressure low (< 30 Pa for 60 s, doors closed). Model: p = 80 Pa x
 (speed / 100)^2, / 8 with a door open, first order 3 s, while the fan's run feedback is on (about 75 % for 45 Pa).
+Known limit (by reading, not measured): the PI starts each cycle from its own clamped output, so a limit of 0 or 100 % that acts for one cycle overwrites its integral. At
+75 % speed that takes one wrong pressure reading roughly 125 Pa too high or 42 Pa too low (1 s cycle); smaller errors do not reach a limit.
 Make-up air (a damper per side that opens before extract and closes after it) is NOT built: it needs two more
 columns in the matrix and a prerequisite on the extract fans.
 

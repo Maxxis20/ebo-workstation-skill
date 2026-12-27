@@ -515,5 +515,8 @@ time (SPF reset on 1 September only by construction); a 23/25 h day; a server re
 - **A brine-out value binding that is gone while its status still says good reads 0 degC**: the unit runs 133 to 179 min with the brine-low trip blind. Until then only the heat pump's own frost
   protection helps: do not build this without one. The same with the outdoor sensor: supply up to 12.7 K short, room 20.33 degC.
 - **Ctl judges the condenser-in and the supply sensor by their range only**, not by their status: a value that stands still and looks right is used.
+- **A limit that acts for one cycle overwrites the integral of the mixing valve and of the charge pump** (by reading, not measured): both PI loops start each cycle from their
+  final command. One wrong supply temperature inside the range, 10 K too high, leaves the mixing valve (2 %/K) at 20 % or more, also where less is needed, until the loop has
+  worked it off; one condenser-out reading 10 K too low leaves the pump (0.05 kg/s per K, limits 0.8..2.4) at 1.3 kg/s or more in the same way.
 - **The count of heater turns in test 16 does not tell the old band (`Tap_Band` 0.5) from the new one**; the length of the stretch does.
 - **Lost rows are counted in the judged group of the trace only.** A value of another group can be one round old at an edge.

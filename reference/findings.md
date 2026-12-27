@@ -532,7 +532,8 @@ Sources: 256 files of the shipped macro library
   measurement itself held, never seen by the block) moved it from 43 to 78 % although the trace showed its MV (the held last good value) unchanged. Cause not found. The expression form below replaced it and is proven on the bench (conference room
   runs 6-7: `seq`, `spike`, `condensation`, `override_interlock`, `status` pass on it). For a loop that must track an
   external final value, write the velocity-form PI as expressions: `u = prev_final + G*(e - e_prev) +
-  G*e*dt/Ti`, clamped 0..100, `e_prev` through a DELR (see `examples/confroom/make_room.py`).
+  G*e*dt/Ti`, clamped 0..100, `e_prev` through a DELR (see `examples/confroom/make_room.py`, and its known fault: a limit
+  that acts for one cycle overwrites the integral; section "Conference room floor").
 - SR toggles each cycle when set and reset are both true.
 - Wires: `>src:0 = {{dst,pin}}` direct; `{{x,y;x,y;dst,pin}}` with corner points; fan-out
   `{{jx,jy{branch}{branch}}}` where each branch is points and a destination. A wire point is drawn one cell
@@ -1144,6 +1145,11 @@ Worked example `examples/confroom` (one room program copied per room, floor prog
   `C_SP - 0.3`: a valve steps closed at once without demand, never steps open (it integrates up from the 0). A
   release at the middle of the dead band let the cooling open below its set value (P kicks of 0.2 K measurement
   steps). After a held reading the P step is skipped for one cycle (`T_Good` jumps from the held to the live value).
+  **Known fault of this form (2026-12-27, measured offline, not on the server)**: the output is the only memory, so a limit or
+  the release rule that acts for ONE cycle overwrites the integral. One wrong reading INSIDE the sensor range (+10 K) leaves the
+  heating valve at 100 % instead of 15 %; "never steps open" holds only while the reading does not step. A spike test with an
+  out-of-range value cannot show it (`examples/confroom/wrong_value.py`). Do not copy the form for a loop whose sensor can be
+  wrong inside its range; an integral kept apart from the output is the planned repair, not built yet.
 - **Range checks and not-a-number**: every comparison with NaN is false, so `(A<lo)|(A>hi)` calls a NaN reading
   good. Write `!((A>=lo)&(A<=hi))`. (That the XPB follows IEEE for NaN is not proven on the server.)
 - **An input reads 0 before its binding is live**: after a deploy the rooms read T = 0 degC for the first seconds

@@ -31,6 +31,30 @@ it in place: the IoT Interface `Floor1_IoT` with the MQTT client `Mqtt`. The roo
 - *Repair, not made and not tested yet:* groups that are not event driven, with an interval of 10 s, as in `../heatpump/make_iot.py`. The tests here then read slower
   and must be run again. Whether the flood was there when the test results below were taken, and what it did to them, was not examined.
 
+**Known fault (found 2026-12-27): one wrong temperature inside the sensor range upsets a room's valve loop.** After a wrong HIGH value the heating valve
+usually stays too far open, after a wrong LOW one it is left too far shut or shut; cooling is the mirror image.
+
+- *What happens.* The heating valve, still the same 600 s after ONE wrong reading (one cycle of 1 s), beside a plain PI law on the same readings, which stays at
+  15 and 50 %:
+
+  | Wrong reading | from 15 % | from 50 % |
+  |---|---|---|
+  | +10 K | 100 % | 100 % |
+  | +3 K | 60 % | 60 % |
+  | +1 K | 20 % | 20 % |
+  | -10 K | 0 % | 0 % |
+
+  Over 1, 2, 3, 5 and 10 K both ways, 1, 2 and 10 cycles, 15 and 50 % valve, heating and cooling, 90 of 120 cases end more than 1 % from the plain law, 48 too far open and 42 too far shut
+  (`python3 wrong_value.py`, table in `results/wrong-value.txt`).
+- *How this was measured.* Offline, the published `Room.aut` in the interpreter `../heatpump/autsim.py`, with the room held at the set value, so the room does not
+  answer the valve. It was not run on the server. In a real room the loop works the error off again at the pace of `Ti`; how far the room temperature moves
+  meanwhile is not measured.
+- *Why.* The loop has no integral of its own: it starts each cycle from the final valve command of the cycle before. A limit that acts for one cycle (0 or 100 %, or the
+  release rule 0.3 K past the set value) overwrites what the loop had found, and when the right value is back the whole P step (20 % per K) comes on top of that.
+- *Why the tests did not show it.* The `spike` test writes -40 degC. That is out of range and the program holds the last good value; a wrong value inside
+  5..50 degC goes straight to the loops.
+- *Repair, not made and not tested yet:* an integral kept apart from the output, which follows the valve only for a named cause (manual, guard, interlock, sensor fault).
+
 | File | What |
 |---|---|
 | `rooms.json` | the floor: schedule and holidays, AHU hooks, model environment, default bindings, one entry per room (name, label, size, seats, area, airflow limits `q_max` / `q_occ` / `q_stby` / `q_unocc`, `plan` rectangle, bindings that differ) |
@@ -41,6 +65,7 @@ it in place: the IoT Interface `Floor1_IoT` with the MQTT client `Mqtt`. The roo
 | `make_hmi.py` -> `Plan.tgml`, `Popup.tgml`, `plan_binds.json`, `popup_binds.json` | floor plan page and the room pop-up (`HMI_NOTES.md`) |
 | `clone.py`, `make_binds.py`, `keep_values.py` | copy the template room per entry; all bindings for `ebox.py bind`; carry operator values over a reload |
 | `deploy.sh [--only CR103]`, `deploy_add.sh CR109` | the whole floor onto a server; add rooms to a running floor without touching the others |
+| `wrong_value.py` | offline check of the two valve loops with a wrong temperature inside the sensor range (known fault above) |
 | `benchlib.py`, `test.py`, `set_trace.sh` | scripted tests (results in `results/`); `set_trace.sh` switches the harness trace between one room and the floor |
 
 ## Build, deploy and run the tests
@@ -108,7 +133,8 @@ Sched, AHU_Run, HV_Fault, CV_Fault), `Meas` (public copies of the measurements f
   velocity form**, not PIDA blocks: `u = u_final(previous cycle) + G*(e - e_prev) + G*e*dt/Ti`, clamped 0..100
   (`Heat_PI`, `Cool_PI`). Each starts from what really went to its own valve the cycle before (`HV_Cmd` / `CV_Cmd`
   through a delay block), so a blocked loop (interlock, guard, fault position, manual) has nothing to wind up and
-  does not jump when the block ends. **Bumpless after a temperature fault**: while the reading is held `T_Good` is
+  starts from the blocked position when the block ends. That holds only while the temperature reading does not step
+  in that moment, and a limit that acts for one cycle overwrites the loop's integral (known fault above). **Bumpless after a temperature fault**: while the reading is held `T_Good` is
   held; on the first live cycle it jumps to the real value, so the P step `G*(e - e_prev)` is skipped on the
   cycle after a hold and the loop moves from the fault position by its integral part only. (A PIDA version
   flickered and jumped on a spike on the bench; see `results/*-run3-pida.txt`.)
@@ -121,7 +147,8 @@ Sched, AHU_Run, HV_Fault, CV_Fault), `Meas` (public copies of the measurements f
   (`results/startup-after-restart.txt`).
 - **Release rule**: an automatic valve whose loop has no demand shuts at once: heating is 0 while `T_Good` is more
   than 0.3 K above `H_SP`, cooling is 0 while it is more than 0.3 K below `C_SP` (`HV_Req`, `CV_Req`). The loop
-  tracks the 0 and opens again from there at its own pace: a valve may step closed but never steps open. (A
+  tracks the 0 and opens again from there at its own pace, as long as the temperature reading does not step: when it
+  steps back after a wrong value, the valve steps open with it (known fault above). (A
   first version cut at the middle of the dead band; the cooling loop then opened below its set value,
   `results/seq-run4.txt`.)
 - **Interlock on the final commands**: the operator level (`HV_Man` / `CV_Man`, any negative value = auto) comes first, then
@@ -298,7 +325,7 @@ renamed (`Reset_Hold`) and the pop-up's dew point shown as `--` while the room's
 | `flat` | occupied, `Flat_Time` 120 s: a dithering sensor gives no warning (150 s); standing still: no warning 90 s in, `CO2_Flat` and `T_Flat` 110..220 s after; then for 60 s no `T_Bad` / `CO2_Bad`, `T_OK` / `CO2_OK` 1, no sensor alarm, airflow within 2 of its value before; released: clears | pass (run 6, build deploy-10) |
 | `steady` | standby, values standing still, `Flat_Time` 120 s, for `STEADY_S`: `Flat_Warn` 0, `Sensor_Bad` 0, `T_OK` 1 in every sample | pass (run 7, build deploy-10) |
 | `status` | occupied; per sensor CO2, RH, T a bad status for 10 s: `<q>_Bad` 1 and `<q>_OK` 0; CO2 or RH: airflow set value = `q_occ` + half the span; T: heating 30 %, cooling 0; status good: clears | pass (run 6, build deploy-10) |
-| `spike` | heating in control and settled; 3 s of -40 degC: for 60 s heating within 2 % of its own trend before the spike, `T_Bad` 0, `T_Good` within 0.5 K of its value before | pass (run 6, build deploy-10) |
+| `spike` | heating in control and settled; 3 s of -40 degC: for 60 s heating within 2 % of its own trend before the spike, `T_Bad` 0, `T_Good` within 0.5 K of its value before. Out of range only: it cannot show the known fault above | pass (run 6, build deploy-10) |
 | `condensation` | dry (`CHW_T` 25), heating forced 0: operator cooling 50 % goes through; humid (`CHW_T` 8, `RH_Add` 45): `Cond_Risk` 1, cooling 0 although the operator asks 50, `Alm_Cond`, dew point above 6 | pass (run 6, build deploy-10) |
 | `demands` | offset +2 K -> 23 / 26; +5 K limited to +3 (24); heating 0, cooling 90 % -> airflow `q_occ` + half the span (cooling assist); RH above 62 % -> `F_RH` above 0.15 | pass (run 6, build deploy-10) |
 | `guard_release` | room hot (outdoor 35, extra gain 20 W/m2), cooling in control; guard tripped with chilled water 8 degC and a moist room (`RH_Add` 45): cooling 0, room above `C_SP` and below 45 degC, `Interlock` shown, for `GUARD_S`; guard released with chilled water 40 degC: over 240 s every rise within the integral's pace (`ramp_check`, from 0), and it does open (above 5 %) | fail (run 7, build deploy-10): the check of that run allowed 10 % per read, sized for 3 s reads; reads came about 10 s apart and the first one was already 12.7 % up from 0 (later steps at most 9.5 %). After the release the cooling valve rose 12.7, 19.2, 25.5, 33.0, 42.5, 49.1 ... up to 75.9 %, a steady ramp at the integral's pace (room about 11 K above `C_SP`: 7.3 % per read), no step. Guard, interlock mark and "it does open" passed |
@@ -347,7 +374,7 @@ or under "Deviations".
 | Heating -> cooling, never both open, dead band; interlock latched, driven heating -> dead band -> cooling -> dead band -> heating | `Heat_PI`, `Cool_PI`, release rule, interlock on `HV_Cmd` / `CV_Cmd`, `Ctrl/Both_Open_Latch`, `Latch_Reset` | `seq` | `seq` pass (run 6, build deploy-10) |
 | Blocked loop does not wind up; guard off -> cooling opens from 0, no step above 10 % | velocity form from the final `CV_Cmd` of the cycle before: nothing to wind up while the guard holds it at 0 | `guard_release` | `guard_release` fail (run 7, build deploy-10: test criterion, the valve ramps at the integral's pace; see Tests) |
 | Manual -> automatic without a step | `HV_Man` / `CV_Man` before the interlock; each PI starts from its final command, so it follows the manual value | `manual_auto` | `manual_auto` fail (run 7, build deploy-10: reads further apart than the check allowed; see Tests) |
-| Release rule: may step closed without demand, never steps open; conditional integration | `HV_Req` = 0 above `H_SP` + 0.3 K, `CV_Req` = 0 below `C_SP` - 0.3 K; velocity form clamped 0..100 from the final command (no integrator state to run past a limit) | indirect: `seq` (dead band with both shut), `guard_release`, `manual_auto` (no rising step). "Steps closed at once" has no test of its own | `seq` pass (run 6, build deploy-10), `guard_release` fail (run 7, build deploy-10: test criterion, the valve ramps at the integral's pace; see Tests), `manual_auto` fail (run 7, build deploy-10: reads further apart than the check allowed; see Tests) |
+| Release rule: may step closed without demand, never steps open (**not met** when the temperature reading steps back inside the range: known fault above); conditional integration | `HV_Req` = 0 above `H_SP` + 0.3 K, `CV_Req` = 0 below `C_SP` - 0.3 K; velocity form clamped 0..100 from the final command (no integrator state to run past a limit) | indirect: `seq` (dead band with both shut), `guard_release`, `manual_auto` (no rising step). "Steps closed at once" has no test of its own | `seq` pass (run 6, build deploy-10), `guard_release` fail (run 7, build deploy-10: test criterion, the valve ramps at the integral's pace; see Tests), `manual_auto` fail (run 7, build deploy-10: reads further apart than the check allowed; see Tests) |
 | Release rule on the way back from the fault position and after a deploy | `HV_Req` = 0 when `T_Good` > `H_SP` + 0.3 K, also on the cycle the fault clears (the fault position is left at once, no blend); each PI starts from its final command; both valves shut for the first 20 s after a start (start hold); T / RH / CO2 ranges exclude the 0 an input reads before its binding is live; the program records its first minute (`Up_T`, `Start_*_Max`) | `alarms` (fault clears 1 K above `H_SP`: heating 0 in the same trace message); `startup` (first minute after a restart of the server) | `alarms` fail overall (run 7, build deploy-10: CO2 alarm judged on a stale traced timer, see Tests); its "heating 0 in the same trace message" check passed, pass (after a restart of the server, build deploy-11: heating and cooling at most 0.0 % in every room's first minute, `results/startup-after-restart.txt`) |
 | Room humidity follows temperature | `Sim/Model/RH_20` (moisture content) and the Magnus ratio -> `RH_Room` | no test of its own; `seq` and `guard_release` (room above its cooling set value without the guard latching itself) depend on it | `seq` pass (run 6, build deploy-10), `guard_release` fail (run 7, build deploy-10: test criterion, the valve ramps at the integral's pace; see Tests) |
 
@@ -374,7 +401,7 @@ or under "Deviations".
 | Flat line a warning only, while occupied, band one resolution, 8 h; a steady value in standby gives none | `<q>_Flat_T` counts in mode 1 only; `Flat_Band_T` / `_RH` / `_CO2` 0.1 K / 0.1 %RH / 1 ppm; `Flat_Time` 8 h; `Flat_Warn`; not in `Sensor_Bad`, `Rogue`, `<q>_OK` | `flat` (`Flat_Time` 120 s: warning, no fault, counted, airflow unchanged; valve positions not read), `steady` (`STEADY_S` 600 s, `Flat_Time` 120 s: none in standby) | `flat` pass (run 6, build deploy-10), `steady` pass (run 7, build deploy-10) |
 | Crowded room is not a sensor fault | no "stuck high" rule (a value that does not move is handled by the flat-line warning); max airflow and `CO2_High` for as long as it lasts; `CO2_OK` stays 1 | `crowded` (held `CROWDED_S` 1800 s, not 2 h) | `crowded` pass (run 6, build deploy-10) |
 | Temperature fault after 5 s, bumpless return | `T_Bad` = on-delay 5 s of `T_Raw_Bad`; `T_Good` held; P step skipped the cycle after a hold | `alarms` (30 % / 0 %; fault cleared above the set value: heating 0 at once), `spike` (3 s: no fault) | `alarms` fail overall (run 7, build deploy-10: CO2 alarm judged on a stale traced timer, see Tests); its fault position and "heating 0 at once" check passed, `spike` pass (run 6, build deploy-10) |
-| Loops never see a bad value | `T_Good` = last good value from the first raw-bad cycle, before the 5 s debounce | `spike` | `spike` pass (run 6, build deploy-10) |
+| Loops never see a bad value | `T_Good` = last good value from the first raw-bad cycle, before the 5 s debounce | `spike` (out of range only; a wrong value inside the range is seen, known fault above) | `spike` pass (run 6, build deploy-10) |
 | CO2 / RH fault -> fixed airflow | `Air/F_CO2` / `F_RH` = 0.5 occupied, 0 otherwise while `CO2_Bad` / `RH_Bad` | `status` (occupied: `q_occ` + half the span, CO2 and RH). Standby / unoccupied fallback: not tested | `status` pass (run 6, build deploy-10) |
 | No fallback value on a linked input; a dead link reads bad | every linked analog input (T, RH, CO2, airflow, damper, supply air, duct pressure) has a range check written `!((A>=lo)&(A<=hi))` (not-a-number fails it) with a 5 s on-delay; T / RH / CO2 also take their status input. `Link_Bad` = any of `Flow_Bad`, `Damper_Bad`, `T_Sup_Bad`, `P_Duct_Bad` -> `Link_Fault` after `Sens_Alm_Delay` -> `Alm_Link`. What each input does: table below | `link` (damper and airflow out of range), `status` (sensor status), `alarms` (T out of range). Duct pressure, supply air and the AHU run state over a dead link: not tested; what a **real** dead EBO binding reads: not measured (below) | `link` pass (run 7, build deploy-10), `status` pass (run 6, build deploy-10), `alarms` fail overall (run 7, build deploy-10: CO2 alarm judged on a stale traced timer, see Tests); its T out-of-range check passed |
 | One room on a live sensor | not built: every room is on its model; the binding scheme takes an absolute path for it | not tested (deviation) | - |
