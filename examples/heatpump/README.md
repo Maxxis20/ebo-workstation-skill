@@ -382,11 +382,25 @@ happened to none. So no PASS rests on a lost row.
 - *What the server writes itself: 11 to 14 MB/s, median about 12, all the time, and also after the run.* It is not this example, but the test harness of another
   one on the same server (`../confroom`), left running. Its trace groups publish every point whenever one of them changes, and the room model changes each second: about 1300 messages a second more than the one MQTT
   client can send, with the broker running. For every message it drops the server writes an event and an alarm: about 850 event and 1400 alarm records per second, 12 000 small writes per second into
-  the two history databases (3.4 and 1.9 GB). The newest 30 000 events were all from it, so the event log of the whole server reaches back less than two hours. Whether the rows stop being
-  lost with that client off has not been tried.
+  the two history databases (3.4 and 1.9 GB). The newest 30 000 events were all from it, so the event log of the whole server reaches back less than two hours. With that client
+  switched off it stops (0.008 MB/s, 33 writes a second), see the soak below.
 - *The server's own log* has two lines "Publish MQTT message failed: Buffer full" for the trace clients of this example, and stalls of its MQTT scheduler of up to 14 s; neither falls together with
   the gaps more than now and then.
 - *A pattern without an explanation:* rows come every 10 s, but the nine gaps of test 7 all lie on one grid of 40 s.
+
+**Soak without tests (2026-12-27).** The same trace, nobody working on the server, first with that client switched off (`Enabled` = No), then on again. All four trace groups lost
+the same rounds, and no round came incomplete.
+
+| | Hours | Rounds arrived | Rounds lost | Event / alarm records a second |
+|---|---|---|---|---|
+| Client off | 6.0 | 2175 | 0 | 2.0 / 2.1 |
+| Client on | 6.0 | 2160 | 2 | 1294 / 1295 |
+| For comparison: the 18 h run above, client on, with tests | 18 | 5828 | 29 | not counted this way |
+
+- *What it does not show:* that the client causes the losses. Two against none in 6 h each is too few to tell from chance.
+- *What it does show:* with the client on, far fewer rounds are lost without tests (0.3 an hour) than in the run with tests (1.6 an hour). So most losses go with the test runs or with
+  what else happened on those hours (the storage was not measured in the soak). The cause stays open.
+- The flood itself is not needed by anything here: switch the client off before a judged run.
 
 ## Deploy checklist (run on the server, 2026-12-18, 12-23, 12-24, 12-25 and 12-26)
 

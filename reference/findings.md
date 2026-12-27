@@ -1402,12 +1402,17 @@ their own trace before any program was at fault; the layout below replaced it.
   stamps (a jump of more than 1.5 rounds between two rows, at a judged event), and prove the rule by dropping a row on purpose. The program's own timers settle the rest: a run or off
   timer that grows by exactly the length of the gap proves that nothing switched inside it.
   A second run (2026-12-26, 18 h, 16 tests) lost 29 of 5857 rows in 24 gaps, none at a judged event. Slow storage under the server does not settle it: the same latency
-  was there with and without lost rows. Cause still open.
+  was there with and without lost rows. A soak without tests (2026-12-27) lost 0 of 2175 rounds in 6 h with the flooding client of the next item off and 2 of 2162 in 6 h with it on: too few to
+  blame the client, but far fewer than the 1.6 an hour of the run with tests. Cause still open.
 - **One MQTT client that is asked for more than it can send loads the whole server** (seen 2026-12-27): each dropped message ("Buffer full, dropping new message") makes the server write an event
   and an alarm. The broker was running and took messages all the time; the cause was event driven groups with `PublishAllOnCOV` on values that move every cycle (the trace harness of `confroom`, left
   running): about 140 messages a second went out, 1300 were dropped. That made about 850 event and 1400 alarm records a second: 12 000 small writes and 11 MB a second without end, `event.db` 3.4 GB
   and `alarm.db` 1.9 GB (`<ProgramData>/Schneider Electric EcoStruxure/Building Operation 7.1/Enterprise Server/db/Historical`), an event log that reaches back less than two hours. The server's `db/logs/trace.log`
   names the client with a count about every five minutes. Look there before you judge timing on a shared server. The two files are SQLite and open read-only (`mode=ro`) with the server running: count the newest records by `Source`.
+  Switching the client off (`Enabled` = No, tab Connection) stops it at once and keeps its objects: 1295 to 2 event records a second (over 6 h, 2026-12-27), 11 to 0.01 MB/s (over a minute). To compare, read `max(SEQNO)` twice:
+  the file sizes do not change, the event log keeps its newest five million records.
+- **A quick look at the broker can end a recording**: `mqtt` of the driver used to stop every `mosquitto_sub` on the machine when it was done, a trace running beside it included (it cost one night of
+  data, 2026-12-27). It now stops only its own.
 - **End a judged trace on the row, not on the clock**: a trace asked to end 30 s before midnight ended one row after it, and a judge that wanted exactly
   eight clock hours failed on a ninth of 0.6 kWh. Drop an hour that is not complete, and test the judge with a trace that runs over.
 - **"Cannot edit the program because the Function Block Editor has lost connection with the server"** stopped one load (seen once, cause open): the server process had

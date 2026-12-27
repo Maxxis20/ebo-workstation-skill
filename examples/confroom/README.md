@@ -27,7 +27,9 @@ it in place: the IoT Interface `Floor1_IoT` with the MQTT client `Mqtt`. The roo
 - *Why.* The trace groups (`Tr_<room>`, `Tr_Floor`) are event driven and publish every point of the group whenever one of them changes (`PublishAllOnCOV` in
   `make_iot.py`). The room models change values in every cycle, so nearly every change puts a whole group in the queue: 31 points for a room, 47 for the floor. That is far more than one client can send.
 - *What to do today.* When the tests are done, delete `Floor1_IoT` in WorkStation; `./set_trace.sh floor` makes it again before the next tests (it deletes and imports
-  the harness each time). That the load is gone after the deletion follows from the cause; it was **not measured yet**. Setting `Enabled` of the client `Mqtt` to off should do the same; **not tested yet**. On a server that other work depends on, do not leave the
+  the harness each time). That the load is gone after the deletion follows from the cause; it was **not measured yet**. Setting `Enabled` of the client `Mqtt` to No (WorkStation, the client's
+  properties, tab Connection) stops it at once and keeps the harness; measured 2026-12-27: from 1295 to 2 event records a second and as many alarm records, over 6 h; the server's writing from
+  11 MB/s to 0.01 MB/s (over a minute). Set it to Yes before the next tests: the flood is back at once. On a server that other work depends on, do not leave the
   harness in place overnight.
 - *Repair, not made and not tested yet:* groups that are not event driven, with an interval of 10 s, as in `../heatpump/make_iot.py`. The tests here then read slower
   and must be run again. Whether the flood was there when the test results below were taken, and what it did to them, was not examined.

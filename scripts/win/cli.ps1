@@ -87,9 +87,10 @@ switch ($Verb) {
   }
   'mqtt' {
     $sec = if ($A1) { [int]$A1 } else { 12 }
+    $old = @(Get-Process mosquitto_sub -ErrorAction SilentlyContinue | % { $_.Id })   # listeners that were there before (a trace) stay
     $j = Start-Job { & 'C:\Program Files\mosquitto\mosquitto_sub.exe' -h 127.0.0.1 -t '#' -v }
     Start-Sleep $sec; Stop-Job $j; Receive-Job $j; Remove-Job $j -Force
-    Get-Process mosquitto_sub -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-Process mosquitto_sub -ErrorAction SilentlyContinue | ? { $old -notcontains $_.Id } | Stop-Process -Force
   }
   'fuxa' {
     $c = & curl.exe -s -o NUL -w '%{http_code}' -X POST -H 'Content-Type: application/json' --data-binary "@$A1" http://127.0.0.1:1881/api/project
