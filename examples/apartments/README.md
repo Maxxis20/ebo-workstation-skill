@@ -10,6 +10,15 @@ compile and load, and the 11 S1 tests pass live against the server (EBO column o
 (30 apartments, fans) ran **only in the offline simulator** `autsim.py` (NOT EBO, see "Offline model check"); they
 have never been loaded on a server. Offline: 21 of 21 tests pass.
 
+**Known fault (found 2026-12-27): one wrong supply temperature shuts the heating until someone resets it.** The high
+limit compares the raw sensor value: `TS` above 75 °C for one cycle of 1 s, also a value out of the sensor range such
+as 150 °C, sets `HL_Trip`, and `TV1_Cmd` stays at 0 % until `HL_Reset`. The hold of the last good value does not help,
+because it stands beside the limit and not before it. Offline, with the valve at 40 %: 0 % after one wrong cycle of
+90 or 150 °C, still there 30 minutes later; a wrong value of -50 °C does nothing for up to 2 cycles (`high_limit.py`,
+[results/offline/high-limit.txt](results/offline/high-limit.txt)). **Not measured on the server.** The repair, not made
+and not tested yet: the limit judges only a value inside the sensor range, and only after it has stood for some
+seconds; a value out of range is the sensor fault, which has its own delay and its own valve position.
+
 ## What is built
 
 | Program | Where (below `/Server 1/Block`) | Blocks | What |

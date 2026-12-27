@@ -1,0 +1,33 @@
+One input wrong for a few cycles, beside an undisturbed twin. Offline interpreter, not EBO.
+wrong input       value  cycles  PIDA takes MV  valve before  valve off by (low, high)  > 1 % for  last at  temperature off
+                                 while forced             %                         %          s        s                K
+TE1                 -50       1  yes                    40.0           -40.0       0.0         89       89             14.6
+TE1                 -50       2  yes                    40.0           -40.0       0.0         93       93             18.2
+TE1                 -50      10  yes                    40.0           -40.0       0.0        112      112             38.5
+TE1                 150       1  yes                    40.0           -40.0      60.0        110      110              8.8
+TE1                 150       2  yes                    40.0           -40.0      60.0        107      107             11.7
+TE1                 150      10  yes                    40.0           -40.0      60.0         83       83             36.8
+TE2A                -50       1  yes                    24.4           -24.4       0.0        190      190              5.4
+TE2A                -50       2  yes                    24.4           -24.4       0.0        195      195              5.8
+TE2A                -50      10  yes                    24.4           -24.4       0.0        228      228              8.6
+TE2A                150       1  yes                    24.4           -24.4      75.6        310      310             12.2
+TE2A                150       2  yes                    24.4           -24.4      75.6        309      309             12.0
+TE2A                150      10  yes                    24.4           -24.4      75.6        306      306             10.5
+P2 fault contact      1       1  yes                    24.4           -24.4       0.0        184      184              5.1
+P2 fault contact      1       2  yes                    24.4           -24.4       0.0        190      190              5.4
+P2 fault contact      1      10  yes                    24.4           -24.4       0.0        224      224              8.3
+TE1                 -50       1  no                     40.0           -40.0       0.0         83       83             10.8
+TE1                 -50       2  no                     40.0           -40.0       0.0         82       82             11.9
+TE1                 -50      10  no                     40.0           -40.0      25.5         76       77             36.8
+TE1                 150       1  no                     40.0           -40.0       0.0         83       83             10.8
+TE1                 150       2  no                     40.0           -40.0       0.0         82       82             11.9
+TE1                 150      10  no                     40.0           -40.0      25.5         76       77             36.8
+TE2A                -50       1  no                     24.4           -24.4       0.0        184      184              5.1
+TE2A                -50       2  no                     24.4           -24.4       0.0        184      184              5.1
+TE2A                -50      10  no                     24.4           -24.4       0.0        184      184              5.9
+TE2A                150       1  no                     24.4           -24.4       0.0        184      184              5.1
+TE2A                150       2  no                     24.4           -24.4       0.0        184      184              5.1
+TE2A                150      10  no                     24.4           -24.4       0.0        184      184              5.9
+P2 fault contact      1       1  no                     24.4           -24.4       0.0        184      184              5.1
+P2 fault contact      1       2  no                     24.4           -24.4       0.0        184      184              5.1
+P2 fault contact      1      10  no                     24.4           -24.4       0.0        184      184              5.9

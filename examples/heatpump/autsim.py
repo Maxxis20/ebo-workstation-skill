@@ -18,6 +18,7 @@ Semantics assumed (each a point to confirm on the server; README "Offline model 
     division by zero = 0; XPI truncates;
   - PIDA: velocity form u += G * (de + e * dt / Ti), e = SP - MV, limits UMin..UMax; mode 0 follows TSg,
     2 UMax, 3 UMin;
+  - FILT: first order, y += (x - y) * dt / T, from 0; SR: set / reset, both together stops the run; DELAY: on / off delay;
   - SHR takes D while c is true, holds otherwise; CURVE interpolates and clamps; ALARM passes its input;
   - a binding delivers the source's value of the cycle before.
 """
@@ -237,6 +238,15 @@ class Code:
                 umin, umax = self.num(P[1]), self.num(P[2])
                 L.append(f"  v[{i}] = _pida(s, {i}, {src(i, 0)}, {src(i, 1)}, {src(i, 2)}, {src(i, 3)}, {src(i, 4)}, "
                          f"{src(i, 5)}, {umin}, {umax})")
+            elif t == "DELAY":
+                L.append(f"  v[{i}] = _delay(s, {i}, {src(i, 0)}, {self.num(P[0])}, {self.num(P[1])}, clk['TCYC'])")
+            elif t == "FILT":
+                L.append(f"  s['h'][{i}] += ({src(i, 0)} - s['h'][{i}]) * min(1.0, clk['TCYC'] / max({self.num(P[0])}, 1e-9))")
+                L.append(f"  v[{i}] = s['h'][{i}]")
+            elif t == "SR":                                       # set and reset both true toggles on EBO: refused here
+                L.append(f"  if _t({src(i, 0)}) and _t({src(i, 1)}): raise RuntimeError('SR: set and reset together')")
+                L.append(f"  s['h'][{i}] = 1.0 if _t({src(i, 0)}) else (0.0 if _t({src(i, 1)}) else s['h'][{i}])")
+                L.append(f"  v[{i}] = s['h'][{i}]")
             elif t == "NOT":
                 L.append(f"  v[{i}] = _not({src(i, 0)})")
             elif t in ("AND", "OR"):
@@ -245,7 +255,7 @@ class Code:
                 raise NotImplementedError(f"{self.path}: block type {t} not simulated")
         L += tail + ["  return v"]
         self.src = "\n".join(L)
-        env = dict(ENV); env["_curve"] = _curve; env["_pida"] = _pida
+        env = dict(ENV); env["_curve"] = _curve; env["_pida"] = _pida; env["_delay"] = _delay
         exec(compile(self.src, self.path, "exec"), env)
         self.step = env["step"]
 
@@ -259,6 +269,10 @@ class Code:
                 st["d"][i] = self.num(P[0]) if P else 0.0
             elif b.typ in ("SHR", "SHB", "SHI"):
                 st["h"][i] = self.num(P[0]) if P else 0.0
+            elif b.typ == "FILT":
+                st["h"][i] = 0.0
+            elif b.typ == "SR":
+                st["h"][i] = self.num(P[0]) if P and P[0] else 0.0
         return st
 
 
@@ -269,6 +283,16 @@ def _curve(x, xs, ys):
         if x <= xs[k]:
             return ys[k - 1] + (ys[k] - ys[k - 1]) * (x - xs[k - 1]) / (xs[k] - xs[k - 1])
     return ys[-1]
+
+
+def _delay(s, i, x, on, off, dt):
+    y, t = s["h"].get(i, (0.0, 0.0))                              # output, time the input has differed from it
+    x = _c(x != 0)
+    t = t + dt if x != y else 0.0
+    if x != y and t >= (on if x else off):
+        y, t = x, 0.0
+    s["h"][i] = (y, t)
+    return y
 
 
 def _pida(s, i, mv, sp, mode, tsg, g, ti, umin, umax):

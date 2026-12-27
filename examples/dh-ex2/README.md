@@ -7,6 +7,23 @@ Energy's publication K1/2013 (District heating of buildings, regulations and gui
 first version with this skill from `DESCRIPTION.md` alone, in 18 minutes 39 seconds. Afterwards, on the
 engineer's review: pumps drawn where the K1 drawing has them, and pump fault alarms added.
 
+**Known fault (found 2026-12-27): one sample out of range switches a controller off and takes its integral away.**
+`TE1_FAULT` and `TE2A_FAULT` are bare range checks, and `P2_FAULT` is the bare fault contact. One wrong cycle of 1 s
+forces the controller to 0 %, and it has to build its output up again from there. Beside an undisturbed twin, at
+-5 °C outdoors:
+
+| One wrong cycle | Valve off by, at most | More than 1 % off for | Temperature off by, at most |
+|---|---|---|---|
+| TE1 (hot water) | 40 to 60 % | 83 to 110 s | 9 to 15 K |
+| TE2A (heating) | 24 to 76 % | 184 to 310 s | 5 to 12 K |
+| P2 fault contact | 24 % | 184 s | 5 K |
+
+The ranges hold the wrong values -50 and 150 °C and two assumptions about the block PIDA: whether it still takes the
+measured value into its memory while it is forced to 0 %. If it does, a wrong HIGH value drives the valve to 100 %
+afterwards. Measured offline with the example's plant model (`wrong_state.py`, table `wrong-state.txt`), **not on a
+server**. Until it is repaired, do not copy this enable into a plant. The repair, not made and not tested yet: the
+controller runs on the last good value from the first bad sample, and the fault and the 0 % come only after a delay.
+
 ![The operator graphic in WorkStation, live values](hmi-normal.png)
 
 | File | What |
@@ -15,6 +32,7 @@ engineer's review: pumps drawn where the K1 drawing has them, and pump fault ala
 | `make_sim.py` → `DH-ex2-SIM.aut` | A small plant model (18 blocks) so the loops have something to control |
 | `make_hmi.py` → `DH-ex2-HMI.tgml` | Operator graphic, 113 elements, 27 bound points, buttons to step the outdoor temperature and to trip a pump |
 | `make_fuxa.py` → `DH-ex2.fuxa.json` | FUXA view of the main values over MQTT |
+| `wrong_state.py` → `wrong-state.txt` | Offline check: one input wrong for 1, 2 or 10 cycles, beside a twin (known fault above) |
 | `points.py` | Bindings between the three objects and the MQTT point list |
 
 ## What it does
@@ -58,7 +76,7 @@ Checked on a running server: both programs compile and run, the loops settle at 
 shows live values, an outdoor temperature step made on the graphic reaches the controller, and both pump faults
 behave as described above (pump red, alarm, TV2 to 0 % for P2 only, recovery after reset).
 
-Not checked: sensor faults, temperature limit alarms, summer stop. They are in the program; nobody has exercised
+Not checked on a server: sensor faults (offline they show the known fault above), temperature limit alarms, summer stop. They are in the program; nobody has exercised
 them. The plant model is a teaching model, not calibrated. An example to learn from, not a design to commission.
 
 `DESCRIPTION.md` was written for an Ouman Ouflex version of the same example and is kept as the agent got it.

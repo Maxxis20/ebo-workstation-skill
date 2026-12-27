@@ -526,6 +526,13 @@ Sources: 256 files of the shipped macro library
   signal; with TSg left at a constant 0 the output sits at one step (a few percent) and never integrates. With the
   output fed back it behaves as a PI controller. A controller that must give 0 % while disabled: mode 3 (forced to
   UMin = 0), not mode 0, since TSg now carries the output. `aut.py` routes the self-wire.
+- **Never enable a controller or set a latch from ONE sample of a sensor check or a feedback** (2026-12-27, offline, not
+  on a server). A bare range check into the mode of a PIDA forces 0 % for one cycle, and the output, which is also its
+  memory, starts again from there: DH-ex2, one cycle out of range, hot water 40 to 60 % off, more than 1 % for 83 to 110 s;
+  heating 24 to 76 %, 184 to 310 s. A raw value into a latched limit is worse: apartments, one supply reading of 90 or
+  150 degC shuts the heating valve until a reset. The loops that hold the last good value from the first bad sample and
+  declare the fault after 5 s (conference room, apartments hot water and fan) do not move at all for 1 or 2 bad samples.
+  Not known: whether PIDA takes MV into its memory while it is forced (mode 3); if so, it jumps to 100 % after a high value.
 - **PIDA with TSg = the FINAL valve command of the cycle before** (through a DELR, so an interlock / manual /
   release that zeroes the valve is tracked) did not work (2026-12-10, conference room floor): in a no-demand state
   the output flickered between 0 and ~78 % from one published value to the next, and a 3 s sensor spike (the

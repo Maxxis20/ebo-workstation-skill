@@ -6,6 +6,14 @@ Supply and extract fan with duct pressure control, rotary heat recovery, heating
 filters, freeze and frost protection, night cooling and night heating. Everything is generated from Python and
 loaded into EcoStruxure Building Operation 7.1 by script (skill `ebo-workstation`).
 
+**Known fault (found 2026-12-27, by reading the program, not measured): one wrong temperature stops the unit until
+someone presses Reset.** `Freeze_Latch` takes the sensor fault flags of the coil return water (TE1) and, while the unit runs,
+of the supply air (TE2), and these flags are bare range checks without a delay. One cycle out of range therefore
+latches the freeze protection: the unit stops and the heating valve opens to 100 %. One cycle at or below 6 °C, or of
+TE2 or TE7 at or above 50 °C, latches a stop in the same way. The description asks for flags without a delay
+(`DESCRIPTION.md` 4.1, 4.5), so description and program both have to change. The repair, not made and not tested
+yet: a cause has to stand for some seconds before it latches.
+
 | File | What |
 |---|---|
 | `DESCRIPTION.md` | description of operation: plant, I/O list, functions, alarms, setpoints, texts of the info boxes |
