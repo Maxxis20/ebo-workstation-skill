@@ -1,0 +1,33 @@
+bench: Live, code ce32bbc
+   419.3 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 7.0 s, 22 s after the sync)
+     1.4 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+    10.4 min  trace 5 plant min: 6 rows, plant time ran 9.3 x wall (warp 10); incomplete batches 0, replayed 0
+    19.3 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    28.9 min  trace 5 plant min: 6 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    37.2 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    45.2 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    54.0 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    62.0 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    70.8 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    78.8 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    86.8 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+    95.6 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   103.7 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   112.5 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   120.5 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   128.6 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   137.4 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   145.5 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   153.5 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   162.2 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   170.2 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   179.0 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   187.0 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   195.8 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   203.7 min  trace 5 plant min: 5 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   204.2 min  PASS  HP01: 5 complete runs, each >= 20 min (shortest 20.2 min, tolerance 20 s)
+   204.2 min  PASS  HP01: 4 complete off times, each >= 15 min (shortest 15.2 min, tolerance 20 s)
+   204.2 min  PASS  HP01: at most 3 starts in any 60 min (worst 2 of 4 starts)
+   204.2 min  PASS  the unit did start and stop under the toggling
+T2: PASSED

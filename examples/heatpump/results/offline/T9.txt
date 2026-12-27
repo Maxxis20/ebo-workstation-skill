@@ -1,0 +1,9 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 4), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
+    60.2 min  T_out stepped to -18 degC
+   420.2 min  PASS  peak stage 1 after both units ran below the bivalence point: 0.1667 min (allowed up to 10 min)
+   420.2 min  PASS  T_sup within 1 K of the curve from the 2nd hour on (largest deviation 0.18 K)
+   420.2 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.98)
+   420.2 min  T_in at the end 21.14 degC; peak stages at the end 1
+   420.2 min  live estimate: 47 min wall (42 min plant time at its warps, 4 writes, 4 min set-up)
+T9: PASSED

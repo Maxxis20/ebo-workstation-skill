@@ -1,0 +1,16 @@
+bench: Live, code ce32bbc
+    21.2 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10; degree-minutes 0
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 6.0 s, 22 s after the sync)
+     1.5 min  stage: warp 10, start 12.00 h (day 0), T_out -20, units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
+   365.7 min  1 row(s) lost between 14171 and 14371 s of plant time
+   365.7 min  trace 360 plant min: 218 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 3, replayed 2
+   367.1 min  draw 0.5 l/s for 20 min at 18:00
+   729.2 min  2 row(s) lost between 23671 and 23971 s of plant time
+   729.2 min  2 row(s) lost between 26471 and 26771 s of plant time
+   729.2 min  trace 365 plant min: 214 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 6, replayed 17
+   729.2 min  PASS  all twelve clock hours 12..24 complete (12)
+   729.2 min  clock hours (hour, kWh, exception): 12:49.8, 13:49.8, 14:49.8, 15:49.8, 16:49.8, 17:49.8, 18:53.3*, 19:49.8*, 20:48.9, 21:48.1, 22:48.8, 23:53.7*
+   729.2 min  PASS  no clock hour above 50 kWh without a logged exception (above: [(18, 53.3, True), (23, 53.7, True)])
+   729.6 min  PASS  the program's own count of unexcused hours is 0
+   730.1 min  exceptions logged: 3
+T15: PASSED

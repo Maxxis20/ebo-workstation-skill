@@ -1,0 +1,10 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 12.00 h (day 0), T_out -20, units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
+   360.2 min  draw 0.5 l/s for 20 min at 18:00
+   725.0 min  PASS  all twelve clock hours 12..24 complete (12)
+   725.0 min  clock hours (hour, kWh, exception): 12:49.7, 13:49.5, 14:49.7, 15:49.7, 16:49.7, 17:49.7, 18:55.8*, 19:49.8, 20:49.3, 21:47.5, 22:49.7, 23:47.9
+   725.0 min  PASS  no clock hour above 50 kWh without a logged exception (above: [(18, 55.8, True)])
+   725.0 min  PASS  the program's own count of unexcused hours is 0
+   725.0 min  exceptions logged: 1
+   725.0 min  live estimate: 78 min wall (73 min plant time at its warps, 6 writes, 4 min set-up)
+T15: PASSED

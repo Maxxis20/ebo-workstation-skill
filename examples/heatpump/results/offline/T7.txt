@@ -1,0 +1,28 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.0 min  wear before the test: HP01 0.0, HP02 0.0; HP02 set to 3 more than HP01
+     0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 4), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
+  1440.2 min  PASS  HP01, the less worn unit, leads first (lead 1)
+  1440.2 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.97)
+  1440.2 min  PASS  the lag unit was called 7 times
+  1440.2 min  PASS  the program counts the same calls (7): none between two rows
+  1440.2 min  lag calls (min, B2 - T_cs, B1 - T_curve, lead's run in min; kept from the cycle of the call): (321.5, -5.78, 0.57, 321.0), (457.2, -4.01, 3.04, 456.7), (565.0, -4.01, 3.06, 564.5), (686.8, -4.01, 2.87, 686.3), (804.5, -4.01, 1.98, 804.0), (1036.3, -4.0, 1.74, 1035.8), (1365.3, -6.84, -0.6, 1364.8)
+  1440.2 min  PASS  every lag call on B2 < T_cs - 4 after 20 min of the lead, or on B1 < T_curve + 1 
+  1440.2 min  PASS  the kept values are those of the plant in the cycle of the call (B1 off by 0.002 K)
+  1440.2 min  PASS  every lag release on B3 >= T_cs - 3 (7 releases) 
+  1440.2 min  HP01: no complete run in the trace: not judged
+  1440.2 min  HP01: no complete off time in the trace: not judged
+  1440.2 min  PASS  HP01: at most 3 starts in any 60 min (worst 1 of 1 starts)
+  1440.2 min  PASS  HP02: 7 complete runs, each >= 20 min (shortest 49.2 min)
+  1440.2 min  PASS  HP02: 7 complete off times, each >= 15 min (shortest 17.2 min)
+  1440.2 min  PASS  HP02: at most 3 starts in any 60 min (worst 1 of 8 starts)
+  1440.2 min  the lead never stops while one unit is below the load (about 65 kW at -8 degC): a swap needs both off. Mild spell: 12 h at +5 degC
+  2160.2 min  PASS  the lead swapped 2 times ([(29.4, 2), (33.7, 1)])
+  2160.2 min  PASS  every swap while both were off, to the unit with the lower wear score
+  2160.2 min  PASS  HP01: 3 complete runs, each >= 20 min (shortest 21.2 min)
+  2160.2 min  PASS  HP01: 3 complete off times, each >= 15 min (shortest 23.2 min)
+  2160.2 min  PASS  HP01: at most 3 starts in any 60 min (worst 2 of 4 starts)
+  2160.2 min  PASS  HP02: 10 complete runs, each >= 20 min (shortest 21.8 min)
+  2160.2 min  PASS  HP02: 9 complete off times, each >= 15 min (shortest 17.2 min)
+  2160.2 min  PASS  HP02: at most 3 starts in any 60 min (worst 1 of 10 starts)
+  2160.2 min  live estimate: 221 min wall (216 min plant time at its warps, 4 writes, 4 min set-up)
+T7: PASSED

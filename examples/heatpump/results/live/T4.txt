@@ -1,0 +1,17 @@
+bench: Live, code ce32bbc
+   109.4 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 1.0 s, 22 s after the sync)
+     1.6 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+    15.0 min  trace 10 plant min: 9 rows, plant time ran 9.3 x wall (warp 10); incomplete batches 0, replayed 0
+    15.4 min  trace 0.5 plant min: 2 rows, plant time ran 5.5 x wall (warp 1); incomplete batches 0, replayed 0
+    15.4 min  PASS  warp 1 around the event
+    16.8 min  trace 10 plant min: 8 rows, plant time ran 1.0 x wall (warp 1); incomplete batches 0, replayed 0
+    16.8 min  PASS  stop after brine out < -5 degC: between 55 and 67 s (allowed 60..80 s)
+    62.9 min  trace 40 plant min: 27 rows, plant time ran 9.8 x wall (warp 10); incomplete batches 0, replayed 0
+    63.4 min  PASS  brine low alarm active (recovery wait)
+    63.4 min  T_bh released to +3 degC at 63 min
+   146.5 min  trace 80 plant min: 51 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   146.5 min  PASS  the unit started again
+   146.5 min  PASS  restart 66.0 min after the stop (at least 30 min)
+   146.5 min  PASS  no restart while brine in <= 0 degC; brine in 3.0 degC with the unit running again (the row before 3.0)
+T4: PASSED

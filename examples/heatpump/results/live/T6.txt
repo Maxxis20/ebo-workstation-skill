@@ -1,0 +1,18 @@
+bench: Live, code ce32bbc
+   123.4 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 5.0 s, 22 s after the sync)
+     1.5 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+    15.0 min  trace 10 plant min: 9 rows, plant time ran 9.3 x wall (warp 10); incomplete batches 0, replayed 0
+    19.9 min  trace 1 plant min: 3 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   143.6 min  trace 120 plant min: 74 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   144.6 min  PASS  fault pulse 1: no lock-out yet, unit running
+   149.9 min  trace 1 plant min: 4 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   273.2 min  trace 120 plant min: 74 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   274.1 min  PASS  fault pulse 2: no lock-out yet, unit running
+   278.3 min  trace 1 plant min: 3 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   279.2 min  PASS  lock-out after the third fault within 24 h
+   402.4 min  trace 120 plant min: 74 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   402.9 min  PASS  off and LOCKED (6) for 2 h with the fault gone
+   437.7 min  trace 30 plant min: 21 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   438.2 min  PASS  after the reset the lock-out is gone and the unit runs again
+T6: PASSED

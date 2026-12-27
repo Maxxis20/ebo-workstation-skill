@@ -307,7 +307,15 @@ function Ws-Import($parent, $file) {
   $m = Ui-Find $A::RootElement 'Import...' $CT::MenuItem 5; if (-not $m) { Keys '{ESC}'; throw 'Import... not in the File menu' }
   Ui-Invoke $m
   if (-not (Wait-Fg '^Open' 10)) { throw 'file dialog did not open' }
-  Keys '%n'; Start-Sleep -Milliseconds 400; Text $file; Keys '{ENTER}'
+  # The first dialog after a boot takes the focus late and drops the first characters typed ("Path does not exist",
+  # a box also titled Open): close that box and type again. Type only while a window titled Open has the focus: a large file
+  # can take longer than 12 s to its preview, and the keys would go to the tree of the main window.
+  foreach ($try in 1..3) {
+    if ((Fg-Title) -notmatch '^Open') { break }
+    Start-Sleep -Milliseconds (500 * $try); Keys '%n'; Start-Sleep -Milliseconds 400; Keys '^a'; Text $file; Start-Sleep -Milliseconds 300; Keys '{ENTER}'
+    if (Wait-Fg '^Import' 12) { break }
+    if ((Fg-Title) -match '^Open') { Keys '{ENTER}'; Start-Sleep 1 }
+  }
   if (-not (Wait-Fg '^Import' 20)) { throw "import preview did not open; foreground: $(Fg-Title)" }
   $b = Ui-ById (Fg-Root) 'buttonImport' 30; if (-not $b) { throw 'import preview: no Import button' }
   $txt = (Ui-Find (Fg-Root) '' $CT::Text 2 -All) | % { $_.Current.Name }

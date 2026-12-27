@@ -1,0 +1,12 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 10.00 h (day 0), T_out sine (-8, 4), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
+    30.7 min  PASS  warp 1 around the event
+    30.7 min  draw 0.5 l/s for 20 min
+    40.9 min  PASS  priority after D1 < 50 or D2 < 40: 1 s (allowed 0..60 s)
+   220.9 min  lowest D1 51.9 degC
+   220.9 min  PASS  length of the priority: 20.17 min (allowed 0..45.33 min)
+   220.9 min  PASS  D1 >= 58 degC 47 min after the draw began (allowed 0..90 min)
+   220.9 min  PASS  buffer charging resumed after the priority (at 30 min)
+   220.9 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.98)
+   220.9 min  live estimate: 37 min wall (32 min plant time at its warps, 7 writes, 4 min set-up)
+T8: PASSED

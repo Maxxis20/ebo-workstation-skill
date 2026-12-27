@@ -1,0 +1,13 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 6.00 h (day 0), T_out 10, units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+   360.2 min  PASS  at least two complete charge cycles in 6 h (4 runs)
+   360.2 min  PASS  start at 50.0 min: 50 s after B2 < T_cs - 2 (allowed 0..60 s)
+   360.2 min  PASS  stop at 101.7 min: 20 s after B4 >= T_cs - 3, run 51.7 min (allowed 0..60 s)
+   360.2 min  PASS  start at 142.2 min: 50 s after B2 < T_cs - 2 (allowed 0..60 s)
+   360.2 min  PASS  stop at 194.3 min: 20 s after B4 >= T_cs - 3, run 52.2 min (allowed 0..60 s)
+   360.2 min  PASS  start at 234.8 min: 50 s after B2 < T_cs - 2 (allowed 0..60 s)
+   360.2 min  PASS  stop at 286.7 min: 20 s after B4 >= T_cs - 3, run 51.8 min (allowed 0..60 s)
+   360.2 min  PASS  start at 327.2 min: 50 s after B2 < T_cs - 2 (allowed 0..60 s)
+   360.2 min  PASS  the live judge of this test, on this trace seen every 100 s: limit passed -9..2 s from the true moment in 70 cases (tolerance 30 s)
+   360.2 min  live estimate: 41 min wall (36 min plant time at its warps, 3 writes, 4 min set-up)
+T1: PASSED

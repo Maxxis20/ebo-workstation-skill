@@ -1,0 +1,20 @@
+bench: Live, code ce32bbc
+    24.1 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10; degree-minutes 0
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 5.0 s, 22 s after the sync)
+     1.6 min  stage: warp 10, start 10.00 h (day 0), T_out sine (-8, 4), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
+    35.1 min  trace 30 plant min: 21 rows, plant time ran 9.7 x wall (warp 10); incomplete batches 2, replayed 0
+    35.5 min  trace 0.5 plant min: 2 rows, plant time ran 5.5 x wall (warp 1); incomplete batches 2, replayed 0
+    35.5 min  PASS  warp 1 around the event
+    35.5 min  draw 0.5 l/s for 20 min
+    46.1 min  trace 20 plant min: 63 rows, plant time ran 1.0 x wall (warp 1); incomplete batches 2, replayed 0
+    46.1 min  no row shows D1 < 50 or D2 < 40 (last row before the priority: D1 56.24, D2 40.07). Estimate from the straight line through the two rows before: the priority began -0.2 s after the limit was passed (its timer is exact to a cycle, 1 s); the range below is what one row allows
+    46.1 min  PASS  priority after D1 < 50 or D2 < 40: between -8 and 4 s (allowed 0..60 s)
+   231.0 min  1 row(s) lost between 10084 and 10254 s of plant time
+   231.0 min  1 row(s) lost between 10484 and 10674 s of plant time
+   231.0 min  trace 180 plant min: 111 rows, plant time ran 9.9 x wall (warp 10); incomplete batches 2, replayed 0
+   231.0 min  lowest D1 51.9 degC
+   231.0 min  PASS  length of the priority: between 19.07 and 20.77 min (allowed 0..45.33 min)
+   231.0 min  PASS  D1 >= 58 degC 48 min after the draw began (allowed 0..90 min, live -1.667..95 min)
+   231.0 min  PASS  buffer charging resumed after the priority (at 31 min)
+   231.0 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.98)
+T8: PASSED

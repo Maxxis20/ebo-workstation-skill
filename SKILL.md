@@ -94,6 +94,19 @@ and judge delays and ramps loosely against the real read interval. WorkStation c
 `ebo.sh logon` if it shows the log-on page. Screenshots of pages with blinking alarm lamps: three shots, pick
 one. When a test wait is running out, read the live values at once, and write every test wait against the
 program's own hold times and a plant model that stays inside the sensor ranges.
+Build a test trace from whole publish rounds: one Data Group of at most 40 points per MQTT client, not event driven,
+interval 10 s (shorter published nothing), `PublishAllOnCOV`, the simulated clock in the group, a time stamp in the
+value; all signals of one check in the same group (findings, "Heat pump plant on the bench").
+
+## Many graphics: no editor
+
+The Graphics Editor is slow (60 to 160 s per start) and can come up blank. Without it: make each graphic empty
+(`Ws-New '<folder>' 'Graphic' '<name>'`), take a Special export, then `python3 <skill>/scripts/ebox.py gfx
+export.xml out.xml pages.json` (`{"Folder/Page": "Page.tgml"}`) writes every drawing and declares its binding points
+from the drawing's `Bind` / `Link` names; `ebox.py bind` on the result, `Ws-Delete` the folder, `Ws-Import` (linked
+pages in one file: deleting a page drops the links others hold to it). `fill_graphics()` copies the graphic type
+skeleton `scripts/graphic_type.xml` and gives each filled graphic a new type name (under the empty type's old name a
+page draws but shows no live value). Worked examples: `examples/firematrix`, `examples/heatpump`.
 
 ## Growing a copied set
 
@@ -146,5 +159,8 @@ time out in the middle, and a half-made object is deleted and made again.
   cause-and-effect matrix as data run by one generic engine, staged restart, damper test, drill, pages filled into
   one import file without the Graphics Editor (`ebox.fill_graphics`), live tests over MQTT. A demonstration, not a
   certified life-safety system.
+- `examples/heatpump/`: hybrid heating plant: heat pump and tank program types, plant controller (lead / lag, hot
+  water priority, degree-minutes, disinfection), price / PV / hour-guard program with a baseline copy, plant models on
+  a time-warp clock, and a live test harness whose trace rows are single publish rounds (`benchlib.py`, `make_iot.py`).
 
 The WorkStation automation API needs an SDK licence key; do not work around it.

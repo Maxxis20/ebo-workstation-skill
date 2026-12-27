@@ -1,0 +1,11 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+    10.7 min  PASS  warp 1 around the event
+    11.7 min  PASS  stop after brine out < -5 degC: 61 s (allowed 60..80 s)
+    51.7 min  PASS  brine low alarm active (recovery wait)
+    51.7 min  T_bh released to +3 degC at 52 min
+   131.7 min  PASS  the unit started again
+   131.7 min  PASS  restart 41.0 min after the stop (at least 30 min)
+   131.7 min  PASS  no restart while brine in <= 0 degC; brine in 3.0 degC with the unit running again (the row before 3.0)
+   131.7 min  live estimate: 21 min wall (15 min plant time at its warps, 9 writes, 4 min set-up)
+T4: PASSED

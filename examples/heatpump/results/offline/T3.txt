@@ -1,0 +1,10 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+    10.2 min  PASS  unit running before the stimulus
+    10.7 min  PASS  warp 1 around the event
+    12.7 min  PASS  stop after condenser out > 57 degC: 121 s (allowed 120..150 s)
+    42.7 min  PASS  state CANNOT DELIVER (4)
+    42.7 min  PASS  no lock-out
+    42.7 min  PASS  no restart while the condenser in stays at 56 degC
+    42.7 min  live estimate: 13 min wall (7 min plant time at its warps, 8 writes, 4 min set-up)
+T3: PASSED

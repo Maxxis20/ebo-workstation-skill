@@ -1,0 +1,10 @@
+bench: Live, code ce32bbc
+   203.3 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10
+     0.4 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 5.0 s, 23 s after the sync)
+     0.4 min  stage: warp 1, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+     2.8 min  trace 2 plant min: 15 rows, plant time ran 1.0 x wall (warp 1); incomplete batches 0, replayed 0
+     2.8 min  PASS  no-brine-flow alarm after the start request (30 s + one cycle): between 30 and 50 s (allowed 0..32 s)
+    68.7 min  trace 60 plant min: 39 rows, plant time ran 9.9 x wall (warp 10); incomplete batches 0, replayed 0
+    68.7 min  PASS  the compressor never started (60 min)
+    69.2 min  PASS  the third start attempt without flow locked the unit out (no-flow trips count as trips)
+T5: PASSED

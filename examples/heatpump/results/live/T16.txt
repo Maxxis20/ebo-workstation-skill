@@ -1,0 +1,19 @@
+bench: Live, code ce32bbc
+    21.0 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10; degree-minutes 0
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 2.0 s, 17 s after the sync)
+     1.2 min  stage: warp 10, start 16.00 h (day 0), T_out sine (-4, 0), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
+    35.4 min  trace 30 plant min: 21 rows, plant time ran 9.8 x wall (warp 10); incomplete batches 0, replayed 0
+    35.8 min  cold front: -4 -> -16 degC in 2 h, from 16:30 (expensive hours 17-20)
+   483.5 min  trace 450 plant min: 269 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   483.5 min  PASS  expensive mode was active (20 samples)
+   483.5 min  PASS  expensive mode left by the supply guard at 17:34
+   483.5 min  T_sup below T_curve - 1 K, begun 16:30..22:00: 17:14 30.0 min, 18:11 6.7 min, 19:06 16.7 min, 19:51 6.7 min, 20:04 21.7 min, 20:42 11.7 min, 21:06 18.3 min, 21:39 15.0 min
+   483.5 min  the same, begun after 22:00 (reported, not judged): 22:04 13.3 min
+   483.5 min  PASS  T_sup below T_curve - 1 K for 30.0 min at the longest, every stretch closed (<= 30: the guard's own 10 min + recovery; live one trace row more, 31.7)
+   483.5 min  PASS  T_sup never below T_curve - 5 K for 30 min (longest 0.0 min, deepest 3.50 K)
+   483.5 min  clock hours (hour, kWh, exception): 16:24.8, 17:40.8, 18:49.9, 19:49.6, 20:49.9, 21:47.7, 22:49.9, 23:49.1
+   483.5 min  PASS  no clock hour above 50 kWh without a logged exception (8 hours, above: [])
+   483.5 min  PASS  immersion heater on 10 times in 7.5 h (at most 16), 0 of them for less than 9 min (at most 3); shortest 10.0 min
+   483.5 min  PASS  peak boiler on 11 times (at most 16), shortest 6.7 min
+   483.5 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.96)
+T16: PASSED

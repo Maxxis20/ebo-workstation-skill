@@ -40,6 +40,10 @@ What is in the skill:
   supervision in 16 copies, a cause-and-effect matrix kept as data and run by one generic engine, staged restart,
   damper test, drill, firefighter overrides, five pages, tests offline and live. A demonstration, not a certified
   life-safety system: do not use it as is in a building.
+- `examples/heatpump/`: a hybrid heating plant for an apartment block: two ground-source heat pumps (one program type,
+  lead / lag by wear), buffer and hot water tanks, electric peak heat, PV surplus, hourly spot prices and a 50 kWh
+  hour guard, against a parallel baseline copy; plant models on a time-warp clock, three operator graphics, 16
+  scripted tests offline and live.
 
 ![Air handling unit example: the operator graphic](examples/ahu01/AHU01-HMI_preview.png)
 

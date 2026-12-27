@@ -311,8 +311,9 @@ def fill_graphics(root, pages, base_root=None):
     has_file = lambda t: any(p.get("Name") == "FILE" for p in t.iter("Parameter"))
     pool = list(types.values()) + (list(base_root.find("Types")) if base_root is not None else [])
     base = next((t for t in pool if t.get("Base") == "tgml.TGML" and has_file(t)), None)
-    if base is None:
-        raise SystemExit("no filled graphic type to copy: load one graphic with Gfx-Load, or give a base export")
+    if base is None:     # the skill's own skeleton: so not even one graphic needs the Graphics Editor
+        sk = ET.parse(os.path.join(os.path.dirname(os.path.abspath(__file__)), "graphic_type.xml")).getroot()
+        base = sk.find("Types")[0]
     idx = {}
 
     def walk(e, path):

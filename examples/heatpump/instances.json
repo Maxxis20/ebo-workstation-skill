@@ -1,0 +1,214 @@
+{
+ "programs": [
+  [
+   "HPP/Site",
+   "Site.aut",
+   1.0,
+   ""
+  ],
+  [
+   "HPP/Price",
+   "Price.aut",
+   1.0,
+   ""
+  ],
+  [
+   "HPP/Main/Ctl",
+   "Ctl.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Main/Model",
+   "Model.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Main/Energy",
+   "Energy.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Main/Units/HP01/HP",
+   "HP.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Main/Units/HP01/Sim",
+   "HPSim.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Main/Units/HP02/HP",
+   "HP.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Main/Units/HP02/Sim",
+   "HPSim.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Main/Tanks/TankA/Tank",
+   "Tank.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Main/Tanks/TankB/Tank",
+   "Tank.aut",
+   1.0,
+   "Main"
+  ],
+  [
+   "HPP/Base/Ctl",
+   "Ctl.aut",
+   1.0,
+   "Base"
+  ],
+  [
+   "HPP/Base/Model",
+   "Model.aut",
+   1.0,
+   "Base"
+  ],
+  [
+   "HPP/Base/Energy",
+   "Energy.aut",
+   1.0,
+   "Base"
+  ],
+  [
+   "HPP/Base/Units/HP01/HP",
+   "HP.aut",
+   1.0,
+   "Base"
+  ],
+  [
+   "HPP/Base/Units/HP01/Sim",
+   "HPSim.aut",
+   1.0,
+   "Base"
+  ],
+  [
+   "HPP/Base/Units/HP02/HP",
+   "HP.aut",
+   1.0,
+   "Base"
+  ],
+  [
+   "HPP/Base/Units/HP02/Sim",
+   "HPSim.aut",
+   1.0,
+   "Base"
+  ],
+  [
+   "HPP/Base/Tanks/TankA/Tank",
+   "Tank.aut",
+   1.0,
+   "Base"
+  ],
+  [
+   "HPP/Base/Tanks/TankB/Tank",
+   "Tank.aut",
+   1.0,
+   "Base"
+  ]
+ ],
+ "values": {
+  "HPP/Site": {
+   "PV/PV_On": 0
+  },
+  "HPP/Main/Units/HP01/HP": {
+   "Set/Unit_No": 1,
+   "Set/Q_Nom": 40,
+   "Set/M_Min": 0.8,
+   "Set/M_Max": 2.4,
+   "Set/M_Design": 1.9
+  },
+  "HPP/Main/Units/HP01/Sim": {
+   "Set/Q_Nom": 40,
+   "Set/Q_Bi": 0.025,
+   "Set/Q_Co": 0.006,
+   "Set/COP0": 4.6,
+   "Set/COP_Bi": 0.09,
+   "Set/COP_Co": 0.075
+  },
+  "HPP/Main/Units/HP02/HP": {
+   "Set/Unit_No": 2,
+   "Set/Q_Nom": 40,
+   "Set/M_Min": 0.8,
+   "Set/M_Max": 2.4,
+   "Set/M_Design": 1.9
+  },
+  "HPP/Main/Units/HP02/Sim": {
+   "Set/Q_Nom": 40,
+   "Set/Q_Bi": 0.025,
+   "Set/Q_Co": 0.006,
+   "Set/COP0": 4.6,
+   "Set/COP_Bi": 0.09,
+   "Set/COP_Co": 0.075
+  },
+  "HPP/Main/Tanks/TankA/Tank": {
+   "Set/N": 4,
+   "Set/M_Layer": 1000,
+   "Set/T_Full": 55
+  },
+  "HPP/Main/Tanks/TankB/Tank": {
+   "Set/N": 2,
+   "Set/M_Layer": 750,
+   "Set/T_Full": 65
+  },
+  "HPP/Base/Energy": {
+   "Set/Price_En": 0,
+   "Set/PV_En": 0,
+   "Set/Guard_En": 0
+  },
+  "HPP/Base/Units/HP01/HP": {
+   "Set/Unit_No": 1,
+   "Set/Q_Nom": 40,
+   "Set/M_Min": 0.8,
+   "Set/M_Max": 2.4,
+   "Set/M_Design": 1.9
+  },
+  "HPP/Base/Units/HP01/Sim": {
+   "Set/Q_Nom": 40,
+   "Set/Q_Bi": 0.025,
+   "Set/Q_Co": 0.006,
+   "Set/COP0": 4.6,
+   "Set/COP_Bi": 0.09,
+   "Set/COP_Co": 0.075
+  },
+  "HPP/Base/Units/HP02/HP": {
+   "Set/Unit_No": 2,
+   "Set/Q_Nom": 40,
+   "Set/M_Min": 0.8,
+   "Set/M_Max": 2.4,
+   "Set/M_Design": 1.9
+  },
+  "HPP/Base/Units/HP02/Sim": {
+   "Set/Q_Nom": 40,
+   "Set/Q_Bi": 0.025,
+   "Set/Q_Co": 0.006,
+   "Set/COP0": 4.6,
+   "Set/COP_Bi": 0.09,
+   "Set/COP_Co": 0.075
+  },
+  "HPP/Base/Tanks/TankA/Tank": {
+   "Set/N": 4,
+   "Set/M_Layer": 1000,
+   "Set/T_Full": 55
+  },
+  "HPP/Base/Tanks/TankB/Tank": {
+   "Set/N": 2,
+   "Set/M_Layer": 750,
+   "Set/T_Full": 65
+  }
+ }
+}

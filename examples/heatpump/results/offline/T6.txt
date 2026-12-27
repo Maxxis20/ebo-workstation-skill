@@ -1,0 +1,9 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+   131.2 min  PASS  fault pulse 1: no lock-out yet, unit running
+   252.2 min  PASS  fault pulse 2: no lock-out yet, unit running
+   253.2 min  PASS  lock-out after the third fault within 24 h
+   373.2 min  PASS  off and LOCKED (6) for 2 h with the fault gone
+   403.2 min  PASS  after the reset the lock-out is gone and the unit runs again
+   403.2 min  live estimate: 47 min wall (40 min plant time at its warps, 12 writes, 4 min set-up)
+T6: PASSED

@@ -1,0 +1,15 @@
+bench: Live, code ce32bbc
+    23.0 min  settled: 103 values back to their deployed values, units off and reset, 112 s at warp 10; degree-minutes 0
+     0.4 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 5.0 s, 22 s after the sync)
+     1.8 min  stage: warp 10, start 0.00 h (day 0), T_out sine (2, 2), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
+  1444.3 min  1 row(s) lost between 83152 and 83352 s of plant time
+  1444.3 min  trace 1439.5 plant min: 865 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 3, replayed 2
+  1444.3 min  PASS  both copies start with the same tank (B1 37.5 and 37.6 degC)
+  1444.3 min  PASS  over-charge (cheap) hours [0, 1, 2, 3, 4, 5, 11, 12, 13, 14, 22, 23] (more than one row, 100 s in the hour): every one in the cheapest quarter of the known hours
+  1444.3 min  PASS  17-20: never both units (together 0 s by their run times, allowed 30 s = 3 cycles)
+  1444.3 min  PASS  17-20: 2 starts, each on B1 < T_curve + 1 K (or hot water priority), live within 0.3 K in the rows around the start 
+  1444.3 min  PASS  electricity 17-20: 85.4 kWh against the baseline's 90.2
+  1444.3 min  PASS  cost of the day 65.71 EUR against the baseline's 66.51 EUR (1.2 % less)
+  1444.3 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.94)
+  1444.3 min  PASS  baseline: model T_in >= 20.5 degC throughout (lowest 20.93)
+T13: PASSED

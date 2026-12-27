@@ -1,0 +1,14 @@
+bench: Live, code ce32bbc
+   110.3 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 4.0 s, 22 s after the sync)
+     1.8 min  stage: warp 10, start 6.00 h (day 0), T_out 10, units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+   364.7 min  trace 360 plant min: 219 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+   364.7 min  PASS  at least two complete charge cycles in 6 h (4 runs)
+   364.7 min  PASS  start at 50.9 min: 14 s after B2 < T_cs - 2 (allowed 0..60 s, live -30..90 s: the limit is passed between two rows, straight line through the two before)
+   364.7 min  PASS  stop at 101.3 min: 16 s after B4 >= T_cs - 3, run 50.5 min (allowed 0..60 s, live -30..90 s: the limit is passed between two rows, straight line through the two before)
+   364.7 min  PASS  start at 140.7 min: 16 s after B2 < T_cs - 2 (allowed 0..60 s, live -30..90 s: the limit is passed between two rows, straight line through the two before)
+   364.7 min  PASS  stop at 191.8 min: 14 s after B4 >= T_cs - 3, run 51.2 min (allowed 0..60 s, live -30..90 s: the limit is passed between two rows, straight line through the two before)
+   364.7 min  PASS  start at 231.3 min: 20 s after B2 < T_cs - 2 (allowed 0..60 s, live -30..90 s: the limit is passed between two rows, straight line through the two before)
+   364.7 min  PASS  stop at 282.2 min: 9 s after B4 >= T_cs - 3, run 50.8 min (allowed 0..60 s, live -30..90 s: the limit is passed between two rows, straight line through the two before)
+   364.7 min  PASS  start at 321.7 min: 20 s after B2 < T_cs - 2 (allowed 0..60 s, live -30..90 s: the limit is passed between two rows, straight line through the two before)
+T1: PASSED

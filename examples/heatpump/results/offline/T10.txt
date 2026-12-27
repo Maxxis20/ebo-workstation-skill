@@ -1,0 +1,11 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 6.00 h (day 0), T_out -10, units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
+   120.2 min  lead HP01 faulted
+   480.2 min  PASS  HP01 stopped on its fault
+   480.2 min  PASS  HP02 carries on: it runs in all 361 rows of the hour after the fault (0 without)
+   480.2 min  PASS  two peak stages after HP01 stopped: 5.333 min (allowed up to 10 min)
+   480.2 min  PASS  D1 >= 55 degC after the first hour (lowest 58.0)
+   480.2 min  PASS  T_sup >= T_curve - 2 K after the first hour (lowest -0.50 K)
+   480.2 min  PASS  model T_in >= 20.5 degC throughout (lowest 21.00)
+   480.2 min  live estimate: 53 min wall (48 min plant time at its warps, 5 writes, 4 min set-up)
+T10: PASSED

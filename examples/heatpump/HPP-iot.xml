@@ -1,0 +1,552 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet ExportMode="Special" Note="TypesFirst" Version="7.1.1.132">
+  <MetaInformation>
+    <ExportMode Value="Special" />
+    <RuntimeVersion Value="7.1.1.132" />
+    <SourceVersion Value="7.1.1.132" />
+    <ServerFullPath Value="/Server 1" />
+  </MetaInformation>
+  <ExportedObjects>
+    <OI NAME="HPP_IoT" TYPE="iot.IoTInterface">
+      <OI NAME="Harness" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="SubscriptionTopic" Value="hpp/cmd" />
+        <PI Name="JsonPtrPointID" Value="/pointId" />
+        <PI Name="JsonPtrValue" Value="/value" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="In1" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Warp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Base" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Sync" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Doy0" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Tout_Mean" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Tout_Amp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Ovr_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Ovr_Rate" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Tout_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/PV" Property="PV_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/PV" Property="kWp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/PV" Property="Cloud_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/PV" Property="Base_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/PV" Property="Base_Eve" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Draw" Property="HW_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Draw" Property="Daily" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Draw" Property="Pulse_Ls" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Draw" Property="Pulse_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Draw" Property="Pulse_Go" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="Test" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="Count" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="Margin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="N_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P00" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P01" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P02" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P03" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P04" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P05" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P06" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P07" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P08" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P09" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P10" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P11" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P12" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P13" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P14" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P15" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P16" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P17" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P18" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P19" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P20" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P21" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P22" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P23" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P24" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P25" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P26" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P27" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P28" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P29" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P30" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P31" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P32" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P33" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P34" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P35" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P36" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P37" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P38" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P39" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P40" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P41" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P42" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P43" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P44" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P45" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P46" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Price/Set" Property="P47" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Curve_C0" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Curve_S" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Curve_Tb" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Curve_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Curve_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Cs_Margin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Cheap_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Cs_Cap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Tco_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="HW_Tco" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Lag_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="HW_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="HW_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="HW_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="HW_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Buf_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="HW_Pre_D2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Imm_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Imm_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Dis_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Dis_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Dis_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Dis_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Dis_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Dis_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Dis_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Peak_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="T_Biv" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="DM_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="DM_Step" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Peak_Gap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Peak_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Stage_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Lost_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Mix_Kp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Mix_Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Heat_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Ret_K" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Imm_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Tap_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Tap_Ref" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Tap_K" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Share_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Tap_Floor" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Tap_Band" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Load_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Shed_T" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+        <OI NAME="In2" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_A_Top" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_A_Bot" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_B" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_Tin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_Tbh" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Tbh_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Tbh_Val" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="B1_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="B2_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="B3_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="B4_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="D1_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="D2_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Price_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="PV_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Guard_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Lim_kWh" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="PV_On_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="PV_Off_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="PV_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Unit_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Stage_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Imm_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Tin_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Sur_From" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Sur_To" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Coast_H" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Shed_Band" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="PV_T_Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Dem_Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Q_Nom" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Unit_No" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Score_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Min_Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Min_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Max_Starts" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Start_Win" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Flow_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Post_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Tco_Cap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Tco_Margin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="CND_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="BL_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="BL_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="BL_Wait" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="BL_Restart" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Trip_Win" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Kp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="M_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="M_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="M_Design" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Q_Nom" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Q_Bi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Q_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="COP0" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="COP_Bi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="COP_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Fault" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="BF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="CF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Tci_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Tci_Val" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Sens_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Dem_Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Q_Nom" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Unit_No" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Score_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Min_Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Min_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Max_Starts" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Start_Win" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Flow_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Post_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Tco_Cap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Tco_Margin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="CND_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="BL_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="BL_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="BL_Wait" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="BL_Restart" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Trip_Win" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Kp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="M_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="M_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="M_Design" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="Q_Nom" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="Q_Bi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="Q_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="COP0" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="COP_Bi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="COP_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="Fault" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="BF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="CF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="Tci_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="Tci_Val" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/Sim/Set" Property="Sens_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankA/Tank/Set" Property="N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankA/Tank/Set" Property="M_Layer" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankA/Tank/Set" Property="T_Full" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankA/Tank/Set" Property="T_Lo" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankA/Tank/Set" Property="T_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankA/Tank/Set" Property="Step_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankA/Tank/Set" Property="Step_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankB/Tank/Set" Property="N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankB/Tank/Set" Property="M_Layer" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankB/Tank/Set" Property="T_Full" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankB/Tank/Set" Property="T_Lo" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankB/Tank/Set" Property="T_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankB/Tank/Set" Property="Step_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Tanks/TankB/Tank/Set" Property="Step_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Curve_C0" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Curve_S" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+        <OI NAME="In3" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Curve_Tb" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Curve_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Curve_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Cs_Margin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Cheap_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Cs_Cap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Tco_Add" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="HW_Tco" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Lag_Delay" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="HW_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="HW_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="HW_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="HW_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Buf_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="HW_Pre_D2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Imm_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Imm_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Dis_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Dis_Day" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Dis_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Dis_End" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Dis_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Dis_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Dis_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Peak_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="T_Biv" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="DM_Start" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="DM_Step" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Peak_Gap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Peak_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Stage_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Lost_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Mix_Kp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Mix_Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Heat_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Ret_K" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Imm_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Tap_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Tap_Ref" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Tap_K" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Share_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Tap_Floor" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Tap_Band" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Load_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Ctl/Set" Property="Shed_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="Init" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="Init_A_Top" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="Init_A_Bot" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="Init_B" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="Init_Tin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="Init_Tbh" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="Tbh_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="Tbh_Val" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="B1_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="B2_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="B3_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="B4_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="D1_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Model/Set" Property="D2_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Price_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="PV_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Guard_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Lim_kWh" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="PV_On_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="PV_Off_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="PV_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Unit_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Stage_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Imm_kW" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Tin_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Sur_From" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Sur_To" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Coast_H" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="Shed_Band" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Energy/Set" Property="PV_T_Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Dem_Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Q_Nom" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Unit_No" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Score_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Min_Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Min_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Max_Starts" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Start_Win" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Flow_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Post_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Tco_Cap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Tco_Margin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="CND_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="BL_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="BL_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="BL_Wait" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="BL_Restart" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Trip_Win" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Kp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="M_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="M_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/HP/Set" Property="M_Design" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="Q_Nom" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="Q_Bi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="Q_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="COP0" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="COP_Bi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="COP_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="Fault" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="BF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="CF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="Tci_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="Tci_Val" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP01/Sim/Set" Property="Sens_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Dem_Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Q_Nom" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Unit_No" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Score_Ofs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Min_Run" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Min_Off" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Max_Starts" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+        <OI NAME="In4" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Start_Win" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Flow_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Post_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Tco_Cap" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Tco_Margin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="CND_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="BL_Lim" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="BL_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="BL_Wait" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="BL_Restart" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Trip_Win" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Kp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="Ti" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="M_Min" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="M_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/HP/Set" Property="M_Design" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="Q_Nom" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="Q_Bi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="Q_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="COP0" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="COP_Bi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="COP_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="Fault" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="BF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="CF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="Tci_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="Tci_Val" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Units/HP02/Sim/Set" Property="Sens_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankA/Tank/Set" Property="N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankA/Tank/Set" Property="M_Layer" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankA/Tank/Set" Property="T_Full" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankA/Tank/Set" Property="T_Lo" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankA/Tank/Set" Property="T_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankA/Tank/Set" Property="Step_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankA/Tank/Set" Property="Step_Hold" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankB/Tank/Set" Property="N" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankB/Tank/Set" Property="M_Layer" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankB/Tank/Set" Property="T_Full" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankB/Tank/Set" Property="T_Lo" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankB/Tank/Set" Property="T_Hi" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankB/Tank/Set" Property="Step_Max" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Base/Tanks/TankB/Tank/Set" Property="Step_Hold" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="0" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="AllowSubscription" Value="1" />
+        </OI>
+      </OI>
+      <OI NAME="Trace_J" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)|@(TimeNowUnix)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_J" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Seq" Property="Comp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Seq" Property="Step" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/State" Property="State" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Prot" Property="Lock" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Prot" Property="CND" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Prot" Property="BL_Wait" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Prot" Property="NF_Brine" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Seq" Property="Run_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Seq" Property="Off_T" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Count" Property="Starts_60" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Model" Property="T_Co" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Model" Property="T_Ci" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Model" Property="T_Bo" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Model" Property="T_Bi_Out" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Fault" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Sensors" Property="B1" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Sensors" Property="B2" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Sensors" Property="B3" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Sensors" Property="B4" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Curve" Property="T_Curve" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Curve" Property="T_Cs" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Charge" Property="Charge" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Tp" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="J/" />
+        </OI>
+      </OI>
+      <OI NAME="Trace_R1" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)|@(TimeNowUnix)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr_R1" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Dis_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="HW_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Ctl/Set" Property="Peak_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Guard_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="PV_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Energy/Set" Property="Price_En" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Bldg" Property="T_In" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Bldg" Property="T_Sup" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_A_Bot" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_A_Top" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_B" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_Tbh" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Init_Tin" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Tbh_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Model/Set" Property="Tbh_Val" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Count" Property="COP_Now" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Pump" Property="M_Cmd" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Dem_Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/HP/Set" Property="Reset" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Model" Property="Q" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="BF_Fail" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Tci_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP01/Sim/Set" Property="Tci_Val" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Dem_Mode" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Main/Units/HP02/HP/Set" Property="Enable" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Base" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Sync" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Warp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Warp_Eff" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Draw" Property="HW_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/PV" Property="PV_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Ovr" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Ovr_On" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Ovr_Rate" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Tout_Amp" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Weather" Property="Tout_Mean" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../HPP/Site/Clock" Property="Tp" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+          <PI Name="Prefix" Value="R1/" />
+        </OI>
+      </OI>
+    </OI>
+  </ExportedObjects>
+</ObjectSet>

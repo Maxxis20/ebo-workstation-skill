@@ -1308,6 +1308,10 @@ Worked example: `examples/firematrix` (68 programs, 1679 bindings, 5 graphic typ
   in WorkStation. The same export under a fresh type name was live at once, Links and all. A delete and re-import
   under the old name stayed dead. `fill_graphics()` now gives each filled page a type name derived from its drawing.
   Look at one page live before calling a set of pages done; an offline preview cannot show this.
+- **No Graphics Editor at all** (2026-12-19, heat pump plant). The editor came up blank even for the FIRST graphic
+  of a session (twice). `scripts/graphic_type.xml` is a filled graphic type as WorkStation writes it, with the
+  drawing and binding points removed; `fill_graphics()` copies it when the file holds no filled type. The heat pump
+  plant's two pages and its pop-up (copied to 4 unit folders) went in this way: drawn and live at the first look.
 - **`%` computes in 16-bit signed integers, and an XPI output saturates at 32767** (probe on the server, PVR A
   into XPRs): A = 100973 gave `A%100000` = -30099 and `A%10` = -9; A = 65535 gave `A%10` = -1; `XPI {A}` read
   32767 for both; `INT(A)` = 100973 and `A-INT(A/100000)*100000` = 973 were right. The compiler accepts `%` on
@@ -1351,3 +1355,132 @@ Worked example: `examples/firematrix` (68 programs, 1679 bindings, 5 graphic typ
     settle time from polled rows is meaningless; take a delay with `T.delay` and an extreme from the history.
   - A point the offline recording never read (a fan feedback the model only uses inside) is not in the trace set:
     list it in `make_iot.py` `live_extra`.
+
+## Heat pump plant on the bench: one row = one publish round, plant level traps (2026-12-23)
+
+Worked example: `examples/heatpump` (`make_iot.py`, `benchlib.py`, `test.py`). Two rounds of live tests failed on
+their own trace before any program was at fault; the layout below replaced it.
+
+- **Event driven plus PublishAllOnCOV on values that move every cycle floods the client.** The groups asked for
+  about 25 messages a second per MQTT client; a client gets about 9 out. It queues the rest and sends it later: values
+  up to an hour old arrived as new ones, mixed with current ones, and the traced plant clock ran backwards. A test on such
+  a trace fails at random, and it can pass at random too.
+- **The layout that gives one consistent row** (groups of at most 40 points, a day of trace): ONE Data Group per MQTT client, NOT event
+  driven, Enable interval, Interval 10 s, `PublishAllOnCOV` 1, the plant clock in every group (it always moves, so every
+  round is published whole), `ValueFormat` `@(Value)|@(TimeNowUnix)`. Every message of a round carries the same stamp, at
+  most 2 s late, rounds 10 s apart. Over hours a few rounds still arrive incomplete or replayed (0 to 9 per test here). The reader builds a row only from a complete
+  round and counts incomplete rounds and rounds that run backwards; a test with either count above 0 says so in its log.
+- **Rows get lost between the server and a subscriber on the same machine; seen, cause open** (2026-12-25, 17 h, 16 tests). 5624 rows arrived and about 7 were lost, in five
+  gaps; the reader counted 8 incomplete and 7 replayed rounds. One loss hit the very row a 20 s window was judged on, so the test could not decide. The
+  counters are not enough: one gap (250 plant seconds instead of 100) stood in a test with both counts at 0. Check the spacing of the plant
+  time in the trace after every test. A test whose deciding row is missing is invalid, a pass as much as a fail: let the test program decide that, from the publish
+  stamps (a jump of more than 1.5 rounds between two rows, at a judged event), and prove the rule by dropping a row on purpose. The program's own timers settle the rest: a run or off
+  timer that grows by exactly the length of the gap proves that nothing switched inside it.
+  A second run (2026-12-26, 18 h, 16 tests) lost 29 of 5857 rows in 24 gaps, none at a judged event. Slow storage under the server does not settle it: the same latency
+  was there with and without lost rows. Cause still open.
+- **One MQTT client that is asked for more than it can send loads the whole server** (seen 2026-12-27): each dropped message ("Buffer full, dropping new message") makes the server write an event
+  and an alarm. The broker was running and took messages all the time; the cause was event driven groups with `PublishAllOnCOV` on values that move every cycle (the trace harness of `confroom`, left
+  running): about 140 messages a second went out, 1300 were dropped. That made about 850 event and 1400 alarm records a second: 12 000 small writes and 11 MB a second without end, `event.db` 3.4 GB
+  and `alarm.db` 1.9 GB (`<ProgramData>/Schneider Electric EcoStruxure/Building Operation 7.1/Enterprise Server/db/Historical`), an event log that reaches back less than two hours. The server's `db/logs/trace.log`
+  names the client with a count about every five minutes. Look there before you judge timing on a shared server. The two files are SQLite and open read-only (`mode=ro`) with the server running: count the newest records by `Source`.
+- **End a judged trace on the row, not on the clock**: a trace asked to end 30 s before midnight ended one row after it, and a judge that wanted exactly
+  eight clock hours failed on a ninth of 0.6 kWh. Drop an hour that is not complete, and test the judge with a trace that runs over.
+- **"Cannot edit the program because the Function Block Editor has lost connection with the server"** stopped one load (seen once, cause open): the server process had
+  not restarted and logged nothing. Close the editor and WorkStation, log on again, repeat the step.
+- Put every signal that one check compares (condition, flag, its timer) in ONE group of at most 40 points; other signals
+  for the record go in further groups on further clients. Two groups are never compared at an edge.
+- **An interval of 5 s or 2 s published nothing at all**, without an error; 10 s worked.
+- **A condition can live shorter than one sample.** At warp 10 a row comes every 100 plant seconds. A tank sensor fell
+  through the start limit, the unit started and warmed the sensor again, all between two rows: the test saw a start
+  without its condition. Take the crossing from the straight line through the last two rows before the event, and the
+  moment of the event from the program's own timer (`Run_T`, `Off_T`), not from the row that shows it.
+- **Read only what is new**: the reader keeps a byte offset per trace file and fetches the rest compressed. The file is open in
+  the subscriber: open it with `FileShare` ReadWrite. Reading the tail each time cost 5 to 10 s and lost rows.
+- **Start the subscriber through WMI** (`Win32_Process` `Create`). `Start-Process` with redirected output keeps the command
+  channel open until its time-out. `mosquitto_sub` on Windows does not know `%U` in its output format.
+- **Many commands: one `mosquitto_pub -l` reading a file of lines** (one JSON command per line), not a process per value:
+  60 values in 5.5 s, before that minutes. Batches of at most 40, then read back and send the missing ones again.
+- **A bench carries state from test to test.** Offline tests on a fresh bench passed while the server kept wear counters,
+  day totals, violation counts and degree-minutes of the test before. Judge counters as differences, force a day change
+  in the settle step, write every operator value back to its deployed value, and run the offline dry run of the
+  live path on ONE shared bench too: it then finds these faults in seconds.
+- **A controlled copy and its baseline must start equal, and the test must check it.** A settle step loaded a hot tank into both
+  copies, the test's start values went only to the controlled one: the baseline ran 3 h 46 min on free heat and won the cost comparison
+  by 0.18 EUR. Offline the same slip gave the baseline a tank 5 to 9 K warmer and nobody saw it. Write start values to every copy
+  and compare the first row of both.
+- **Degree-minutes need a floor.** The deficit integral for the peak stages was free to fall: after a night at -20 degC
+  it stood at -1838 K min with the last stage due at -600, so all stages stayed called for long after the deficit was gone and used up
+  the hour's energy budget. Floor it one step below the last stage's threshold (anti-windup, like any integrator).
+  This was the one program fault in the live failures; an offline test on a fresh bench could not show it.
+- **`Ws-Import` right after a start of WorkStation can lose the first typed characters** of the file name ("Path does not
+  exist"). The text of that box cannot be read back; `Ws-Import` now sees the message by its window title and types the name again,
+  up to 3 times.
+- **Debug a plant from an hourly table first** (energy, unit hours, mode per hour, main against baseline), minute traces after.
+  A mode that raises a set value also raises every other rule that reads it. List those rules before adding a mode.
+- **Two electric loads under one hourly energy limit: share the hour by turns.** A guard that only blocks new starts lets the load
+  that runs (an immersion heater) keep the budget and holds the space heating stage out for the hour. "Yield while the tap is warm
+  enough" settles at that very limit and yields nothing. What works: a fixed order inside the clock hour, the smaller need
+  first and for a time that grows with its deficit, then the other to the end of the hour; only while the guard has really
+  held something back. It divides a shortage: when the hour holds less than both need, no order of turns keeps a comfort
+  limit robustly. Make the heat balance (kW wanted against kW allowed) before tuning the rule.
+- **One start state proves one start state.** A test passed offline at 23 of 30 min and failed on the server at 48. The same day from 125 start
+  states (tank temperatures, time of the front) took seconds and showed 11 failures. Sweep the start states, not only the
+  sample phase, before calling a limit held; a parameter that wins on one set of states must win on a second set too.
+- **A substitute for a sensor must reach EVERY rule that reads it.** Three of four tank sensors had one; the top sensor, read raw in seven
+  rules, had none. Open circuit (150 degC) looked like a full tank: the peak heat was cut for good, the take-over of a lost unit included, and
+  the supply fell 9 K short at -10 degC. Make the substitute once, under a name, and let no rule below it read the raw input. Test
+  it at the worst moment (a unit lost), not at a mild one.
+- **Make every sensor bad in turn, by a loop, and judge the plant.** Not a number, 0, far out of range and one lost binding, on every sensor input of every
+  program, with all units and with one lost: 214 cases in 15 s on the interpreter, 45 of them failed on programs that passed all their tests
+  (`sensors.py`). Not a number stays in a PI loop, a degree-minute sum and every meter sum after the sensor is good again: check the input before any
+  memory sees it. Compare with the same run on good sensors: a limit the healthy plant does not hold either says nothing.
+- **A substitute must be tried in other weather, with a second fault and over a restart.** The loop above passed at -10 degC, and an independent read still found:
+  a valve that stayed shut on its held value after a restart (room 12 degC), a boiler that heated the top layer to 92 degC because the
+  substitute came from a layer below, a degree-minute sum that ran down all summer, a power meter whose "last good value" was 0 from before the load came on.
+  A held value is no substitute for a control loop: work it back from another signal (valve position, command x rated power). Do not close
+  the loop through that signal with a high gain: a supply worked back from the valve it drives made the valve jump 30 % every second while the room stayed
+  at 21 degC; steer to the position the relation gives, and judge the valve travel in the test. A latch
+  set in the first cycle, while the inputs still read 0, stays set: block sets for 30 s after a start.
+- **Keep both sums of a ratio, or neither.** With one of four readings bad, COP went from 3.7 to 26 or 0.5 and stayed wrong for the year.
+- **An input reads 0 until its binding has delivered, and when the binding is gone.** Where 0 is no real value (a tank), let the range start above it.
+  Where it is one (outdoor, brine), bind a status that is 1 = good, so that a lost source reads "bad". One lost value binding beside a live status
+  stays invisible there.
+- **Two rules that share a budget and see each other late make contactors chatter.** A power meter shows a new load two or three cycles late: an immersion heater and
+  a boiler stage started into the same room, the guard threw one out, 25 heater starts in an evening, six of them for half a minute. Now each
+  waits a minute after the other has changed, a turn is given up only when the other side can use it at once, and the band of the switch-over
+  is wide enough: 11 starts, and the comfort limit held from every start state where it had failed from one in ten to one in three. Count the
+  starts in the test, or nobody sees it.
+- **A condition that lives for a second cannot be judged from a 10 s trace: let the program keep it.** At each call of the lag unit the program stores the two
+  deviations and the run time it called on, and counts the calls. A widened limit in the judge had passed 4 of 7 calls that the trace did not show.
+- **Shed with a band.** Start and shed on the same forecast throws a stage out two minutes after it was let in, and its minimum pause
+  then keeps it out. Shed only above limit + a band, smaller than what one shed step saves in the time left.
+- **A pre-heat needs a real reserve.** "Top sensor above the curve" was true with three cold layers below it; the hot water pre-heat then
+  took both units in the coldest hour. Block it while space heating asks for more heat.
+- **Look beyond the end of the trace.** A 4 h test passed with the fault still running at its last row; at 8 h the worst stretch was
+  twice the limit. Follow every judged condition until it is over; one still open at the end is a fail, not a length.
+- **An allowance for the write is not an allowance for a duration.** A command needs seconds to arrive, times the warp. A time between
+  two events inside the trace has no such delay: judge it as a range between rows, or from the program's timer, and call a
+  window narrower than one row "not resolved", or run the event at warp 1.
+- **A simulated plant clock is a program of its own**: dt = `TCYC` x warp, seconds since a sync command, hour, weekday and
+  day of the year from it with `INT`. Every timer, ramp and integral takes dt; no program reads HOUR or WDAY. Timers
+  resolve to one dt (at warp 60: 60 s, too coarse for a 30 s proof). `PIDA` integrates over wall time: under a warped
+  clock write the PI in expressions, velocity form, from its final command. A time stamp later than the clock (from before a
+  sync) must not count.
+- `COS`, `SIN`, `LN`, `EXP`, `ABS`, `INT` inside larger expressions and negative `PVR` parameters compile. A state with very
+  small steps (a borehole, 1e-6 K per cycle) is kept scaled (mK below a reference), as 32-bit reals would lose the step.
+- Ranking N values costs about 4 N blocks (48 prices: 285 blocks). Above about 100 values send the ranks in from outside.
+- **A digital value reaches a graphic's script as `true` / `false`.** `parseFloat` makes not-a-number of it: neither button of an On / Off pair
+  was lit, and a toggle would write 1 for ever. `tgml.py` `button()` now keeps such a value as 1 / 0 (buttons on numbers were right all
+  along). An offline preview that feeds numbers cannot show this: click each kind of button once on the server. The shipped graphics of
+  `firematrix`, `confroom`, `fan-sequence` and `spot-price` were drawn before this repair and are not checked again: their buttons on
+  digital values may not light and may only write 1. Draw them again with the present `tgml.py` before use.
+- **Replace graphics without touching the programs**: cut the graphic objects (with their types and relative references) out of the last bound
+  import file, give a changed drawing a new type name, `Ws-Delete` the graphic, `Ws-Import` the small file into its folder. Import the
+  pages that link to it again afterwards, in one file. One pop-up file fits every unit folder, as its references are relative.
+- **The Enterprise Server service can die in a long run; seen, cause open** (2026-12). Five times in 16 days on one test server, each time event 7031
+  ("terminated unexpectedly") and a restart by itself within seconds, the last one 16 h after the machine's start, in the middle of a day test. One of the five came 11 s
+  after a Windows low-memory event that named the server process with 10 GB; the others had no such event. Read later, the process grew by about 3 MB/s from
+  1.7 to 1.9 GB and fell back to 0.6 GB within a minute: a saw-tooth, so one reading says little. The product's own crash collector wrote no dump: "Could not
+  find file ... licenseresult.txt" in `S2ConnectAgent\Logs\SE.SBO.S2ConnectESCrashAgentLog.txt`; that log is still the quickest list of past crashes.
+  The programs come back by themselves with a plant clock at 0 and their operator values kept, so a test runs on and judges two half days as one. Compare the
+  start time of the process (`Get-Process SE.SBO.EnterpriseServer`) before and after each test and repeat the test when it differs.

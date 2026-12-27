@@ -1,0 +1,1892 @@
+[
+[
+"HPP/Overview",
+"NAV_Prices",
+"/Server 1/HPP/Prices/"
+],
+[
+"HPP/Overview",
+"C_Out_Brine_Pump",
+"/Server 1/HPP/Main/Ctl/Out/Brine_Pump"
+],
+[
+"HPP/Overview",
+"M_Bore_T_Bi",
+"/Server 1/HPP/Main/Model/Bore/T_Bi"
+],
+[
+"HPP/Overview",
+"HP01_Inputs_T_Bo",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/T_Bo"
+],
+[
+"HPP/Overview",
+"HP02_Inputs_T_Bo",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/T_Bo"
+],
+[
+"HPP/Overview",
+"HP02S_Model_BFlow",
+"/Server 1/HPP/Main/Units/HP02/Sim/Model/BFlow"
+],
+[
+"HPP/Overview",
+"M_Sensors_T_Ci",
+"/Server 1/HPP/Main/Model/Sensors/T_Ci"
+],
+[
+"HPP/Overview",
+"M_Flow_M_C",
+"/Server 1/HPP/Main/Model/Flow/M_C"
+],
+[
+"HPP/Overview",
+"HP01S_Model_CFlow",
+"/Server 1/HPP/Main/Units/HP01/Sim/Model/CFlow"
+],
+[
+"HPP/Overview",
+"HP02S_Model_CFlow",
+"/Server 1/HPP/Main/Units/HP02/Sim/Model/CFlow"
+],
+[
+"HPP/Overview",
+"M_Flow_T_Co_Mix",
+"/Server 1/HPP/Main/Model/Flow/T_Co_Mix"
+],
+[
+"HPP/Overview",
+"HP01_Inputs_T_Co",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/T_Co"
+],
+[
+"HPP/Overview",
+"M_Flow_M_A",
+"/Server 1/HPP/Main/Model/Flow/M_A"
+],
+[
+"HPP/Overview",
+"M_Sensors_B4",
+"/Server 1/HPP/Main/Model/Sensors/B4"
+],
+[
+"HPP/Overview",
+"M_Flow_M_B",
+"/Server 1/HPP/Main/Model/Flow/M_B"
+],
+[
+"HPP/Overview",
+"M_Sensors_D2",
+"/Server 1/HPP/Main/Model/Sensors/D2"
+],
+[
+"HPP/Overview",
+"C_Mix_Heat_On",
+"/Server 1/HPP/Main/Ctl/Mix/Heat_On"
+],
+[
+"HPP/Overview",
+"M_Sensors_B1",
+"/Server 1/HPP/Main/Model/Sensors/B1"
+],
+[
+"HPP/Overview",
+"M_Flow_M_D",
+"/Server 1/HPP/Main/Model/Flow/M_D"
+],
+[
+"HPP/Overview",
+"M_Bldg_T_Sup",
+"/Server 1/HPP/Main/Model/Bldg/T_Sup"
+],
+[
+"HPP/Overview",
+"M_Bldg_T_Ret",
+"/Server 1/HPP/Main/Model/Bldg/T_Ret"
+],
+[
+"HPP/Overview",
+"S_Draw_Draw",
+"/Server 1/HPP/Site/Draw/Draw"
+],
+[
+"HPP/Overview",
+"M_Sensors_D1",
+"/Server 1/HPP/Main/Model/Sensors/D1"
+],
+[
+"HPP/Overview",
+"C_Out_Recirc",
+"/Server 1/HPP/Main/Ctl/Out/Recirc"
+],
+[
+"HPP/Overview",
+"HP02_Inputs_T_Co",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/T_Co"
+],
+[
+"HPP/Overview",
+"M_Bore_T_Bh",
+"/Server 1/HPP/Main/Model/Bore/T_Bh"
+],
+[
+"HPP/Overview",
+"HP01_State_State",
+"/Server 1/HPP/Main/Units/HP01/HP/State/State"
+],
+[
+"HPP/Overview",
+"HP01_Seq_Comp",
+"/Server 1/HPP/Main/Units/HP01/HP/Seq/Comp"
+],
+[
+"HPP/Overview",
+"HP01_Seq_CP_Cmd",
+"/Server 1/HPP/Main/Units/HP01/HP/Seq/CP_Cmd"
+],
+[
+"HPP/Overview",
+"HP02_State_State",
+"/Server 1/HPP/Main/Units/HP02/HP/State/State"
+],
+[
+"HPP/Overview",
+"HP02_Seq_Comp",
+"/Server 1/HPP/Main/Units/HP02/HP/Seq/Comp"
+],
+[
+"HPP/Overview",
+"HP02_Seq_CP_Cmd",
+"/Server 1/HPP/Main/Units/HP02/HP/Seq/CP_Cmd"
+],
+[
+"HPP/Overview",
+"C_Out_Div",
+"/Server 1/HPP/Main/Ctl/Out/Div"
+],
+[
+"HPP/Overview",
+"M_Sensors_B2",
+"/Server 1/HPP/Main/Model/Sensors/B2"
+],
+[
+"HPP/Overview",
+"M_Sensors_B3",
+"/Server 1/HPP/Main/Model/Sensors/B3"
+],
+[
+"HPP/Overview",
+"TankA_Layers_Ok1",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Layers/Ok1"
+],
+[
+"HPP/Overview",
+"TankA_Layers_Ok2",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Layers/Ok2"
+],
+[
+"HPP/Overview",
+"TankA_Layers_Ok3",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Layers/Ok3"
+],
+[
+"HPP/Overview",
+"TankA_Layers_Ok4",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Layers/Ok4"
+],
+[
+"HPP/Overview",
+"TankA_Layers_Fault1",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Layers/Fault1"
+],
+[
+"HPP/Overview",
+"TankA_Layers_Fault2",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Layers/Fault2"
+],
+[
+"HPP/Overview",
+"TankA_Layers_Fault3",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Layers/Fault3"
+],
+[
+"HPP/Overview",
+"TankA_Layers_Fault4",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Layers/Fault4"
+],
+[
+"HPP/Overview",
+"TankB_Layers_Ok1",
+"/Server 1/HPP/Main/Tanks/TankB/Tank/Layers/Ok1"
+],
+[
+"HPP/Overview",
+"TankB_Layers_Ok2",
+"/Server 1/HPP/Main/Tanks/TankB/Tank/Layers/Ok2"
+],
+[
+"HPP/Overview",
+"TankB_Layers_Fault1",
+"/Server 1/HPP/Main/Tanks/TankB/Tank/Layers/Fault1"
+],
+[
+"HPP/Overview",
+"TankB_Layers_Fault2",
+"/Server 1/HPP/Main/Tanks/TankB/Tank/Layers/Fault2"
+],
+[
+"HPP/Overview",
+"TankA_Energy_E_kWh",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Energy/E_kWh"
+],
+[
+"HPP/Overview",
+"TankA_Energy_Charge_Pct",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Energy/Charge_Pct"
+],
+[
+"HPP/Overview",
+"TankB_Energy_E_kWh",
+"/Server 1/HPP/Main/Tanks/TankB/Tank/Energy/E_kWh"
+],
+[
+"HPP/Overview",
+"TankB_Energy_Charge_Pct",
+"/Server 1/HPP/Main/Tanks/TankB/Tank/Energy/Charge_Pct"
+],
+[
+"HPP/Overview",
+"C_Peak_Peak_N",
+"/Server 1/HPP/Main/Ctl/Peak/Peak_N"
+],
+[
+"HPP/Overview",
+"C_HW_Imm",
+"/Server 1/HPP/Main/Ctl/HW/Imm"
+],
+[
+"HPP/Overview",
+"C_Mix_Mix_Y",
+"/Server 1/HPP/Main/Ctl/Mix/Mix_Y"
+],
+[
+"HPP/Overview",
+"M_Bldg_T_In",
+"/Server 1/HPP/Main/Model/Bldg/T_In"
+],
+[
+"HPP/Overview",
+"C_Curve_T_Curve",
+"/Server 1/HPP/Main/Ctl/Curve/T_Curve"
+],
+[
+"HPP/Overview",
+"S_Weather_T_Out",
+"/Server 1/HPP/Site/Weather/T_Out"
+],
+[
+"HPP/Overview",
+"S_Clock_Tod",
+"/Server 1/HPP/Site/Clock/Tod"
+],
+[
+"HPP/Overview",
+"S_Clock_Day",
+"/Server 1/HPP/Site/Clock/Day"
+],
+[
+"HPP/Overview",
+"S_PV_P_PV",
+"/Server 1/HPP/Site/PV/P_PV"
+],
+[
+"HPP/Overview",
+"E_Meter_P_Meter",
+"/Server 1/HPP/Main/Energy/Meter/P_Meter"
+],
+[
+"HPP/Overview",
+"E_PV_PV_Run",
+"/Server 1/HPP/Main/Energy/PV/PV_Run"
+],
+[
+"HPP/Overview",
+"E_PV_PV_Run2",
+"/Server 1/HPP/Main/Energy/PV/PV_Run2"
+],
+[
+"HPP/Overview",
+"E_Mode_Mode",
+"/Server 1/HPP/Main/Energy/Mode/Mode"
+],
+[
+"HPP/Overview",
+"P_Now_P_Now",
+"/Server 1/HPP/Price/Now/P_Now"
+],
+[
+"HPP/Overview",
+"P_Rank_Class",
+"/Server 1/HPP/Price/Rank/Class"
+],
+[
+"HPP/Overview",
+"C_Curve_T_Cs",
+"/Server 1/HPP/Main/Ctl/Curve/T_Cs"
+],
+[
+"HPP/Overview",
+"C_Charge_Charge",
+"/Server 1/HPP/Main/Ctl/Charge/Charge"
+],
+[
+"HPP/Overview",
+"C_HW_Prio",
+"/Server 1/HPP/Main/Ctl/HW/Prio"
+],
+[
+"HPP/Overview",
+"C_Peak_Takeover",
+"/Server 1/HPP/Main/Ctl/Peak/Takeover"
+],
+[
+"HPP/Overview",
+"C_Dis_Active",
+"/Server 1/HPP/Main/Ctl/Dis/Active"
+],
+[
+"HPP/Overview",
+"C_Stage_Lead",
+"/Server 1/HPP/Main/Ctl/Stage/Lead"
+],
+[
+"HPP/Overview",
+"POP_HP01",
+"/Server 1/HPP/Main/Units/HP01/Popup/"
+],
+[
+"HPP/Overview",
+"HP01_Count_Q_Heat",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Q_Heat"
+],
+[
+"HPP/Overview",
+"HP01_Inputs_P_El",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/P_El"
+],
+[
+"HPP/Overview",
+"HP01_Count_COP_Now",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/COP_Now"
+],
+[
+"HPP/Overview",
+"HP01_Inputs_T_Bi",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/T_Bi"
+],
+[
+"HPP/Overview",
+"HP01_Inputs_T_Ci",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/T_Ci"
+],
+[
+"HPP/Overview",
+"HP01_Count_Starts_Day",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Starts_Day"
+],
+[
+"HPP/Overview",
+"HP01_Count_Starts_60",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Starts_60"
+],
+[
+"HPP/Overview",
+"HP01_Alarms_Fault",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Fault"
+],
+[
+"HPP/Overview",
+"HP01_Alarms_Lockout",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Lockout"
+],
+[
+"HPP/Overview",
+"HP01_Alarms_Cannot_Deliver",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Cannot_Deliver"
+],
+[
+"HPP/Overview",
+"HP01_Alarms_Brine_Low",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Brine_Low"
+],
+[
+"HPP/Overview",
+"POP_HP02",
+"/Server 1/HPP/Main/Units/HP02/Popup/"
+],
+[
+"HPP/Overview",
+"HP02_Count_Q_Heat",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Q_Heat"
+],
+[
+"HPP/Overview",
+"HP02_Inputs_P_El",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/P_El"
+],
+[
+"HPP/Overview",
+"HP02_Count_COP_Now",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/COP_Now"
+],
+[
+"HPP/Overview",
+"HP02_Inputs_T_Bi",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/T_Bi"
+],
+[
+"HPP/Overview",
+"HP02_Inputs_T_Ci",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/T_Ci"
+],
+[
+"HPP/Overview",
+"HP02_Count_Starts_Day",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Starts_Day"
+],
+[
+"HPP/Overview",
+"HP02_Count_Starts_60",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Starts_60"
+],
+[
+"HPP/Overview",
+"HP02_Alarms_Fault",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Fault"
+],
+[
+"HPP/Overview",
+"HP02_Alarms_Lockout",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Lockout"
+],
+[
+"HPP/Overview",
+"HP02_Alarms_Cannot_Deliver",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Cannot_Deliver"
+],
+[
+"HPP/Overview",
+"HP02_Alarms_Brine_Low",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Brine_Low"
+],
+[
+"HPP/Overview",
+"C_Alarms_HW_Alarm",
+"/Server 1/HPP/Main/Ctl/Alarms/HW_Alarm"
+],
+[
+"HPP/Overview",
+"C_Alarms_HW_Warn",
+"/Server 1/HPP/Main/Ctl/Alarms/HW_Warn"
+],
+[
+"HPP/Overview",
+"C_Alarms_Dis_Failed",
+"/Server 1/HPP/Main/Ctl/Alarms/Dis_Failed"
+],
+[
+"HPP/Overview",
+"C_Alarms_Peak_Weak",
+"/Server 1/HPP/Main/Ctl/Alarms/Peak_Weak"
+],
+[
+"HPP/Overview",
+"TankA_Alarms_Sensor1",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Alarms/Sensor1"
+],
+[
+"HPP/Overview",
+"TankA_Alarms_Sensor2",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Alarms/Sensor2"
+],
+[
+"HPP/Overview",
+"TankA_Alarms_Sensor3",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Alarms/Sensor3"
+],
+[
+"HPP/Overview",
+"TankA_Alarms_Sensor4",
+"/Server 1/HPP/Main/Tanks/TankA/Tank/Alarms/Sensor4"
+],
+[
+"HPP/Overview",
+"TankB_Alarms_Sensor1",
+"/Server 1/HPP/Main/Tanks/TankB/Tank/Alarms/Sensor1"
+],
+[
+"HPP/Overview",
+"TankB_Alarms_Sensor2",
+"/Server 1/HPP/Main/Tanks/TankB/Tank/Alarms/Sensor2"
+],
+[
+"HPP/Overview",
+"C_Alarms_Sensor_Out",
+"/Server 1/HPP/Main/Ctl/Alarms/Sensor_Out"
+],
+[
+"HPP/Overview",
+"C_Alarms_Sensor_Sup",
+"/Server 1/HPP/Main/Ctl/Alarms/Sensor_Sup"
+],
+[
+"HPP/Overview",
+"E_Alarms_Meter",
+"/Server 1/HPP/Main/Energy/Alarms/Meter"
+],
+[
+"HPP/Prices",
+"NAV_Overview",
+"/Server 1/HPP/Overview/"
+],
+[
+"HPP/Prices",
+"P_Arr_Q00",
+"/Server 1/HPP/Price/Arr/Q00"
+],
+[
+"HPP/Prices",
+"P_Arr_Q01",
+"/Server 1/HPP/Price/Arr/Q01"
+],
+[
+"HPP/Prices",
+"P_Arr_Q02",
+"/Server 1/HPP/Price/Arr/Q02"
+],
+[
+"HPP/Prices",
+"P_Arr_Q03",
+"/Server 1/HPP/Price/Arr/Q03"
+],
+[
+"HPP/Prices",
+"P_Arr_Q04",
+"/Server 1/HPP/Price/Arr/Q04"
+],
+[
+"HPP/Prices",
+"P_Arr_Q05",
+"/Server 1/HPP/Price/Arr/Q05"
+],
+[
+"HPP/Prices",
+"P_Arr_Q06",
+"/Server 1/HPP/Price/Arr/Q06"
+],
+[
+"HPP/Prices",
+"P_Arr_Q07",
+"/Server 1/HPP/Price/Arr/Q07"
+],
+[
+"HPP/Prices",
+"P_Arr_Q08",
+"/Server 1/HPP/Price/Arr/Q08"
+],
+[
+"HPP/Prices",
+"P_Arr_Q09",
+"/Server 1/HPP/Price/Arr/Q09"
+],
+[
+"HPP/Prices",
+"P_Arr_Q10",
+"/Server 1/HPP/Price/Arr/Q10"
+],
+[
+"HPP/Prices",
+"P_Arr_Q11",
+"/Server 1/HPP/Price/Arr/Q11"
+],
+[
+"HPP/Prices",
+"P_Arr_Q12",
+"/Server 1/HPP/Price/Arr/Q12"
+],
+[
+"HPP/Prices",
+"P_Arr_Q13",
+"/Server 1/HPP/Price/Arr/Q13"
+],
+[
+"HPP/Prices",
+"P_Arr_Q14",
+"/Server 1/HPP/Price/Arr/Q14"
+],
+[
+"HPP/Prices",
+"P_Arr_Q15",
+"/Server 1/HPP/Price/Arr/Q15"
+],
+[
+"HPP/Prices",
+"P_Arr_Q16",
+"/Server 1/HPP/Price/Arr/Q16"
+],
+[
+"HPP/Prices",
+"P_Arr_Q17",
+"/Server 1/HPP/Price/Arr/Q17"
+],
+[
+"HPP/Prices",
+"P_Arr_Q18",
+"/Server 1/HPP/Price/Arr/Q18"
+],
+[
+"HPP/Prices",
+"P_Arr_Q19",
+"/Server 1/HPP/Price/Arr/Q19"
+],
+[
+"HPP/Prices",
+"P_Arr_Q20",
+"/Server 1/HPP/Price/Arr/Q20"
+],
+[
+"HPP/Prices",
+"P_Arr_Q21",
+"/Server 1/HPP/Price/Arr/Q21"
+],
+[
+"HPP/Prices",
+"P_Arr_Q22",
+"/Server 1/HPP/Price/Arr/Q22"
+],
+[
+"HPP/Prices",
+"P_Arr_Q23",
+"/Server 1/HPP/Price/Arr/Q23"
+],
+[
+"HPP/Prices",
+"P_Arr_Q24",
+"/Server 1/HPP/Price/Arr/Q24"
+],
+[
+"HPP/Prices",
+"P_Arr_Q25",
+"/Server 1/HPP/Price/Arr/Q25"
+],
+[
+"HPP/Prices",
+"P_Arr_Q26",
+"/Server 1/HPP/Price/Arr/Q26"
+],
+[
+"HPP/Prices",
+"P_Arr_Q27",
+"/Server 1/HPP/Price/Arr/Q27"
+],
+[
+"HPP/Prices",
+"P_Arr_Q28",
+"/Server 1/HPP/Price/Arr/Q28"
+],
+[
+"HPP/Prices",
+"P_Arr_Q29",
+"/Server 1/HPP/Price/Arr/Q29"
+],
+[
+"HPP/Prices",
+"P_Arr_Q30",
+"/Server 1/HPP/Price/Arr/Q30"
+],
+[
+"HPP/Prices",
+"P_Arr_Q31",
+"/Server 1/HPP/Price/Arr/Q31"
+],
+[
+"HPP/Prices",
+"P_Arr_Q32",
+"/Server 1/HPP/Price/Arr/Q32"
+],
+[
+"HPP/Prices",
+"P_Arr_Q33",
+"/Server 1/HPP/Price/Arr/Q33"
+],
+[
+"HPP/Prices",
+"P_Arr_Q34",
+"/Server 1/HPP/Price/Arr/Q34"
+],
+[
+"HPP/Prices",
+"P_Arr_Q35",
+"/Server 1/HPP/Price/Arr/Q35"
+],
+[
+"HPP/Prices",
+"P_Arr_Q36",
+"/Server 1/HPP/Price/Arr/Q36"
+],
+[
+"HPP/Prices",
+"P_Arr_Q37",
+"/Server 1/HPP/Price/Arr/Q37"
+],
+[
+"HPP/Prices",
+"P_Arr_Q38",
+"/Server 1/HPP/Price/Arr/Q38"
+],
+[
+"HPP/Prices",
+"P_Arr_Q39",
+"/Server 1/HPP/Price/Arr/Q39"
+],
+[
+"HPP/Prices",
+"P_Arr_Q40",
+"/Server 1/HPP/Price/Arr/Q40"
+],
+[
+"HPP/Prices",
+"P_Arr_Q41",
+"/Server 1/HPP/Price/Arr/Q41"
+],
+[
+"HPP/Prices",
+"P_Arr_Q42",
+"/Server 1/HPP/Price/Arr/Q42"
+],
+[
+"HPP/Prices",
+"P_Arr_Q43",
+"/Server 1/HPP/Price/Arr/Q43"
+],
+[
+"HPP/Prices",
+"P_Arr_Q44",
+"/Server 1/HPP/Price/Arr/Q44"
+],
+[
+"HPP/Prices",
+"P_Arr_Q45",
+"/Server 1/HPP/Price/Arr/Q45"
+],
+[
+"HPP/Prices",
+"P_Arr_Q46",
+"/Server 1/HPP/Price/Arr/Q46"
+],
+[
+"HPP/Prices",
+"P_Arr_Q47",
+"/Server 1/HPP/Price/Arr/Q47"
+],
+[
+"HPP/Prices",
+"P_Rank_Count_Eff",
+"/Server 1/HPP/Price/Rank/Count_Eff"
+],
+[
+"HPP/Prices",
+"P_Rank_Slot",
+"/Server 1/HPP/Price/Rank/Slot"
+],
+[
+"HPP/Prices",
+"P_Set_Margin",
+"/Server 1/HPP/Price/Set/Margin"
+],
+[
+"HPP/Prices",
+"P_Set_N_Min",
+"/Server 1/HPP/Price/Set/N_Min"
+],
+[
+"HPP/Prices",
+"P_Rank_Start_Eff",
+"/Server 1/HPP/Price/Rank/Start_Eff"
+],
+[
+"HPP/Prices",
+"P_Rank_Cheap",
+"/Server 1/HPP/Price/Rank/Cheap"
+],
+[
+"HPP/Prices",
+"P_Rank_Expensive",
+"/Server 1/HPP/Price/Rank/Expensive"
+],
+[
+"HPP/Prices",
+"E_Set_Sur_From",
+"/Server 1/HPP/Main/Energy/Set/Sur_From"
+],
+[
+"HPP/Prices",
+"E_Set_Sur_To",
+"/Server 1/HPP/Main/Energy/Set/Sur_To"
+],
+[
+"HPP/Prices",
+"E_Set_Coast_H",
+"/Server 1/HPP/Main/Energy/Set/Coast_H"
+],
+[
+"HPP/Prices",
+"E_Mode_Mode",
+"/Server 1/HPP/Main/Energy/Mode/Mode"
+],
+[
+"HPP/Prices",
+"P_Now_P_Now",
+"/Server 1/HPP/Price/Now/P_Now"
+],
+[
+"HPP/Prices",
+"P_Rank_Mean",
+"/Server 1/HPP/Price/Rank/Mean"
+],
+[
+"HPP/Prices",
+"P_Rank_N_Known",
+"/Server 1/HPP/Price/Rank/N_Known"
+],
+[
+"HPP/Prices",
+"P_Rank_Class",
+"/Server 1/HPP/Price/Rank/Class"
+],
+[
+"HPP/Prices",
+"E_Mode_Guard_Left",
+"/Server 1/HPP/Main/Energy/Mode/Guard_Left"
+],
+[
+"HPP/Prices",
+"E_PV_Coast",
+"/Server 1/HPP/Main/Energy/PV/Coast"
+],
+[
+"HPP/Prices",
+"S_PV_P_PV",
+"/Server 1/HPP/Site/PV/P_PV"
+],
+[
+"HPP/Prices",
+"E_Meter_P_Meter",
+"/Server 1/HPP/Main/Energy/Meter/P_Meter"
+],
+[
+"HPP/Prices",
+"S_PV_P_Base",
+"/Server 1/HPP/Site/PV/P_Base"
+],
+[
+"HPP/Prices",
+"E_KPI_E_Imp_Day",
+"/Server 1/HPP/Main/Energy/KPI/E_Imp_Day"
+],
+[
+"HPP/Prices",
+"E_KPI_E_Exp_Day",
+"/Server 1/HPP/Main/Energy/KPI/E_Exp_Day"
+],
+[
+"HPP/Prices",
+"E_PV_PV_Run",
+"/Server 1/HPP/Main/Energy/PV/PV_Run"
+],
+[
+"HPP/Prices",
+"E_PV_PV_Run2",
+"/Server 1/HPP/Main/Energy/PV/PV_Run2"
+],
+[
+"HPP/Prices",
+"E_Meter_E_Hour",
+"/Server 1/HPP/Main/Energy/Meter/E_Hour"
+],
+[
+"HPP/Prices",
+"E_Set_Lim_kWh",
+"/Server 1/HPP/Main/Energy/Set/Lim_kWh"
+],
+[
+"HPP/Prices",
+"E_Meter_T_Left",
+"/Server 1/HPP/Main/Energy/Meter/T_Left"
+],
+[
+"HPP/Prices",
+"E_Meter_E_Last_Hour",
+"/Server 1/HPP/Main/Energy/Meter/E_Last_Hour"
+],
+[
+"HPP/Prices",
+"E_Guard_Exc_Count",
+"/Server 1/HPP/Main/Energy/Guard/Exc_Count"
+],
+[
+"HPP/Prices",
+"E_Guard_Viol_Count",
+"/Server 1/HPP/Main/Energy/Guard/Viol_Count"
+],
+[
+"HPP/Prices",
+"E_Guard_Shed",
+"/Server 1/HPP/Main/Energy/Guard/Shed"
+],
+[
+"HPP/Prices",
+"E_Guard_Blk_Lag",
+"/Server 1/HPP/Main/Energy/Guard/Blk_Lag"
+],
+[
+"HPP/Prices",
+"E_Guard_Blk_Peak",
+"/Server 1/HPP/Main/Energy/Guard/Blk_Peak"
+],
+[
+"HPP/Prices",
+"E_Guard_Blk_Imm",
+"/Server 1/HPP/Main/Energy/Guard/Blk_Imm"
+],
+[
+"HPP/Prices",
+"E_KPI_Q_HP_Day",
+"/Server 1/HPP/Main/Energy/KPI/Q_HP_Day"
+],
+[
+"HPP/Prices",
+"E_KPI_Q_Peak_Day",
+"/Server 1/HPP/Main/Energy/KPI/Q_Peak_Day"
+],
+[
+"HPP/Prices",
+"E_KPI_Q_Imm_Day",
+"/Server 1/HPP/Main/Energy/KPI/Q_Imm_Day"
+],
+[
+"HPP/Prices",
+"E_KPI_Elec_Heat_Pct",
+"/Server 1/HPP/Main/Energy/KPI/Elec_Heat_Pct"
+],
+[
+"HPP/Prices",
+"E_KPI_T_Bi_Mean",
+"/Server 1/HPP/Main/Energy/KPI/T_Bi_Mean"
+],
+[
+"HPP/Prices",
+"E_KPI_Cost_Day",
+"/Server 1/HPP/Main/Energy/KPI/Cost_Day"
+],
+[
+"HPP/Prices",
+"EBase_KPI_Cost_Day",
+"/Server 1/HPP/Base/Energy/KPI/Cost_Day"
+],
+[
+"HPP/Prices",
+"E_KPI_Cost_Yest",
+"/Server 1/HPP/Main/Energy/KPI/Cost_Yest"
+],
+[
+"HPP/Prices",
+"EBase_KPI_Cost_Yest",
+"/Server 1/HPP/Base/Energy/KPI/Cost_Yest"
+],
+[
+"HPP/Prices",
+"E_KPI_E_17_20",
+"/Server 1/HPP/Main/Energy/KPI/E_17_20"
+],
+[
+"HPP/Prices",
+"EBase_KPI_E_17_20",
+"/Server 1/HPP/Base/Energy/KPI/E_17_20"
+],
+[
+"HPP/Prices",
+"EBase_KPI_E_Imp_Day",
+"/Server 1/HPP/Base/Energy/KPI/E_Imp_Day"
+],
+[
+"HPP/Prices",
+"EBase_KPI_E_Exp_Day",
+"/Server 1/HPP/Base/Energy/KPI/E_Exp_Day"
+],
+[
+"HPP/Prices",
+"E_KPI_COP_Plant_Day",
+"/Server 1/HPP/Main/Energy/KPI/COP_Plant_Day"
+],
+[
+"HPP/Prices",
+"EBase_KPI_COP_Plant_Day",
+"/Server 1/HPP/Base/Energy/KPI/COP_Plant_Day"
+],
+[
+"HPP/Prices",
+"E_KPI_Saving_Pct",
+"/Server 1/HPP/Main/Energy/KPI/Saving_Pct"
+],
+[
+"HPP/Prices",
+"HP01_State_State",
+"/Server 1/HPP/Main/Units/HP01/HP/State/State"
+],
+[
+"HPP/Prices",
+"HP01_Count_COP_Now",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/COP_Now"
+],
+[
+"HPP/Prices",
+"HP01_Count_COP_Day",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/COP_Day"
+],
+[
+"HPP/Prices",
+"HP01_Count_SPF",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/SPF"
+],
+[
+"HPP/Prices",
+"HP01_Count_Starts_Day",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Starts_Day"
+],
+[
+"HPP/Prices",
+"HP01_Count_Run_H",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Run_H"
+],
+[
+"HPP/Prices",
+"HP01_Count_E_Heat",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/E_Heat"
+],
+[
+"HPP/Prices",
+"HP02_State_State",
+"/Server 1/HPP/Main/Units/HP02/HP/State/State"
+],
+[
+"HPP/Prices",
+"HP02_Count_COP_Now",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/COP_Now"
+],
+[
+"HPP/Prices",
+"HP02_Count_COP_Day",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/COP_Day"
+],
+[
+"HPP/Prices",
+"HP02_Count_SPF",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/SPF"
+],
+[
+"HPP/Prices",
+"HP02_Count_Starts_Day",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Starts_Day"
+],
+[
+"HPP/Prices",
+"HP02_Count_Run_H",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Run_H"
+],
+[
+"HPP/Prices",
+"HP02_Count_E_Heat",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/E_Heat"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Set_Unit_No",
+"/Server 1/HPP/Main/Units/HP01/HP/Set/Unit_No"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"C_Stage_Lead",
+"/Server 1/HPP/Main/Ctl/Stage/Lead"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"C_Stage_Lag",
+"/Server 1/HPP/Main/Ctl/Stage/Lag"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_State_State",
+"/Server 1/HPP/Main/Units/HP01/HP/State/State"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Seq_Step",
+"/Server 1/HPP/Main/Units/HP01/HP/Seq/Step"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_State_Avail",
+"/Server 1/HPP/Main/Units/HP01/HP/State/Avail"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Seq_Comp",
+"/Server 1/HPP/Main/Units/HP01/HP/Seq/Comp"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Seq_Run_Left",
+"/Server 1/HPP/Main/Units/HP01/HP/Seq/Run_Left"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Seq_Off_Left",
+"/Server 1/HPP/Main/Units/HP01/HP/Seq/Off_Left"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Seq_BL_Left",
+"/Server 1/HPP/Main/Units/HP01/HP/Seq/BL_Left"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_Q_Heat",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Q_Heat"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Inputs_P_El",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/P_El"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_COP_Now",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/COP_Now"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Inputs_T_Bi",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/T_Bi"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Inputs_T_Bo",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/T_Bo"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Inputs_T_Ci",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/T_Ci"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Inputs_T_Co",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/T_Co"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Pump_Tco_Sp",
+"/Server 1/HPP/Main/Units/HP01/HP/Pump/Tco_Sp"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Inputs_M_C",
+"/Server 1/HPP/Main/Units/HP01/HP/Inputs/M_C"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_Run_H",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Run_H"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_Starts",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Starts"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_COP_Day",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/COP_Day"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_SPF",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/SPF"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_Starts_Day",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Starts_Day"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_Starts_60",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Starts_60"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_E_Heat",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/E_Heat"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_E_El",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/E_El"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Count_Score",
+"/Server 1/HPP/Main/Units/HP01/HP/Count/Score"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Alarms_Fault",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Fault"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Alarms_Lockout",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Lockout"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Alarms_Cannot_Deliver",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Cannot_Deliver"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Alarms_Brine_Low",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Brine_Low"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Alarms_No_Brine_Flow",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/No_Brine_Flow"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Alarms_No_Cond_Flow",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/No_Cond_Flow"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Alarms_Start_Limit",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Start_Limit"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Alarms_Sensor",
+"/Server 1/HPP/Main/Units/HP01/HP/Alarms/Sensor"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Set_Enable",
+"/Server 1/HPP/Main/Units/HP01/HP/Set/Enable"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Set_Dem_Mode",
+"/Server 1/HPP/Main/Units/HP01/HP/Set/Dem_Mode"
+],
+[
+"HPP/Main/Units/HP01/Popup",
+"H_Set_Reset",
+"/Server 1/HPP/Main/Units/HP01/HP/Set/Reset"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Set_Unit_No",
+"/Server 1/HPP/Main/Units/HP02/HP/Set/Unit_No"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"C_Stage_Lead",
+"/Server 1/HPP/Main/Ctl/Stage/Lead"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"C_Stage_Lag",
+"/Server 1/HPP/Main/Ctl/Stage/Lag"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_State_State",
+"/Server 1/HPP/Main/Units/HP02/HP/State/State"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Seq_Step",
+"/Server 1/HPP/Main/Units/HP02/HP/Seq/Step"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_State_Avail",
+"/Server 1/HPP/Main/Units/HP02/HP/State/Avail"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Seq_Comp",
+"/Server 1/HPP/Main/Units/HP02/HP/Seq/Comp"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Seq_Run_Left",
+"/Server 1/HPP/Main/Units/HP02/HP/Seq/Run_Left"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Seq_Off_Left",
+"/Server 1/HPP/Main/Units/HP02/HP/Seq/Off_Left"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Seq_BL_Left",
+"/Server 1/HPP/Main/Units/HP02/HP/Seq/BL_Left"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_Q_Heat",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Q_Heat"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Inputs_P_El",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/P_El"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_COP_Now",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/COP_Now"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Inputs_T_Bi",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/T_Bi"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Inputs_T_Bo",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/T_Bo"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Inputs_T_Ci",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/T_Ci"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Inputs_T_Co",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/T_Co"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Pump_Tco_Sp",
+"/Server 1/HPP/Main/Units/HP02/HP/Pump/Tco_Sp"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Inputs_M_C",
+"/Server 1/HPP/Main/Units/HP02/HP/Inputs/M_C"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_Run_H",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Run_H"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_Starts",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Starts"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_COP_Day",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/COP_Day"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_SPF",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/SPF"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_Starts_Day",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Starts_Day"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_Starts_60",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Starts_60"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_E_Heat",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/E_Heat"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_E_El",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/E_El"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Count_Score",
+"/Server 1/HPP/Main/Units/HP02/HP/Count/Score"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Alarms_Fault",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Fault"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Alarms_Lockout",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Lockout"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Alarms_Cannot_Deliver",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Cannot_Deliver"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Alarms_Brine_Low",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Brine_Low"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Alarms_No_Brine_Flow",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/No_Brine_Flow"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Alarms_No_Cond_Flow",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/No_Cond_Flow"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Alarms_Start_Limit",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Start_Limit"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Alarms_Sensor",
+"/Server 1/HPP/Main/Units/HP02/HP/Alarms/Sensor"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Set_Enable",
+"/Server 1/HPP/Main/Units/HP02/HP/Set/Enable"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Set_Dem_Mode",
+"/Server 1/HPP/Main/Units/HP02/HP/Set/Dem_Mode"
+],
+[
+"HPP/Main/Units/HP02/Popup",
+"H_Set_Reset",
+"/Server 1/HPP/Main/Units/HP02/HP/Set/Reset"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Set_Unit_No",
+"/Server 1/HPP/Base/Units/HP01/HP/Set/Unit_No"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"C_Stage_Lead",
+"/Server 1/HPP/Base/Ctl/Stage/Lead"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"C_Stage_Lag",
+"/Server 1/HPP/Base/Ctl/Stage/Lag"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_State_State",
+"/Server 1/HPP/Base/Units/HP01/HP/State/State"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Seq_Step",
+"/Server 1/HPP/Base/Units/HP01/HP/Seq/Step"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_State_Avail",
+"/Server 1/HPP/Base/Units/HP01/HP/State/Avail"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Seq_Comp",
+"/Server 1/HPP/Base/Units/HP01/HP/Seq/Comp"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Seq_Run_Left",
+"/Server 1/HPP/Base/Units/HP01/HP/Seq/Run_Left"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Seq_Off_Left",
+"/Server 1/HPP/Base/Units/HP01/HP/Seq/Off_Left"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Seq_BL_Left",
+"/Server 1/HPP/Base/Units/HP01/HP/Seq/BL_Left"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_Q_Heat",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/Q_Heat"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Inputs_P_El",
+"/Server 1/HPP/Base/Units/HP01/HP/Inputs/P_El"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_COP_Now",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/COP_Now"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Inputs_T_Bi",
+"/Server 1/HPP/Base/Units/HP01/HP/Inputs/T_Bi"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Inputs_T_Bo",
+"/Server 1/HPP/Base/Units/HP01/HP/Inputs/T_Bo"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Inputs_T_Ci",
+"/Server 1/HPP/Base/Units/HP01/HP/Inputs/T_Ci"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Inputs_T_Co",
+"/Server 1/HPP/Base/Units/HP01/HP/Inputs/T_Co"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Pump_Tco_Sp",
+"/Server 1/HPP/Base/Units/HP01/HP/Pump/Tco_Sp"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Inputs_M_C",
+"/Server 1/HPP/Base/Units/HP01/HP/Inputs/M_C"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_Run_H",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/Run_H"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_Starts",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/Starts"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_COP_Day",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/COP_Day"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_SPF",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/SPF"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_Starts_Day",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/Starts_Day"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_Starts_60",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/Starts_60"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_E_Heat",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/E_Heat"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_E_El",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/E_El"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Count_Score",
+"/Server 1/HPP/Base/Units/HP01/HP/Count/Score"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Alarms_Fault",
+"/Server 1/HPP/Base/Units/HP01/HP/Alarms/Fault"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Alarms_Lockout",
+"/Server 1/HPP/Base/Units/HP01/HP/Alarms/Lockout"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Alarms_Cannot_Deliver",
+"/Server 1/HPP/Base/Units/HP01/HP/Alarms/Cannot_Deliver"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Alarms_Brine_Low",
+"/Server 1/HPP/Base/Units/HP01/HP/Alarms/Brine_Low"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Alarms_No_Brine_Flow",
+"/Server 1/HPP/Base/Units/HP01/HP/Alarms/No_Brine_Flow"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Alarms_No_Cond_Flow",
+"/Server 1/HPP/Base/Units/HP01/HP/Alarms/No_Cond_Flow"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Alarms_Start_Limit",
+"/Server 1/HPP/Base/Units/HP01/HP/Alarms/Start_Limit"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Alarms_Sensor",
+"/Server 1/HPP/Base/Units/HP01/HP/Alarms/Sensor"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Set_Enable",
+"/Server 1/HPP/Base/Units/HP01/HP/Set/Enable"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Set_Dem_Mode",
+"/Server 1/HPP/Base/Units/HP01/HP/Set/Dem_Mode"
+],
+[
+"HPP/Base/Units/HP01/Popup",
+"H_Set_Reset",
+"/Server 1/HPP/Base/Units/HP01/HP/Set/Reset"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Set_Unit_No",
+"/Server 1/HPP/Base/Units/HP02/HP/Set/Unit_No"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"C_Stage_Lead",
+"/Server 1/HPP/Base/Ctl/Stage/Lead"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"C_Stage_Lag",
+"/Server 1/HPP/Base/Ctl/Stage/Lag"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_State_State",
+"/Server 1/HPP/Base/Units/HP02/HP/State/State"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Seq_Step",
+"/Server 1/HPP/Base/Units/HP02/HP/Seq/Step"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_State_Avail",
+"/Server 1/HPP/Base/Units/HP02/HP/State/Avail"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Seq_Comp",
+"/Server 1/HPP/Base/Units/HP02/HP/Seq/Comp"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Seq_Run_Left",
+"/Server 1/HPP/Base/Units/HP02/HP/Seq/Run_Left"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Seq_Off_Left",
+"/Server 1/HPP/Base/Units/HP02/HP/Seq/Off_Left"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Seq_BL_Left",
+"/Server 1/HPP/Base/Units/HP02/HP/Seq/BL_Left"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_Q_Heat",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/Q_Heat"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Inputs_P_El",
+"/Server 1/HPP/Base/Units/HP02/HP/Inputs/P_El"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_COP_Now",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/COP_Now"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Inputs_T_Bi",
+"/Server 1/HPP/Base/Units/HP02/HP/Inputs/T_Bi"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Inputs_T_Bo",
+"/Server 1/HPP/Base/Units/HP02/HP/Inputs/T_Bo"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Inputs_T_Ci",
+"/Server 1/HPP/Base/Units/HP02/HP/Inputs/T_Ci"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Inputs_T_Co",
+"/Server 1/HPP/Base/Units/HP02/HP/Inputs/T_Co"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Pump_Tco_Sp",
+"/Server 1/HPP/Base/Units/HP02/HP/Pump/Tco_Sp"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Inputs_M_C",
+"/Server 1/HPP/Base/Units/HP02/HP/Inputs/M_C"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_Run_H",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/Run_H"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_Starts",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/Starts"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_COP_Day",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/COP_Day"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_SPF",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/SPF"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_Starts_Day",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/Starts_Day"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_Starts_60",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/Starts_60"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_E_Heat",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/E_Heat"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_E_El",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/E_El"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Count_Score",
+"/Server 1/HPP/Base/Units/HP02/HP/Count/Score"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Alarms_Fault",
+"/Server 1/HPP/Base/Units/HP02/HP/Alarms/Fault"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Alarms_Lockout",
+"/Server 1/HPP/Base/Units/HP02/HP/Alarms/Lockout"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Alarms_Cannot_Deliver",
+"/Server 1/HPP/Base/Units/HP02/HP/Alarms/Cannot_Deliver"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Alarms_Brine_Low",
+"/Server 1/HPP/Base/Units/HP02/HP/Alarms/Brine_Low"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Alarms_No_Brine_Flow",
+"/Server 1/HPP/Base/Units/HP02/HP/Alarms/No_Brine_Flow"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Alarms_No_Cond_Flow",
+"/Server 1/HPP/Base/Units/HP02/HP/Alarms/No_Cond_Flow"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Alarms_Start_Limit",
+"/Server 1/HPP/Base/Units/HP02/HP/Alarms/Start_Limit"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Alarms_Sensor",
+"/Server 1/HPP/Base/Units/HP02/HP/Alarms/Sensor"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Set_Enable",
+"/Server 1/HPP/Base/Units/HP02/HP/Set/Enable"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Set_Dem_Mode",
+"/Server 1/HPP/Base/Units/HP02/HP/Set/Dem_Mode"
+],
+[
+"HPP/Base/Units/HP02/Popup",
+"H_Set_Reset",
+"/Server 1/HPP/Base/Units/HP02/HP/Set/Reset"
+]
+]

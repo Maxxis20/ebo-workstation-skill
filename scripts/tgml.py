@@ -122,7 +122,8 @@ class Graphic:
     def button(self, x, y, w, h, name, label, js_click, sel=None):
         """Button that writes to the bound value when clicked: js_click is script with b (the Bind element) and v (the
         value now), e.g. "setValue(b.getFullBindName(),v+1);". sel=(value, colour): filled while the value equals it.
-        No dialog: the value is written at once."""
+        No dialog: the value is written at once. A digital value can arrive as true / false: kept as 1 / 0 (else neither
+        button of an On / Off pair lights and a toggle never writes 0)."""
         self._bind(name)
         hl = (f'var on=(Math.round(parseFloat(c.getAttribute("Val")))=={sel[0]});'
               f'r.setAttribute("Fill",on?"{sel[1]}":"#FFFFFF");tx.setAttribute("Stroke",on?"#FFFFFF":"#202124");') if sel else ""
@@ -134,7 +135,8 @@ class Graphic:
             f'<Text FontFamily="{FONT}" FontSize="14" FontWeight="Bold" HorizontalAlign="Center" Left="{w / 2}" '
             f'Stroke="#202124" Top="{h / 2 - 9}">{escape(label)}</Text>'
             f'<Script OnMouseClick="clk" OnSignalChange="sig"><![CDATA[function sig(evt){{var c=evt.getCurrentTarget();'
-            f'c.setAttribute("Val",String(evt.getValue()));var r=c.getElementsByTagName("Rectangle").item(0);'
+            f'var s=String(evt.getValue()).toLowerCase();c.setAttribute("Val",s=="true"?"1":s=="false"?"0":s);'
+            f'var r=c.getElementsByTagName("Rectangle").item(0);'
             f'var tx=c.getElementsByTagName("Text").item(0);{hl}}}'
             f'function clk(evt){{evt.preventDefault();var c=evt.getCurrentTarget();'
             f'var b=c.getElementsByTagName("Bind").item(0);var v=parseFloat(c.getAttribute("Val"));{js_click}}}'

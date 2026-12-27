@@ -1,0 +1,39 @@
+bench: Live, code ce32bbc
+    21.1 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10; degree-minutes 0
+    22.1 min  wear before the test: HP01 26.7, HP02 2.2; HP02 set to 3 more than HP01
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 3.0 s, 18 s after the sync)
+     1.3 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 4), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
+  1446.0 min  1 row(s) lost between 43277 and 43477 s of plant time
+  1446.0 min  1 row(s) lost between 43677 and 43837 s of plant time
+  1446.0 min  1 row(s) lost between 46877 and 47097 s of plant time
+  1446.0 min  trace 1440 plant min: 865 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+  1446.0 min  PASS  HP01, the less worn unit, leads first (lead 1)
+  1446.0 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.97)
+  1446.0 min  PASS  the lag unit was called 7 times
+  1446.0 min  PASS  the program counts the same calls (7): none between two rows
+  1446.0 min  lag calls (min, B2 - T_cs, B1 - T_curve, lead's run in min; kept from the cycle of the call): (321.3, -5.65, 0.67, 321.0), (452.9, -4.0, 3.03, 452.2), (558.0, -4.01, 3.07, 558.0), (676.3, -4.01, 2.88, 676.0), (796.3, -5.06, 0.86, 796.0), (1039.6, -4.01, 1.72, 1038.2), (1366.3, -7.77, -1.52, 1366.2)
+  1446.0 min  PASS  every lag call on B2 < T_cs - 4 after 20 min of the lead, or on B1 < T_curve + 1 
+  1446.0 min  PASS  every lag release on B3 >= T_cs - 3 (7 releases) 
+  1446.0 min  HP01: no complete run in the trace: not judged
+  1446.0 min  HP01: no complete off time in the trace: not judged
+  1446.0 min  HP01: no start in the trace: not judged
+  1446.0 min  PASS  HP02: 7 complete runs, each >= 20 min (shortest 48.3 min, tolerance 20 s)
+  1446.0 min  PASS  HP02: 7 complete off times, each >= 15 min (shortest 18.8 min, tolerance 20 s)
+  1446.0 min  PASS  HP02: at most 3 starts in any 60 min (worst 1 of 7 starts)
+  1446.0 min  the lead never stops while one unit is below the load (about 65 kW at -8 degC): a swap needs both off. Mild spell: 12 h at +5 degC
+  2171.7 min  1 row(s) lost between 116077 and 116257 s of plant time
+  2171.7 min  1 row(s) lost between 116477 and 116657 s of plant time
+  2171.7 min  1 row(s) lost between 116877 and 117087 s of plant time
+  2171.7 min  1 row(s) lost between 118877 and 119057 s of plant time
+  2171.7 min  1 row(s) lost between 119677 and 119887 s of plant time
+  2171.7 min  1 row(s) lost between 120077 and 120307 s of plant time
+  2171.7 min  trace 720 plant min: 432 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 0, replayed 0
+  2171.7 min  PASS  the lead swapped 2 times ([(29.4, 2), (33.6, 1)])
+  2171.7 min  PASS  every swap while both were off, to the unit with the lower wear score
+  2171.7 min  PASS  HP01: 3 complete runs, each >= 20 min (shortest 20.3 min, tolerance 20 s)
+  2171.7 min  PASS  HP01: 3 complete off times, each >= 15 min (shortest 25.5 min, tolerance 20 s)
+  2171.7 min  PASS  HP01: at most 3 starts in any 60 min (worst 2 of 3 starts)
+  2171.7 min  PASS  HP02: 10 complete runs, each >= 20 min (shortest 20.8 min, tolerance 20 s)
+  2171.7 min  PASS  HP02: 9 complete off times, each >= 15 min (shortest 18.8 min, tolerance 20 s)
+  2171.7 min  PASS  HP02: at most 3 starts in any 60 min (worst 1 of 9 starts)
+T7: PASSED

@@ -1,0 +1,28 @@
+{
+  "site": {
+    "server": "/Server 1",
+    "folder": "HPP",
+    "copies": ["Main", "Base"],
+    "note": "Main = the controlled plant; Base = the parallel baseline (same programs, price rule, PV use and guard off)."
+  },
+  "heatpumps": [
+    {
+      "id": "HP01",
+      "kw": 40,
+      "pump": {"m_min": 0.8, "m_max": 2.4, "m_design": 1.9},
+      "fit": {"q_bi": 0.025, "q_co": 0.006, "cop0": 4.6, "cop_bi": 0.09, "cop_co": 0.075},
+      "bindings": {"condenser_in": "TankA/B4 or TankB/D2 by the diverting valve", "brine": "common borehole field"}
+    },
+    {
+      "id": "HP02",
+      "kw": 40,
+      "pump": {"m_min": 0.8, "m_max": 2.4, "m_design": 1.9},
+      "fit": {"q_bi": 0.025, "q_co": 0.006, "cop0": 4.6, "cop_bi": 0.09, "cop_co": 0.075},
+      "bindings": {"condenser_in": "TankA/B4 or TankB/D2 by the diverting valve", "brine": "common borehole field"}
+    }
+  ],
+  "tanks": [
+    {"id": "TankA", "layers": 4, "sensors": ["B1", "B2", "B3", "B4"], "layer_kg": 1000, "t_full": 55},
+    {"id": "TankB", "layers": 2, "sensors": ["D1", "D2"], "layer_kg": 750, "t_full": 65}
+  ]
+}

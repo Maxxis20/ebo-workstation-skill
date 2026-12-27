@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ObjectSet Note="a filled graphic type (TGML) as WorkStation writes it, drawing and binding points removed: ebox.fill_graphics copies it for every graphic made empty with Ws-New, so no page needs the Graphics Editor"><Types><ObjectType Name="udt.graphictypeskeleton00000000.base000000000000000000000000000000" DisplayName="" Description="" Base="tgml.TGML" Icon="" Abstract="0" Implements="" DefaultProperty="" Version="1">
+      <PropertyTab Name="BASIC">
+        <PropertyGroup Name="ConfigurationSettings">
+          <Parameter Name="FILE" DisplayName="File" Description="" Visibility="Normal" Optional="0" ReadOnly="0" Static="1" RTWriteable="0" Unique="No" Copy="0" Nullable="0" ParameterFlags="4194320">
+              <Type Configurable="No" Value="tgml.TGMLFile" />
+              <Unit Configurable="No" Value="0x10001" />
+              <InitValue DataType="6" Null="0">
+              <FileContents Size="0" />
+            </InitValue>
+          </Parameter>
+        </PropertyGroup>
+      </PropertyTab>
+      </ObjectType>
+    </Types></ObjectSet>

@@ -1,0 +1,16 @@
+bench: Live, code ce32bbc
+    23.0 min  settled: 103 values back to their deployed values, units off and reset, 112 s at warp 10; degree-minutes 0
+     0.4 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 5.0 s, 22 s after the sync)
+     1.8 min  stage: warp 10, start 0.00 h (day 0), T_out 5, units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
+  1443.8 min  1 row(s) lost between 652 and 852 s of plant time
+  1443.8 min  1 row(s) lost between 16152 and 16372 s of plant time
+  1443.8 min  1 row(s) lost between 16552 and 16752 s of plant time
+  1443.8 min  2 row(s) lost between 51052 and 51352 s of plant time
+  1443.8 min  1 row(s) lost between 82552 and 82732 s of plant time
+  1443.8 min  trace 1439.5 plant min: 861 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 6, replayed 8
+  1443.8 min  PASS  both copies start with the same tank (B1 35.6 and 35.7 degC)
+  1443.8 min  PASS  07-09 (two hours before the expected surplus): no charging above the curve's need (T_cs = T_curve + 3 K; coast mode in 72 of 72 samples, 0 samples over-charging)
+  1443.8 min  PASS  a unit ran on PV surplus (2 PV runs: [9.7, 12.0] h)
+  1443.8 min  FAIL  export 16.0 kWh against the baseline's 21.1 kWh (24 % less, >= 25 %)
+  1443.8 min  PASS  B1 never above 55 degC (highest 45.7)
+T14: FAILED

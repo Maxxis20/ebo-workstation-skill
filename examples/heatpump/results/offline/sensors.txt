@@ -1,0 +1,324 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+good sensors: supply at the lowest -0.05 K, 0 min below -2 K (a, both units); -2.71 K, 7 min (b, lead faulted); -3.66 K, 196 min (both faulted)
+
+PASS  Ctl.HP01_TCi                 gone  a  
+PASS  Ctl.HP01_TCi                 gone  b  
+PASS  Ctl.HP01_TCi                 nan   a  
+PASS  Ctl.HP01_TCi                 nan   b  
+PASS  Ctl.HP01_TCi                 far   a  
+PASS  Ctl.HP01_TCi                 far   b  
+PASS  Ctl.HP01_TCi                 zero  a  
+PASS  Ctl.HP01_TCi                 zero  b  
+PASS  Ctl.HP02_TCi                 gone  a  
+PASS  Ctl.HP02_TCi                 gone  b  
+PASS  Ctl.HP02_TCi                 nan   a  
+PASS  Ctl.HP02_TCi                 nan   b  
+PASS  Ctl.HP02_TCi                 far   a  
+PASS  Ctl.HP02_TCi                 far   b  
+PASS  Ctl.HP02_TCi                 zero  a  
+PASS  Ctl.HP02_TCi                 zero  b  
+PASS  Ctl.Ok_B1                    gone  a  
+PASS  Ctl.Ok_B1                    gone  b  
+PASS  Ctl.B1                       gone  a  
+PASS  Ctl.B1                       gone  b  
+PASS  Ctl.B1                       nan   a  
+PASS  Ctl.B1                       nan   b  
+PASS  Ctl.B1                       far   a  
+PASS  Ctl.B1                       far   b  
+PASS  Ctl.B1                       zero  a  
+PASS  Ctl.B1                       zero  b  
+PASS  Ctl.Ok_B2                    gone  a  
+PASS  Ctl.Ok_B2                    gone  b  
+PASS  Ctl.B2                       gone  a  
+PASS  Ctl.B2                       gone  b  
+PASS  Ctl.B2                       nan   a  
+PASS  Ctl.B2                       nan   b  
+PASS  Ctl.B2                       far   a  
+PASS  Ctl.B2                       far   b  
+PASS  Ctl.B2                       zero  a  
+PASS  Ctl.B2                       zero  b  
+PASS  Ctl.Ok_B3                    gone  a  
+PASS  Ctl.Ok_B3                    gone  b  
+PASS  Ctl.B3                       gone  a  
+PASS  Ctl.B3                       gone  b  
+PASS  Ctl.B3                       nan   a  
+PASS  Ctl.B3                       nan   b  
+PASS  Ctl.B3                       far   a  
+PASS  Ctl.B3                       far   b  
+PASS  Ctl.B3                       zero  a  
+PASS  Ctl.B3                       zero  b  
+PASS  Ctl.Ok_B4                    gone  a  
+PASS  Ctl.Ok_B4                    gone  b  
+PASS  Ctl.B4                       gone  a  
+PASS  Ctl.B4                       gone  b  
+PASS  Ctl.B4                       nan   a  
+PASS  Ctl.B4                       nan   b  
+PASS  Ctl.B4                       far   a  
+PASS  Ctl.B4                       far   b  
+PASS  Ctl.B4                       zero  a  
+PASS  Ctl.B4                       zero  b  
+PASS  Ctl.Ok_D1                    gone  a  
+PASS  Ctl.Ok_D1                    gone  b  
+PASS  Ctl.D1                       gone  a  
+PASS  Ctl.D1                       gone  b  
+PASS  Ctl.D1                       nan   a  
+PASS  Ctl.D1                       nan   b  
+PASS  Ctl.D1                       far   a  
+PASS  Ctl.D1                       far   b  
+PASS  Ctl.D1                       zero  a  
+PASS  Ctl.D1                       zero  b  
+PASS  Ctl.Ok_D2                    gone  a  
+PASS  Ctl.Ok_D2                    gone  b  
+PASS  Ctl.D2                       gone  a  
+PASS  Ctl.D2                       gone  b  
+PASS  Ctl.D2                       nan   a  
+PASS  Ctl.D2                       nan   b  
+PASS  Ctl.D2                       far   a  
+PASS  Ctl.D2                       far   b  
+PASS  Ctl.D2                       zero  a  
+PASS  Ctl.D2                       zero  b  
+KNOWN Ctl.T_Out                    gone  a  supply -12.68 K, 44 min below -2 K; T_in 20.33
+KNOWN Ctl.T_Out                    gone  b  supply -7.27 K, 34 min below -2 K; T_in 20.42
+PASS  Ctl.T_Out                    both  a  
+PASS  Ctl.T_Out                    both  b  
+PASS  Ctl.T_Out                    nan   a  
+PASS  Ctl.T_Out                    nan   b  
+PASS  Ctl.T_Out                    far   a  
+PASS  Ctl.T_Out                    far   b  
+PASS  Ctl.Ok_Out                   gone  a  
+PASS  Ctl.Ok_Out                   gone  b  
+PASS  Ctl.T_Sup                    gone  a  
+PASS  Ctl.T_Sup                    gone  b  
+PASS  Ctl.T_Sup                    nan   a  
+PASS  Ctl.T_Sup                    nan   b  
+PASS  Ctl.T_Sup                    far   a  
+PASS  Ctl.T_Sup                    far   b  
+PASS  Ctl.T_Sup                    zero  a  
+PASS  Ctl.T_Sup                    zero  b  
+PASS  Energy.HP01_P_El             gone  a  
+PASS  Energy.HP01_P_El             gone  b  
+PASS  Energy.HP01_P_El             nan   a  
+PASS  Energy.HP01_P_El             nan   b  
+PASS  Energy.HP01_P_El             far   a  
+PASS  Energy.HP01_P_El             far   b  
+PASS  Energy.HP02_P_El             gone  a  
+PASS  Energy.HP02_P_El             gone  b  
+PASS  Energy.HP02_P_El             nan   a  
+PASS  Energy.HP02_P_El             nan   b  
+PASS  Energy.HP02_P_El             far   a  
+PASS  Energy.HP02_P_El             far   b  
+PASS  Energy.P_PV                  gone  a  
+PASS  Energy.P_PV                  gone  b  
+PASS  Energy.P_PV                  nan   a  
+PASS  Energy.P_PV                  nan   b  
+PASS  Energy.P_PV                  far   a  
+PASS  Energy.P_PV                  far   b  
+PASS  Energy.P_Base                gone  a  
+PASS  Energy.P_Base                gone  b  
+PASS  Energy.P_Base                nan   a  
+PASS  Energy.P_Base                nan   b  
+PASS  Energy.P_Base                far   a  
+PASS  Energy.P_Base                far   b  
+PASS  Energy.P_Base                zero  a  
+PASS  Energy.P_Base                zero  b  
+PASS  Energy.Q_Peak                gone  a  
+PASS  Energy.Q_Peak                gone  b  
+PASS  Energy.Q_Peak                nan   a  
+PASS  Energy.Q_Peak                nan   b  
+PASS  Energy.Q_Peak                far   a  
+PASS  Energy.Q_Peak                far   b  
+PASS  Energy.Ok_D1                 gone  a  
+PASS  Energy.Ok_D1                 gone  b  
+PASS  Energy.P_Imm                 gone  a  
+PASS  Energy.P_Imm                 gone  b  
+PASS  Energy.P_Imm                 nan   a  
+PASS  Energy.P_Imm                 nan   b  
+PASS  Energy.P_Imm                 far   a  
+PASS  Energy.P_Imm                 far   b  
+PASS  Energy.T_In                  gone  a  
+PASS  Energy.T_In                  gone  b  
+PASS  Energy.T_In                  nan   a  
+PASS  Energy.T_In                  nan   b  
+PASS  Energy.T_In                  far   a  
+PASS  Energy.T_In                  far   b  
+PASS  Energy.T_In                  zero  a  
+PASS  Energy.T_In                  zero  b  
+PASS  Energy.T_Bi                  gone  a  
+PASS  Energy.T_Bi                  gone  b  
+PASS  Energy.T_Bi                  nan   a  
+PASS  Energy.T_Bi                  nan   b  
+PASS  Energy.T_Bi                  far   a  
+PASS  Energy.T_Bi                  far   b  
+PASS  Units/HP01/HP.T_Bi           gone  a  
+PASS  Units/HP01/HP.T_Bi           gone  b  
+PASS  Units/HP01/HP.T_Bi           both  a  
+PASS  Units/HP01/HP.T_Bi           both  b  
+PASS  Units/HP01/HP.T_Bi           nan   a  
+PASS  Units/HP01/HP.T_Bi           nan   b  
+PASS  Units/HP01/HP.T_Bi           far   a  
+PASS  Units/HP01/HP.T_Bi           far   b  
+PASS  Units/HP01/HP.Ok_T_Bi        gone  a  
+PASS  Units/HP01/HP.Ok_T_Bi        gone  b  
+KNOWN Units/HP01/HP.T_Bo           gone  a  unit ran 179 min without it
+PASS  Units/HP01/HP.T_Bo           gone  b  
+PASS  Units/HP01/HP.T_Bo           both  a  
+PASS  Units/HP01/HP.T_Bo           both  b  
+PASS  Units/HP01/HP.T_Bo           nan   a  
+PASS  Units/HP01/HP.T_Bo           nan   b  
+PASS  Units/HP01/HP.T_Bo           far   a  
+PASS  Units/HP01/HP.T_Bo           far   b  
+PASS  Units/HP01/HP.Ok_T_Bo        gone  a  
+PASS  Units/HP01/HP.Ok_T_Bo        gone  b  
+PASS  Units/HP01/HP.T_Ci           gone  a  
+PASS  Units/HP01/HP.T_Ci           gone  b  
+PASS  Units/HP01/HP.Ok_T_Ci        gone  a  
+PASS  Units/HP01/HP.Ok_T_Ci        gone  b  
+PASS  Units/HP01/HP.T_Co           gone  a  
+PASS  Units/HP01/HP.T_Co           gone  b  
+PASS  Units/HP01/HP.T_Co           nan   a  
+PASS  Units/HP01/HP.T_Co           nan   b  
+PASS  Units/HP01/HP.T_Co           far   a  
+PASS  Units/HP01/HP.T_Co           far   b  
+PASS  Units/HP01/HP.T_Co           zero  a  
+PASS  Units/HP01/HP.T_Co           zero  b  
+PASS  Units/HP01/HP.Ok_T_Co        gone  a  
+PASS  Units/HP01/HP.Ok_T_Co        gone  b  
+PASS  Units/HP01/HP.P_El           gone  a  
+PASS  Units/HP01/HP.P_El           gone  b  
+PASS  Units/HP01/HP.M_C            gone  a  
+PASS  Units/HP01/HP.M_C            gone  b  
+PASS  Units/HP01/HP.M_C            nan   a  
+PASS  Units/HP01/HP.M_C            nan   b  
+PASS  Units/HP01/HP.M_C            far   a  
+PASS  Units/HP01/HP.M_C            far   b  
+PASS  Units/HP02/HP.T_Bi           gone  a  
+PASS  Units/HP02/HP.T_Bi           gone  b  
+PASS  Units/HP02/HP.T_Bi           both  a  
+PASS  Units/HP02/HP.T_Bi           both  b  
+PASS  Units/HP02/HP.T_Bi           nan   a  
+PASS  Units/HP02/HP.T_Bi           nan   b  
+PASS  Units/HP02/HP.T_Bi           far   a  
+PASS  Units/HP02/HP.T_Bi           far   b  
+PASS  Units/HP02/HP.Ok_T_Bi        gone  a  
+PASS  Units/HP02/HP.Ok_T_Bi        gone  b  
+KNOWN Units/HP02/HP.T_Bo           gone  a  unit ran 143 min without it
+KNOWN Units/HP02/HP.T_Bo           gone  b  unit ran 133 min without it
+PASS  Units/HP02/HP.T_Bo           both  a  
+PASS  Units/HP02/HP.T_Bo           both  b  
+PASS  Units/HP02/HP.T_Bo           nan   a  
+PASS  Units/HP02/HP.T_Bo           nan   b  
+PASS  Units/HP02/HP.T_Bo           far   a  
+PASS  Units/HP02/HP.T_Bo           far   b  
+PASS  Units/HP02/HP.Ok_T_Bo        gone  a  
+PASS  Units/HP02/HP.Ok_T_Bo        gone  b  
+PASS  Units/HP02/HP.T_Ci           gone  a  
+PASS  Units/HP02/HP.T_Ci           gone  b  
+PASS  Units/HP02/HP.Ok_T_Ci        gone  a  
+PASS  Units/HP02/HP.Ok_T_Ci        gone  b  
+PASS  Units/HP02/HP.T_Co           gone  a  
+PASS  Units/HP02/HP.T_Co           gone  b  
+PASS  Units/HP02/HP.T_Co           nan   a  
+PASS  Units/HP02/HP.T_Co           nan   b  
+PASS  Units/HP02/HP.T_Co           far   a  
+PASS  Units/HP02/HP.T_Co           far   b  
+PASS  Units/HP02/HP.T_Co           zero  a  
+PASS  Units/HP02/HP.T_Co           zero  b  
+PASS  Units/HP02/HP.Ok_T_Co        gone  a  
+PASS  Units/HP02/HP.Ok_T_Co        gone  b  
+PASS  Units/HP02/HP.P_El           gone  a  
+PASS  Units/HP02/HP.P_El           gone  b  
+PASS  Units/HP02/HP.M_C            gone  a  
+PASS  Units/HP02/HP.M_C            gone  b  
+PASS  Units/HP02/HP.M_C            nan   a  
+PASS  Units/HP02/HP.M_C            nan   b  
+PASS  Units/HP02/HP.M_C            far   a  
+PASS  Units/HP02/HP.M_C            far   b  
+PASS  Tanks/TankA/Tank.T1          gone  a  
+PASS  Tanks/TankA/Tank.T1          gone  b  
+PASS  Tanks/TankA/Tank.T2          gone  a  
+PASS  Tanks/TankA/Tank.T2          gone  b  
+PASS  Tanks/TankA/Tank.T3          gone  a  
+PASS  Tanks/TankA/Tank.T3          gone  b  
+PASS  Tanks/TankA/Tank.T4          gone  a  
+PASS  Tanks/TankA/Tank.T4          gone  b  
+PASS  Tanks/TankB/Tank.T1          gone  a  
+PASS  Tanks/TankB/Tank.T1          gone  b  
+PASS  Tanks/TankB/Tank.T2          gone  a  
+PASS  Tanks/TankB/Tank.T2          gone  b  
+
+scenes
+PASS  HP01 loses T_Bo, demand stays: unit stopped after 30.0 s (at most 90), demand there until then: yes
+PASS  HP01 loses T_Co, demand stays: unit stopped after 30.0 s (at most 90), demand there until then: yes
+PASS  HP02 loses T_Bo, demand stays: unit stopped after 30.0 s (at most 90), demand there until then: yes
+PASS  HP02 loses T_Co, demand stays: unit stopped after 30.0 s (at most 90), demand there until then: yes
+PASS  alarm of Tanks/TankA/Tank.T1, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankA/Tank.T1, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankA/Tank.T2, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankA/Tank.T2, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankA/Tank.T3, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankA/Tank.T3, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankA/Tank.T4, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankA/Tank.T4, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankB/Tank.T1, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankB/Tank.T1, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankB/Tank.T2, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Tanks/TankB/Tank.T2, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Units/HP01/HP.T_Bi, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Units/HP01/HP.T_Bi, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Units/HP01/HP.T_Bo, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Units/HP01/HP.T_Bo, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Units/HP01/HP.T_Ci, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Units/HP01/HP.T_Ci, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Units/HP01/HP.T_Co, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Units/HP01/HP.T_Co, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Ctl.T_Out, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Ctl.T_Out, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Ctl.T_Sup, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Ctl.T_Sup, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.P_Base, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.P_Base, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.P_PV, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.P_PV, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.Q_Peak, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.Q_Peak, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.P_Imm, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.P_Imm, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.HP01_P_El, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.HP01_P_El, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.HP02_P_El, not a number: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  alarm of Energy.HP02_P_El, far out: alarm before 0, 100 s after the loss 1, 5 min after the return 0 (0, 1, 0)
+PASS  supply sensor bad, controller restarted, -10 degC: T_in at the lowest 20.91 degC in 24 h (at least 20.5)
+PASS  supply sensor bad in summer, then 2 K/h down to +5 degC: T_in at the lowest 21.11 degC in 36 h (at least 20.5)
+PASS  supply sensor bad, price day, +0 degC: valve moves 0.06 % per cycle on average (at most 0.3), supply at most 1.6 K off the curve (3)
+PASS  supply sensor bad, price day, +5 degC: valve moves 0.09 % per cycle on average (at most 0.3), supply at most 1.4 K off the curve (3)
+PASS  supply sensor bad, price day, +10 degC: valve moves 0.08 % per cycle on average (at most 0.3), supply at most 1.2 K off the curve (3)
+PASS  supply sensor bad, price day, +14 degC: valve moves 0.01 % per cycle on average (at most 0.3), supply at most 1.7 K off the curve (3)
+PASS  D1 bad, immersion reading: power reading called bad in 0 cycles of 30 h (0 wanted: the heater's own thermostat switches it)
+PASS  B1 and supply sensor bad, one unit faulted, -10 degC: top of tank A at most 54.9 degC (allowed 65), T_in at the lowest 21.00 degC; with good sensors 48.8 and 21.00
+PASS  both units faulted, B1 bad, -10 degC: top of tank A at most 47.0 degC (allowed 65), T_in at the lowest 20.26 degC; with good sensors 47.0 and 20.26
+PASS  both units faulted, B1 bad, +0 degC: top of tank A at most 42.3 degC (allowed 65), T_in at the lowest 21.00 degC; with good sensors 42.3 and 21.00
+PASS  both units faulted, B1 bad, +5 degC: top of tank A at most 38.5 degC (allowed 65), T_in at the lowest 21.01 degC; with good sensors 38.5 and 21.01
+PASS  both units faulted, B1 bad, +8 degC: top of tank A at most 36.2 degC (allowed 65), T_in at the lowest 21.02 degC; with good sensors 36.2 and 21.02
+PASS  one unit faulted, B1 bad, -10 degC: top of tank A at most 49.0 degC (allowed 65), T_in at the lowest 21.00 degC; with good sensors 48.8 and 21.00
+PASS  both units faulted, B1..B4 bad, -10 degC: top of tank A at most 47.0 degC (allowed 65), T_in at the lowest 20.26 degC; with good sensors 47.0 and 20.26
+PASS  both units faulted, B1..B4 bad, +5 degC: top of tank A at most 38.5 degC (allowed 65), T_in at the lowest 21.01 degC; with good sensors 38.5 and 21.01
+PASS  B1..B4 bad, +0 degC: both units healthy: 0 peak stages (0 wanted), top at most 43.5 degC, T_in 20.99
+PASS  B1..B4 bad, +5 degC: both units healthy: 0 peak stages (0 wanted), top at most 39.8 degC, T_in 21.01
+PASS  B1..B4 bad, +12 degC: both units healthy: 0 peak stages (0 wanted), top at most 37.7 degC, T_in 21.05
+PASS  B1 bad for 6 h in summer, repaired, then -5 degC: degree-minutes at the lowest 0 (above -60), then at -5 degC 0 peak stages (0 wanted)
+PASS  controller restarted, all sensors good, 12 moments: lag called in the first minute after a restart: never
+PASS  evening of test 16, reading Q_Peak not a number from 16:30: 0 hours over 50 kWh without an exception; highest hour 49.9 kWh
+PASS  evening of test 16, reading Q_Peak gone (0) from 16:30: 0 hours over 50 kWh without an exception; highest hour 49.9 kWh
+PASS  evening of test 16, reading HP01_P_El not a number from 16:30: 0 hours over 50 kWh without an exception; highest hour 50.2 kWh
+PASS  evening of test 16, reading HP01_P_El gone (0) from 16:30: 0 hours over 50 kWh without an exception; highest hour 50.2 kWh
+PASS  evening of test 16, reading HP02_P_El not a number from 16:30: 0 hours over 50 kWh without an exception; highest hour 50.2 kWh
+PASS  evening of test 16, reading HP02_P_El gone (0) from 16:30: 0 hours over 50 kWh without an exception; highest hour 50.2 kWh
+PASS  evening of test 16, reading P_Imm not a number from 16:30: 0 hours over 50 kWh without an exception; highest hour 49.9 kWh
+PASS  evening of test 16, reading P_Imm gone (0) from 16:30: 0 hours over 50 kWh without an exception; highest hour 50.1 kWh
+PASS  COP sums, P_El of HP01 bad: SPF 3.74 before, 3.74 after 12 h with the bad reading (within 0.4)
+PASS  COP sums, M_C of HP01 bad: SPF 3.74 before, 3.74 after 12 h with the bad reading (within 0.4)
+PASS  COP sums, T_Ci of HP01 bad: SPF 3.74 before, 3.74 after 12 h with the bad reading (within 0.4)
+
+244 cases, 52 inputs: 239 passed, 0 failed, 5 known limits
+71 scenes: 71 passed, 0 failed
+sensors: PASSED

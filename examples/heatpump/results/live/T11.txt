@@ -1,0 +1,34 @@
+bench: Live, code ce32bbc
+    21.2 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10; degree-minutes 0
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 3.0 s, 17 s after the sync)
+     0.3 min  stage: warp 1, start 6.00 h (day 0), T_out 0, units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
+     2.7 min  trace 2 plant min: 14 rows, plant time ran 1.0 x wall (warp 1); incomplete batches 0, replayed 0
+     4.1 min  trace 1 plant min: 9 rows, plant time ran 1.0 x wall (warp 1); incomplete batches 0, replayed 0
+     4.1 min  PASS  B2 fault 1 s after the open circuit (<= 10 s, live <= 40)
+   130.4 min  trace 120 plant min: 75 rows, plant time ran 9.9 x wall (warp 10); incomplete batches 0, replayed 0
+   130.4 min  PASS  charging decided on the substitute B1 - 3 K (largest difference 0.00 K, < 0.3 K: one cycle of binding latency)
+   130.8 min  B4 open circuit too
+   255.1 min  2 row(s) lost between 13889 and 14189 s of plant time
+   255.1 min  trace 120 plant min: 73 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 5, replayed 2
+   255.1 min  PASS  stop decided on the lead's condenser in (largest difference 0.00 K, < 0.3 K, in 66 rows; 3 rows left out, at most 4 = turns of the diverter in the trace: one cycle of binding latency in the row where the diverter turns)
+   255.1 min  4 stops with B2 and B4 lost
+   255.1 min  PASS  units started 6 times on the substitutes
+   255.1 min  PASS  HP01: 3 complete runs, each >= 20 min (shortest 20.4 min, tolerance 20 s)
+   255.1 min  PASS  HP01: 3 complete off times, each >= 15 min (shortest 20.5 min, tolerance 20 s)
+   255.1 min  PASS  HP01: at most 3 starts in any 60 min (worst 1 of 3 starts)
+   255.1 min  PASS  HP02: 3 complete runs, each >= 20 min (shortest 20.4 min, tolerance 20 s)
+   255.1 min  PASS  HP02: 3 complete off times, each >= 15 min (shortest 15.2 min, tolerance 20 s)
+   255.1 min  PASS  HP02: at most 3 starts in any 60 min (worst 1 of 3 starts)
+   255.1 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.98)
+   255.6 min  B2 and B4 back; -10 degC
+   378.9 min  trace 120 plant min: 75 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 5, replayed 2
+   379.8 min  B1 open circuit (it reads 150 degC) and HP02 faulted
+   624.4 min  2 row(s) lost between 34289 and 34589 s of plant time
+   624.4 min  1 row(s) lost between 35489 and 35669 s of plant time
+   624.4 min  1 row(s) lost between 36189 and 36409 s of plant time
+   624.4 min  trace 240 plant min: 144 rows, plant time ran 10.0 x wall (warp 10); incomplete batches 9, replayed 6
+   624.4 min  PASS  the programs decide on a substitute for B1 (highest 48.8 degC)
+   624.4 min  PASS  the two stages for the lost unit are never cut while the supply is over 1 K short (0 of 107 rows)
+   624.4 min  PASS  T_sup >= T_curve - 2 K after the first hour, as in test 10 with a good B1 (lowest -0.48 K)
+   624.4 min  PASS  model T_in >= 20.5 degC throughout (lowest 21.00)
+T11: PASSED

@@ -1,0 +1,9 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.2 min  stage: warp 10, start 145.50 h (day 6), T_out sine (-8, 4), units ('HP01', 'HP02'), hot water True, peak True, disinfection True, stage-3 functions False
+   240.2 min  PASS  window open in every row from 02:00 to 05:00 and in no other (1073 of 1426 rows open, weekday 7 = Sunday, wrong at [])
+   240.2 min  PASS  D2 >= 62 degC held 112 min inside the window (>= 60)
+   240.2 min  PASS  done, no failure alarm
+   240.2 min  PASS  model T_in >= 20.5 degC throughout (lowest 20.97)
+   240.2 min  PASS  energy of the disinfection reported: 26.3 kWh
+   240.2 min  live estimate: 29 min wall (24 min plant time at its warps, 3 writes, 4 min set-up)
+T12: PASSED

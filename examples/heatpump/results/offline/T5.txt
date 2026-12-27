@@ -1,0 +1,7 @@
+bench: Offline (autsim.py, not EBO), code ce32bbc
+     0.0 min  stage: warp 1, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+     2.0 min  PASS  no-brine-flow alarm 32 s after the write of the start request (allowed 0..32 s: 30 s + one cycle)
+    62.0 min  PASS  the compressor never started (60 min)
+    62.0 min  PASS  the third start attempt without flow locked the unit out (no-flow trips count as trips)
+    62.0 min  live estimate: 14 min wall (8 min plant time at its warps, 6 writes, 4 min set-up)
+T5: PASSED

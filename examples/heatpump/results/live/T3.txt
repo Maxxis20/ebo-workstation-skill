@@ -1,0 +1,15 @@
+bench: Live, code ce32bbc
+   258.3 min  settled: 101 values back to their deployed values, units off and reset, 112 s at warp 10
+     0.3 min  PASS  plant clock restarted at warp 1, read from the trace (Tp 5.0 s, 23 s after the sync)
+     1.6 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
+    14.9 min  trace 10 plant min: 9 rows, plant time ran 9.3 x wall (warp 10); incomplete batches 0, replayed 0
+    15.4 min  PASS  unit running before the stimulus
+    15.8 min  trace 0.5 plant min: 2 rows, plant time ran 7.3 x wall (warp 1); incomplete batches 0, replayed 0
+    15.8 min  PASS  warp 1 around the event
+    18.1 min  trace 10 plant min: 14 rows, plant time ran 1.0 x wall (warp 1); incomplete batches 0, replayed 0
+    18.1 min  PASS  stop after condenser out > 57 degC: between 116 and 128 s (allowed 120..150 s)
+    52.9 min  trace 30 plant min: 20 rows, plant time ran 9.8 x wall (warp 10); incomplete batches 0, replayed 0
+    53.4 min  PASS  state CANNOT DELIVER (4)
+    53.4 min  PASS  no lock-out
+    53.4 min  PASS  no restart while the condenser in stays at 56 degC
+T3: PASSED
