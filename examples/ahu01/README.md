@@ -14,6 +14,11 @@ TE2 or TE7 at or above 50 °C, latches a stop in the same way. The description a
 (`DESCRIPTION.md` 4.1, 4.5), so description and program both have to change. The repair, not made and not tested
 yet: a cause has to stand for some seconds before it latches.
 
+**Known property, by reading, not measured: some starts rest on ONE reading.** The outdoor temperature in the one cycle in
+which the unit starts decides whether it preheats, and with that whether the rotor is held for 20 minutes. The temperature
+and fan controllers are the blocks PIDA and PIDP; how these take their start when they are released is not known, and the
+offline interpreter of the other examples cannot run this program.
+
 | File | What |
 |---|---|
 | `DESCRIPTION.md` | description of operation: plant, I/O list, functions, alarms, setpoints, texts of the info boxes |

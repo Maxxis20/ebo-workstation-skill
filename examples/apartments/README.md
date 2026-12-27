@@ -329,6 +329,15 @@ tiles say "not built", and the fans (S4) show no values.
 - **Known limit of the PI loops (by reading, not measured)**: the supply valve, the hot water valve and the extract fan start each cycle from their
   final command, so a limit (0 / 100 %, fan 20 / 100 %) that acts for one cycle overwrites the integral. One wrong reading inside the sensor range, 10 K too
   high, leaves the supply valve (2 %/K) at 20 % or more and the hot water valve (3 %/K) at 30 % or more, also where less is needed, until the loop has worked it off.
+- **Each PI loop starts from ONE reading**: the first one after manual, a sensor fault or a switch-on. Offline in the interpreter with the example's own
+  models, beside an undisturbed twin, that one reading wrong: supply valve, 10 K: 20 % off, more than 1 % for 288 to 293 s, supply 4.5 K off;
+  hot water valve, 10 K: up to 29 %, 32 to 45 s, 4.7 K; extract fan, 50 Pa: 9.5 %, 77 to 80 s, 16 Pa. Not measured on a server
+  (`wrong_start.py` in the example `confroom`, table in its `results/wrong-start.txt`).
+  A wild last reading before the sensor leaves its range is held for 5 s, until the fault position takes over (same script): 10 K wrong, supply valve 22 %, hot water
+  valve 35 % off, 50 Pa wrong, fan 13 % off, for 4 s; when the sensor is back after 3 s, more than 1 % off for up to 16 s, 36 s and 4 s.
+  The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
+  waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
+  Three wrong readings in a row will still count as real.
 - **Window test** uses the sensor force (a 2 K step); the heavy room model cools only ~0.9 K/h with a window open.
 - **Monthly report page, per-riser valves, exhaust air heat pump**: not built.
 - **Trends on the water page** (24 h flow, 30 nights of night minimum): no trend element in TGML; buttons open

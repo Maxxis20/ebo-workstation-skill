@@ -533,6 +533,13 @@ Sources: 256 files of the shipped macro library
   150 degC shuts the heating valve until a reset. The loops that hold the last good value from the first bad sample and
   declare the fault after 5 s (conference room, apartments hot water and fan) do not move at all for 1 or 2 bad samples.
   Not known: whether PIDA takes MV into its memory while it is forced (mode 3); if so, it jumps to 100 % after a high value.
+- **A loop that starts without a bump starts from ONE reading** (2026-12-27, offline in the interpreter, not on a server).
+  Where the P step of the release cycle is skipped it is the first reading after the release, else the last one before it.
+  That one reading 10 K wrong: conference room heating 69 % off, more than 1 % for 89 to 115 s; apartments supply 20 %, 288 to
+  293 s. Repair chosen, not built yet: the median of the last three GOOD readings; a held, replaced or out-of-range value sets
+  the count back, and the loop stays in hold until three good ones have come in a row. The same for what is HELD through a
+  fault: the last value before a sensor leaves its range is often wild, so hold the median of the last three values or
+  outputs, not the last one (stair fan: 15 to 18 % off for as long as a door is open). `examples/confroom/wrong_start.py`.
 - **PIDA with TSg = the FINAL valve command of the cycle before** (through a DELR, so an interlock / manual /
   release that zeroes the valve is tracked) did not work (2026-12-10, conference room floor): in a no-demand state
   the output flickered between 0 and ~78 % from one published value to the next, and a 3 s sensor spike (the

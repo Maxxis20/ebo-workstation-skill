@@ -133,6 +133,15 @@ Known limit (by reading, not measured): the PI starts each cycle from its own cl
 Make-up air (a damper per side that opens before extract and closes after it) is NOT built: it needs two more
 columns in the matrix and a prerequisite on the extract fans.
 
+Known property: when the last door closes or the fan starts, the PI goes on from the ONE pressure reading before that moment. Offline in the interpreter with the stair
+model, beside an undisturbed twin, that reading 30 Pa wrong as a door closes: fan 15 % off, more than 1 % for 27 to 29 s, pressure up to 9 Pa off. Not measured on a server
+(`wrong_start.py` in the example `confroom`, table in its `results/wrong-start.txt`).
+While a door is open the PI holds its last output, and that rests on the ONE pressure reading before the door opened: 30 Pa wrong there and the PI part is 15 to 18 % off for as long as the
+door is open. The door step hides most of it (the speed is at its limit of 100 %, 3 % lower after a reading 30 Pa too high); in the 30 s after the door closes it shows.
+The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
+waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
+Three wrong readings in a row will still count as real.
+
 ## DAMPER type
 
 Inputs `Ovr`, `Mx`, `Dr` (codes 0 none, 1 close, 2 open from its Effect), `Test_Idx`, `Test_Zone`, `Test_Run`,

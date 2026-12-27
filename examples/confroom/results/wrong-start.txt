@@ -1,0 +1,251 @@
+One wrong reading at the release of a loop, beside an undisturbed twin. Offline interpreter, not EBO.
+loop, release                        when   wrong  cycles  output off %  > 1 % for s  plant off
+room heating, sensor back            after    +3      1         +59.8         89       +1.0 K
+room heating, sensor back            after    +3      2         +59.6         88       +1.0 K
+room heating, sensor back            after    +3     10         +58.0         85       +0.8 K
+room heating, sensor back            after   +10      1         +68.9         90       +1.0 K
+room heating, sensor back            after   +10      2         +68.1         90       +1.0 K
+room heating, sensor back            after   +10     10         +61.8         90       +0.7 K
+room heating, sensor back            after    -3      1         -31.1        114       -0.9 K
+room heating, sensor back            after    -3      2         -31.9        114       -0.9 K
+room heating, sensor back            after    -3     10         -38.2        118       -1.0 K
+room heating, sensor back            after   -10      1         -31.1        114       -0.9 K
+room heating, sensor back            after   -10      2         -31.9        115       -0.9 K
+room heating, sensor back            after   -10     10         -38.2        122       -1.0 K
+room heating, manual to auto         after    +3      1         +29.2         89       +0.6 K
+room heating, manual to auto         after    +3      2         +29.0         89       +0.6 K
+room heating, manual to auto         after    +3     10         +27.9         89       +0.5 K
+room heating, manual to auto         after   +10      1         +68.4         89       +1.0 K
+room heating, manual to auto         after   +10      2         +67.6         89       +0.9 K
+room heating, manual to auto         after   +10     10         +61.2         89       +0.4 K
+room heating, manual to auto         after    -3      1          -0.3          1       +0.0 K
+room heating, manual to auto         after    -3      2          -0.5          2       +0.0 K
+room heating, manual to auto         after    -3     10          -2.5         65       +0.2 K
+room heating, manual to auto         after   -10      1         -31.6        115       -0.9 K
+room heating, manual to auto         after   -10      2         -32.4        116       -0.9 K
+room heating, manual to auto         after   -10     10         -39.4        127       -1.0 K
+room heating, manual to auto         before   +3      1         +60.0         89       +1.0 K
+room heating, manual to auto         before   +3      2         +60.0         89       +1.0 K
+room heating, manual to auto         before   +3     10         +60.0         89       +1.0 K
+room heating, manual to auto         before  +10      1         +69.2         89       +1.0 K
+room heating, manual to auto         before  +10      2         +69.2         89       +1.0 K
+room heating, manual to auto         before  +10     10         +69.2         89       +1.0 K
+room heating, manual to auto         before   -3      1         -30.8        114       -0.9 K
+room heating, manual to auto         before   -3      2         -30.8        114       -0.9 K
+room heating, manual to auto         before   -3     10         -30.8        114       -0.9 K
+room heating, manual to auto         before  -10      1         -30.8        114       -0.9 K
+room heating, manual to auto         before  -10      2         -30.8        114       -0.9 K
+room heating, manual to auto         before  -10     10         -30.8        114       -0.9 K
+apartments supply, sensor back       after    +3      1          +5.9        107       +1.3 K
+apartments supply, sensor back       after    +3      2          +5.8         91       +1.3 K
+apartments supply, sensor back       after    +3     10          +5.1         89       +1.1 K
+apartments supply, sensor back       after   +10      1         +19.7        293       +4.3 K
+apartments supply, sensor back       after   +10      2         +19.3        291       +4.3 K
+apartments supply, sensor back       after   +10     10         +16.9        288       +3.7 K
+apartments supply, sensor back       after    -3      1          -5.9        114       -1.3 K
+apartments supply, sensor back       after    -3      2          -5.8         90       -1.3 K
+apartments supply, sensor back       after    -3     10          -5.1         88       -1.1 K
+apartments supply, sensor back       after   -10      1         -19.7        288       -4.5 K
+apartments supply, sensor back       after   -10      2         -19.3        287       -4.4 K
+apartments supply, sensor back       after   -10     10         -16.9        285       -3.8 K
+apartments supply, manual to auto    after    +3      1          +5.9        108       +1.3 K
+apartments supply, manual to auto    after    +3      2          +5.8         91       +1.3 K
+apartments supply, manual to auto    after    +3     10          +5.1         90       +1.1 K
+apartments supply, manual to auto    after   +10      1         +19.7        293       +4.3 K
+apartments supply, manual to auto    after   +10      2         +19.3        291       +4.3 K
+apartments supply, manual to auto    after   +10     10         +16.9        289       +3.7 K
+apartments supply, manual to auto    after    -3      1          -5.9        114       -1.3 K
+apartments supply, manual to auto    after    -3      2          -5.8         90       -1.3 K
+apartments supply, manual to auto    after    -3     10          -5.1         88       -1.1 K
+apartments supply, manual to auto    after   -10      1         -19.7        288       -4.5 K
+apartments supply, manual to auto    after   -10      2         -19.3        287       -4.4 K
+apartments supply, manual to auto    after   -10     10         -16.9        285       -3.8 K
+apartments supply, manual to auto    before   +3      1          +0.0          0       +0.0 K
+apartments supply, manual to auto    before   +3      2          +0.0          0       +0.0 K
+apartments supply, manual to auto    before   +3     10          +0.0          0       +0.0 K
+apartments supply, manual to auto    before  +10      1          +0.0          0       +0.0 K
+apartments supply, manual to auto    before  +10      2          +0.0          0       +0.0 K
+apartments supply, manual to auto    before  +10     10          +0.0          0       +0.0 K
+apartments supply, manual to auto    before   -3      1          +0.0          0       +0.0 K
+apartments supply, manual to auto    before   -3      2          +0.0          0       +0.0 K
+apartments supply, manual to auto    before   -3     10          +0.0          0       +0.0 K
+apartments supply, manual to auto    before  -10      1          +0.0          0       +0.0 K
+apartments supply, manual to auto    before  -10      2          +0.0          0       +0.0 K
+apartments supply, manual to auto    before  -10     10          +0.0          0       +0.0 K
+apartments hot water, sensor back    after    +3      1          +8.7         33       +1.4 K
+apartments hot water, sensor back    after    +3      2          +8.4         33       +1.4 K
+apartments hot water, sensor back    after    +3     10          +6.8         37       +1.0 K
+apartments hot water, sensor back    after   +10      1         +29.1         45       +4.7 K
+apartments hot water, sensor back    after   +10      2         +28.2         46       +4.6 K
+apartments hot water, sensor back    after   +10     10         +22.6         53       +3.3 K
+apartments hot water, sensor back    after    -3      1          -8.0         32       -1.3 K
+apartments hot water, sensor back    after    -3      2          -8.4         33       -1.4 K
+apartments hot water, sensor back    after    -3     10          -6.8         37       -1.0 K
+apartments hot water, sensor back    after   -10      1          -8.0         32       -1.3 K
+apartments hot water, sensor back    after   -10      2         -12.1         38       -1.9 K
+apartments hot water, sensor back    after   -10     10         -22.6         52       -3.3 K
+apartments fan, sensor back          after   +20      1          +3.8         39       +6.1 Pa
+apartments fan, sensor back          after   +20      2          +3.6         37       +5.8 Pa
+apartments fan, sensor back          after   +20     10          +2.5         23       +3.4 Pa
+apartments fan, sensor back          after   +50      1          +9.5         77      +15.5 Pa
+apartments fan, sensor back          after   +50      2          +9.1         75      +14.7 Pa
+apartments fan, sensor back          after   +50     10          +6.3         62       +8.6 Pa
+apartments fan, sensor back          after   -20      1          -3.8         40       -6.0 Pa
+apartments fan, sensor back          after   -20      2          -3.6         38       -5.7 Pa
+apartments fan, sensor back          after   -20     10          -2.5         24       -3.4 Pa
+apartments fan, sensor back          after   -50      1          -9.5         80      -14.7 Pa
+apartments fan, sensor back          after   -50      2          -9.1         78      -14.0 Pa
+apartments fan, sensor back          after   -50     10          -6.3         64       -8.4 Pa
+stair fan, door closes               after   +10      1          +5.0         15       +3.0 Pa
+stair fan, door closes               after   +10      2          +4.2         13       +2.4 Pa
+stair fan, door closes               after   +10     10          +0.6          9       -4.6 Pa
+stair fan, door closes               after   +30      1         +15.0         27       +9.2 Pa
+stair fan, door closes               after   +30      2         +13.8         26       +7.5 Pa
+stair fan, door closes               after   +30     10          -1.4         19      -13.0 Pa
+stair fan, door closes               after   -10      1          -5.0         15       -2.9 Pa
+stair fan, door closes               after   -10      2          -4.2         13       -2.4 Pa
+stair fan, door closes               after   -10     10          -0.8          8       +4.8 Pa
+stair fan, door closes               after   -30      1         -15.0         29       -8.4 Pa
+stair fan, door closes               after   -30      2         -12.6         27       -6.9 Pa
+stair fan, door closes               after   -30     10          -2.8         14      +14.9 Pa
+stair fan, door closes               before  +10      1          +0.0          0       +0.0 Pa
+stair fan, door closes               before  +10      2          +0.0          0       +0.0 Pa
+stair fan, door closes               before  +10     10          +0.0          0       +0.0 Pa
+stair fan, door closes               before  +30      1          +0.0          0       +0.0 Pa
+stair fan, door closes               before  +30      2          +0.0          0       +0.0 Pa
+stair fan, door closes               before  +30     10          +0.0          0       +0.0 Pa
+stair fan, door closes               before  -10      1          +0.0          0       +0.0 Pa
+stair fan, door closes               before  -10      2          +0.0          0       +0.0 Pa
+stair fan, door closes               before  -10     10          +0.0          0       +0.0 Pa
+stair fan, door closes               before  -30      1          +0.0          0       +0.0 Pa
+stair fan, door closes               before  -30      2          +0.0          0       +0.0 Pa
+stair fan, door closes               before  -30     10          +0.0          0       +0.0 Pa
+dh-ex2 heating on, memory yes        after    +3      1          +6.6         44       +1.5 K
+dh-ex2 heating on, memory yes        after    +3      2          +6.5         45       +1.5 K
+dh-ex2 heating on, memory yes        after    +3     10          +6.3         49       +1.2 K
+dh-ex2 heating on, memory yes        after   +10      1         +24.1        170       +5.4 K
+dh-ex2 heating on, memory yes        after   +10      2         +23.8        170       +5.3 K
+dh-ex2 heating on, memory yes        after   +10     10         +22.1        168       +4.5 K
+dh-ex2 heating on, memory yes        after    -3      1          -0.5          1       +0.3 K
+dh-ex2 heating on, memory yes        after    -3      2          -1.0          2       +0.5 K
+dh-ex2 heating on, memory yes        after    -3     10          -3.2         21       +1.6 K
+dh-ex2 heating on, memory yes        after   -10      1          -1.3          4       +0.7 K
+dh-ex2 heating on, memory yes        after   -10      2          -2.1          8       +1.3 K
+dh-ex2 heating on, memory yes        after   -10     10          -5.0         21       +4.7 K
+dh-ex2 heating on, memory yes        before   +3      1          +7.5         55       +1.7 K
+dh-ex2 heating on, memory yes        before   +3      2          +7.5         55       +1.7 K
+dh-ex2 heating on, memory yes        before   +3     10          +7.5         55       +1.7 K
+dh-ex2 heating on, memory yes        before  +10      1         +25.0        173       +5.6 K
+dh-ex2 heating on, memory yes        before  +10      2         +25.0        173       +5.6 K
+dh-ex2 heating on, memory yes        before  +10     10         +25.0        173       +5.6 K
+dh-ex2 heating on, memory yes        before   -3      1          -1.1          1       -0.3 K
+dh-ex2 heating on, memory yes        before   -3      2          -1.1          1       -0.3 K
+dh-ex2 heating on, memory yes        before   -3     10          -1.1          1       -0.3 K
+dh-ex2 heating on, memory yes        before  -10      1          -1.1          1       -0.3 K
+dh-ex2 heating on, memory yes        before  -10      2          -1.1          1       -0.3 K
+dh-ex2 heating on, memory yes        before  -10     10          -1.1          1       -0.3 K
+dh-ex2 hot water on, memory yes      after    +3      1          +2.8          3       -1.7 K
+dh-ex2 hot water on, memory yes      after    +3      2          +3.4          5       -2.2 K
+dh-ex2 hot water on, memory yes      after    +3     10          +3.4         14       -2.5 K
+dh-ex2 hot water on, memory yes      after   +10      1         +14.4         32       +3.9 K
+dh-ex2 hot water on, memory yes      after   +10      2         +14.6         33       +3.6 K
+dh-ex2 hot water on, memory yes      after   +10     10         +13.1         30       -4.8 K
+dh-ex2 hot water on, memory yes      after    -3      1          -1.9          2       +1.2 K
+dh-ex2 hot water on, memory yes      after    -3      2          -2.7          4       +1.8 K
+dh-ex2 hot water on, memory yes      after    -3     10          -3.2         13       +2.5 K
+dh-ex2 hot water on, memory yes      after   -10      1          -4.3          3       +3.1 K
+dh-ex2 hot water on, memory yes      after   -10      2          -6.9          5       +4.9 K
+dh-ex2 hot water on, memory yes      after   -10     10          -9.7         15       +8.0 K
+dh-ex2 hot water on, memory yes      before   +3      1          +5.0          5       +1.9 K
+dh-ex2 hot water on, memory yes      before   +3      2          +5.0          5       +1.9 K
+dh-ex2 hot water on, memory yes      before   +3     10          +5.0          5       +1.9 K
+dh-ex2 hot water on, memory yes      before  +10      1         +16.7         42       +5.9 K
+dh-ex2 hot water on, memory yes      before  +10      2         +16.7         42       +5.9 K
+dh-ex2 hot water on, memory yes      before  +10     10         +16.7         42       +5.9 K
+dh-ex2 hot water on, memory yes      before   -3      1          -5.0          4       -2.0 K
+dh-ex2 hot water on, memory yes      before   -3      2          -5.0          4       -2.0 K
+dh-ex2 hot water on, memory yes      before   -3     10          -5.0          4       -2.0 K
+dh-ex2 hot water on, memory yes      before  -10      1          -5.6          4       -2.2 K
+dh-ex2 hot water on, memory yes      before  -10      2          -5.6          4       -2.2 K
+dh-ex2 hot water on, memory yes      before  -10     10          -5.6          4       -2.2 K
+dh-ex2 heating on, memory no         after    +3      1          +0.1          1       -0.1 K
+dh-ex2 heating on, memory no         after    +3      2          +0.1          2       -0.1 K
+dh-ex2 heating on, memory no         after    +3     10          +0.7         10       -0.7 K
+dh-ex2 heating on, memory no         after   +10      1          +0.3          1       -0.3 K
+dh-ex2 heating on, memory no         after   +10      2          +0.7          2       -0.6 K
+dh-ex2 heating on, memory no         after   +10     10          +3.5         26       -2.8 K
+dh-ex2 heating on, memory no         after    -3      1          -0.0          1       +0.1 K
+dh-ex2 heating on, memory no         after    -3      2          -0.1          2       +0.1 K
+dh-ex2 heating on, memory no         after    -3     10          -0.5         10       +0.6 K
+dh-ex2 heating on, memory no         after   -10      1          -0.1          1       +0.2 K
+dh-ex2 heating on, memory no         after   -10      2          -0.1          2       +0.4 K
+dh-ex2 heating on, memory no         after   -10     10          -1.1         11       +1.9 K
+dh-ex2 heating on, memory no         before   +3      1          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before   +3      2          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before   +3     10          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before  +10      1          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before  +10      2          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before  +10     10          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before   -3      1          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before   -3      2          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before   -3     10          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before  -10      1          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before  -10      2          +0.0          0       +0.0 K
+dh-ex2 heating on, memory no         before  -10     10          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       after    +3      1          -0.1          1       -0.1 K
+dh-ex2 hot water on, memory no       after    +3      2          -0.3          2       -0.2 K
+dh-ex2 hot water on, memory no       after    +3     10          -0.6         10       -1.4 K
+dh-ex2 hot water on, memory no       after   +10      1          -0.4          1       -0.4 K
+dh-ex2 hot water on, memory no       after   +10      2          -0.8          2       -0.9 K
+dh-ex2 hot water on, memory no       after   +10     10          -1.7         36       -5.5 K
+dh-ex2 hot water on, memory no       after    -3      1          +0.2          1       +0.1 K
+dh-ex2 hot water on, memory no       after    -3      2          +0.3          2       +0.2 K
+dh-ex2 hot water on, memory no       after    -3     10          +0.7         10       +1.3 K
+dh-ex2 hot water on, memory no       after   -10      1          -5.9         35       -1.2 K
+dh-ex2 hot water on, memory no       after   -10      2          -5.2         31       -1.0 K
+dh-ex2 hot water on, memory no       after   -10     10          -2.0         13       +2.9 K
+dh-ex2 hot water on, memory no       before   +3      1          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before   +3      2          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before   +3     10          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before  +10      1          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before  +10      2          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before  +10     10          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before   -3      1          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before   -3      2          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before   -3     10          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before  -10      1          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before  -10      2          +0.0          0       +0.0 K
+dh-ex2 hot water on, memory no       before  -10     10          +0.0          0       +0.0 K
+
+One wild reading in the last cycle before the sensor leaves its range (stair fan: before a door opens)
+loop                         wild  outage s   twin %  output off %  at its end %  > 1 % for s  plant off
+room heating                  +10         3      100        -100.0         -100.0        132       -2.5 K
+room heating                  -10         3      100          +0.0           +0.0          0       +0.0 K
+room heating                  +10       600      100        -100.0           +0.0          4       -0.4 K
+room heating                  -10       600      100          +0.0           +0.0          0       +0.0 K
+apartments supply             +10         3       24         -21.3          -21.3         16       -0.5 K
+apartments supply             -10         3       24         +21.3          +21.3         16       +0.5 K
+apartments supply             +10       600       24         -21.7           +0.0          4       -0.6 K
+apartments supply             -10       600       24         +21.7           +0.0          4       +0.6 K
+apartments hot water          +10         3       69         -34.0          -34.0         29       -2.2 K
+apartments hot water          -10         3       69         +31.4          +31.4         36       +2.1 K
+apartments hot water          +10       600       69         -35.0           +0.0          4       -2.8 K
+apartments hot water          -10       600       69         +31.4           +0.0          4       +2.6 K
+apartments fan                +50         3       69         -12.0          -12.0          3      -12.4 Pa
+apartments fan                -50         3       69         +12.0          +12.0          4      +14.6 Pa
+apartments fan                +50       600       69         -12.5           +0.0          4      -15.1 Pa
+apartments fan                -50       600       69         +12.5           +0.0          4      +17.8 Pa
+stair fan, door open          +30         3      100         -17.2           -3.0         34      -10.3 Pa
+stair fan, door open          +10         3      100          -6.0           +0.0         17       -3.5 Pa
+stair fan, door open          -10         3      100          +6.0           +0.0         17       +3.7 Pa
+stair fan, door open          -30         3      100         +18.0           +0.0         29      +11.3 Pa
+stair fan, door open          +30       600      100         -17.1           -3.0        631      -10.1 Pa
+stair fan, door open          +10       600      100          -6.0           +0.0         17       -3.5 Pa
+stair fan, door open          -10       600      100          +6.0           +0.0         17       +3.6 Pa
+stair fan, door open          -30       600      100         +18.0           +0.0         29      +11.1 Pa
+
+Heat pump plant, outdoor 0 degC, sensor lost for an hour right after one wrong reading: heating curve then
+  wrong by   +0 K:  38.2 degC
+  wrong by   +3 K:  36.0 degC
+  wrong by  +10 K:  30.8 degC
+  wrong by  -10 K:  45.8 degC

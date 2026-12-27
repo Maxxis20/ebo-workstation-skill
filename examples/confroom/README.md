@@ -55,6 +55,19 @@ usually stays too far open, after a wrong LOW one it is left too far shut or shu
   5..50 degC goes straight to the loops.
 - *Repair, not made and not tested yet:* an integral kept apart from the output, which follows the valve only for a named cause (manual, guard, interlock, sensor fault).
 
+**Known property: a valve loop starts from ONE temperature reading.** After a sensor fault the first good reading is taken as the start, after manual the last reading
+before the change to automatic. If exactly that reading is wrong, the loop starts from a wrong place.
+
+- *Size.* Offline in the interpreter, with the example's room model, beside an undisturbed twin, heating, outdoor -15 degC, valve released at 30 %: one reading 10 K wrong
+  moves the valve by 31 to 69 %, it stays more than 1 % off for 89 to 115 s, and the room goes up to 1.0 K off; 3 K wrong after a sensor fault does nearly the same (31 to 60 %).
+  Not measured on a server (`python3 wrong_start.py`, table in `results/wrong-start.txt`; the script also covers the loops of the examples beside this one).
+- *The last reading before a sensor fault.* A failing sensor often gives a wild value just before it leaves its range. The loop holds that reading for the 5 s until the fault
+  position takes over. Offline as above, outdoor -15 degC, valve at 100 %, last reading 10 K too high: the valve goes to 0 %. With a long outage that lasts 4 s, then `HV_FaultPos` ends
+  it; when the sensor is back after 3 s the valve is more than 1 % off for 132 s and the room up to 2.5 K too cold.
+- The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
+  waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
+  Three wrong readings in a row will still count as real.
+
 | File | What |
 |---|---|
 | `rooms.json` | the floor: schedule and holidays, AHU hooks, model environment, default bindings, one entry per room (name, label, size, seats, area, airflow limits `q_max` / `q_occ` / `q_stby` / `q_unocc`, `plan` rectangle, bindings that differ) |
@@ -66,6 +79,7 @@ usually stays too far open, after a wrong LOW one it is left too far shut or shu
 | `clone.py`, `make_binds.py`, `keep_values.py` | copy the template room per entry; all bindings for `ebox.py bind`; carry operator values over a reload |
 | `deploy.sh [--only CR103]`, `deploy_add.sh CR109` | the whole floor onto a server; add rooms to a running floor without touching the others |
 | `wrong_value.py` | offline check of the two valve loops with a wrong temperature inside the sensor range (known fault above) |
+| `wrong_start.py` | offline check of the PI loops of this and the neighbouring examples with one wrong reading at the release (known property above) |
 | `benchlib.py`, `test.py`, `set_trace.sh` | scripted tests (results in `results/`); `set_trace.sh` switches the harness trace between one room and the floor |
 
 ## Build, deploy and run the tests

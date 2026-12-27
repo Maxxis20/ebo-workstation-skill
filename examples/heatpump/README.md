@@ -518,5 +518,14 @@ time (SPF reset on 1 September only by construction); a 23/25 h day; a server re
 - **A limit that acts for one cycle overwrites the integral of the mixing valve and of the charge pump** (by reading, not measured): both PI loops start each cycle from their
   final command. One wrong supply temperature inside the range, 10 K too high, leaves the mixing valve (2 %/K) at 20 % or more, also where less is needed, until the loop has
   worked it off; one condenser-out reading 10 K too low leaves the pump (0.05 kg/s per K, limits 0.8..2.4) at 1.3 kg/s or more in the same way.
+- **One cycle of a heat pump's `Fault` contact stops that unit** (by reading, not measured): the contact is the unit's own fault signal and acts without a delay. One wrong
+  cycle while the unit runs costs 15 min without that unit (`Min_Off`), and counts as a trip: the third within 24 h locks the unit out until `Reset`.
+- **Some starts and decisions rest on ONE reading.** Mixing valve and charge pump start from the last reading before they are released: 10 K wrong there moves the start of
+  the valve by 20 % and of the pump by 0.5 kg/s (offline in the interpreter with the reading held, so how long it lasts is not measured). The outdoor value kept while its sensor is
+  lost is the last good one: if that one was 10 K wrong, the heating curve is 7.5 K off for as long as the sensor is gone (offline in the interpreter). The one reading of
+  the buffer top at the end of a hot water run decides whether the buffer comes first for the next 30 min (`Buf_T`; by reading). None of this was measured on a server.
+  The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
+  waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
+  Three wrong readings in a row will still count as real.
 - **The count of heater turns in test 16 does not tell the old band (`Tap_Band` 0.5) from the new one**; the length of the stretch does.
 - **Lost rows are counted in the judged group of the trace only.** A value of another group can be one round old at an edge.

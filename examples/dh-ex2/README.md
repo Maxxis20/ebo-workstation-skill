@@ -24,6 +24,12 @@ afterwards. Measured offline with the example's plant model (`wrong_state.py`, t
 server**. Until it is repaired, do not copy this enable into a plant. The repair, not made and not tested yet: the
 controller runs on the last good value from the first bad sample, and the fault and the 0 % come only after a delay.
 
+**Known property: a controller starts from ONE reading.** When the heating is switched on and exactly the reading at
+that moment is 10 K too high, TV2 is up to 25 % off, more than 1 % for up to 173 s, and the supply up to 5.6 K. That holds
+if the block PIDA takes the measured value into its memory while it is forced to 0 %; if it does not, it is 3.5 %, 26 s
+and 2.8 K. What PIDA does inside is not known. Hot water: up to 17 %, 42 s, 5.9 K. Offline in the interpreter with the
+example's plant model, not on a server (`../confroom/wrong_start.py`, table `../confroom/results/wrong-start.txt`).
+
 ![The operator graphic in WorkStation, live values](hmi-normal.png)
 
 | File | What |
