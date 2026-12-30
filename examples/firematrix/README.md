@@ -132,8 +132,7 @@ Known limit (by reading, not measured): the PI starts each cycle from its own cl
 75 % speed that takes one wrong pressure reading roughly 125 Pa too high or 42 Pa too low (1 s cycle); smaller errors do not reach a limit.
 
 **Known fault, found 2026-12-30, offline, not repaired: ONE not-a-number pressure reading takes the stair fan's control away for good.** The PI starts each cycle from its own output of the cycle before and the reading has no
-range check, so one such reading leaves not-a-number in its memory, and the speed command stays not-a-number although the readings are right again. Offline in the interpreter; whether a server ever delivers such a reading, and what it makes
-of the command, was not tried. Two shorter wrong values, beside an undisturbed twin at 75 % and 45 Pa: one cycle (1 s) without the fan command sets the PI back to its start value, 12.6 % too slow afterwards, more than 1 % for 33 s, up to
+range check, so one such reading leaves not-a-number in its memory, and the speed command stays not-a-number although the readings are right again. Seen offline in the interpreter. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)`, which gives not-a-number there and spoils a memory it enters once for good. Whether a sensor or a binding ever delivers such a value is not measured, nor what the fan makes of the command. Two shorter wrong values, beside an undisturbed twin at 75 % and 45 Pa: one cycle (1 s) without the fan command sets the PI back to its start value, 12.6 % too slow afterwards, more than 1 % for 33 s, up to
 15.7 Pa too low; one reading of 300 Pa makes the fan up to 12.3 % too fast afterwards, more than 1 % for 30 s, after 1 s at 0 %. *What to do today:* taking the fan command away for one cycle clears it (offline: 74.5 % again after 40 s), but
 nobody will do that in a fire: before the program is used in a building give `DP` a range check, `!((A>=lo)&(A<=hi))`, that holds the last good reading.
 
@@ -405,6 +404,7 @@ files, bound by `binds.json` and set up by `instances.json`, so a wrong pin or b
 show: the compiler's rules, the server's execution order and binding latency, 32-bit rounding, the task cycle.
 Assumed semantics (each a point to confirm on the server): C operator precedence, true = 1, `%` = fmod, `INT`
 truncates, a DELR / DELB gives last cycle's value, a binding delivers the source's value of the tick before.
+Division by zero gives 0 in this version of the interpreter; a server gives the dividend (7.1.1, measured); on the development state the offline tests and checks were run under both rules, 365 output and result files, none differs, and no test divides a value other than 0 by 0.
 
 ## What only the server can decide
 

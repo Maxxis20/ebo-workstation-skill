@@ -20,6 +20,11 @@ programs on the server, read and driven over MQTT (section "Live results"). Stag
 | Test 7 judged lag calls through a 0.3 K allowance, because the condition is gone before the next trace row | 4 of 7 live calls passed only by it | the program keeps the values it called on; the test judges those |
 | "A lost row at the judged moment makes a test invalid" was applied by hand | test 4 | in `test.py`, for a pass as much as for a fail |
 
+**Known fault, by reading from the measured rule, not run (2026-12-30): an integral time of 0 gives the FASTEST integral, not none.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moves by gain x error in every cycle, as with 1 s. Here that is `Set/Mix_Ti` of `Ctl`
+(mixing valve, 120 s) and `Set/Ti` of `HP` (pump, 20 s). A `Set/DM_Step` of 0 (150 K min) calls too little peak heat: the degree minutes are held one below `DM_Start`, so the deficit calls one stage, at most two, however large it is
+(stages for a lost unit come on top). The program limits none of the three. *What to do today:* never set them to 0.
+The offline interpreter `autsim.py` gives `X/0` = 0 in this version; on the development state the offline tests and checks were run under both rules, 365 output and result files, none differs, and no test divides a value other than 0 by 0.
+
 ## Deviations (what EBO cannot do, or what this build does differently)
 
 What the platform cannot do, and the nearest thing:
@@ -114,7 +119,7 @@ Choices and changes against the task (each says why):
     An input whose binding is gone reads 0. Where 0 is no real value the range catches it. For the outdoor and the four heat pump sensors it is one, so
     their status is bound as 1 = good: a point that is gone as a whole reads bad. **Not seen**: one lost value binding while the status of the same
     sensor still says good (outdoor, brine). Outdoor then counts as 0 degC, which leaves a house too cold in frost; brine out as 0 degC hides the
-    frost limit. That NaN behaves on the server as in the interpreter is not proven.
+    frost limit. That comparisons with not-a-number are false on a server too was measured (7.1.1, 2026-12-30, with `LN(-1)`).
 
 ## What is built
 

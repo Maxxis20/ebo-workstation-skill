@@ -84,6 +84,9 @@ instance after it was loaded again. Offline in the interpreter, `Warp` 1, no shi
 *What to do today* (by reading, not tried): `OT_F` is a computed value and cannot be written. Do not load the program again in a cold spell; if it must be, add the missing kelvins by hand with `TV1/Shift_Man`,
 less as the filter catches up, and set it back to 0 after some hours.
 
+**Known fault, by reading from the measured rule, not run (2026-12-30): an integral time of 0 gives the FASTEST integral, not none.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moves by gain x error in every cycle, as with 1 s. Here that is `TV1/TV1_Ti`
+(60 s), `DHW/TV2_Ti` (30 s) and `Set/Ti` of the fan (20 s). The program does not limit them. *What to do today:* never set them to 0; for a loop almost without an integral set a large value.
+
 **Known fault, NEW in this version (found 2026-12-30): after a restart of the program the extract fan comes up slower than before, without any wrong reading.** Offline on the plant model, all memories lost,
 set value 120 Pa: the fan stays at its minimum of 20 % for the first 10 s, and the duct pressure falls to 27.7 Pa; with the program before it fell to 48.3 Pa. The fan command is up to 17.5 % below that of the program
 before, more than 1 % for 132 s. Beside the plain law, which keeps its integral, it is more than 1 % off for 175 s (154 s before). The cause: when the P part is
@@ -347,7 +350,8 @@ only run on a hand-made export).
 `autsim.py` parses the generated `.aut` text (block lines, wires with their pin numbers, constants) and runs the
 programs once per 1 s cycle, bound by the same list `make_binds.py` writes for the server, a binding giving the
 source's value of the cycle before. Semantics assumed (each to confirm on EBO): blocks in data-flow order, a delay
-(DELR / DELB / DELI) gives last cycle's input, C precedence in expressions, division by zero = 0, PIDA velocity
+(DELR / DELB / DELI) gives last cycle's input, C precedence in expressions, division by zero = 0 (this interpreter, in this version; a server gives the dividend,
+7.1.1, measured; on the development state the offline tests and checks were run under both rules, 365 output and result files, none differs, and no test divides a value other than 0 by 0), PIDA velocity
 form `u = TSg + G (de + e dt / Ti)` clamped, mode 0 follows TSg, 2 / 3 forced to UMax / UMin; ALARM blocks pass
 their input. It cannot show compiler rules, the real PIDA, the editor's execution order, binding latency or
 32-bit rounding. It found two real faults while this example was built: the 1 s dead-time chain plus a PI that read

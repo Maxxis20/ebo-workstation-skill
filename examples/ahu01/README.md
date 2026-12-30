@@ -39,7 +39,7 @@ itself, on the last good reading if TE1 has left its range. A freeze thermostat 
 0.01 K per s with a dither of +-0.1 K trips 10 s after it has really crossed the limit, with +-0.3 K 19 s after it; without dither 5 s. This holds for freeze and fire temperature, and for a contact that chatters.
 
 **Known fault, by reading: a not-a-number reading counts as good.** The range check is written `(A<MinTemp)|(A>MaxTemp)`, which is false for not-a-number, so such a value would be kept as the last good
-reading. What the server makes of it in this program was not tried. Offline in the interpreter (found 2026-12-30, unit running at 0 °C outside, nested blocks laid flat, PIDP taken as PIDA) ONE such reading takes the heating valve `TV1` away
+reading. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)`, which gives not-a-number there: a range check in this form lets it pass, `!((A>=lo)&(A<=hi))` catches it, and a memory it enters once stays spoiled. Whether a sensor or a binding ever delivers such a value is not measured. Offline in the interpreter (found 2026-12-30, unit running at 0 °C outside, nested blocks laid flat, PIDP taken as PIDA) ONE such reading takes the heating valve `TV1` away
 for good: after TE1 its command is not-a-number, after TE2 or TE7 it stays at 0 % with the unit running, and there is no trip; the fans, the cooling valve and the heat recovery go on. Neither `Reset` nor 60 s without the schedule brings
 it back; a new start of the program with empty memories does. The right form is `!((A>=MinTemp)&(A<=MaxTemp))`; not changed yet.
 

@@ -24,8 +24,11 @@ Offline with the example's plant model (`wrong_state.py`, table `wrong-state.txt
 remembers while it is forced to 0 %. The alarm for a pump fault still comes at once, the one for a sensor fault after the 5 s; the server record below does not show that sensor
 alarm (one row in 10 s, no row fell into the few seconds it stood), only the valve that the fault shuts. A wrong value INSIDE the sensor range still reaches the controller.
 
-**Known fault, by reading: a not-a-number reading counts as good.** The range check is written `A<-20|A>120`, which is false for not-a-number, so such a value would be kept as the last good reading. What the
-server makes of it was not tried. Offline in the interpreter ONE such reading of TE1 or TE2A takes the output of that controller away for good; `DHW_ENABLE` or `HEAT_ENABLE` at 0 for a few seconds and back to 1 clears it. The right form is `!((A>=-20)&(A<=120))`; not changed yet.
+**Known fault, by reading: a not-a-number reading counts as good.** The range check is written `A<-20|A>120`, which is false for not-a-number, so such a value would be kept as the last good reading. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)`, which gives not-a-number there: a range check in this form lets it pass, `!((A>=lo)&(A<=hi))` catches it, and a memory it enters once stays spoiled. Whether a sensor or a binding ever delivers such a value is not measured. Offline in the interpreter ONE such reading of TE1 or TE2A takes the output of that controller away for good; `DHW_ENABLE` or `HEAT_ENABLE` at 0 for a few seconds and back to 1 clears it. The right form is `!((A>=-20)&(A<=120))`; not changed yet.
+
+**Known fault, by reading from the measured rule, not run (2026-12-30): the minimum and maximum columns of the set value table in `DESCRIPTION.md` are not enforced by the program.** The program takes any value. A server gives `X/0` = `X`
+(7.1.1, measured), so a proportional band (`DHW_PID_P`, `HEAT_PID_P`) of 0 gives a gain of 100 % per kelvin: the valve goes practically open and shut. What an integral time (`DHW_PID_I`, `HEAT_PID_I`) of 0 does inside the block PIDA was
+not measured. *What to do today:* set none of the four to 0, and stay inside the table.
 
 **Known fault, found 2026-12-30, offline, not repaired: after a start the heating curve begins at 0 °C outside.** The outdoor temperature goes through a filter (`TOUT_FILT_T`, 900 s) that starts at 0 and not at the
 reading. Offline in the interpreter, heating set value `HEAT_SP`: at -20 °C outside 41 °C at the start instead of 58, 51.7 after 15 min (6 K too low), 55.7 after 30 min, 57.7 after 1 h; at +10 °C it is 41 instead of 30.5,

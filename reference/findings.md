@@ -536,7 +536,7 @@ Sources: 256 files of the shipped macro library
   judges only a value inside the sensor range that has stood for 5 s; out of range is a sensor fault, not a high temperature.
   Price: a real over-temperature of up to 4 s no longer trips, a longer one trips 4 s later (apartments model: peak +0.36 K, 5 s longer above the limit), and a reading above 120 degC counts as a sensor fault, not as a trip.
   A reading that dithers across the limit starts the 5 s again with every good sample: calculated for 0.01 K per s, the trip comes 10 s after the true crossing with +-0.1 K, 19 s with +-0.3 K.
-  Write the range check as `!((A>=lo)&(A<=hi))`: the new checks of DH-ex2 and AHU01 are in the form `A<lo|A>hi`, which takes not-a-number as good (by reading; not repaired yet).
+  Write the range check as `!((A>=lo)&(A<=hi))`: the new checks of DH-ex2 and AHU01 are in the form `A<lo|A>hi`, which takes not-a-number as good (that form was measured on a server; the two programs are not repaired yet).
   The apartments supply loop also has the fault of the conference room's valve loops: one reading of 74 degC, below the limit,
   leaves its valve 22 to 34 % too far open, more than 1 % off for 263 to 323 s; since the repair of the limit 90 degC did the same.
   All three PI loops of that example (supply, hot water, fan) are now repaired, also measured on the server: an integral of their own that follows the final
@@ -1193,7 +1193,15 @@ Worked example `examples/confroom` (one room program copied per room, floor prog
   up to 5.7 K too warm, 30 min room 0.13 K). General: a rule may shut a valve, it must not empty the controller's integral; test a
   loop with a plant several times slower than the first model, for hours, beside the plain law.
 - **Range checks and not-a-number**: every comparison with NaN is false, so `(A<lo)|(A>hi)` calls a NaN reading
-  good. Write `!((A>=lo)&(A<=hi))`. (That the XPB follows IEEE for NaN is not proven on the server.)
+  good. Write `!((A>=lo)&(A<=hi))`. Measured on a server (7.1.1,
+  2026-12-30): `LN(-1)` is not-a-number and all four comparisons with it are false; the first form lets it pass, the
+  second catches it. A clamp `A<0?0:(A>9?9:A)` and ABS pass it on, and a DELR memory it enters once stays not-a-number for good. `SQRT(-1)` is 0.
+  Whether a sensor or a binding ever delivers such a value is not measured.
+- **Division by zero gives the dividend**: `6/0` = 6, no error, no infinity (7.1.1, measured). The offline interpreters of the examples give 0 in this version.
+  Guard every divisor in the program (`(B>0)?A/B:0`): in a PI written as expressions an integral time of 0 otherwise gives the fastest integral, not none (by reading).
+  Not measured: MOD by zero, and an integral time of 0 inside a PIDA or PIDP block. A program whose START values divide by zero is refused by the editor ("Division by zero").
+- **A program with `A=A` and `A<>A` crashes the Function Block editor at the save** (tried only as a pair): `Tam32.exe`, c0000005, without a message; the program on
+  the server stays empty, and the editor's Simulate said "compiles". So do not write the usual not-a-number test; use the range form above.
 - **An input reads 0 before its binding is live**: after a deploy the rooms read T = 0 degC for the first seconds
   (each room's own first-minute record: largest loop error 16 K). A range that admits 0 does not see it; what a
   binding to a source that has gone away reads was not measured. Ranges for linked inputs should exclude 0 where

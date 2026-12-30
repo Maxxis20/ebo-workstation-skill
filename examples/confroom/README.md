@@ -34,6 +34,9 @@ the floor program and the pages do not use it.
 - *Known fault: `deploy_add.sh` deletes only the first interface.* Before you add a room with it, delete `Floor1_IoT2` in WorkStation by hand (and `Floor1_IoT3`, if there is one); what the import
   does with the old one still there was not tried. `deploy.sh` and `set_trace.sh` delete the first two; a third one comes only with more than seven trace clients (420 points) and must always be deleted by hand.
 
+**Known fault, by reading from the measured rule, not run (2026-12-30): an integral time of 0 gives the FASTEST integral, not none.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moves by gain x error in every cycle, as with 1 s. Here that is `Set/Ti` of
+every room (300 s): at the gain of 20 the valve goes from shut to fully open in about 5 s at 1 K, and will very likely hunt. The program does not limit the value. *What to do today:* never set it to 0; for a loop almost without an integral set a large value.
+
 ### The valve loops: repaired, and measured on the server beside a plain law (2026-12-28)
 
 **What was wrong.** Until 2026-12-27 a loop started each cycle from the final valve command. Everything that acted on the valve for one cycle, a limit
