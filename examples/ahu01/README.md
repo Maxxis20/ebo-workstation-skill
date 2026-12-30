@@ -51,6 +51,14 @@ undisturbed run. *Why:* the heating controller goes on from the final command of
 *Seen on the server* (7.1, 2026-12-28), where the wrong readings of the test follow each other every 240 s and the unit had not settled in between: after `TE2` = 5 °C for one cycle `TV1` was 12 to 22 % further open than in the undisturbed copy; after `TE2` = 60 °C
 for one cycle, the next event, 10 to 40 %, and the supply air up to 4.7 K warmer. A part of the second is left over from the first. It was not compared with a plain PI law. Not repaired.
 
+**Known fault: with little heat asked for, the supply air can swing without end.** Seen on the server (7.1.1, 2026-12-31) with the program, its plant model as a second program, and the conference room floor (`../confroom`) on the unit; -5 °C outside, set value curve lowered
+to 17.5 / 12 °C (`ST/SP_Y1`, `ST/SP_Y2`; the example has 21.5 / 16), heating coil controller as delivered: `ST/HC_Gain` 1.5, `ST/HC_Ti` 45 s. The supply air went between 13.2 and 18.0 °C, one swing in 10 to 11 min, the heating valve `TV1` between 0 and 17 %. It did not
+die out over the 47 min recorded. The duct pressure rose at first and stood still for the last 18 min while the swing went on, so it is not the cause.
+*Probable cause, OFFLINE (interpreter with the plant model, not EBO):* on the server the bindings between program and plant model carry new values every 10 s. With that interval the interpreter gives nearly the same swing (13.4 to 18.4 °C, valve 0 to 18 %, 10.4 min in
+the third hour); with values passed every second the same case settles. So part of it belongs to the simulation, but the loop has little margin: a delay of that size, or a coil that is strong at small openings, is enough. With the set values of the example and the 10 s it settles at -5, 0 and 5 °C outside
+(valve 6 % and more) and swings by 1.8 K at 10 °C. *Softer settings, offline only:* gain 1.0 with 200 s, and 0.7 with 120 s, end the swing at -5, 0 and 5 °C outside. **Neither has run on a server, and how they answer a cold start, a freeze and a changed set value was not looked at, so
+they are not a recommendation yet.** Not repaired.
+
 **Known property: some starts may rest on ONE reading.** The temperature and fan controllers are the blocks PIDA and PIDP. How they take their start when they are released was not measured on this unit, and the
 offline interpreter runs this program only with its nested blocks laid flat and PIDP taken as PIDA, so it does not answer that. What another example shows on the server (`../dh-ex2/wrong-state-server.txt`, the program before its
 repair): a PIDA forced to 0 % (mode 3) while its measured value reads 150 °C for one or two cycles does not open afterwards, so it does not take that value into its memory while it is forced.
