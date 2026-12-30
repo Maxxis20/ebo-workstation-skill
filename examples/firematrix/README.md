@@ -304,6 +304,9 @@ SHA-256. Earlier live runs of T1, T6 and T7 had run on older Cause / DTest / Dam
 server machine had failed without an error, so a redeploy loaded old files) and are replaced. Rerun on this build:
 T2, T4, T5, T8, T9, T11, ST2 (first run), T1, T3, T6, T10 (second), T7 (third), ST1 (fourth).
 
+The trace of these tests lost no message by the server's own log: it names no dropped message of this example's clients while the published tests ran, and at most 51 points per client stay below the about 100 that
+one client can hold.
+
 What the live runs changed: only the harness, never the programs. The MQTT trace (`make_iot.py`, `benchlib.Live`)
 drops a state that lasts less than a publish round and lags its cause by 5 to 85 s, so a live check reads
 states that last (row, damper state, feedback), counts a delay from the stimulus seen in the trace where it

@@ -151,7 +151,10 @@ def substation():
     # --- high limit, latched until reset --------------------------------------------------------------------------
     hl_lim, hl_rst = s.pvr("HL_Limit", 75, "degC", H), s.pvb("HL_Reset", 0, H)
     hlp = s.blk("DELB", "", [0], module=H, public=False)
-    hl = s.xb("(A>B)|(p&!s)", {"A": TS, "B": hl_lim, "p": hlp, "s": hl_rst}, "HL_Trip", H)
+    # Above the limit AND inside the sensor range (0..120 degC, below) for 5 s (real): one wrong sample must not latch it. A sensor
+    # out of range is a sensor fault (valve to TV1_FaultPos), not a high temperature. Above 120 degC the trip already stands.
+    hl_over = s.on_delay(s.xb("(A>B)&(A<=120)", {"A": TS, "B": hl_lim}, "", H, public=False), 5, "HL_Over", H, warped=False)
+    hl = s.xb("o|(p&!s)", {"o": hl_over, "p": hlp, "s": hl_rst}, "HL_Trip", H)
     s.p.wire(hl, hlp)
     # --- supply PI on the primary valve: Kp 2 %/K, Ti 60 s (real time) ---------------------------------------------
     # Supply sensor: out of 0..120 degC (or not a number) = bad. The loop never sees a bad value: its measurement

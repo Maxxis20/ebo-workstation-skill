@@ -526,20 +526,33 @@ Sources: 256 files of the shipped macro library
   signal; with TSg left at a constant 0 the output sits at one step (a few percent) and never integrates. With the
   output fed back it behaves as a PI controller. A controller that must give 0 % while disabled: mode 3 (forced to
   UMin = 0), not mode 0, since TSg now carries the output. `aut.py` routes the self-wire.
-- **Never enable a controller or set a latch from ONE sample of a sensor check or a feedback** (2026-12-27, offline, not
-  on a server). A bare range check into the mode of a PIDA forces 0 % for one cycle, and the output, which is also its
+- **Never enable a controller or set a latch from ONE sample of a sensor check or a feedback** (2026-12-27 offline, 2026-12-28
+  on the server). A bare range check into the mode of a PIDA forces 0 % for one cycle, and the output, which is also its
   memory, starts again from there: DH-ex2, one cycle out of range, hot water 40 to 60 % off, more than 1 % for 83 to 110 s;
   heating 24 to 76 %, 184 to 310 s. A raw value into a latched limit is worse: apartments, one supply reading of 90 or
   150 degC shuts the heating valve until a reset. The loops that hold the last good value from the first bad sample and
   declare the fault after 5 s (conference room, apartments hot water and fan) do not move at all for 1 or 2 bad samples.
+  All three examples (DH-ex2, apartments, AHU01) are repaired that way and measured on the server: 1 or 2 bad cycles move nothing. The latched limit
+  judges only a value inside the sensor range that has stood for 5 s; out of range is a sensor fault, not a high temperature.
+  Price: a real over-temperature of up to 4 s no longer trips, a longer one trips 4 s later (apartments model: peak +0.36 K, 5 s longer above the limit), and a reading above 120 degC counts as a sensor fault, not as a trip.
+  A reading that dithers across the limit starts the 5 s again with every good sample: calculated for 0.01 K per s, the trip comes 10 s after the true crossing with +-0.1 K, 19 s with +-0.3 K.
+  Write the range check as `!((A>=lo)&(A<=hi))`: the new checks of DH-ex2 and AHU01 are in the form `A<lo|A>hi`, which takes not-a-number as good (by reading; not repaired yet).
   The apartments supply loop also has the fault of the conference room's valve loops: one reading of 74 degC, below the limit,
-  leaves its valve 34 % too far open, more than 1 % off for 323 s (offline). Its hot water valve (one reading of 0 degC: shut,
-  90 s, water 10.9 K too cold) and extract fan (1000 Pa: 30.7 % too fast, 119 s) have it too, with the same form of PI.
-  Not known: whether PIDA takes MV into its memory while it is forced (mode 3); if so, it jumps to 100 % after a high value.
+  leaves its valve 22 to 34 % too far open, more than 1 % off for 263 to 323 s; since the repair of the limit 90 degC did the same.
+  All three PI loops of that example (supply, hot water, fan) are now repaired, also measured on the server: an integral of their own that follows the final
+  command only for a named cause and is not moved further into a limit; it equals a plain PI in 69 cases (`loop_check.py`), the form before failed 29.
+  Open: its integral is bounded at 0, not at the output's own lower limit. A fan with a minimum of 20 % therefore comes up slower after a restart than with the form before (up to 17.5 % less, more than 1 % for 132 s,
+  offline). Bound the integral so that the output starts at its lower limit, and judge a restart from its first second, not only when it has settled.
+  Two traps on the way: a limit on the opening speed keeps a FAST loop off after every wrong reading (hot water 64 % too far shut), so make the start
+  bump-free with an integral that begins below 0; and that offset must never be lower than what puts the output at its lower limit, or a
+  sensor that comes alive after the start holds the valve shut for minutes.
+  PIDA does NOT behave as if it took MV into its memory while it is forced (mode 3): one or two cycles with MV = 150 and mode 3 are not followed by an
+  opening on the server, in two loops; with that memory the valve would open by 40 to 64 % more (2026-12-28).
+- **`DELAY` with 5 s at a cycle of 1 s passes a condition in its 6th cycle**, not in the 5th (AHU01, server, 2026-12-28). A timer in expressions that adds TCYC passes in the 5th.
 - **A loop that starts without a bump starts from ONE reading** (2026-12-27, offline in the interpreter, not on a server).
   Where the P step of the release cycle is skipped it is the first reading after the release, else the last one before it.
-  That one reading 10 K wrong: conference room heating 69 % off, more than 1 % for 89 to 115 s; apartments supply 20 %, 288 to
-  293 s. Repair chosen, not built yet: the median of the last three GOOD readings; a held, replaced or out-of-range value sets
+  That one reading 10 K wrong: conference room heating (form before 2026-12-28) 69 % off, more than 1 % for 89 to 115 s; apartments supply 20 %, 248 to
+  255 s. Repair chosen, not built yet: the median of the last three GOOD readings; a held, replaced or out-of-range value sets
   the count back, and the loop stays in hold until three good ones have come in a row. The same for what is HELD through a
   fault: the last value before a sensor leaves its range is often wild, so hold the median of the last three values or
   outputs, not the last one (stair fan: 15 to 18 % off for as long as a door is open). `examples/confroom/wrong_start.py`.
@@ -549,8 +562,8 @@ Sources: 256 files of the shipped macro library
   measurement itself held, never seen by the block) moved it from 43 to 78 % although the trace showed its MV (the held last good value) unchanged. Cause not found. The expression form below replaced it and is proven on the bench (conference room
   runs 6-7: `seq`, `spike`, `condensation`, `override_interlock`, `status` pass on it). For a loop that must track an
   external final value, write the velocity-form PI as expressions: `u = prev_final + G*(e - e_prev) +
-  G*e*dt/Ti`, clamped 0..100, `e_prev` through a DELR (see `examples/confroom/make_room.py`, and its known fault: a limit
-  that acts for one cycle overwrites the integral; section "Conference room floor").
+  G*e*dt/Ti`, clamped 0..100, `e_prev` through a DELR (see `examples/confroom/make_room.py`, now `u = G*e + I` with an integral of its own, since in the velocity
+  form a limit that acts for one cycle overwrites the integral; section "Conference room floor").
 - SR toggles each cycle when set and reset are both true.
 - Wires: `>src:0 = {{dst,pin}}` direct; `{{x,y;x,y;dst,pin}}` with corner points; fan-out
   `{{jx,jy{branch}{branch}}}` where each branch is points and a destination. A wire point is drawn one cell
@@ -1170,16 +1183,15 @@ Worked example `examples/confroom` (one room program copied per room, floor prog
   `C_SP - 0.3`: a valve steps closed at once without demand, never steps open (it integrates up from the 0). A
   release at the middle of the dead band let the cooling open below its set value (P kicks of 0.2 K measurement
   steps). After a held reading the P step is skipped for one cycle (`T_Good` jumps from the held to the live value).
-  **Known fault of this form (2026-12-27, measured offline, not on the server)**: the output is the only memory, so a limit or
-  the release rule that acts for ONE cycle overwrites the integral. One wrong reading INSIDE the sensor range (+10 K) leaves the
-  heating valve at 100 % instead of 15 %; "never steps open" holds only while the reading does not step. A spike test with an
-  out-of-range value cannot show it (`examples/confroom/wrong_value.py`). Do not copy the form for a loop whose sensor can be
-  wrong inside its range; an integral kept apart from the output is the planned repair, not built yet.
-  **Worse, and without any wrong reading (2026-12-27, offline, not on the server)**: the release rule wipes out the integral at every
-  overshoot past 0.3 K, so in a room with a time constant of 30 min or more the heating loop never settles (30 min: valve 0 to 84 %, room
-  19.7 to 21.3 degC; the plain law beside it 60 to 65 %, +-0.02 K). At 300 s, the model of all server tests, and at 900 s it
-  settles. A rule may shut a valve, it must not empty the controller's integral; test a loop with a plant several times slower
-  than the first model, for a day, beside the plain law (`examples/confroom/slow_room.py`).
+  **This form was replaced (2026-12-28), do not copy it**: the output was its only memory, so a limit or the release rule that acted for ONE
+  cycle overwrote the integral. One reading 10 K wrong left the heating valve at 100 % instead of 15 %, and in a room with a time constant of
+  30 min or more the loop never settled (valve 0 to 100 % for good; all server tests had used a 300 s room, where it settles).
+  **Now `u = G*e + I` with an integral of its own**, which follows the valve only for a named cause (manual, sensor fault, guard, the
+  other valve open for more than 120 s). The release (600 s without demand), the opening rate (2 % per s) and the changeover wait (120 s) act on the valve and
+  leave the integral alone. Ten hours on the server beside a plain PI law: 30 min room settled 0.00 K from it, the old form -1.64 .. +0.23 K; 300 s room after
+  one reading 10 K wrong -0.28 .. +0.14 K, the old form -2.58 .. +0.42 K (`examples/confroom/twin/`). Price: a real changeover up to 120 s late (300 s room
+  up to 5.7 K too warm, 30 min room 0.13 K). General: a rule may shut a valve, it must not empty the controller's integral; test a
+  loop with a plant several times slower than the first model, for hours, beside the plain law.
 - **Range checks and not-a-number**: every comparison with NaN is false, so `(A<lo)|(A>hi)` calls a NaN reading
   good. Write `!((A>=lo)&(A<=hi))`. (That the XPB follows IEEE for NaN is not proven on the server.)
 - **An input reads 0 before its binding is live**: after a deploy the rooms read T = 0 degC for the first seconds
@@ -1293,11 +1305,13 @@ Worked example: `examples/apartments` (site clock with a time warp, substation, 
   real (a test read a sensor age 80 simulated minutes old); (3) several PublishAllOnCOV snapshot groups on one
   client replayed values ~30 min old (the traced clock ran backwards). A group that is not event driven sends a
   changed point only in its own round (a flag and the OR of it looked 67 simulated minutes apart at warp 60).
-  Layout that works: the trace in chunks of at most 60 points, each chunk on ITS OWN MQTT client (4 clients per IoT
+  First layout, which still loses messages (below): the trace in chunks of at most 60 points, each chunk on ITS OWN MQTT client (4 clients per IoT
   Interface) with two groups: events (EventDriven, TransferRate 10 s: a change arrives in ~9 s end to end) and a
   snapshot (PublishAllOnCOV, 60 s, the always-changing simulated clock in it, topic `Prefix` `snap/`); the reader
   takes a snapshot value only for a point with no event value. The commands (subscription) on a client of their
   own. A fresh trace holds every point only after ~60 s: keep the subscriber running between test runs.
+  Its fault (server log, 2026-12-30): once a minute both groups of a client go out together, 60 + 61 messages, about 100 fit, 21 are dropped: 126 a minute over six clients. **Count ALL groups of a client together:
+  at most 60 points per client**, one group, fixed interval (section "Heat pump plant on the bench").
 - **Writes over MQTT get lost now and then** (1 of a burst of 116): write, read back, send the missing ones again
   after 30 s. **A read of the trace can come back short or odd** (empty, or one value from long ago): read again
   before believing a missing point or a clock that runs backwards.
@@ -1401,7 +1415,7 @@ their own trace before any program was at fault; the layout below replaced it.
   about 25 messages a second per MQTT client; a client gets about 9 out. It queues the rest and sends it later: values
   up to an hour old arrived as new ones, mixed with current ones, and the traced plant clock ran backwards. A test on such
   a trace fails at random, and it can pass at random too.
-- **The layout that gives one consistent row** (groups of at most 40 points, a day of trace): ONE Data Group per MQTT client, NOT event
+- **The layout that gives one consistent row** (at most 60 points per client; the heat pump used 40, a day of trace): ONE Data Group per MQTT client, NOT event
   driven, Enable interval, Interval 10 s, `PublishAllOnCOV` 1, the plant clock in every group (it always moves, so every
   round is published whole), `ValueFormat` `@(Value)|@(TimeNowUnix)`. Every message of a round carries the same stamp, at
   most 2 s late, rounds 10 s apart. Over hours a few rounds still arrive incomplete or replayed (0 to 9 per test here). The reader builds a row only from a complete
@@ -1422,13 +1436,18 @@ their own trace before any program was at fault; the layout below replaced it.
   names the client with a count about every five minutes. Look there before you judge timing on a shared server. The two files are SQLite and open read-only (`mode=ro`) with the server running: count the newest records by `Source`.
   Switching the client off (`Enabled` = No, tab Connection) stops it at once and keeps its objects: 1295 to 2 event records a second (over 6 h, 2026-12-27), 11 to 0.01 MB/s (over a minute). To compare, read `max(SEQNO)` twice:
   the file sizes do not change, the event log keeps its newest five million records.
+  Repaired in `confroom` on 2026-12-30: every group as a whole each 10 s, not on change, AND at most 60 points per client. The interval alone was not enough: 161 points on
+  one client let about 105 through per round and dropped the rest, always the same points, about 1750 messages every five minutes; five tests failed on values that never came. On three clients all 161 points
+  arrived in every round and nothing was dropped in 44 min; 295 points on five clients: nothing in 11 min.
+- **Prove a trace before the first test**: count the messages per point over at least 11 minutes and compare the number of points with the list that was asked for. The server writes its line about dropped
+  messages only about every five minutes, so a look of one minute shows nothing. Stop the old subscriber first: two subscribers that write one file cut into each other's lines.
 - **A quick look at the broker can end a recording**: `mqtt` of the driver used to stop every `mosquitto_sub` on the machine when it was done, a trace running beside it included (it cost one night of
   data, 2026-12-27). It now stops only its own.
 - **End a judged trace on the row, not on the clock**: a trace asked to end 30 s before midnight ended one row after it, and a judge that wanted exactly
   eight clock hours failed on a ninth of 0.6 kWh. Drop an hour that is not complete, and test the judge with a trace that runs over.
 - **"Cannot edit the program because the Function Block Editor has lost connection with the server"** stopped one load (seen once, cause open): the server process had
   not restarted and logged nothing. Close the editor and WorkStation, log on again, repeat the step.
-- Put every signal that one check compares (condition, flag, its timer) in ONE group of at most 40 points; other signals
+- Put every signal that one check compares (condition, flag, its timer) in ONE group (at most 60 points per client); other signals
   for the record go in further groups on further clients. Two groups are never compared at an edge.
 - **An interval of 5 s or 2 s published nothing at all**, without an error; 10 s worked.
 - **A condition can live shorter than one sample.** At warp 10 a row comes every 100 plant seconds. A tank sensor fell

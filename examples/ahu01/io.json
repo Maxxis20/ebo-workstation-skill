@@ -1119,6 +1119,12 @@
  ],
  "states": [
   {
+   "path": "Operation/Time_Schedule_D",
+   "kind": "binary",
+   "block": "DELAY",
+   "meaning": "DELAY"
+  },
+  {
    "path": "Inputs/Reset_Pulse",
    "kind": "binary",
    "block": "TRIG",
@@ -1127,74 +1133,74 @@
   {
    "path": "Inputs/bad_TE00",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE1",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE2",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE3",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE4",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE5",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE6",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE7",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE8",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE10_1",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE10_2",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/bad_TE10_3",
    "kind": "binary",
-   "block": "XPB",
-   "meaning": "XPB"
+   "block": "DELAY",
+   "meaning": "DELAY"
   },
   {
    "path": "Inputs/OT_OK",
@@ -1225,6 +1231,54 @@
    "kind": "analog",
    "block": "XPR",
    "meaning": "mean of the healthy room sensors"
+  },
+  {
+   "path": "Inputs/TE1_Good",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "Inputs/TE2_Good",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "Inputs/TE3_Good",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "Inputs/TE4_Good",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "Inputs/TE5_Good",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "Inputs/TE6_Good",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "Inputs/TE7_Good",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "Inputs/TE8_Good",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
   },
   {
    "path": "Inputs/DM_Sample",
@@ -1647,6 +1701,12 @@
    "meaning": "XPB"
   },
   {
+   "path": "ST/PreHeat_Cold",
+   "kind": "binary",
+   "block": "DELAY",
+   "meaning": "DELAY"
+  },
+  {
    "path": "ST/PreHeat_Pulse",
    "kind": "binary",
    "block": "DELAY",
@@ -1997,6 +2057,16 @@
  ],
  "constants": [
   {
+   "name": "Sched_Off_Delay",
+   "default": 5,
+   "unit": "s"
+  },
+  {
+   "name": "Sens_Fault_Delay",
+   "default": 5,
+   "unit": "s"
+  },
+  {
    "name": "OT_Fault_Value",
    "default": 0,
    "unit": "°C"
@@ -2009,6 +2079,11 @@
   {
    "name": "Night_Cond_Delay",
    "default": 60,
+   "unit": "s"
+  },
+  {
+   "name": "Crit_Delay",
+   "default": 5,
    "unit": "s"
   },
   {
@@ -2225,6 +2300,16 @@
    "name": "Night_Cool_Max_Temp",
    "default": 25,
    "unit": "°C"
+  },
+  {
+   "name": "PreHeat_Decide",
+   "default": 6,
+   "unit": "s"
+  },
+  {
+   "name": "PreHeat_OT_Delay",
+   "default": 5,
+   "unit": "s"
   },
   {
    "name": "PreHeat_Heat_Delay",

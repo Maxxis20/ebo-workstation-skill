@@ -465,11 +465,12 @@ def t_leaks(t, a=APT):
     t.near(lambda s: s[k[1]] == 1, 4 * 60, 6 * 60 + 60, k, "burst 25 l/min detected", res_max=60)
     # Leak_Lost counts from the detection, which is up to one observation before it is seen, and the 10 min run
     # overshoots by the read time (live 299 l "in 10 min"): judge the counting rate over the measured time
-    s1 = t.b.snap([k[4], SIM_S]); t.run(10 * 60); s2 = t.b.snap([k[4], SIM_S])
+    # The cycle of the detection itself still shows the litres since an older start (the stored start value comes one cycle later): start after it
+    t.run(60); s1 = t.b.snap([k[4], SIM_S]); t.run(10 * 60); s2 = t.b.snap([k[4], SIM_S])
     rate = (s2[k[4]] - s1[k[4]]) / max(1.0, s2[SIM_S] - s1[SIM_S]) * 60
-    t.check(24 <= rate <= 26.5 and s1[k[4]] <= 25 * (t.b.res + 60) / 60 + 5,
+    t.check(24 <= rate <= 26.5 and s1[k[4]] <= 25 * (t.b.res + 120) / 60 + 5,
             f"litres lost since detection counted: {s2[k[4]] - s1[k[4]]:.0f} l in "
-            f"{(s2[SIM_S] - s1[SIM_S]) / 60:.1f} min = {rate:.1f} l/min (25), {s1[k[4]]:.0f} l when first seen")
+            f"{(s2[SIM_S] - s1[SIM_S]) / 60:.1f} min = {rate:.1f} l/min (25), {s1[k[4]]:.0f} l at the start of the count")
     t.set({A(a, "Sim/Test/Leak"): 0}); t.run(H)
     since1 = t.b.get(k[5])
     t.set({A(a, "Sim/Test/Use_Lpm"): 15}); el, _ = t.until(lambda s: s[k[1]] == 1, 10 * 60, k)

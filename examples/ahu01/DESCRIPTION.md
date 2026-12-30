@@ -194,7 +194,8 @@ a builder that cannot generate HFBs may lay the same logic out flat, keeping the
 
 | HFB | Instances | Inputs | Outputs |
 |---|---|---|---|
-| `SensorCheck` | 1 | TE00, TE1..TE8, TE10_1..3, MinTemp, MaxTemp, OT_Fault_Value | `bad_TE00`..`bad_TE10_3` (instant flags), `OT`, `OT_OK`, `Room_Avg`, `Room_OK` |
+| `SensorCheck` | 1 | TE00, TE1..TE8, TE10_1..3, MinTemp, MaxTemp, OT_Fault_Value | `bad_TE00`..`bad_TE10_3` (after `Sens_Fault_Delay`), `OT`, `OT_OK`, `Room_Avg`, `Room_OK` |
+| `SensorHold` | 1 | TE1..TE8 | `TE1_Good`..`TE8_Good`: last reading inside the range |
 | `DayMean` | 1 | OT, OT_OK | `OT_Day_Mean` |
 | `CritLatch` | 8 (one per critical cause) | Cause, Reset_Pulse | Latched |
 | `Modes` | 1 | AOM, Season_Sel, OT_Day_Mean, Time_Schedule, HS10, Night_Schedule, Critical_Alarm, OT, OT_OK, Room_Avg, Room_OK, night parameters | Season_Mode, Operation, Night_Cooling, Night_Heating, Run, Run_Mode |
@@ -212,11 +213,17 @@ a builder that cannot generate HFBs may lay the same logic out flat, keeping the
 ### 4.1 Inputs, sensor faults, derived values (module `Inputs`)
 
 ```
-bad(TEx) = TEx < MinTemp OR TEx > MaxTemp            for TE00, TE1..TE8, TE10_1..TE10_3
+off(TEx)  = TEx < MinTemp OR TEx > MaxTemp           for TE00, TE1..TE8, TE10_1..TE10_3
                                                      MinTemp = -120 °C, MaxTemp = 120 °C (private constants)
-OT_OK    = NOT bad(TE00)
-OT       = OT_OK ? TE00 : OT_Fault_Value             OT_Fault_Value = 0 °C
+good(TEx) = last TEx read while NOT off(TEx)
+bad(TEx)  = on_delay( off(TEx) , Sens_Fault_Delay )  5 s
+OT_OK     = NOT bad(TE00)
+OT        = OT_OK ? good(TE00) : OT_Fault_Value      OT_Fault_Value = 0 °C
 ```
+
+Every function below that names a temperature uses `good(TEx)`, except the critical causes (4.5), which judge the reading itself.
+One sample out of range therefore changes nothing; a sensor that stays out of range is a fault after 5 s.
+`Operation\Time_Schedule` is used with an off-delay `Sched_Off_Delay` (5 s): one cycle without it does not stop the unit.
 
 `OT` is the outdoor temperature used by every outdoor dependent function. Design decision: on a faulty outdoor
 sensor the program does not fall back to the intake sensor TE6 (which reads plant room temperature while the
@@ -226,9 +233,9 @@ dampers are closed); it uses 0 °C, which keeps pre-heat and the pump on the saf
 Room mean (design decision: mean of the healthy sensors only):
 
 ```
-n        = ok(TE10_1) + ok(TE10_2) + ok(TE10_3)
+n        = NOT bad(TE10_1) + NOT bad(TE10_2) + NOT bad(TE10_3)
 Room_OK  = n >= 1
-Room_Avg = Room_OK ? (sum of the healthy TE10_x) / n : 0
+Room_Avg = Room_OK ? (sum of good(TE10_x) of the healthy sensors) / n : 0
 ```
 
 Air flows (m3/s, K factor in l/s per √Pa):
@@ -297,14 +304,18 @@ Run_Mode      = Critical_Alarm ? 4 : Operation ? 1 : Night_Cooling ? 2 : Night_H
 Eight causes, each held by a `CritLatch`:
 
 ```
-Latched_x = SR( set: Cause_x , reset: Reset_Pulse AND NOT Cause_x )
+Latched_x = SR( set: on_delay(Cause_x, Crit_Delay) , reset: Reset_Pulse AND NOT Cause_x )      Crit_Delay = 5 s
 ```
+
+One cycle does not latch a stop: the cause has to stand for 5 s. Exceptions without this delay: `Fire_Latch` and `Stop_Latch`, whose duty is to
+act at once, and `P1_Latch`, whose cause has its own delay. The price: a real cause stops the unit 5 s later. On the server, at the cycle of 1 s, 5 cycles in
+a row do not latch and the 6th does (`results/twin-server.txt`).
 
 (a reset while the cause is still present has no effect; the latch stays set.)
 
 | Latch | Cause (set condition) |
 |---|---|
-| `Freeze_Latch` | `TE1 <= Freeze_SP OR bad(TE1) OR ( Run AND (TE2 <= Freeze_SP OR bad(TE2)) )`. `Freeze_SP` = 6 °C |
+| `Freeze_Latch` | `TE1 <= Freeze_SP OR TE1 > MaxTemp OR ( Run AND (TE2 <= Freeze_SP OR TE2 > MaxTemp) )`, on the readings themselves. `Freeze_SP` = 6 °C |
 | `Fire_Latch` | `FA01 == 0` |
 | `Stop_Latch` | `SB01 == 0` |
 | `P1_Latch` | `P1_Fault_Cond` (4.12): pump commanded but no running feedback for `P1_Fdb_Delay` |
@@ -484,7 +495,8 @@ heater (it would cool).
 Start-up pre-heat:
 
 ```
-PreHeat_Pulse = off_delay( rise(Run) AND OT <= PreHeat_Heat_ST AND NOT Season_Mode , PreHeat_Heat_Delay )
+PreHeat_Cold  = OT <= PreHeat_Heat_ST , taken over after it has stood for PreHeat_OT_Delay (5 s), in both directions
+PreHeat_Pulse = off_delay( rise( on_delay(Run, PreHeat_Decide = 6 s) ) AND PreHeat_Cold AND NOT Season_Mode , PreHeat_Heat_Delay )
                                          9 °C                                          1 s
 HRU_Hold      = Run AND off_delay(PreHeat_Pulse, HRU_Preheat_Del)                       1200 s
 ```

@@ -12,6 +12,7 @@ Control description: README.md, "The room program".
 import json, os
 from roomlib import P, HERE
 
+CHANGE_WAIT, OPEN_RATE, RELEASE_T = 120, 2, 600                    # s, % per s, s (the valve loops)
 Q = {"Q_Max": 96, "Q_Occ": 38, "Q_Stby": 12, "Q_Unocc": 0}          # CR103 Pine; each room gets its own values
 
 
@@ -129,55 +130,65 @@ def room():
     r.p.wire(guard, gprev)
     cond = r.xb("s|t|u", {"s": guard, "t": T_Bad, "u": RH_Bad}, "Cond_Risk", C)
     # --- temperature sequence -------------------------------------------------------------------------------
-    # Two PI in velocity form: each tracks (TSg) the value that went to ITS valve the cycle before, so a blocked
-    # loop (interlock, guard, fault position, manual) neither winds up nor jumps when the block ends. Heating
-    # wins a conflict (frost side). While the temperature is faulted the heating loop holds (mode 0) on the
-    # fault position. Interlock on the FINAL commands: cooling = 0 while the final heating command is open.
-    # Written as expressions, not PIDA: on the bench a PIDA whose TSg carried the final command of the cycle
-    # before flickered between 0 and ~78 % in a no-demand state and jumped 43 -> 78 % on a 3 s sensor spike
-    # (results/spike.txt, run 3). u = u_final(prev) + G*(e - e_prev) + G*e*dt/Ti, clamped 0..100: the step
-    # starts from what really went to the valve, so a blocked loop neither winds up nor jumps.
+    # Two PI, u = G*e + I, clamped 0..100, each with an integral of its own (Heat_I, Cool_I), apart from the valve.
+    # Only a NAMED cause makes the integral follow the valve (I = valve - G*e, so the loop starts from what the valve really got):
+    # manual, sensor fault, for cooling also the condensation guard and a heating valve open for more than 120 s. A limit,
+    # the release rule, the opening rate and the changeover wait act on the valve and leave the integral alone: an earlier form that
+    # started each cycle from the final valve command lost it to every one of them (README, "The valve loops").
+    # Integral: upwards by G*e*dt/Ti while the output is below 100 %, downwards to 0, also while the valve is shut, so a long
+    # warm spell empties it. While it is shut more than 1 K too much counts as 1 K: a short wrong reading takes little away. Not a PIDA: on the bench a PIDA whose TSg carried the final command
+    # of the cycle before flickered between 0 and ~78 % in a no-demand state (results/spike.txt, run 3).
     hvp = r.blk("DELR", "", [0], module=C, public=False)          # final valve commands of the cycle before
     cvp = r.blk("DELR", "", [0], module=C, public=False)
-    # Bumpless return from a temperature fault: while the reading is held, T_Good stands still; on the first live cycle
-    # it jumps to the real room value and G*(e - e_prev) would kick the valve (bench, run 4: heating 30 -> 51.8 %
-    # the moment the fault cleared, results/alarms.txt). The P step is skipped on the cycle after a hold, so the
-    # loop restarts from the fault position and moves only by its integral part.
-    held = r.xb("s|t", {"s": raw["T"], "t": T_Bad}, "", C)
-    # starts at 1: after a deploy / restart the memory of e is empty, so the first cycle takes no P step either
-    hprev = r.blk("DELB", "", [1], module=C, public=False); r.p.wire(held, hprev)
-    pis, pis_e = [], []
-    for name, sp_, mv_, tsg in (("Heat", Hsp, T_Good, hvp), ("Cool", T_Good, Csp, cvp)):   # cooling: e = T - C_SP
-        e = r.xr("A-B", {"A": sp_, "B": mv_}, f"{name}_E", C, "K"); pis_e.append(e)
-        ep = r.blk("DELR", "", [0], module=C, public=False); r.p.wire(e, ep)
-        u = r.xr("A+(k?0:D*(B-C))+D*B*F/E", {"A": tsg, "B": e, "C": ep, "D": G, "E": Ti, "F": r.tcyc(C), "k": hprev}, "", C)
-        pis.append(r.xr("A<0?0:(A>100?100:A)", {"A": u}, f"{name}_PI", C, "%"))
-    hpid, cpid = pis
-    # Release rule: an automatic valve whose loop has no demand closes at once: heating shut
-    # once the room is 0.3 K above the heating set value, cooling shut once 0.3 K below the cooling set value. The
-    # loop tracks the 0 and reopens from there at its own pace. (A first version cut at the middle of the dead
-    # band: the cooling loop then opened at 22.8 degC, below its set value, from the P part of a measurement that
-    # rises in 0.2 K steps; results/seq-run4.txt.)
     # Start hold: for the first 20 s after a deploy / restart both automatic valves stay shut (no fault position,
-    # no step): the inputs' bindings come alive in that time. Time since start, counted by the program itself.
+    # no step): the inputs' bindings come alive in that time. The integrals start from 0 when it ends.
     up_p = r.blk("DELR", "", [0], module=C, public=False)
     up = r.xr("A<99999?A+B:A", {"A": up_p, "B": r.tcyc(C)}, "Up_T", C, "s"); r.p.wire(up, up_p)
-    hreq = r.xr("B>=0?B:(U<20?0:(s?C:(D>(E+0.3)?0:A)))", {"A": hpid, "B": HV_Man, "s": T_Bad, "C": HV_FaultPos, "D": T_Good,
-                                                        "E": Hsp, "U": up}, "HV_Req", C, "%")
-    creq = r.xr("B>=0?B:(U<20?0:(s?0:(D<(E-0.3)?0:A)))", {"A": cpid, "B": CV_Man, "s": T_Bad, "D": T_Good, "E": Csp, "U": up},
-                "CV_Req", C, "%")
+    hman = r.xb("A>=0", {"A": HV_Man}, "", C); cman = r.xb("A>=0", {"A": CV_Man}, "", C)
+    # Changeover: "recently open" = open now or within the last 120 s (model valve: 60 s lag). A SHUT automatic valve waits for the other
+    # one; an open one is never shut by it. Heating does not wait for a cooling valve in manual (frost side).
+    wait_t = r.blk("OpR", "", [CHANGE_WAIT], module=C, public=False)
+    h_rec = r.off_delay(r.xb("A>0.5", {"A": hvp}), wait_t, "HV_Recent", C)
+    c_rec = r.off_delay(r.xb("A>0.5", {"A": cvp}), wait_t, "CV_Recent", C)
+    h_wait = r.xb("s&!m&(A<=0.5)", {"s": c_rec, "m": cman, "A": hvp}, "Heat_Wait", C)
+    c_wait = r.xb("s&(A<=0.5)", {"s": h_rec, "A": cvp}, "Cool_Wait", C)
+    blocked = r.on_delay(r.xb("A>0.5", {"A": hvp}), wait_t, "Cool_Blocked", C)
+    pis, pis_e = [], []
+    for name, sp_, mv_, vp, cause, wait in (
+            ("Heat", Hsp, T_Good, hvp, r.xb("m|t", {"m": hman, "t": T_Bad}), h_wait),
+            ("Cool", T_Good, Csp, cvp, r.xb("m|g|b", {"m": cman, "g": cond, "b": blocked}), c_wait)):   # cooling: e = T - C_SP
+        e = r.xr("A-B", {"A": sp_, "B": mv_}, f"{name}_E", C, "K"); pis_e.append(e)
+        # the cause of the cycle before: in the cycle in which it ends the integral is set once more, with the live reading
+        kp = r.blk("DELB", "", [0], module=C, public=False); r.p.wire(cause, kp)
+        ip = r.blk("DELR", "", [0], module=C, public=False)
+        ei = r.xr("(V<=0)&(B<0-1)?0-1:B", {"V": vp, "B": e}, "", C)      # shut valve: more than 1 K too much counts as 1 K
+        i1 = r.xr("(B>0)&(D*B+A>=100)?A:A+D*B*F/E", {"A": ip, "B": ei, "D": G, "E": Ti, "F": r.tcyc(C)}, "", C)
+        i2 = r.xr("U<20?0:(k?V-D*B:A)", {"U": up, "k": kp, "V": vp, "D": G, "B": e, "A": i1}, "", C)
+        i_ = r.xr("A<0?0:(A>100?100:A)", {"A": i2}, f"{name}_I", C, "%")
+        r.p.wire(i_, ip)
+        u = r.xr("D*B+A", {"A": i_, "B": e, "D": G}, "", C)
+        u = r.xr("A<0?0:(A>100?100:A)", {"A": u}, f"{name}_PI", C, "%")
+        # Release rule: an automatic valve whose loop has no demand (room 0.3 K past its set value for RELEASE_T) closes. Without the
+        # time a fast room swings for good: every overshoot shuts the valve (300 s and 150 s room, 0 and 120 s: swings; 300 s: settles).
+        # It opens again, after this or anything else, by at most OPEN_RATE % per second: a valve may step closed, never open.
+        rel = r.on_delay(r.xb("A<0-0.3", {"A": e}, "", C), r.blk("OpR", "", [RELEASE_T], module=C, public=False), f"{name}_Release", C)
+        w = r.xr("s|w?0:A", {"A": u, "s": rel, "w": wait}, "", C)
+        pis.append(r.xr(f"A>(V+{OPEN_RATE}*F)?V+{OPEN_RATE}*F:A", {"A": w, "V": vp, "F": r.tcyc(C)}, f"{name}_Auto", C, "%"))
+    hpid, cpid = pis
+    hreq = r.xr("B>=0?B:(U<20?0:(s?C:A))", {"A": hpid, "B": HV_Man, "s": T_Bad, "C": HV_FaultPos, "U": up}, "HV_Req", C, "%")
+    creq = r.xr("B>=0?B:(U<20?0:(s?0:A))", {"A": cpid, "B": CV_Man, "s": T_Bad, "U": up}, "CV_Req", C, "%")
     HV = r.xr("A<0?0:(A>100?100:A)", {"A": hreq}, "HV_Cmd", C, "%")
     CV = r.xr("(A>0.5)|s|(B<0)?0:(B>100?100:B)", {"A": HV, "s": cond, "B": creq}, "CV_Cmd", C, "%")
     r.p.wire(HV, hvp); r.p.wire(CV, cvp)
     # first minute after a deploy / restart, recorded by the program itself: time since start,
-    # the largest valve commands and the largest loop errors in that minute. Integral only, no P step and no fault
-    # position: HV max <= Gain * E max * 60 / Ti.
+    # the largest valve commands and the largest loop errors in that minute. Shut for 20 s, then at most OPEN_RATE:
+    # HV max <= 40 s * OPEN_RATE, and <= Gain * E max * (1 + 40 / Ti).
     for nm, src in (("Start_HV", HV), ("Start_CV", CV), ("Start_E", r.xr("A>B?A:B", {"A": pis_e[0], "B": pis_e[1]}))):
         mp = r.blk("DELR", "", [-999], module=C, public=False)
         mx = r.xr("U<=60?(A>B?A:B):B", {"U": up, "A": src, "B": mp}, f"{nm}_Max", C); r.p.wire(mx, mp)
     # Interlock mark: the cooling side WANTS (operator's manual value open, or in auto the room above its cooling
     # set value with a good reading) and is not allowed (heating open or the guard). Not from CV_Req: a blocked loop
-    # tracks its command down to 0, so a mark taken from it faded after about a minute while still blocked.
+    # follows its valve down to 0, so a mark taken from it would fade while still blocked.
     cwant = r.xb("(M>0.5)|((M<0)&(D>E)&!t)", {"M": CV_Man, "D": T_Good, "E": Csp, "t": T_Bad}, "Cool_Want", C)
     # the dew guard counts only while T and RH are good: a fault-held guard is the fault state, not an interlock
     r.xb("w&((A>0.5)|(g&!f))", {"w": cwant, "A": HV, "g": guard, "f": r.xb("s|t", {"s": T_Bad, "t": RH_Bad})},

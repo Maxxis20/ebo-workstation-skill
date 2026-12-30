@@ -3,7 +3,7 @@
 The EBO machine runs a Mosquitto broker that this computer cannot reach. Every action goes through the skill's command channel
 (`ebo.sh sys`): a command is a JSON message published on `confroom/cmd` (the floor's MQTT client writes it to the
 point named by its path), the read-back is a trace file that a `mosquitto_sub` on the EBO machine fills with every
-value the floor's data groups publish (on change and every 10 s). `snap()` gives the newest value per point.
+value the floor's data groups publish (every 10 s). `snap()` gives the newest value per point.
 """
 import json, os, re, subprocess, time
 
@@ -39,7 +39,8 @@ class Bench:
 
     # --- trace ----------------------------------------------------------------------------------------------
     def start_trace(self):
-        ps = (f"Get-Process mosquitto_sub -ea 0 | Stop-Process -Force; Start-Sleep 1; "
+        ps = (f"Get-CimInstance Win32_Process -Filter \"Name='mosquitto_sub.exe'\" | ? {{ $_.CommandLine -like '*/{self.floor}/*' }} | "
+              f"% {{ Stop-Process -Id $_.ProcessId -Force }}; Start-Sleep 1; "
               f"Remove-Item '{W}\\trace.txt' -ea 0; "
               f"Start-Process '{MQ}\\mosquitto_sub.exe' -ArgumentList '-h 127.0.0.1 -t \"{TOPIC_ROOT}/{self.floor}/#\" "
               f"-t \"{TOPIC_ROOT}/AHU01/#\" -F \"%t\t%p\"' -RedirectStandardOutput '{W}\\trace.txt' -WindowStyle Hidden; "

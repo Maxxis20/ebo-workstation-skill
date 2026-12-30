@@ -37,6 +37,7 @@
   "Ctrl/P_Bad": "XPB",
   "Ctrl/P_Good": "SHR",
   "Set/Fault_Speed": "PVR",
+  "Ctrl/Fan_PI_I": "XPR",
   "Ctrl/Fan_PI": "XPR",
   "Ctrl/Speed_Cmd": "XPR",
   "Alarms/Low_Pressure_T": "XPR",

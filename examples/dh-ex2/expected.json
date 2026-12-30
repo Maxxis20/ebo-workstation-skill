@@ -39,15 +39,16 @@
   }
  },
  "stats": {
-  "blocks": 62,
-  "wires": 76,
-  "constants": 9,
-  "public": 34,
+  "blocks": 69,
+  "wires": 85,
+  "constants": 10,
+  "public": 36,
   "modules": [
    "ALARM",
    "OUTDOOR",
    "TC1_DHW",
    "TC2_HEAT"
-  ]
+  ],
+  "hfb": 0
  }
 }

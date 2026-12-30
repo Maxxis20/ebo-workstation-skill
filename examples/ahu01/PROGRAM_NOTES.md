@@ -17,6 +17,7 @@ Groups (`--only` names) in build order, with the module(s) they fill:
 |---|---|---|---|
 | Inputs | flat | Inputs, Operation | 20 RI, 8 BI, BI HN_Pres_In / HN_Temp_In (Inputs), BI Time_Schedule / Night_Schedule (Operation), DELB Reset_Cmd, TRIG Reset_Pulse |
 | SensorCheck | HFB `Inputs\SensorCheck` | Inputs | in: TE00, TE1..TE8, TE10_1..3 (12) / out: bad_TE00..bad_TE10_3, OT, OT_OK, Room_Avg, Room_OK (16) |
+| SensorHold | HFB `Inputs\SensorHold` | Inputs | in: TE1..TE8 (8) / out: TE1_Good..TE8_Good (8) |
 | DayMean | HFB `Inputs\DayMean` | Inputs | in: OT, OT_OK / out: OT_Day_Mean |
 | Modes | HFB `Operation\Modes` (+ PVI AOM, Season_Sel outside) | Operation | in: AOM, Season_Sel, OT_Day_Mean, Time_Schedule, HS10, Night_Schedule, Critical_Alarm, OT, OT_OK, Room_Avg, Room_OK (11) / out: Season_Mode, Operation, Night_Cooling, Night_Heating, Run, Run_Mode (6) |
 | Latches | 8 x HFB `Alarms\CL_<cause>` (function `crit_latch`) + causes flat | Alarms | in: Cause, Reset_Pulse / out: Latched |
@@ -97,7 +98,7 @@ all temperatures plausible, TE1 > 21 °C, AOM = 2, Time_Schedule = 1, Reset_Cmd 
 
 | # | Function | Set | Expect |
 |---|---|---|---|
-| 1 | Sensor fault | TE3 = 150 (or -130) | `Inputs\bad_TE3` = 1 at once; `TE3_Alm` after 180 s; back in range: flag 0 |
+| 1 | Sensor fault | TE3 = 150 (or -130) | `Inputs\bad_TE3` = 1 after 5 s, `Inputs\TE3_Good` keeps the last good value; `TE3_Alm` after 180 s; back in range: flag 0 |
 | 2 | Outdoor fallback | TE00 = 150 | `OT` = 0, `OT_OK` = 0, night modes blocked, `TE00_Alm` after 180 s |
 | 3 | Room mean | TE10_1/2/3 = 20/22/150 | `Room_Avg` = 21, `Room_N` = 2; all three bad: `Room_OK` = 0, `Room_Avg` = 0 |
 | 4 | Daily mean | after a midnight | `OT_Day_Mean` = mean of the minute samples (`DM_Sum_Held / DM_Cnt_Held`); cold start: 5 |

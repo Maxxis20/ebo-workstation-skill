@@ -83,13 +83,14 @@ To check a generated file without the server, start the editor alone and use `Fi
 `Options > Simulate` (findings, "Started alone").
 
 Control and test traps from the conference room floor (findings, "Conference room floor"): a loop whose valve can
-be held by something after it (interlock, guard, fault position, manual) is written as a **velocity PI in
-expressions** that starts from the final command of the cycle before, not as a PIDA (known faults, so do not copy that form as it is:
-one wrong reading inside the sensor range that drives it to a limit for one cycle overwrites its integral, and its release rule
-empties the integral at each overshoot, so in a slow room the loop never settles; an integral kept apart from the output is the planned
-repair; findings); one sample of a
+be held by something after it (interlock, guard, fault position, manual) is written as a **PI in expressions with an integral
+of its own** (`u = G*e + I`), not as a PIDA and not as a velocity form that starts from the final command: there one wrong reading or a
+release rule that acts for one cycle overwrites the only memory, and in a slow room the loop never settles. The integral follows the
+valve only for a named cause (manual, sensor fault, guard, interlock); release, opening rate and changeover wait act on the valve alone.
+Prove a loop beside a plain PI law, also with a plant several times slower (findings; measured on the server, `examples/confroom/twin/`);
+one sample of a
 sensor check or a feedback never enables a controller or sets a latch: hold the last good value at once, declare the fault after a
-delay (known fault of dh-ex2, apartments and ahu01); a range check is written
+delay (dh-ex2, apartments and ahu01 had this fault); a range check is written
 `!((A>=lo)&(A<=hi))` so not-a-number counts as bad, and its range must exclude 0 when a dead or not-yet-live
 binding reads 0, and the program holds its valves at 0 for its first 20 s (after a server restart every linked
 input reads 0 for some seconds: test a restart, not only a deploy); an alarm object stays in state 3 (reset, not acknowledged) after its cause is gone, so "active"
@@ -99,9 +100,12 @@ and judge delays and ramps loosely against the real read interval. WorkStation c
 `ebo.sh logon` if it shows the log-on page. Screenshots of pages with blinking alarm lamps: three shots, pick
 one. When a test wait is running out, read the live values at once, and write every test wait against the
 program's own hold times and a plant model that stays inside the sensor ranges.
-Build a test trace from whole publish rounds: one Data Group of at most 40 points per MQTT client, not event driven,
+Build a test trace from whole publish rounds: one Data Group of at most 60 points per MQTT client, not event driven,
 interval 10 s (shorter published nothing), `PublishAllOnCOV`, the simulated clock in the group, a time stamp in the
 value; all signals of one check in the same group (findings, "Heat pump plant on the bench").
+`objects.py` `mqtt_group()` is event driven by default: for a trace pass
+`event_driven=False, publish_all=True`. Event driven together with `publish_all` puts the whole group
+in the queue at every change of any point, and the server drops what one client cannot send.
 
 ## Many graphics: no editor
 

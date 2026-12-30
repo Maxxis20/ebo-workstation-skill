@@ -450,7 +450,14 @@
           <PI Name="Interval" Value="10" />
           <PI Name="AllowSubscription" Value="1" />
         </OI>
-        <OI NAME="Tr_CR101" TYPE="iot.DataGroup">
+      </OI>
+      <OI NAME="Trace1" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr1" TYPE="iot.DataGroup">
           <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
@@ -483,14 +490,6 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR101/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
-          </PI>
-          <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
-          <PI Name="Interval" Value="10" />
-          <PI Name="PublishAllOnCOV" Value="1" />
-        </OI>
-        <OI NAME="Tr_CR102" TYPE="iot.DataGroup">
-          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
@@ -520,16 +519,23 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
-            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
-            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
           </PI>
           <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
+          <PI Name="EventDriven" Value="0" />
           <PI Name="Interval" Value="10" />
           <PI Name="PublishAllOnCOV" Value="1" />
         </OI>
-        <OI NAME="Tr_CR103" TYPE="iot.DataGroup">
+      </OI>
+      <OI NAME="Trace2" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr2" TYPE="iot.DataGroup">
           <PI Name="DataPoints">
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
+            <Reference DeltaFilter="0" Object="../../../Floor1/CR102/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
@@ -561,14 +567,6 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR103/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
-          </PI>
-          <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
-          <PI Name="Interval" Value="10" />
-          <PI Name="PublishAllOnCOV" Value="1" />
-        </OI>
-        <OI NAME="Tr_CR104" TYPE="iot.DataGroup">
-          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
@@ -596,18 +594,25 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+      </OI>
+      <OI NAME="Trace3" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr3" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR104/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
-          </PI>
-          <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
-          <PI Name="Interval" Value="10" />
-          <PI Name="PublishAllOnCOV" Value="1" />
-        </OI>
-        <OI NAME="Tr_CR105" TYPE="iot.DataGroup">
-          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
@@ -639,14 +644,6 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR105/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
-          </PI>
-          <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
-          <PI Name="Interval" Value="10" />
-          <PI Name="PublishAllOnCOV" Value="1" />
-        </OI>
-        <OI NAME="Tr_CR106" TYPE="iot.DataGroup">
-          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
@@ -672,20 +669,29 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+      </OI>
+    </OI>
+    <OI NAME="Floor1_IoT2" TYPE="iot.IoTInterface">
+      <OI NAME="Trace4" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr4" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Flow_Alm_Delay" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Room/Set" Property="Rogue_Time" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR106/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
-          </PI>
-          <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
-          <PI Name="Interval" Value="10" />
-          <PI Name="PublishAllOnCOV" Value="1" />
-        </OI>
-        <OI NAME="Tr_CR107" TYPE="iot.DataGroup">
-          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
@@ -717,14 +723,6 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR107/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
-          </PI>
-          <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
-          <PI Name="Interval" Value="10" />
-          <PI Name="PublishAllOnCOV" Value="1" />
-        </OI>
-        <OI NAME="Tr_CR108" TYPE="iot.DataGroup">
-          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="RH" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Inputs" Property="CO2" Retransmit="0" TransferRate="10" />
@@ -748,6 +746,21 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Up_T" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Start_HV_Max" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Start_CV_Max" Retransmit="0" TransferRate="10" />
+          </PI>
+          <PI Name="EnableInterval" Value="1" />
+          <PI Name="EventDriven" Value="0" />
+          <PI Name="Interval" Value="10" />
+          <PI Name="PublishAllOnCOV" Value="1" />
+        </OI>
+      </OI>
+      <OI NAME="Trace5" TYPE="iot.StandardMQTT">
+        <PI Name="URL" Value="127.0.0.1" />
+        <PI Name="EnableTLS" Value="0" />
+        <PI Name="Enabled" Value="1" />
+        <PI Name="ValueFormat" Value="@(Value)" />
+        <PI Name="ScaleToBaseSIUnit" Value="0" />
+        <OI NAME="Tr5" TYPE="iot.DataGroup">
+          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Ctrl" Property="Start_E_Max" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="Mode_Ovr" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Room/Set" Property="PIR_Delay" Retransmit="0" TransferRate="10" />
@@ -756,14 +769,6 @@
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="People" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="T_Broken" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/CR108/Sim/Test" Property="VAV_Fail" Retransmit="0" TransferRate="10" />
-          </PI>
-          <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
-          <PI Name="Interval" Value="10" />
-          <PI Name="PublishAllOnCOV" Value="1" />
-        </OI>
-        <OI NAME="Tr_Floor" TYPE="iot.DataGroup">
-          <PI Name="DataPoints">
             <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="T_Avg" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="T_Min" Retransmit="0" TransferRate="10" />
             <Reference DeltaFilter="0" Object="../../../Floor1/Floor/Agg" Property="T_Max" Retransmit="0" TransferRate="10" />
@@ -813,7 +818,7 @@
             <Reference DeltaFilter="0" Object="../../../AHU01/AHU/FAN" Property="Supply_Pressure_Ext" Retransmit="0" TransferRate="10" />
           </PI>
           <PI Name="EnableInterval" Value="1" />
-          <PI Name="EventDriven" Value="1" />
+          <PI Name="EventDriven" Value="0" />
           <PI Name="Interval" Value="10" />
           <PI Name="PublishAllOnCOV" Value="1" />
         </OI>

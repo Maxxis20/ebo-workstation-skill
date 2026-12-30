@@ -1,0 +1,2 @@
+      3s  PASS  CR103: first minute heating max 40.19063949584961, cooling max 0.0, largest error 1.861948013305664 K -> limit 44.2 % (up 180.0 s)
+startup: PASSED

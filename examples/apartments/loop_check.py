@@ -9,8 +9,7 @@ good value of the sensor, nothing else. The models are always the ones of this f
 Table 1: ONE wrong reading for 1, 2 or 10 cycles of 1 s. "off" = difference to the same run without the wrong reading, counted AFTER the reading
 is right again; "+" = valve or fan further open. Table 2: real events, difference program - plain law, with its sign.
 A case fails when the program is more than 2 % further off than the plain law, on either side, or swings more than 2 % more in the last 10 minutes.
-A supply reading above 75 degC latches the high limit in this program after one cycle already (README, known faults): counted as a failure for 1 and 2
-cycles; for 10 cycles the latch is what the limit is there for.
+A supply reading above the high limit (75 degC) for 5 cycles or more latches the limit: that is its duty and no fault.
 In table 2 the two may differ while the start, a hand value or a fault position acts; there only the last 10 minutes and the swing are judged.
 """
 import os, sys
@@ -108,7 +107,7 @@ def one(job):
     if kind == "wrong":
         p, q = (off(run(L, z, x, n), run(L, z), 0, n) for z in (0, 1))
         t = off(run(L, 0, x, n), run(L, 0), 1)
-        if name == "supply" and 75 < x <= 120 and n >= 5:       # the high limit latches, as meant
+        if name == "supply" and 75 < x <= 120 and n >= 5:       # it stood long enough: the high limit latches, as meant
             meant = run(L, 0, x, n)[-1][0] == 0
         elif p[0] < q[0] - 2 or p[1] > q[1] + 2:
             bad.append("further off")

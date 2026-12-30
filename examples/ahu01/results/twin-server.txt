@@ -1,0 +1,56 @@
+Enterprise Server 7.1, 2026-12-28, 4.2 h in real time (events.py). N = this program, O = the one before, U = this program without wrong values. No I/O, plant model SIM.
+The driver sends a wrong value for an exact number of its 1 s cycles. The stop button, which latches in its first cycle, counts 3: two cycles are the way to the program and back. So 8 = latched in the 6th wrong cycle.
+1508 rounds, 0 incomplete and dropped, driver time 51 to 15122 s of 15120
+cycles to: critical alarm / Run off / fan command off (- = did not happen); TV1 and supply air: N minus U, lowest .. highest, 15 to 235 s after the event
+wrong value, cycles                                       N              O  ran before N/O        TV1 N-U %        TE2 N-U K  expected of N   verdict
+TE1 = 150 for 1                                   - / - / -      3 / 3 / 3  1 / 1            -0.0 ..   -0.0   +0.0 ..   +0.0  nothing         pass  
+TE2 = 150 for 1                                   - / - / -      3 / 3 / 3  1 / 1            -0.0 ..   +0.1   -0.0 ..   -0.0  nothing         pass  
+HN_Pres_In = 1 for 1                              - / - / -      3 / 3 / 3  1 / 1            +0.1 ..   +0.1   +0.0 ..   +0.0  nothing         pass  
+HN_Temp_In = 1 for 1                              - / - / -      3 / 3 / 3  1 / 1            -0.1 ..   +0.1   +0.0 ..   +0.0  nothing         pass  
+HN_Pres_In = 1 for 2                              - / - / -      3 / 3 / 3  1 / 1            -0.0 ..   +0.1   -0.0 ..   +0.0  nothing         pass  
+HN_Pres_In = 1 for 3                              - / - / -      3 / 3 / 3  1 / 1            +0.1 ..   +0.2   -0.0 ..   +0.0  nothing         pass  
+TE1 = 150 for 4                                   - / - / -      3 / 3 / 3  1 / 1            -0.1 ..   +0.1   +0.0 ..   +0.0  nothing         pass  
+TE2 = 150 for 4                                   - / - / -      3 / 3 / 3  1 / 1            -0.1 ..   -0.0   -0.0 ..   +0.0  nothing         pass  
+HN_Pres_In = 1 for 4                              - / - / -      3 / 3 / 3  1 / 1            -0.0 ..   +0.3   -0.0 ..   -0.0  nothing         pass  
+HN_Temp_In = 1 for 4                              - / - / -      3 / 3 / 3  1 / 1            +0.1 ..   +0.3   -0.0 ..   +0.1  nothing         pass  
+schedule off for 1                                - / - / -      - / 2 / 2  1 / 1            -0.2 ..   +0.1   +0.1 ..   +0.1  nothing         pass  
+schedule off for 4                                - / - / -      - / 2 / 2  1 / 1            -0.5 ..   -0.3   -0.1 ..   +0.0  nothing         pass  
+TE1 = 5 for 1                                     - / - / -      3 / 3 / 3  1 / 1            -0.3 ..   -0.2   -0.1 ..   -0.1  nothing         pass  
+TE2 = 5 for 1                                     - / - / -      3 / 3 / 3  1 / 1           +11.7 ..  +21.8   -0.1 ..   +2.5  nothing         pass  
+TE2 = 60 for 1                                    - / - / -      3 / 3 / 3  1 / 1           +10.5 ..  +40.1   +2.9 ..   +4.7  nothing         pass  
+TE7 = 60 for 1                                    - / - / -      3 / 3 / 3  1 / 1           -13.9 ..   +5.5   +0.9 ..   +4.8  nothing         pass  
+TE1 = 5 for 2                                     - / - / -      3 / 3 / 3  1 / 1           -12.9 ..  +10.2   -3.6 ..   -0.2  nothing         pass  
+TE2 = 5 for 2                                     - / - / -      3 / 3 / 3  1 / 1            +8.8 ..  +15.3   -2.7 ..   +1.9  nothing         pass  
+TE1 = 5 for 3                                     - / - / -      3 / 3 / 3  1 / 1            -8.5 ..   +6.2   +1.3 ..   +2.6  nothing         pass  
+TE2 = 5 for 3                                     - / - / -      3 / 3 / 3  1 / 1            -7.2 ..   +2.4   -1.8 ..   +0.7  nothing         pass  
+TE1 = 5 for 4                                     - / - / -      3 / 3 / 3  1 / 1            +4.0 ..   +6.5   -1.7 ..   +0.6  nothing         pass  
+TE2 = 5 for 4                                     - / - / -      3 / 3 / 3  1 / 1            -3.8 ..   +5.7   +0.9 ..   +1.4  nothing         pass  
+TE2 = 60 for 4                                    - / - / -      3 / 3 / 3  1 / 1           +31.5 ..  +44.1   +0.6 ..   +3.0  nothing         pass  
+TE7 = 60 for 4                                    - / - / -      3 / 3 / 3  1 / 1            -6.6 ..  +26.8   +3.6 ..   +4.9  nothing         pass  
+TE1 = 5 for 3, 1 good, 3 more                     - / - / -      3 / 3 / 3  1 / 1           -14.9 ..   -6.1   -3.1 ..   +3.9  nothing         pass  
+TE1 = 5 for 5                                     - / - / -      3 / 3 / 3  1 / 1            -1.8 ..  +16.3   -4.2 ..   -1.1  recorded        pass  
+TE1 = 150 for 5                                   - / - / -      3 / 3 / 3  1 / 1            -0.8 ..  +15.7   -0.3 ..   +2.7  recorded        pass  
+TE2 = 5 for 5                                     - / - / -      3 / 3 / 3  1 / 1            -8.0 ..   -0.7   -0.3 ..   +2.6  recorded        pass  
+TE2 = 150 for 5                                   - / - / -      3 / 3 / 3  1 / 1            -6.2 ..   +5.7   -1.9 ..   -0.8  recorded        pass  
+TE2 = 60 for 5                                    - / - / -      3 / 3 / 3  1 / 1           +35.2 ..  +48.6   -1.1 ..   +3.4  recorded        pass  
+TE7 = 60 for 5                                    - / - / -      3 / 3 / 3  1 / 1            -6.5 ..  +29.8   +4.0 ..   +5.3  recorded        pass  
+HN_Pres_In = 1 for 5                              - / - / -      3 / 3 / 3  1 / 1           -14.9 ..   -5.8   -3.0 ..   +4.2  recorded        pass  
+HN_Temp_In = 1 for 5                              - / - / -      3 / 3 / 3  1 / 1            -1.6 ..  +15.7   -4.1 ..   -1.0  recorded        pass  
+TE1 = 5 for 6                                     8 / 8 / 8      3 / 3 / 3  1 / 1           +57.6 ..  +85.1   -0.2 ..   +1.3  trip            pass  
+TE2 = 5 for 6                                     8 / 8 / 8      3 / 3 / 3  1 / 1           +50.3 ..  +85.1   +1.7 ..   +3.0  trip            pass  
+HN_Pres_In = 1 for 6                              8 / 8 / 8      3 / 3 / 3  1 / 1           -14.9 ..  +59.8   +3.2 ..   +4.2  trip            pass  
+TE1 = 5 for 10                                    8 / 8 / 8      3 / 3 / 3  1 / 1           +42.1 ..  +85.1   +4.2 ..   +4.8  trip            pass  
+TE1 = 150 for 10                                  8 / 8 / 8      3 / 3 / 3  1 / 1           +40.3 ..  +85.1   +4.7 ..   +5.2  trip            pass  
+TE2 = 5 for 10                                    8 / 8 / 8      3 / 3 / 3  1 / 1           -14.9 ..  +85.1   +4.9 ..   +5.3  trip            pass  
+TE2 = 150 for 10                                  8 / 8 / 8      3 / 3 / 3  1 / 1           +39.2 ..  +85.1   +5.1 ..   +5.4  trip            pass  
+TE2 = 60 for 10                                   8 / 8 / 8      3 / 3 / 3  1 / 1           -14.9 ..  +59.7   +5.1 ..   +5.5  trip            pass  
+TE7 = 60 for 10                                   8 / 8 / 8      3 / 3 / 3  1 / 1           -14.9 ..  +59.8   +5.1 ..   +5.5  trip            pass  
+HN_Pres_In = 1 for 10                             8 / 8 / 8      3 / 3 / 3  1 / 1           -14.9 ..  +59.8   +5.1 ..   +5.5  trip            pass  
+HN_Temp_In = 1 for 10                             8 / 8 / 8      3 / 3 / 3  1 / 1           -14.9 ..  +59.7   +5.1 ..   +5.5  trip            pass  
+fire input for 1                                  3 / 3 / 3      3 / 3 / 3  1 / 1           -14.9 ..  +59.8   +5.0 ..   +5.4  at once         pass  
+stop button for 1                                 3 / 3 / 3      3 / 3 / 3  1 / 1           -14.9 ..  +59.8   +5.0 ..   +5.4  at once         pass  
+pump feedback gone for 45                      33 / 33 / 33   33 / 33 / 33  1 / 1           -14.9 ..  +85.1   +5.2 ..   +5.6  trip            pass  
+schedule off for 20                               - / 7 / 7      - / 2 / 2  1 / 1           -14.9 ..  +59.4   +5.5 ..   +6.0  stop            pass  
+start, 0 degC outside, 3 readings of 20           - / 7 / 7      - / 2 / 2  1 / 1           -29.9 ..   +0.0   +4.9 ..   +6.0  as U            pass  pre-heat pulse cycles N / O / U 2 / 0 / 2
+start, 20 degC outside, 3 readings of -10         - / 7 / 7      - / 2 / 2  1 / 1            +0.0 ..   +0.0   +2.8 ..   +4.3  as U            pass  pre-heat pulse cycles N / O / U 0 / 2 / 0
+0 of 50 fail

@@ -1,7 +1,7 @@
-    1.2s  set 116 values
-    1.2s  set {'Site/Clock/Real_Clock': 1}
-    1.2s  set {'Site/Clock/Set_Year': 2027, 'Site/Clock/Set_Now': 1}
-    1.2s  set {'Site/Clock/Set_Now': 0}
+    1.3s  set 116 values
+    1.3s  set {'Site/Clock/Real_Clock': 1}
+    1.3s  set {'Site/Clock/Set_Year': 2027, 'Site/Clock/Set_Now': 1}
+    1.3s  set {'Site/Clock/Set_Now': 0}
     1.3s  PASS  last Sunday of March 02:59:50 -> 04:00:10 (DST on): hour 4.003 weekday 7 date 28.3 (want 4.0, 7, 28.3), new days 0 (want 0), new months 0 (want 0)
     1.3s  set {'Site/Clock/Set_Year': 2027, 'Site/Clock/Set_Now': 1}
     1.3s  set {'Site/Clock/Set_Now': 0}

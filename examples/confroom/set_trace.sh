@@ -8,4 +8,4 @@ cd "$H"; TRACE=$1 python3 make_iot.py
 FL=$(python3 -c "import json;print(json.load(open('floor.json'))['cfg']['floor'])")
 "$E" logon | tail -1
 "$E" put "$FL-iot.xml" "$W\\$FL-iot.xml" >/dev/null
-"$E" run "try { Log (Ws-Delete '$SRV/${FL}_IoT') } catch { Log 'no harness' }; Log (Ws-Import '$SRV' '$W\\$FL-iot.xml')" 300 | tail -2
+"$E" run "foreach (\$o in '$SRV/${FL}_IoT','$SRV/${FL}_IoT2') { try { Log (Ws-Delete \$o) } catch { Log \"no \$o\" } }; Log (Ws-Import '$SRV' '$W\\$FL-iot.xml')" 300 | tail -2

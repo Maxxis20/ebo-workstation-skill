@@ -143,7 +143,10 @@ class ObjectSet:
         '/Server 1/Program/MODULE/Signal'. Import below the MQTT client: ObjectSet(parent='/Server 1/IoT/Broker'),
         where=None. Each point goes out under the topic of its own path, on change and every `seconds`.
         publish_all: every point of the group on any change (PublishAllOnCOV); without it a point that never
-        changes is never published, also with the interval on. Use it for test traces."""
+        changes is never published, also with the interval on.
+        For a test trace: event_driven=False TOGETHER WITH publish_all=True, one group of at most 60 points per client.
+        The default (event driven) with publish_all sends the whole group at every change of any point; on values that
+        move every cycle that is far more than one client can send, and the server drops the rest."""
         e = self.obj(where, "iot.DataGroup", name)
         me = self.path[id(e)]
         dp = ET.SubElement(e, "PI", {"Name": "DataPoints"})

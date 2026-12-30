@@ -202,14 +202,18 @@ def g_inputs(B):
     """Physical inputs (RI / BI), soft binary inputs (BI), alarm reset (one-cycle DELB + rising edge)."""
     p = B.p
     for tag, u, rng in AI:
-        B.produce(tag, B.blk(p, "RI", tag, module="Inputs", public=True, unit=u), "a")
+        # a temperature goes to its users as the last good reading (g_sensorcheck); "<tag>_raw" is the input itself
+        B.produce(tag + "_raw" if tag in TEMPS else tag, B.blk(p, "RI", tag, module="Inputs", public=True, unit=u), "a")
         B.io["inputs"].append({"tag": tag, "kind": "AI", "unit": u, "range": rng, "block": f"Inputs/{tag}"})
     for tag in DI:
         B.produce(tag, B.blk(p, "BI", tag, module="Inputs", public=True), "b")
         B.io["inputs"].append({"tag": tag, "kind": "DI", "unit": "", "block": f"Inputs/{tag}"})
     for tag, mod in (("HN_Pres_In", "Inputs"), ("HN_Temp_In", "Inputs"),
                      ("Time_Schedule", "Operation"), ("Night_Schedule", "Operation")):
-        B.produce(tag, B.blk(p, "BI", tag, module=mod, public=True), "b")
+        src = B.blk(p, "BI", tag, module=mod, public=True)
+        if tag == "Time_Schedule":                             # one cycle without the schedule must not stop the unit
+            src = B.delay(p, src, 0, B.econ("Sched_Off_Delay", 5, "s"), "Time_Schedule_D", mod)
+        B.produce(tag, src, "b")
         B.io["inputs"].append({"tag": tag, "kind": "soft-binary", "unit": "", "block": f"{mod}/{tag}"})
     rc = B.blk(p, "DELB", "Reset_Cmd", [0], [(0, B.opb(p, 0))], module="Inputs", public=True)
     B.io["inputs"].append({"tag": "Reset_Cmd", "kind": "soft-binary", "unit": "", "block": "Inputs/Reset_Cmd",
@@ -218,23 +222,34 @@ def g_inputs(B):
     B.produce("Reset_Pulse", B.blk(p, "TRIG", "Reset_Pulse", [1], [(0, either)], module="Inputs"), "b")
 
 
+def held(B, d, src, off, name=""):
+    """Last reading taken while `off` was false."""
+    g = B.blk(d, "SHR", "", [0], [("D", B.xp(d, "XPR", "A", {"A": src})), ("c", B.xp(d, "XPB", "!b", {"b": off}))])
+    return B.xp(d, "XPR", "A", {"A": g}, name, "Inputs" if name else "", unit=C if name else "")
+
+
 def g_sensorcheck(B):
-    """HFB SensorCheck: instant fault flags of the 12 temperatures, outdoor value in use, room mean."""
+    """HFB SensorCheck: fault flags of the 12 temperatures (out of range for Sens_Fault_Delay), outdoor value in use, room mean.
+    From the first bad reading on the last good one is used (also by the users outside: HFB SensorHold), so one bad sample changes
+    nothing; only after the delay the fault replaces it."""
     p = B.p
     h = p.hfb("SensorCheck", module="Inputs")
     pin = {t: h.inp(t) for t in TEMPS}
     for t in TEMPS:
-        B.need(t, h, t)
+        B.need(t + "_raw", h, t)
     B.econ("MinTemp", -120, C, public=False)
     B.econ("MaxTemp", 120, C, public=False)
-    bad = {t: B.xp(h, "XPB", "(A<MinTemp)|(A>MaxTemp)", {"A": pin[t]}, f"bad_{t}", "Inputs") for t in TEMPS}
+    now = {t: B.xp(h, "XPB", "(A<MinTemp)|(A>MaxTemp)", {"A": pin[t]}) for t in TEMPS}
+    fdly = B.econ("Sens_Fault_Delay", 5, "s")
+    bad = {t: B.delay(h, now[t], fdly, 0, f"bad_{t}", "Inputs") for t in TEMPS}
+    good = {t: held(B, h, pin[t], now[t]) for t in TEMPS if t == "TE00" or t.startswith("TE10")}
     ot_ok = B.xp(h, "XPB", "!b", {"b": bad["TE00"]}, "OT_OK", "Inputs")
-    ot = B.xp(h, "XPR", "b?C:A", {"A": pin["TE00"], "b": bad["TE00"], "C": B.ksig(h, "OT_Fault_Value", 0, C)},
+    ot = B.xp(h, "XPR", "b?C:A", {"A": good["TE00"], "b": bad["TE00"], "C": B.ksig(h, "OT_Fault_Value", 0, C)},
               "OT", "Inputs", unit=C)
     r = [bad["TE10_1"], bad["TE10_2"], bad["TE10_3"]]
     n = B.xp(h, "XPR", "(a?0:1)+(b?0:1)+(c?0:1)", {"a": r[0], "b": r[1], "c": r[2]}, "Room_N", "Inputs")
     s = B.xp(h, "XPR", "(a?0:D)+(b?0:E)+(c?0:F)",
-             {"a": r[0], "b": r[1], "c": r[2], "D": pin["TE10_1"], "E": pin["TE10_2"], "F": pin["TE10_3"]})
+             {"a": r[0], "b": r[1], "c": r[2], "D": good["TE10_1"], "E": good["TE10_2"], "F": good["TE10_3"]})
     room_ok = B.xp(h, "XPB", "N>0.5", {"N": n}, "Room_OK", "Inputs")
     room = B.xp(h, "XPR", "(N>0.5)?(S/N):0", {"N": n, "S": s}, "Room_Avg", "Inputs", unit=C)
     for t in TEMPS:
@@ -243,6 +258,14 @@ def g_sensorcheck(B):
     B.produce("OT_OK", h.out("OT_OK", ot_ok, binary=True), "b")
     B.produce("Room_Avg", h.out("Room_Avg", room), "a")
     B.produce("Room_OK", h.out("Room_OK", room_ok, binary=True), "b")
+    # the temperatures the controllers use: last good reading while the input is out of range
+    k = p.hfb("SensorHold", module="Inputs")
+    use = [t for t in TEMPS if t not in good]
+    pin = {t: k.inp(t) for t in use}
+    for t in use:
+        B.need(t + "_raw", k, t)
+        off = B.xp(k, "XPB", "(A<MinTemp)|(A>MaxTemp)", {"A": pin[t]})
+        B.produce(t, k.out(t + "_Good", held(B, k, pin[t], off, t + "_Good")), "a")
 
 
 def g_daymean(B):
@@ -337,13 +360,14 @@ def g_modes(B):
     B.produce("Run_Mode", h.out("Run_Mode", mode), "i")
 
 
-def crit_latch(B, latch_name):
-    """HFB CritLatch: Latched = SR(set: Cause, reset: Reset_Pulse AND NOT Cause). The set input needs no
-    gating: set AND NOT reset = Cause, since reset is false whenever Cause is true."""
+def crit_latch(B, latch_name, dly=None):
+    """HFB CritLatch: Latched = SR(set: Cause has stood for `dly`, reset: Reset_Pulse AND NOT Cause). The set input needs no
+    gating: reset is false whenever Cause is true, and the delayed cause is never true without Cause."""
     h = B.p.hfb("CL_" + latch_name[:-6], module="Alarms")
     cause, rp = h.inp("Cause", binary=True), h.inp("Reset_Pulse", binary=True)
     r = B.xp(h, "XPB", "p&!c", {"p": rp, "c": cause})
-    sr = B.blk(h, "SR", latch_name, [0], [("s", cause), ("r", r)], module="Alarms")
+    stood = cause if dly is None else B.delay(h, cause, dly, 0)
+    sr = B.blk(h, "SR", latch_name, [0], [("s", stood), ("r", r)], module="Alarms")
     h.out("Latched", sr, binary=True)
     return h
 
@@ -356,20 +380,23 @@ def g_latches(B):
     sft = B.sp(p, "PVR", "Supply_Fire_Temp", 50, C, A)
     eft = B.sp(p, "PVR", "Exhaust_Fire_Temp", 50, C, A)
     causes = [
-        ("Freeze_Latch", B.xp(p, "XPB", "(A<=B)|c|(r&((D<=B)|e))",
-                              {"A": "TE1", "B": fsp, "c": "bad_TE1", "r": "Run", "D": "TE2", "e": "bad_TE2"},
+        ("Freeze_Latch", B.xp(p, "XPB", "(A<=B)|(A>MaxTemp)|(r&((D<=B)|(D>MaxTemp)))",
+                              {"A": "TE1_raw", "B": fsp, "r": "Run", "D": "TE2_raw"},
                               "Freeze_Cause", A)),
         ("Fire_Latch", B.xp(p, "XPB", "!a", {"a": "FA01"}, "Fire_Cause", A)),
         ("Stop_Latch", B.xp(p, "XPB", "!a", {"a": "SB01"}, "Stop_Cause", A)),
         ("P1_Latch", "P1_Fault_Cond"),
         ("HN_Pres_Latch", "HN_Pres_In"),
         ("HN_Temp_Latch", "HN_Temp_In"),
-        ("Supply_Fire_Latch", B.xp(p, "XPB", "A>=B", {"A": "TE2", "B": sft}, "Supply_Fire_Cause", A)),
-        ("Exhaust_Fire_Latch", B.xp(p, "XPB", "A>=B", {"A": "TE7", "B": eft}, "Exhaust_Fire_Cause", A)),
+        ("Supply_Fire_Latch", B.xp(p, "XPB", "A>=B", {"A": "TE2_raw", "B": sft}, "Supply_Fire_Cause", A)),
+        ("Exhaust_Fire_Latch", B.xp(p, "XPB", "A>=B", {"A": "TE7_raw", "B": eft}, "Exhaust_Fire_Cause", A)),
     ]
-    outs = []
+    # One cycle must not latch a stop: a cause has to stand for Crit_Delay. Judged on the raw readings, so out of range counts as a
+    # cause too (below the range as frost, above it as sensor fault and as fire). At once, as their duty is: the fire input and
+    # the stop button. P1_Fault_Cond has a delay of its own.
+    cdly, outs = B.econ("Crit_Delay", 5, "s"), []
     for name, cause in causes:
-        h = crit_latch(B, name)
+        h = crit_latch(B, name, None if name in ("Fire_Latch", "Stop_Latch", "P1_Latch") else cdly)
         B.conn(p, cause, h, "Cause")
         B.need("Reset_Pulse", h, "Reset_Pulse")
         outs.append(B.produce(name, h.o("Latched"), "b"))
@@ -521,9 +548,13 @@ def g_tempseq(B):
     # 4.10 controllers
     heat_act = B.xp(h, "XPB", "!s&(o|n)", {"s": s, "o": P["Operation"], "n": P["Night_Heating"]}, "Heat_Active", S)
     cool_act = B.xp(h, "XPB", "s&(o|n)", {"s": s, "o": P["Operation"], "n": P["Night_Cooling"]}, "Cool_Active", S)
-    rise = B.blk(h, "TRIG", "", [1], [(0, P["Run"])])
+    # Decided 6 s after the start from an outdoor temperature that has been on one side for 5 s, not from the one reading of the cycle
+    # in which the unit starts. The dampers and fans are not running yet then.
+    rise = B.blk(h, "TRIG", "", [1], [(0, B.delay(h, P["Run"], B.econ("PreHeat_Decide", 6, "s"), 0))])
     ph_st = B.sp(h, "PVR", "PreHeat_Heat_ST", 9, C, S, "-10 ... 15")
-    ph_in = B.xp(h, "XPB", "t&(A<=B)&!s", {"t": rise, "A": ot, "B": ph_st, "s": s})
+    cdl = B.econ("PreHeat_OT_Delay", 5, "s")
+    cold = B.delay(h, B.xp(h, "XPB", "A<=B", {"A": ot, "B": ph_st}), cdl, cdl, "PreHeat_Cold", S)
+    ph_in = B.xp(h, "XPB", "t&c&!s", {"t": rise, "c": cold, "s": s})
     ph = B.delay(h, ph_in, 0, B.econ("PreHeat_Heat_Delay", 1, "s"), "PreHeat_Pulse", S)
     ph_hold = B.delay(h, ph, 0, B.econ("HRU_Preheat_Del", 1200, "s"))
     hold = B.xp(h, "XPB", "r&h", {"r": P["Run"], "h": ph_hold}, "HRU_Hold", S)

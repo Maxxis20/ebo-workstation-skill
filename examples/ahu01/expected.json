@@ -10,6 +10,7 @@
   "ST"
  ],
  "constants": {
+  "Sched_Off_Delay": 5.0,
   "HS10_Run_Time": 3600.0,
   "Low_Speed_Delay_Off": 600.0,
   "Temp_X1": -20.0,
@@ -50,6 +51,7 @@
   "Night_Heat_Max_Temp": 35.0,
   "Night_Cool_Min_Temp": 15.0,
   "Night_Cool_Max_Temp": 25.0,
+  "PreHeat_Decide": 6.0,
   "PreHeat_Heat_Delay": 1.0,
   "HRU_Preheat_Del": 1200.0,
   "Coil_Heat_OFF_SP": 12.0,
@@ -156,10 +158,10 @@
   }
  },
  "stats": {
-  "blocks": 603,
-  "wires": 256,
-  "constants": 72,
-  "public": 290,
+  "blocks": 696,
+  "wires": 263,
+  "constants": 77,
+  "public": 300,
   "modules": [
    "Alarms",
    "FAN",
@@ -170,6 +172,6 @@
    "P1",
    "ST"
   ],
-  "hfb": 20
+  "hfb": 21
  }
 }

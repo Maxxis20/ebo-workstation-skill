@@ -69,6 +69,9 @@ Every signal between applications is read by a later application, so it is from 
 - The PID controller is enabled while P2 runs and TE2A is plausible. It keeps TE2A at `HEAT_SP`. Disabled, TV2 closes.
 - `HEAT_TEMP_ALM`: TE2A above `HEAT_HI_LIM` or below `HEAT_LO_LIM` for `HEAT_ALM_DLY` seconds (always armed).
 
+In the EBO program (`make_program.py`) the TE1 and TE2A faults and the closing of TV2 on a P2 fault come after `SENS_DLY` = 5 s; until
+then the controller works on the last good reading, so that one bad sample does not switch it off.
+
 ### 3.4 Common alarm (ALARM)
 
 `ALARM_SUM` = OR of `TE2B_FAULT`, `TE1_FAULT`, `DHW_TEMP_ALM`, `TE2A_FAULT`, `HEAT_TEMP_ALM`; it drives R3. Alarms do not

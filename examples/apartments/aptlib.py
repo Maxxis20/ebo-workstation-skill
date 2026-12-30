@@ -182,18 +182,27 @@ class P:
         return y
 
     def vpi(self, sp, mv, gain, ti, final_prev, idle, name, module, lo=0, hi=100):
-        """PI in velocity form written as expressions (real time): u = final command of the cycle before
-        + G*(e - e_prev) + G*e*dt/Ti, clamped lo..hi. NOT a PIDA: on EBO a PIDA whose TSg is the final command
-        through a DELR swings between its limits every cycle (seen: confroom spike test; apartments DHW 0 <-> 100 %).
-        idle (binary): the loop does not control (manual, high limit, fault, off): u = final_prev, no integral;
-        the first cycle after idle takes no P step (bumpless). final_prev: DELR of the final command."""
+        """PI written as expressions (real time): u = G*e + I, clamped lo..hi, with an integral `<name>_I` of its own.
+        final_prev: DELR of the FINAL command (after manual, limits, fault position).
+        idle (binary) is a NAMED cause for which the loop does not control (manual, high limit, fault, off). Only then the integral
+        follows the final command (I = final_prev - G*e), also once more in the cycle in which it ends, so the loop starts from what
+        the output really got. A limit alone never touches it: an earlier form that started each cycle from the final command lost its
+        integral to one wrong reading that drove the output to a limit for one cycle (loop_check.py).
+        Range of the integral: 0..100. It is not moved further into a limit: upwards it stops while u is at `hi`, downwards at `lo`.
+        Only a start with a large positive error takes it below 0: a start offset, so that the P part is no step. It is never lower than
+        what puts u at `lo` (a reading that comes alive later would else hold the output shut), and it is gone once I reaches 0.
+        NOT a PIDA: on EBO a PIDA whose TSg is the final command through a DELR swings between its limits every cycle
+        (seen: confroom spike test; apartments DHW 0 <-> 100 %)."""
         dt = self.tcyc(module)
         e = self.xr("A-B", {"A": sp, "B": mv}, "", module, public=False)
-        ep = self.prev(e, 0, module)
-        ip = self.prev(idle, 1, module, binary=True)
-        u = self.xr("A+(s?0:((t?0:D*(B-C))+D*B*F/E))",
-                    {"A": final_prev, "B": e, "C": ep, "D": gain, "E": ti, "F": dt, "s": idle, "t": ip}, "", module,
-                    public=False)
+        was = self.prev(idle, 1, module, binary=True)
+        ip = self.blk("DELR", "", [0], module=module, public=False)
+        i1 = self.xr(f"((B>0)&(D*B+A>={num(hi)}))|((B<0)&(D*B+A<={num(lo)}))?A:A+D*B*F/E", {"A": ip, "B": e, "D": gain, "E": ti, "F": dt}, "", module, public=False)
+        i2 = self.xr("s|t?C-D*B:A", {"s": idle, "t": was, "C": final_prev, "D": gain, "B": e, "A": i1}, "", module, public=False)
+        low = self.xr(f"D*B>{num(lo)}?{num(lo)}-D*B:0", {"B": e, "D": gain}, "", module, public=False)
+        i_ = self.xr("A<B?B:(A>100?100:A)", {"A": i2, "B": low}, f"{name}_I", module, "%")
+        self.p.wire(i_, ip)
+        u = self.xr("D*B+A", {"A": i_, "B": e, "D": gain}, "", module, public=False)
         return self.xr(f"A<{num(lo)}?{num(lo)}:(A>{num(hi)}?{num(hi)}:A)", {"A": u}, name, module, "%")
 
     def rate_limit(self, target, per_hour, init, name, module, unit="", hold_down=None):

@@ -1,65 +1,65 @@
 One wrong reading at the release of a loop, beside an undisturbed twin. Offline interpreter, not EBO.
 loop, release                        when   wrong  cycles  output off %  > 1 % for s  plant off
-room heating, sensor back            after    +3      1         +59.8         89       +1.0 K
-room heating, sensor back            after    +3      2         +59.6         88       +1.0 K
-room heating, sensor back            after    +3     10         +58.0         85       +0.8 K
-room heating, sensor back            after   +10      1         +68.9         90       +1.0 K
-room heating, sensor back            after   +10      2         +68.1         90       +1.0 K
-room heating, sensor back            after   +10     10         +61.8         90       +0.7 K
-room heating, sensor back            after    -3      1         -31.1        114       -0.9 K
-room heating, sensor back            after    -3      2         -31.9        114       -0.9 K
-room heating, sensor back            after    -3     10         -38.2        118       -1.0 K
-room heating, sensor back            after   -10      1         -31.1        114       -0.9 K
-room heating, sensor back            after   -10      2         -31.9        115       -0.9 K
-room heating, sensor back            after   -10     10         -38.2        122       -1.0 K
-room heating, manual to auto         after    +3      1         +29.2         89       +0.6 K
-room heating, manual to auto         after    +3      2         +29.0         89       +0.6 K
-room heating, manual to auto         after    +3     10         +27.9         89       +0.5 K
-room heating, manual to auto         after   +10      1         +68.4         89       +1.0 K
-room heating, manual to auto         after   +10      2         +67.6         89       +0.9 K
-room heating, manual to auto         after   +10     10         +61.2         89       +0.4 K
-room heating, manual to auto         after    -3      1          -0.3          1       +0.0 K
-room heating, manual to auto         after    -3      2          -0.5          2       +0.0 K
-room heating, manual to auto         after    -3     10          -2.5         65       +0.2 K
-room heating, manual to auto         after   -10      1         -31.6        115       -0.9 K
-room heating, manual to auto         after   -10      2         -32.4        116       -0.9 K
-room heating, manual to auto         after   -10     10         -39.4        127       -1.0 K
-room heating, manual to auto         before   +3      1         +60.0         89       +1.0 K
-room heating, manual to auto         before   +3      2         +60.0         89       +1.0 K
-room heating, manual to auto         before   +3     10         +60.0         89       +1.0 K
-room heating, manual to auto         before  +10      1         +69.2         89       +1.0 K
-room heating, manual to auto         before  +10      2         +69.2         89       +1.0 K
-room heating, manual to auto         before  +10     10         +69.2         89       +1.0 K
-room heating, manual to auto         before   -3      1         -30.8        114       -0.9 K
-room heating, manual to auto         before   -3      2         -30.8        114       -0.9 K
-room heating, manual to auto         before   -3     10         -30.8        114       -0.9 K
-room heating, manual to auto         before  -10      1         -30.8        114       -0.9 K
-room heating, manual to auto         before  -10      2         -30.8        114       -0.9 K
-room heating, manual to auto         before  -10     10         -30.8        114       -0.9 K
-apartments supply, sensor back       after    +3      1          +5.9        107       +1.3 K
-apartments supply, sensor back       after    +3      2          +5.8         91       +1.3 K
-apartments supply, sensor back       after    +3     10          +5.1         89       +1.1 K
-apartments supply, sensor back       after   +10      1         +19.7        293       +4.3 K
-apartments supply, sensor back       after   +10      2         +19.3        291       +4.3 K
-apartments supply, sensor back       after   +10     10         +16.9        288       +3.7 K
-apartments supply, sensor back       after    -3      1          -5.9        114       -1.3 K
-apartments supply, sensor back       after    -3      2          -5.8         90       -1.3 K
-apartments supply, sensor back       after    -3     10          -5.1         88       -1.1 K
-apartments supply, sensor back       after   -10      1         -19.7        288       -4.5 K
-apartments supply, sensor back       after   -10      2         -19.3        287       -4.4 K
-apartments supply, sensor back       after   -10     10         -16.9        285       -3.8 K
-apartments supply, manual to auto    after    +3      1          +5.9        108       +1.3 K
-apartments supply, manual to auto    after    +3      2          +5.8         91       +1.3 K
-apartments supply, manual to auto    after    +3     10          +5.1         90       +1.1 K
-apartments supply, manual to auto    after   +10      1         +19.7        293       +4.3 K
-apartments supply, manual to auto    after   +10      2         +19.3        291       +4.3 K
-apartments supply, manual to auto    after   +10     10         +16.9        289       +3.7 K
-apartments supply, manual to auto    after    -3      1          -5.9        114       -1.3 K
-apartments supply, manual to auto    after    -3      2          -5.8         90       -1.3 K
-apartments supply, manual to auto    after    -3     10          -5.1         88       -1.1 K
-apartments supply, manual to auto    after   -10      1         -19.7        288       -4.5 K
-apartments supply, manual to auto    after   -10      2         -19.3        287       -4.4 K
-apartments supply, manual to auto    after   -10     10         -16.9        285       -3.8 K
+room heating, sensor back            after    +3      1          +0.0          0       +0.0 K
+room heating, sensor back            after    +3      2          +0.0          0       +0.0 K
+room heating, sensor back            after    +3     10          -0.3          0       -0.0 K
+room heating, sensor back            after   +10      1         -27.5         48       -0.4 K
+room heating, sensor back            after   +10      2         -29.4         49       -0.4 K
+room heating, sensor back            after   +10     10         -44.2         56       -0.7 K
+room heating, sensor back            after    -3      1          +0.0          0       +0.0 K
+room heating, sensor back            after    -3      2          +0.0          0       +0.0 K
+room heating, sensor back            after    -3     10          +0.0          0       +0.0 K
+room heating, sensor back            after   -10      1          +0.0          0       +0.0 K
+room heating, sensor back            after   -10      2          +0.0          0       +0.0 K
+room heating, sensor back            after   -10     10          +0.0          0       +0.0 K
+room heating, manual to auto         after    +3      1          +0.0          0       +0.0 K
+room heating, manual to auto         after    +3      2          +0.0          0       +0.0 K
+room heating, manual to auto         after    +3     10          +0.0          0       +0.0 K
+room heating, manual to auto         after   +10      1         -25.9         47       -0.4 K
+room heating, manual to auto         after   +10      2         -27.7         48       -0.4 K
+room heating, manual to auto         after   +10     10         -42.5         55       -0.6 K
+room heating, manual to auto         after    -3      1          +0.0          0       +0.0 K
+room heating, manual to auto         after    -3      2          +0.0          0       +0.0 K
+room heating, manual to auto         after    -3     10          +0.0          0       +0.0 K
+room heating, manual to auto         after   -10      1          +0.0          0       +0.0 K
+room heating, manual to auto         after   -10      2          +0.0          0       +0.0 K
+room heating, manual to auto         after   -10     10          +0.0          0       +0.0 K
+room heating, manual to auto         before   +3      1          +0.0          0       +0.0 K
+room heating, manual to auto         before   +3      2          +0.0          0       +0.0 K
+room heating, manual to auto         before   +3     10          +0.0          0       +0.0 K
+room heating, manual to auto         before  +10      1          +0.0          0       +0.0 K
+room heating, manual to auto         before  +10      2          +0.0          0       +0.0 K
+room heating, manual to auto         before  +10     10          +0.0          0       +0.0 K
+room heating, manual to auto         before   -3      1          +0.0          0       +0.0 K
+room heating, manual to auto         before   -3      2          +0.0          0       +0.0 K
+room heating, manual to auto         before   -3     10          +0.0          0       +0.0 K
+room heating, manual to auto         before  -10      1          +0.0          0       +0.0 K
+room heating, manual to auto         before  -10      2          +0.0          0       +0.0 K
+room heating, manual to auto         before  -10     10          +0.0          0       +0.0 K
+apartments supply, sensor back       after    +3      1          +6.0         78       +1.5 K
+apartments supply, sensor back       after    +3      2          +5.9         78       +1.5 K
+apartments supply, sensor back       after    +3     10          +5.2         76       +1.3 K
+apartments supply, sensor back       after   +10      1         +20.0        255       +4.9 K
+apartments supply, sensor back       after   +10      2         +19.7        254       +4.8 K
+apartments supply, sensor back       after   +10     10         +17.2        253       +4.2 K
+apartments supply, sensor back       after    -3      1          -6.0         77       -1.5 K
+apartments supply, sensor back       after    -3      2          -5.9         77       -1.5 K
+apartments supply, sensor back       after    -3     10          -5.2         75       -1.3 K
+apartments supply, sensor back       after   -10      1         -20.0        252       -5.1 K
+apartments supply, sensor back       after   -10      2         -19.7        252       -5.0 K
+apartments supply, sensor back       after   -10     10         -17.2        248       -4.3 K
+apartments supply, manual to auto    after    +3      1          +6.0         78       +1.5 K
+apartments supply, manual to auto    after    +3      2          +5.9         78       +1.5 K
+apartments supply, manual to auto    after    +3     10          +5.2         76       +1.3 K
+apartments supply, manual to auto    after   +10      1         +20.0        255       +4.9 K
+apartments supply, manual to auto    after   +10      2         +19.7        254       +4.8 K
+apartments supply, manual to auto    after   +10     10         +17.2        252       +4.2 K
+apartments supply, manual to auto    after    -3      1          -6.0         77       -1.5 K
+apartments supply, manual to auto    after    -3      2          -5.9         77       -1.5 K
+apartments supply, manual to auto    after    -3     10          -5.2         75       -1.3 K
+apartments supply, manual to auto    after   -10      1         -20.0        252       -5.1 K
+apartments supply, manual to auto    after   -10      2         -19.7        252       -5.0 K
+apartments supply, manual to auto    after   -10     10         -17.2        249       -4.3 K
 apartments supply, manual to auto    before   +3      1          +0.0          0       +0.0 K
 apartments supply, manual to auto    before   +3      2          +0.0          0       +0.0 K
 apartments supply, manual to auto    before   +3     10          +0.0          0       +0.0 K
@@ -72,30 +72,30 @@ apartments supply, manual to auto    before   -3     10          +0.0          0
 apartments supply, manual to auto    before  -10      1          +0.0          0       +0.0 K
 apartments supply, manual to auto    before  -10      2          +0.0          0       +0.0 K
 apartments supply, manual to auto    before  -10     10          +0.0          0       +0.0 K
-apartments hot water, sensor back    after    +3      1          +8.7         33       +1.4 K
-apartments hot water, sensor back    after    +3      2          +8.4         33       +1.4 K
-apartments hot water, sensor back    after    +3     10          +6.8         37       +1.0 K
-apartments hot water, sensor back    after   +10      1         +29.1         45       +4.7 K
-apartments hot water, sensor back    after   +10      2         +28.2         46       +4.6 K
-apartments hot water, sensor back    after   +10     10         +22.6         53       +3.3 K
-apartments hot water, sensor back    after    -3      1          -8.0         32       -1.3 K
-apartments hot water, sensor back    after    -3      2          -8.4         33       -1.4 K
-apartments hot water, sensor back    after    -3     10          -6.8         37       -1.0 K
-apartments hot water, sensor back    after   -10      1          -8.0         32       -1.3 K
-apartments hot water, sensor back    after   -10      2         -12.1         38       -1.9 K
-apartments hot water, sensor back    after   -10     10         -22.6         52       -3.3 K
-apartments fan, sensor back          after   +20      1          +3.8         39       +6.1 Pa
-apartments fan, sensor back          after   +20      2          +3.6         37       +5.8 Pa
-apartments fan, sensor back          after   +20     10          +2.5         23       +3.4 Pa
-apartments fan, sensor back          after   +50      1          +9.5         77      +15.5 Pa
-apartments fan, sensor back          after   +50      2          +9.1         75      +14.7 Pa
-apartments fan, sensor back          after   +50     10          +6.3         62       +8.6 Pa
-apartments fan, sensor back          after   -20      1          -3.8         40       -6.0 Pa
-apartments fan, sensor back          after   -20      2          -3.6         38       -5.7 Pa
-apartments fan, sensor back          after   -20     10          -2.5         24       -3.4 Pa
-apartments fan, sensor back          after   -50      1          -9.5         80      -14.7 Pa
-apartments fan, sensor back          after   -50      2          -9.1         78      -14.0 Pa
-apartments fan, sensor back          after   -50     10          -6.3         64       -8.4 Pa
+apartments hot water, sensor back    after    +3      1          +9.0         33       +1.5 K
+apartments hot water, sensor back    after    +3      2          +8.7         33       +1.4 K
+apartments hot water, sensor back    after    +3     10          +6.9         37       +1.0 K
+apartments hot water, sensor back    after   +10      1         +30.0         44       +4.9 K
+apartments hot water, sensor back    after   +10      2         +29.1         44       +4.7 K
+apartments hot water, sensor back    after   +10     10         +23.2         51       +3.5 K
+apartments hot water, sensor back    after    -3      1          -4.5         25       -0.7 K
+apartments hot water, sensor back    after    -3      2          -8.7         33       -1.4 K
+apartments hot water, sensor back    after    -3     10          -6.9         37       -1.0 K
+apartments hot water, sensor back    after   -10      1          -4.5         25       -0.7 K
+apartments hot water, sensor back    after   -10      2          -8.8         33       -1.4 K
+apartments hot water, sensor back    after   -10     10         -23.2         51       -3.5 K
+apartments fan, sensor back          after   +20      1          +4.0         41       +6.4 Pa
+apartments fan, sensor back          after   +20      2          +3.8         39       +6.1 Pa
+apartments fan, sensor back          after   +20     10          +2.6         25       +3.7 Pa
+apartments fan, sensor back          after   +50      1         +10.0         80      +16.3 Pa
+apartments fan, sensor back          after   +50      2          +9.5         77      +15.5 Pa
+apartments fan, sensor back          after   +50     10          +6.6         64       +9.3 Pa
+apartments fan, sensor back          after   -20      1          -4.0         43       -6.3 Pa
+apartments fan, sensor back          after   -20      2          -3.8         40       -6.0 Pa
+apartments fan, sensor back          after   -20     10          -2.6         25       -3.7 Pa
+apartments fan, sensor back          after   -50      1         -10.0         83      -15.5 Pa
+apartments fan, sensor back          after   -50      2          -9.5         80      -14.7 Pa
+apartments fan, sensor back          after   -50     10          -6.6         66       -9.1 Pa
 stair fan, door closes               after   +10      1          +5.0         15       +3.0 Pa
 stair fan, door closes               after   +10      2          +4.2         13       +2.4 Pa
 stair fan, door closes               after   +10     10          +0.6          9       -4.6 Pa
@@ -219,16 +219,16 @@ dh-ex2 hot water on, memory no       before  -10     10          +0.0          0
 
 One wild reading in the last cycle before the sensor leaves its range (stair fan: before a door opens)
 loop                         wild  outage s   twin %  output off %  at its end %  > 1 % for s  plant off
-room heating                  +10         3      100        -100.0         -100.0        132       -2.5 K
+room heating                  +10         3      100        -100.0         -100.0         52       -1.0 K
 room heating                  -10         3      100          +0.0           +0.0          0       +0.0 K
-room heating                  +10       600      100        -100.0           +0.0          4       -0.4 K
+room heating                  +10       600      100        -100.0           +0.0          4       -0.2 K
 room heating                  -10       600      100          +0.0           +0.0          0       +0.0 K
-apartments supply             +10         3       24         -21.3          -21.3         16       -0.5 K
-apartments supply             -10         3       24         +21.3          +21.3         16       +0.5 K
-apartments supply             +10       600       24         -21.7           +0.0          4       -0.6 K
-apartments supply             -10       600       24         +21.7           +0.0          4       +0.6 K
+apartments supply             +10         3       36         -21.3          -21.3         16       -0.6 K
+apartments supply             -10         3       36         +21.3          +21.3         16       +0.6 K
+apartments supply             +10       600       36         -21.7           +0.0          4       -0.7 K
+apartments supply             -10       600       36         +21.7           +0.0          4       +0.7 K
 apartments hot water          +10         3       69         -34.0          -34.0         29       -2.2 K
-apartments hot water          -10         3       69         +31.4          +31.4         36       +2.1 K
+apartments hot water          -10         3       69         +31.4          +31.4         35       +2.1 K
 apartments hot water          +10       600       69         -35.0           +0.0          4       -2.8 K
 apartments hot water          -10       600       69         +31.4           +0.0          4       +2.6 K
 apartments fan                +50         3       69         -12.0          -12.0          3      -12.4 Pa

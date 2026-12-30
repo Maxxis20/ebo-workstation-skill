@@ -1,0 +1,11 @@
+The MQTT test harness: messages dropped by the server, before and after the repair
+Enterprise Server 7.1, bench. The server writes a line with a count into trace.log about every five minutes, only when messages were dropped
+("Publish MQTT message failed: Buffer full, dropping new message. Count since last trace: N").
+
+trace of one room (161 points)                                      dropped per 5 min             points that arrived
+  on change, all points of a group, one client (before)             660860 to 725814 (5 lines)    not counted
+  every 10 s, one client                                            1677 to 1806 (19 lines)       157 of 161; in a trace of 9 min about 50 of them 13 times or less, the others 49 to 54
+  every 10 s, at most 60 points per client, 3 clients (now)         no line in 44 min             161 of 161, 79 times each in 11 min
+
+trace of eight rooms and the floor (295 points)
+  every 10 s, at most 60 points per client, 5 clients (now)         no line in 11 min             295 of 295, at least 76 times each in 11 min

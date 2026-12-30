@@ -4,9 +4,10 @@
     Floor1-iot.xml   import below <server>: IoT Interface <floor>_IoT, MQTT client Mqtt on the local broker.
                      Commands in: topic confroom/cmd, payload {"pointId": "<server>/<floor>/<room>/Room/Set/Offset",
                      "value": 1.5} written to any point of group In (operator values and test inputs of every room,
-                     the floor program's operator values). Trace out: groups Tr_<room>, Tr_Floor publish the signals
-                     the tests read under their EBO path (topic "Server 1/Floor1/CR103/Room/Ctrl/Mode"), on change
-                     and every 10 s.
+                     the floor program's operator values). Trace out: clients Trace1.. (at most 60 points each)
+                     publish the signals the tests read under their EBO path (topic
+                     "Server 1/Floor1/CR103/Room/Ctrl/Mode"), every 10 s. More than three trace clients: the rest are in
+                     a second IoT Interface, <floor>_IoT2.
     RoomLogs.xml     import below a room folder: Logs/T, Logs/CO2 (interval 10 s), Logs/Chart.
     iot.json         the point lists (for test.py).
 """
@@ -64,6 +65,9 @@ AHU_TR = ["AHU/ST/SP_Y1", "AHU/ST/SP_Y2", "AHU/Inputs/TE2", "AHU/Inputs/PE1", "A
           "AHU/FAN/Supply_Pressure_Active", "AHU/FAN/Pressure_Reset_En", "AHU/FAN/Supply_Pressure_Ext"]
 
 
+PER_CLIENT = 60
+
+
 def build(cfg, rooms):
     srv, fl = cfg["server"], cfg["floor"]
     base = f"{srv}/{fl}"
@@ -82,11 +86,20 @@ def build(cfg, rooms):
     ahu = f"{srv}/{cfg['ahu']['folder']}"
     # TRACE=<room>: that room in full, no other room (single-room tests); TRACE=floor: every room, short list
     tr = os.environ.get("TRACE", "floor")
-    trs = [s.mqtt_group(c, f"Tr_{r}", [f"{base}/{r}/{p}" for p in (ROOM_TR if tr == r else ROOM_MIN)], seconds=10)
-           for r in rooms if tr in (r, "floor")]
-    trs.append(s.mqtt_group(c, "Tr_Floor", [f"{base}/{p}" for p in FLOOR_TR] + [f"{ahu}/{p}" for p in AHU_TR], seconds=10))
-    for g in trs:            # on change only, EBO never publishes a value that has not moved since the import:
-        ET.SubElement(g, "PI", {"Name": "PublishAllOnCOV", "Value": "1"})     # the whole group on any change
+    # Every group as a whole at a fixed interval, NOT on change: the room models change in every cycle, so groups published on change
+    # (the form before) put a whole group in the queue all the time and more than 2000 messages a second were dropped. An interval below
+    # 10 s is refused and nothing is sent.
+    # One client sends only about 90 to 105 points per round and drops the rest, always the same points: 163 points on one client left
+    # a third of them without a value. So at most PER_CLIENT points per client, one group per client.
+    pts = [f"{base}/{r}/{p}" for r in rooms if tr in (r, "floor") for p in (ROOM_TR if tr == r else ROOM_MIN)]
+    pts += [f"{base}/{p}" for p in FLOOR_TR] + [f"{ahu}/{p}" for p in AHU_TR]
+    ifs = [iot]
+    for j, i in enumerate(range(0, len(pts), PER_CLIENT), 1):
+        if j % 4 == 0:                                 # at most 4 clients per IoT Interface: Mqtt + 3, then 4 more
+            ifs.append(s.obj(None, "iot.IoTInterface", f"{fl}_IoT{len(ifs) + 1}"))
+        tc = s.obj(ifs[-1], "iot.StandardMQTT", f"Trace{j}", {
+            "URL": "127.0.0.1", "EnableTLS": 0, "Enabled": 1, "ValueFormat": "@(Value)", "ScaleToBaseSIUnit": 0})
+        s.mqtt_group(tc, f"Tr{j}", pts[i:i + PER_CLIENT], seconds=10, event_driven=False, publish_all=True)
     return s, ins
 
 

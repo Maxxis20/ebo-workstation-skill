@@ -6,24 +6,49 @@ Supply and extract fan with duct pressure control, rotary heat recovery, heating
 filters, freeze and frost protection, night cooling and night heating. Everything is generated from Python and
 loaded into EcoStruxure Building Operation 7.1 by script (skill `ebo-workstation`).
 
-**Known fault (found 2026-12-27, by reading the program, not measured): one wrong temperature stops the unit until
-someone presses Reset.** `Freeze_Latch` takes the sensor fault flags of the coil return water (TE1) and, while the unit runs,
-of the supply air (TE2), and these flags are bare range checks without a delay. One cycle out of range therefore
-latches the freeze protection: the unit stops and the heating valve opens to 100 %. One cycle at or below 6 °C, or of
-TE2 or TE7 at or above 50 °C, latches a stop in the same way. The description asks for flags without a delay
-(`DESCRIPTION.md` 4.1, 4.5), so description and program both have to change. The repair, not made and not tested
-yet: a cause has to stand for some seconds before it latches.
+**Repaired (2026-12-27) and measured on the server (2026-12-28, table below): one wrong sample stopped the unit until someone
+pressed Reset.** Found by reading. `Freeze_Latch` took bare range checks of TE1 and TE2, and every critical cause latched in its first cycle. Now:
 
-The same holds for the other critical inputs, also by reading: one cycle of `HN_Pres_In` or `HN_Temp_In` on, or of `FA01` or `SB01`
-off, latches and stops both fans until Reset. One cycle with `Time_Schedule` off (automatic mode, no `HS10` run-on active, no night mode that takes over) stops
-the unit without a latch: the extract fan is back after 30 s, the supply fan after 60 s.
+- a critical cause has to stand for 5 s (`Crit_Delay`) before it latches: freeze, supply and exhaust fire temperature, `HN_Pres_In`, `HN_Temp_In`.
+  The fire input `FA01` and the stop button `SB01` still latch in their first cycle: that is their duty, and one false cycle of them stops the unit;
+- the controllers work on the last good reading of a temperature; a sensor is faulty after 5 s out of range (`Sens_Fault_Delay`);
+- `Time_Schedule` has an off-delay of 5 s, so that one cycle without it no longer stops the fans;
+- the pre-heat is decided 6 s after the start from an outdoor temperature that has stood on one side of its limit for 5 s, not from ONE reading.
 
-**Known property, by reading, not measured: some starts rest on ONE reading.** The outdoor temperature in the one cycle in
-which the unit starts decides whether it preheats, and with that whether the rotor is held for 20 minutes. One reading above
-9 °C on a cold day: no 75 % heating valve at the start and no rotor hold. One reading too cold, or out of range (the program then
-takes 0 °C): preheat in the heating season although it is not needed. The temperature
-and fan controllers are the blocks PIDA and PIDP; how these take their start when they are released is not known, and the
-offline interpreter of the other examples cannot run this program.
+**The price: the device commands wait too, not only the latch.** `Run` falls with `Critical_Alarm`, and that is the OR of the latches, so for 5 s
+after a real cause nothing is taken away; a cause shorter than that does not stop the unit at all. Measured in cycles of 1 s from the first wrong one ([results/twin-server.txt](results/twin-server.txt)); critical alarm, end of `Run` and end of the fan command come together:
+
+| Cause | Fans, dampers, valves react | Before |
+|---|---|---|
+| freeze (TE1, TE2 at or below `Freeze_SP`, or above the sensor range) | 1 to 5 cycles nothing, off in the 6th, `TV1` to 100 % | off in the 1st |
+| fire temperature (TE2, TE7) | 1, 4 and 5 cycles nothing, off in the 6th of 10 | off in the 1st |
+| heat supply (`HN_Pres_In`, `HN_Temp_In`) | 1 to 5 cycles nothing, off in the 6th | off in the 1st |
+| pump P1 without running feedback | after its own `P1_Fdb_Delay` of 30 s (31st cycle), nothing added | the same |
+| fire input `FA01`, stop button `SB01` | in the 1st cycle | the same |
+| schedule off | 1 and 4 cycles nothing, off after 5 s | off in the 1st |
+
+Three wrong cycles, a good one and three more do not trip either. A value out of the sensor range (150 °C) for 1 or 4 cycles, `HN_Pres_In`, `HN_Temp_In` or the schedule wrong for 1 to 4 cycles
+leave `TV1` within -0.5 .. +0.3 % and the supply air within 0.1 K of an undisturbed copy of the unit. A start with three wrong outdoor readings around it decides the pre-heat as the undisturbed copy does,
+on a cold and on a warm day; the program before got it wrong both times. All 50 cases of `twin/` pass (`results/twin-server.txt`); no I/O, the plant is the model `AHU01-SIM.aut`.
+The record carries the date but no fingerprint of the program that ran; `AHU01.aut` has not been changed since.
+
+During the 5 s of a freeze the return water control of the heating coil works on: it is active below about 20 °C return water and opens `TV1` by
+itself, on the last good reading if TE1 has left its range. A freeze thermostat or fire function that must not wait belongs in hardware or on `FA01`.
+
+**A reading that dithers across a limit trips later than 5 s after the true crossing**, because every good reading starts the 5 s again. Calculated, no plant and no server: a temperature that falls
+0.01 K per s with a dither of +-0.1 K trips 10 s after it has really crossed the limit, with +-0.3 K 19 s after it; without dither 5 s. This holds for freeze and fire temperature, and for a contact that chatters.
+
+**Known fault, by reading: a not-a-number reading counts as good.** The range check is written `(A<MinTemp)|(A>MaxTemp)`, which is false for not-a-number, so such a value would be kept as the last good
+reading. What the server makes of it in this program was not tried. The right form is `!((A>=MinTemp)&(A<=MaxTemp))`; not changed yet.
+
+**Known property: a wrong reading INSIDE the sensor range still moves the valves for minutes.** Seen on the server, but the size of one reading alone is not known: the wrong readings of the
+test follow each other every 240 s, and the unit had not settled in between. After `TE2` = 5 °C for one cycle `TV1` was 12 to 22 % further open than in the undisturbed copy; after `TE2` = 60 °C for one cycle,
+the next event, 10 to 40 %, and the supply air up to 4.7 K warmer. A part of the second is left over from the first. It was not compared with a plain PI law either. Not repaired.
+
+**Known property: some starts may rest on ONE reading.** The temperature and fan controllers are the blocks PIDA and PIDP. How they take their start when they are released was not measured on this unit, and the
+offline interpreter of the other examples cannot run this program (it has function block hierarchies). What another example shows on the server (`../dh-ex2/wrong-state-server.txt`, the program before its
+repair): a PIDA forced to 0 % (mode 3) while its measured value reads 150 °C for one or two cycles does not open afterwards, so it does not take that value into its memory while it is forced.
+Not known: what a wrong FIRST reading after the release does on the server, and anything about PIDP. The choice of pre-heat at the start no longer rests on one reading (above).
 
 **What can be forced past the protections (measured 2026-12-27 on the server, WorkStation 7.1 with an administrator).** The eight latches of the critical
 alarms and `Critical_Alarm` are computed values, and none of the three ways that were tried moves them:
@@ -34,6 +59,10 @@ alarms and `Critical_Alarm` are computed values, and none of the three ways that
 - WorkStation refuses to bind the output of another program to `Freeze_Latch` or to `Critical_Alarm`.
 
 Not tried: a binding brought in by an import file, a Script program, the program in a controller.
+
+This is why `Critical_Alarm` is built from the latches alone and not from latches and causes. A latch is set 5 s after its cause (`Crit_Delay`; pump P1 after `P1_Fdb_Delay`; fire input and
+stop button at once), its reset is refused while the cause stands, and none of the ways tried forces it away. OR-ing in the causes would take the 5 s away again: one wrong reading
+would stop the unit, the fault repaired above (by reading, and the force measured as above).
 
 **The program's inputs and output blocks can be forced, and no protection in the program helps against that.** Each has a `Force` button.
 - *Input.* `FA01` forced to off set `Fire_Latch` (measured). The other way round, `FA01` forced to on hides a fire alarm for as long as the force stands (by reading); the same holds

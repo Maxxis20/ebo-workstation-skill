@@ -10,7 +10,7 @@ def build():
     p = Program("DH-ex2")
     # set values that are block parameters: program constants (properties of the program object)
     for n, v in [("TOUT_FILT_T", 900), ("DHW_ALM_DLY", 300), ("SUM_DLY", 3600), ("CRV_N20", 58), ("CRV_0", 41),
-                 ("CRV_P20", 20), ("TS_MIN", 18), ("TS_MAX", 70), ("HEAT_ALM_DLY", 600)]:
+                 ("CRV_P20", 20), ("TS_MIN", 18), ("TS_MAX", 70), ("HEAT_ALM_DLY", 600), ("SENS_DLY", 5)]:
         p.const(n, v)
 
     def sv(m, name, v):                         # public set value
@@ -35,6 +35,19 @@ def build():
         p.wire(c, c, "TSg")                                             # own output back to the tracking signal
         return c
 
+    def late(m, name, now, public=False):       # true when `now` has been true for SENS_DLY seconds; false at once
+        d = p.block("DELAY", name, ["SENS_DLY", 0], public=public, module=m); p.wire(now, d)
+        return d
+
+    def sensor(m, name, start):
+        """Temperature -> (reading, value for the loop, fault). Out of range: the loop gets the last good reading at once, the
+        fault that closes the valve comes after SENS_DLY. One bad sample must not switch the PID off: that empties its memory."""
+        te = x(m, "XPR", name, "A", {"A": p.block("RI", name + "_IN", [0], module=m)}, True)
+        bad = x(m, "XPB", name + "_BAD", "A<-20|A>120", {"A": te})
+        good = p.block("SHR", name + "_GOOD", [start], public=True, module=m)
+        p.wire(te, good, "D"); p.wire(x(m, "XPB", name + "_OK", "!b", {"b": bad}), good, "c")
+        return te, good, late(m, name + "_FAULT", bad, True)
+
     # 1 OUTDOOR
     m = "OUTDOOR"
     te2b_in = p.block("RI", "TE2B_IN", [0], module=m)
@@ -45,13 +58,12 @@ def build():
 
     # 2 TC1_DHW
     m = "TC1_DHW"
-    te1 = x(m, "XPR", "TE1", "A", {"A": p.block("RI", "TE1_IN", [0], module=m)}, True)
-    f1 = x(m, "XPB", "TE1_FAULT", "A<-20|A>120", {"A": te1}, True)
+    te1, te1_g, f1 = sensor(m, "TE1", 58)
     p1 = x(m, "XPB", "P1_RUN", "A>0.5", {"A": sv(m, "DHW_ENABLE", 1)}, True)
     pf1 = x(m, "XPB", "P1_FAULT", "A>0.5", {"A": p.block("RI", "P1_FLT_IN", [0], module=m)}, True)   # motor protection of P1 (HS)
     x(m, "XPI", "P1_ST", "f?2:(r?1:0)", {"f": pf1, "r": p1}, True)        # 0 stopped, 1 running, 2 fault: for displays
     en1 = x(m, "XPB", "DHW_CTRL_EN", "p&!f", {"p": p1, "f": f1})      # a P1 fault only alarms: tapping still flows through the exchanger
-    tv1 = pid(m, "TV1", te1, sv(m, "DHW_SP", 58), en1, sv(m, "DHW_PID_P", 60), sv(m, "DHW_PID_I", 15))
+    tv1 = pid(m, "TV1", te1_g, sv(m, "DHW_SP", 58), en1, sv(m, "DHW_PID_P", 60), sv(m, "DHW_PID_I", 15))
     a1 = x(m, "XPB", "DHW_ALM_RAW", "e&(A>B|A<C)", {"A": te1, "B": sv(m, "DHW_HI_LIM", 65), "C": sv(m, "DHW_LO_LIM", 50), "e": en1})
     alm1 = p.block("DELAY", "DHW_TEMP_ALM", ["DHW_ALM_DLY", 0], public=True, module=m); p.wire(a1, alm1)
     p.wire(tv1, p.block("RO", "TV1_OUT", module=m)); p.wire(p1, p.block("BO", "P1_OUT", module=m))
@@ -64,14 +76,13 @@ def build():
     sset = x(m, "XPB", "SUM_SET", "d&!r", {"d": hot_d, "r": res})       # reset dominant: never set and reset together
     summer = p.block("SR", "SUMMER", [0], public=True, module=m); p.wire(sset, summer, "s"); p.wire(res, summer, "r")
     p2 = x(m, "XPB", "P2_RUN", "A>0.5&!s", {"A": sv(m, "HEAT_ENABLE", 1), "s": summer}, True)
-    te2a = x(m, "XPR", "TE2A", "A", {"A": p.block("RI", "TE2A_IN", [0], module=m)}, True)
-    f2a = x(m, "XPB", "TE2A_FAULT", "A<-20|A>120", {"A": te2a}, True)
+    te2a, te2a_g, f2a = sensor(m, "TE2A", 40)
     crv = p.block("CURVE", "HEAT_CURVE", [1, -20, "CRV_N20", 0, "CRV_0", 20, "CRV_P20"], module=m); p.wire(te2b_f, crv)
     sp2 = p.block("LIMIT", "HEAT_SP", ["TS_MIN", "TS_MAX"], public=True, module=m); p.wire(crv, sp2)
     pf2 = x(m, "XPB", "P2_FAULT", "A>0.5", {"A": p.block("RI", "P2_FLT_IN", [0], module=m)}, True)   # motor protection of P2 (HS)
     x(m, "XPI", "P2_ST", "f?2:(r?1:0)", {"f": pf2, "r": p2}, True)
-    en2 = x(m, "XPB", "HEAT_CTRL_EN", "p&!f&!g", {"p": p2, "f": f2a, "g": pf2})   # no flow without P2: close TV2, do not waste district heat
-    tv2 = pid(m, "TV2", te2a, sp2, en2, sv(m, "HEAT_PID_P", 40), sv(m, "HEAT_PID_I", 60))
+    en2 = x(m, "XPB", "HEAT_CTRL_EN", "p&!f&!g", {"p": p2, "f": f2a, "g": late(m, "P2_FAULT_D", pf2)})   # no flow without P2: close TV2 (after SENS_DLY), do not waste district heat
+    tv2 = pid(m, "TV2", te2a_g, sp2, en2, sv(m, "HEAT_PID_P", 40), sv(m, "HEAT_PID_I", 60))
     a2 = x(m, "XPB", "HEAT_ALM_RAW", "A>B|A<C", {"A": te2a, "B": sv(m, "HEAT_HI_LIM", 80), "C": sv(m, "HEAT_LO_LIM", 8)})
     alm2 = p.block("DELAY", "HEAT_TEMP_ALM", ["HEAT_ALM_DLY", 0], public=True, module=m); p.wire(a2, alm2)
     p.wire(tv2, p.block("RO", "TV2_OUT", module=m)); p.wire(p2, p.block("BO", "P2_OUT", module=m))

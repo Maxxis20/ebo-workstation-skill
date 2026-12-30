@@ -5,7 +5,8 @@
 
 The room model has a time constant of 300 s. Here that one number of RoomSim.aut is set to 300 to 7200 s, everything else as it is (sensor
 dither, 60 s valve lag). Beside the program the plain law with the same gain and Ti: u = P + I, clamped 0..100, no
-integration further into a limit, no release rule, integral kept through hand operation and restart.
+integration further into a limit, no release rule, integral kept through hand operation and restart. In the plain run the
+program gets the plain law's valve as its manual value, because the airflow it asks for depends on its valve.
 A: nothing happens for 24 h after a cold start; what valve and room do in the last 4 h. One case also after 72 h.
 B: heating from a settled loop, then 100 % by hand, an hour of standby (set value 2 K lower) or a restart (every memory of
 the program at its start value). "Cold by" is the largest shortfall in the 4 h after it.
@@ -50,7 +51,7 @@ def run(S, side, plain, warm, event=None, dur=0, load=None, after=14400):
     for k, v in dict(T_Sup=18, P_Duct=80, RH_Base=30, CO2_Out=420, OT=outdoor).items():
         m.ext[ps[k]] = float(v)
     m.set("Test/Gain_W", float(heat))
-    integral = load or 0.0
+    integral, y = load or 0.0, 0.0
     for k in range(-warm - dur, after):
         for n in ("T", "RH", "CO2", "Flow", "Damper"):
             c.ext[pc[n]] = m.get("Model/" + n)
@@ -60,6 +61,8 @@ def run(S, side, plain, warm, event=None, dur=0, load=None, after=14400):
         c.set(f"Set/{valve}_Man", man); c.set("Set/Mode_Ovr", 2.0 if standby else 0.0)
         if k == 0 and event == "restart":
             old, c = c, Instance(C, "Room"); c.ext.update(old.ext)
+        if plain and man < 0:            # the program follows the plain law's valve: the airflow it asks for depends on it
+            c.set(f"Set/{valve}_Man", y)
         C.step(c.v, c.st, c.ext, CLK)
         y, t = c.get(f"Ctrl/{valve}_Cmd"), m.get("Model/T")
         if plain and man < 0:
