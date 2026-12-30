@@ -74,8 +74,8 @@ A wrong reading that lasts moves a plain PI too: 10 cycles at 90 °C leave the h
 **Known fault, NEW in this version (found 2026-12-30): after a restart of the program the extract fan comes up slower than before, without any wrong reading.** Offline on the plant model, all memories lost,
 set value 120 Pa: the fan stays at its minimum of 20 % for the first 10 s, and the duct pressure falls to 27.7 Pa; with the program before it fell to 48.3 Pa. The fan command is up to 17.5 % below that of the program
 before, more than 1 % for 132 s. Beside the plain law, which keeps its integral, it is more than 1 % off for 175 s (154 s before). The cause: when the P part is
-below the fan's minimum of 20 %, the integral of `vpi` has 0 as its lower bound and not what is missing to 20 %. After a restart it begins at 0, and the sum of both has to climb to 20 % before the fan follows. A fan that is stopped and started again in normal operation is not affected, and neither are the
-two valves (at most 0.13 % apart). Not repaired yet.
+below the fan's minimum of 20 %, the integral of `vpi` has 0 as its lower bound and not what is missing to 20 %. After a restart it begins at 0, and the sum of both has to climb to 20 % before the fan follows. A fan that is stopped and started again in normal operation is affected at the low set value
+of 70 Pa: up to 5.9 % too slow beside a plain PI law, more than 1 % for 109 s; at 120 and 160 Pa it is not (offline, stopped for 5 min; the record follows with the next version). The two valves are not affected (at most 0.13 % apart). Not repaired yet.
 
 *On the server*, this program, the one before and the plain law side by side on three copies of the plant models ([results/twin-server.txt](results/twin-server.txt)).
 The record carries the date but no fingerprint of the program that ran; `Sub.aut` and `Fan.aut` have not been changed since.

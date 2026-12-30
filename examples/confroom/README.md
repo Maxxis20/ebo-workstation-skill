@@ -83,7 +83,7 @@ changeover were run offline only:
   | 15 min | 0.76 / 0.55 K | 0.67 / 0.47 K |
   | 30 min | 0.13 / 0.09 K | 2.10 / 1.70 K (its valves swung) |
 
-  What the wait buys: a wrong reading of up to about 110 s does not open the other valve; one of 180 s does (60 %). That was seen offline; no record of it is in `results/`.
+  What the wait buys: heating, and a reading 10 K too high: up to 120 s of it do not open the cooling valve; 130 s open it to 20 %, 180 s to 82 % (offline, 300 s room; the record follows with the next version).
 - *The release delay.* A valve without demand may stay partly open for up to 10 min. With 0 or 2 min a fast room (150 and 300 s) never settled: each overshoot shut the valve.
 - *After a sensor fault in a room that has become warm*: the program before shut the valve in the first cycle. Now the loop goes down from the fault position at its own pace: 30 % to
   0 in 7.5 min with the room 1 K above the set value (offline, no record of it in `results/`), if the room was cold when the sensor failed.
