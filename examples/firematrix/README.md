@@ -130,6 +130,13 @@ over. Alarms: overpressure (> 60 Pa for 5 s), pressure low (< 30 Pa for 60 s, do
 (speed / 100)^2, / 8 with a door open, first order 3 s, while the fan's run feedback is on (about 75 % for 45 Pa).
 Known limit (by reading, not measured): the PI starts each cycle from its own clamped output, so a limit of 0 or 100 % that acts for one cycle overwrites its integral. At
 75 % speed that takes one wrong pressure reading roughly 125 Pa too high or 42 Pa too low (1 s cycle); smaller errors do not reach a limit.
+
+**Known fault, found 2026-12-30, offline, not repaired: ONE not-a-number pressure reading takes the stair fan's control away for good.** The PI starts each cycle from its own output of the cycle before and the reading has no
+range check, so one such reading leaves not-a-number in its memory, and the speed command stays not-a-number although the readings are right again. Offline in the interpreter; whether a server ever delivers such a reading, and what it makes
+of the command, was not tried. Two shorter wrong values, beside an undisturbed twin at 75 % and 45 Pa: one cycle (1 s) without the fan command sets the PI back to its start value, 12.6 % too slow afterwards, more than 1 % for 33 s, up to
+15.7 Pa too low; one reading of 300 Pa makes the fan up to 12.3 % too fast afterwards, more than 1 % for 30 s, after 1 s at 0 %. *What to do today:* taking the fan command away for one cycle clears it (offline: 74.5 % again after 40 s), but
+nobody will do that in a fire: before the program is used in a building give `DP` a range check, `!((A>=lo)&(A<=hi))`, that holds the last good reading.
+
 Make-up air (a damper per side that opens before extract and closes after it) is NOT built: it needs two more
 columns in the matrix and a prerequisite on the extract fans.
 

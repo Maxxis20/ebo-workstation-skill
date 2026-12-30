@@ -71,6 +71,19 @@ The seconds are the time more than 1 % off. Of 69 cases (wrong readings for 1, 2
 below 0. The restart is judged on its last 10 minutes only, which hides the fault that follows here.
 A wrong reading that lasts moves a plain PI too: 10 cycles at 90 °C leave the hot water valve up to 31 % too far open for 58 s.
 
+**Known fault, found 2026-12-30, offline, not repaired: after a start the heating curve begins at 0 °C outside.** The outdoor temperature goes through a filter of 2 h (`Outdoor/OT_F`), and its memory starts at 0 °C, not at
+the reading. Until it has caught up the supply set value `TV1/TS_SP` is that of a warmer day in the cold (house too cold) and of a colder day in warm weather. It happens whenever the program starts without its memories, for
+instance after it was loaded again. Offline in the interpreter, `Warp` 1, no shift, supply set value in °C:
+
+| Outdoor | Right | At the start | After 15 min | 2 h | 4 h | 8 h |
+|---|---|---|---|---|---|---|
+| -20 °C | 59 | 41 | 43.1 (16 K too low) | 52.4 (6.6 K) | 56.6 | 58.7 |
+| -10 °C | 50 | 41 | 42.1 | 46.7 | 48.8 | 49.8 |
+| +10 °C | 30 | 41 | 39.7 (10 K too high) | 34.0 | 31.5 | 30.2 |
+
+*What to do today* (by reading, not tried): `OT_F` is a computed value and cannot be written. Do not load the program again in a cold spell; if it must be, add the missing kelvins by hand with `TV1/Shift_Man`,
+less as the filter catches up, and set it back to 0 after some hours.
+
 **Known fault, NEW in this version (found 2026-12-30): after a restart of the program the extract fan comes up slower than before, without any wrong reading.** Offline on the plant model, all memories lost,
 set value 120 Pa: the fan stays at its minimum of 20 % for the first 10 s, and the duct pressure falls to 27.7 Pa; with the program before it fell to 48.3 Pa. The fan command is up to 17.5 % below that of the program
 before, more than 1 % for 132 s. Beside the plain law, which keeps its integral, it is more than 1 % off for 175 s (154 s before). The cause: when the P part is

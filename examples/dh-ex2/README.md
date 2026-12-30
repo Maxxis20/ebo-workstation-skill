@@ -25,7 +25,11 @@ remembers while it is forced to 0 %. The alarm for a pump fault still comes at o
 alarm (one row in 10 s, no row fell into the few seconds it stood), only the valve that the fault shuts. A wrong value INSIDE the sensor range still reaches the controller.
 
 **Known fault, by reading: a not-a-number reading counts as good.** The range check is written `A<-20|A>120`, which is false for not-a-number, so such a value would be kept as the last good reading. What the
-server makes of it was not tried, and the interpreter shows no effect. The right form is `!((A>=-20)&(A<=120))`; not changed yet.
+server makes of it was not tried. Offline in the interpreter ONE such reading of TE1 or TE2A takes the output of that controller away for good; `DHW_ENABLE` or `HEAT_ENABLE` at 0 for a few seconds and back to 1 clears it. The right form is `!((A>=-20)&(A<=120))`; not changed yet.
+
+**Known fault, found 2026-12-30, offline, not repaired: after a start the heating curve begins at 0 °C outside.** The outdoor temperature goes through a filter (`TOUT_FILT_T`, 900 s) that starts at 0 and not at the
+reading. Offline in the interpreter, heating set value `HEAT_SP`: at -20 °C outside 41 °C at the start instead of 58, 51.7 after 15 min (6 K too low), 55.7 after 30 min, 57.7 after 1 h; at +10 °C it is 41 instead of 30.5,
+34.4 after 15 min. That the filter block starts at 0 on a server too was not measured. *What to do today* (by reading, not tried): after a start set `TOUT_FILT_T` to its minimum of 10 s for a minute, then back to 900.
 
 On an Enterprise Server 7.1, 4 h in real time, this program and the one before, each beside its plant model, against an undisturbed copy (`wrong-state-server.txt`, one row in 10 s; the record carries
 the date but no fingerprint of the program that ran; the program has not been changed since):
