@@ -43,12 +43,16 @@ reading. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)
 for good: after TE1 its command is not-a-number, after TE2 or TE7 it stays at 0 % with the unit running, and there is no trip; the fans, the cooling valve and the heat recovery go on. Neither `Reset` nor 60 s without the schedule brings
 it back; a new start of the program with empty memories does. The right form is `!((A>=MinTemp)&(A<=MaxTemp))`; not changed yet.
 
-**Known property: a wrong reading INSIDE the sensor range still moves the valves for minutes.** Seen on the server, but the size of one reading alone is not known: the wrong readings of the
-test follow each other every 240 s, and the unit had not settled in between. After `TE2` = 5 °C for one cycle `TV1` was 12 to 22 % further open than in the undisturbed copy; after `TE2` = 60 °C for one cycle,
-the next event, 10 to 40 %, and the supply air up to 4.7 K warmer. A part of the second is left over from the first. It was not compared with a plain PI law either. Not repaired.
+**Known fault: ONE wrong reading inside the sensor range can move the supply air for three quarters of an hour.** Calculated OFFLINE with this program and its plant model in the interpreter (nested blocks laid flat, PIDP taken as PIDA), not run on a server
+as a single event: unit running at 0 °C outside, `TE2` reads 60 °C for 1 s. The heating valve `TV1` opens from 10 to 61 %, the supply air goes up to 6.2 K too warm and then 3.7 K too cold, and it takes 47 min until it stays within 0.5 K of the
+undisturbed run. *Why:* the heating controller goes on from the final command of the cycle before; the high reading drives that command to 0, and the next good reading adds the whole jump of the error on top of the 0. The same second with `TE2` = 5, 15 or 25 °C,
+`TE1` = 5 °C or `TE7` = 60 °C moves the valve in that one second only (by up to 56 %) and the supply air by 0.1 K at most.
+
+*Seen on the server* (7.1, 2026-12-28), where the wrong readings of the test follow each other every 240 s and the unit had not settled in between: after `TE2` = 5 °C for one cycle `TV1` was 12 to 22 % further open than in the undisturbed copy; after `TE2` = 60 °C
+for one cycle, the next event, 10 to 40 %, and the supply air up to 4.7 K warmer. A part of the second is left over from the first. It was not compared with a plain PI law. Not repaired.
 
 **Known property: some starts may rest on ONE reading.** The temperature and fan controllers are the blocks PIDA and PIDP. How they take their start when they are released was not measured on this unit, and the
-offline interpreter of the other examples cannot run this program (it has function block hierarchies). What another example shows on the server (`../dh-ex2/wrong-state-server.txt`, the program before its
+offline interpreter runs this program only with its nested blocks laid flat and PIDP taken as PIDA, so it does not answer that. What another example shows on the server (`../dh-ex2/wrong-state-server.txt`, the program before its
 repair): a PIDA forced to 0 % (mode 3) while its measured value reads 150 °C for one or two cycles does not open afterwards, so it does not take that value into its memory while it is forced.
 Not known: what a wrong FIRST reading after the release does on the server, and anything about PIDP. The choice of pre-heat at the start no longer rests on one reading (above).
 
