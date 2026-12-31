@@ -93,6 +93,18 @@ before, more than 1 % for 132 s. Beside the plain law, which keeps its integral,
 below the fan's minimum of 20 %, the integral of `vpi` has 0 as its lower bound and not what is missing to 20 %. After a restart it begins at 0, and the sum of both has to climb to 20 % before the fan follows. A fan that is stopped and started again in normal operation is affected at the low set value
 of 70 Pa: up to 5.9 % too slow beside a plain PI law, more than 1 % for 109 s; at 120 and 160 Pa it is not (offline, stopped for 5 min; the record follows with the next version). The two valves are not affected (at most 0.13 % apart). Not repaired yet.
 
+**Known fault: a meter change counts as water drawn.** Found 2026-12-31 by reading and running this program OFFLINE (interpreter, not EBO); on a server it was not looked for. When a water meter is replaced and its count starts at 0 again, the program adds the old
+count as an offset, but one cycle too late. For that one cycle `Water/Cold_Total`, `Water/Hot_Total` and `Bldg/W_Month` lose the count of the old meter, and the day litres go below zero by what the meter showed at midnight. The way back counts as water drawn: `Water/Flow_Lpm` shows the
+**whole history of the meters** as the flow of one minute. With nobody drawing: 170 l/min with 170 l on the two meters (test clock 60 times faster), 644 l/min with 644 l and 25 064 l/min with 25 064 l, each for 60 s (real clock speed).
+*What follows from it, run in this program with both meters changed at once:*
+- **Burst alarm: no** with the delays as delivered (`Set/Burst_Fast_Delay` 300 s; also none at 150 and 180 s). **With 120 s or less it trips falsely** (tried 60, 90, 120 s). No running-water alarm, no other alarm in the 30 h after it.
+- **Total, day, month and night figures: right again one cycle later** and 30 h later the same as without a change, if the change falls at any ordinary moment.
+- **If the change falls exactly into the cycle in which a figure is taken** (one second each), that figure stays wrong. At midnight: the day litres hold the whole history of the meter all day and then stand in `Cold_Last_Day` (15 406 instead of 252 l), or, one second earlier, `Cold_Last_Day` is
+below zero (-14 903 l). At 02:00 one night counts towards the night-flow alarm (`Nights_Flow` 1; the alarm needs 3). At 05:00 `Night_L` is below zero (-24 839 l) until the next night. On a full hour the litres of that hour hold the whole history.
+
+*What to do today:* do not change a meter on the full hour, and leave `Burst_Fast_Delay` at 300 s. **The test `meter` of this version could not find this:** it printed the total from before the change and never compared it with the one after. Its "passed" in the table below, offline and
+on the server, says nothing about "total never falls". Not repaired in this version; repaired in the next.
+
 *On the server*, this program, the one before and the plain law side by side on three copies of the plant models ([results/twin-server.txt](results/twin-server.txt)).
 The record carries the date but no fingerprint of the program that ran; `Sub.aut` and `Fan.aut` have not been changed since.
 Difference to the plain law, lowest .. highest, from 3 s after the wrong reading:
@@ -324,7 +336,7 @@ the MQTT round trips.
 | 3 | `cold` | 19.5 degC: alarm between delay - 10 min and delay + 2 min (6 h; 1 h short); too warm 25.5 the same; none with the heating off | passed | passed (57.5 / 56.7 min of 60) |
 | 4 | `humid` | 2 h at 85 %: none; 65 % -> 7-day alarm at the 7th midnight (-30 min .. +1 h), none before; moisture excess with it (8.6 g/m3); 80 % -> peak alarm after the delay (-10 .. +12 min) | passed | passed (100 min at 85 %: none; 7-day alarm at 164.7 h; moisture 8.7 g/m3; peak after 2.06 h) |
 | 5 | `leaks` | 48 h normal: none (Leak_Since unchanged); toilet 6 l/h 2 h 45..3 h 15; burst 4..7 min (5.0 min at warp 60, 6.1 min at warp 4), 250 l lost in 10 min; bath 15 l/min 10 min: none; wet at once; drip: night rule on the 3rd night, never "running" | passed | passed (toilet 2.76 h; burst 5.3 min, 26.1 l/min counted; bath none; wet 0.7 min; drip 3rd night) |
-| - | `meter` | meter swap: total never falls and counts on; battery 15 % -> low at next report; stuck value -> flat fault delay -20 .. +20 min, clears | passed | passed (flat fault at 58.1 min of 60) |
+| - | `meter` | meter swap: total never falls and counts on (**not proven by this test, see the known fault above**); battery 15 % -> low at next report; stuck value -> flat fault delay -20 .. +20 min, clears | passed | passed (flat fault at 58.1 min of 60) |
 | 6 | `curve` | -20 / 0 / +10 -> SP and supply 59 / 41 / 30 +-1 for 10 min; +5 K step settles in 84 s real (limit 600); 3 s spike of -40 degC: valve moves 0.01 % (<= 2), no fault; manual 60 % -> auto: no rise, closes; HL trips, beats manual 60 %, latched, bumpless reset | passed | passed (59.0 / 41.0 / 30.0; step settles in 80 s; spike 0.34 %; bumpless; HL latched) |
 | A2 | `retn` | primary return 50 degC: alarm after the delay +-2 min (1 h; 30 min short); heating off: none | passed | passed (30.0 min of 30; velocity PI build) |
 | 7 | `summer` | mean 16: stays on; 20 -> summer, pump off, valve 0; Monday 10:00 exercise 5 min, valve 100 then 0; none Tuesday; 16 holds; 10 -> back | passed | passed (exercise 10:00 for 5 min, pump on, valve 100 then 0; none Tuesday; hysteresis) |
