@@ -372,6 +372,10 @@ Runs 6 and 7 (`results/run-room-6.log`, `results/run-room-7.log`, 2026-12-10) we
 plus sensor ranges T 5..50 degC, RH 1..100 %RH, CO2 200..5000 ppm and the 20 s start hold; deploy-12 is deploy-11 with one floor signal renamed
 (`Reset_Hold`) and the pop-up's dew point shown as `--` while the room's temperature or humidity is bad. The floor tests below ran on deploy-11 and deploy-12.
 
+**Known weakness of the live results below (found 2026-12-31): they were read over a path that can give an old answer.** The bench read the server machine through its hypervisor's agent, and that path sometimes hands out the answer of an EARLIER call, without an error. Measured on 2026-12-31 on the same machine, with a number in every call: 7 foreign answers in 250 calls. How often it happened on the days of these tests is not known.
+*What it could have done (by reading):* the bench took the newest value of each point from an answer and had no time beside it, so an older full reading would have counted as the present one. A check that waits for a state could then pass on an old reading in which that state stood; a check that a state holds in every sample could fail for nothing. The only guard was a check for short answers. The programs are not concerned, only the proof. No test was found wrong; none was rerun yet with a reader that refuses such answers. **Take "pass" in the live results as "passed, read without this protection".** The offline results are not concerned.
+On the EBO machine itself, where the published `scripts/ebo.sh` runs, PowerShell is started directly and this path is not used.
+
 | Test | What it proves | Result |
 |---|---|---|
 | `unocc` | schedule closed, room empty: mode 3, set values 16 / 28, airflow set value = `q_unocc`, room settles and holds 16 +- 0.5 degC for 60 s | pass (run 8, 2026-12-28, lossy trace) |

@@ -304,6 +304,10 @@ the programs running (and the power alarm at start, see HMI).
 
 ## Live on the server
 
+**Known weakness of these results (found 2026-12-31): they were read over a path that can give an old answer.** The bench read the server machine through its hypervisor's agent, and that path sometimes hands out the answer of an EARLIER call, without an error. Measured on 2026-12-31 on the same machine, with a number in every call: 7 foreign answers in 250 calls. How often it happened on the days of these tests is not known.
+*What it could have done (by reading):* the bench took the newest value of each point from an answer and had no time beside it, so an older full reading would have counted as the present one. A check that waits for a state could then pass on an old reading in which that state stood; a check that a state holds in every sample could fail for nothing. The event files and the damper test report in `results/live/` come from the same readings. The programs are not concerned, only the proof. No test was found wrong; none was rerun yet with a reader that refuses such answers. **Take "pass" in the live results as "passed, read without this protection".** The offline results are not concerned.
+On the EBO machine itself, where the published `scripts/ebo.sh` runs, PowerShell is started directly and this path is not used.
+
 All live results in `results/live/` except D1..D7 (footnote ¹) ran on the build deployed on 2026-12-17/18 (`deploy.sh` steps 1..12, read
 back 831 values / 0 differ) after its 16 files on the server machine were checked equal to the local ones by
 SHA-256. Earlier live runs of T1, T6 and T7 had run on older Cause / DTest / Damper programs (a file copy to the
