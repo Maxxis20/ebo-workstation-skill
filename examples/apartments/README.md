@@ -105,6 +105,15 @@ below zero (-14 903 l). At 02:00 one night counts towards the night-flow alarm (
 *What to do today:* do not change a meter on the full hour, and leave `Burst_Fast_Delay` at 300 s. **The test `meter` of this version could not find this:** it printed the total from before the change and never compared it with the one after. Its "passed" in the table below, offline and
 on the server, says nothing about "total never falls". Not repaired in this version; repaired in the next.
 
+**Known fault: a room sensor that comes back after a long silence counts as stuck.** The check for a value that does not move (`Sensor/T_Flat`) also runs its timer while no report comes, and in that time the held value cannot move.
+*Measured on the server (7.1.1, 2026-12-31, test `stale` with its short times: `Set/Flat_Time` 1 h, test clock 60 times faster):* after about 3 h without a report the reports came back; `Age`, `Stale` and `Missing` were right at once, but `Sensor_Fault` came on and `T_Valid`
+stayed 0 for 30 min of simulated time, until the value had moved more than 0.05 K from the one before the silence (22.07, then 22.05, 22.04, 22.01 °C). Earlier runs of the same test passed: there the first report happened to differ enough.
+*By reading, not run:* with the times as delivered (`Flat_Time` 6 h) it needs a silence longer than 6 h, and the false fault lasts for one or more reports, for as long as the value stays within 0.05 K. The humidity has the same check (0.2 %RH) and the same fault.
+*What the operator sees (by reading, except `Any_Alarm`, measured):* the alarm "Apartment sensor fault: out of range or flat" and its lamp in the pop-up, `Any_Alarm` stays on, while the temperature shown is right.
+*What it does to the room (by reading):* the apartment has no output of its own, so nothing moves there. Its temperature stays out of the building mean (`T_Use` -99, `N_Valid` one less) for that much longer than the silence itself, so the room compensation of the heating curve works without it. If many
+sensors were silent together, for example after a failed radio gateway, and fewer than 60 % are valid (`Comp/Valid_Min`), the compensation stays off (target 0, alarm `Few_Valid`) until enough values have moved.
+*What to do today:* after a long silence, look at the value and its age before you change a sensor. Not repaired in this version.
+
 *On the server*, this program, the one before and the plain law side by side on three copies of the plant models ([results/twin-server.txt](results/twin-server.txt)).
 The record carries the date but no fingerprint of the program that ran; `Sub.aut` and `Fan.aut` have not been changed since.
 Difference to the plain law, lowest .. highest, from 3 s after the wrong reading:
@@ -158,7 +167,7 @@ and a false new month, which latched the monthly figures; test `clock`).
 - Sensor age: seconds since the report counter (`Seq`, the LoRaWAN frame counter on a real sensor) last changed.
   `Stale` age > 45 min (`Stale_Time`), `Missing` > 6 h; out of range `!((T>=5)&(T<=40))`, RH 5..100 (a NaN fails
   both comparisons, so it counts as bad); **flat line**: not moved by 0.05 K / 0.2 %RH for 6 h while reports
-  arrive (reference taken only when the value leaves the band, so it is not refreshed while the fault is on; clears
+  arrive (**after a silence longer than that it trips falsely, see the known fault above**; reference taken only when the value leaves the band, so it is not refreshed while the fault is on; clears
   when the value moves). Battery low < 20 %. `T_Valid = ready & !stale & !bad`. A stale value stays on the input
   (display) but `T_Use = -99` and no statistics or control use it.
 - Window: the highest of four 5-min samples (20 min) minus the present value > 1.5 K -> `Window` for 60 min from
@@ -331,7 +340,7 @@ the MQTT round trips.
 | # | Test | Pass condition (short) | Offline (autsim) | EBO (live, S1) |
 |---|---|---|---|---|
 | A6 | `clock` | DST on / off (last Sundays of March, October), Monday 1 March, 31 Dec -> Fri 1 Jan, leap day: hour, weekday, date right, new days / months only on a date change; sim clock set to the same date: no new day. Live: the Site clock = the server machine's local time, WDay_Ofs found | passed | passed (hour, date, weekday = the server's local time) |
-| 1 | `stale` | stale seen at age 45..46 min, missing at 6 h (2 h short); consistent at every sample; while stale: value held, T_Use -99, N_Valid 0, no alarm; missing -> alarm; back within 11 min | passed | passed (stale at 46.2 min, missing at 2.02 h) |
+| 1 | `stale` | stale seen at age 45..46 min, missing at 6 h (2 h short); consistent at every sample; while stale: value held, T_Use -99, N_Valid 0, no alarm; missing -> alarm; back within 11 min (**this last check passes or fails by the chance of the first value after the silence, see the known fault above**) | passed | passed (stale at 46.2 min, missing at 2.02 h); a later run failed: back after 30 min |
 | 2 | `window` | 2 K drop -> flag within 20 min, off 59..61 min later (1 min resolution), T_Use -99 | passed | passed (flag after 2 min, off after 58 min) |
 | 3 | `cold` | 19.5 degC: alarm between delay - 10 min and delay + 2 min (6 h; 1 h short); too warm 25.5 the same; none with the heating off | passed | passed (57.5 / 56.7 min of 60) |
 | 4 | `humid` | 2 h at 85 %: none; 65 % -> 7-day alarm at the 7th midnight (-30 min .. +1 h), none before; moisture excess with it (8.6 g/m3); 80 % -> peak alarm after the delay (-10 .. +12 min) | passed | passed (100 min at 85 %: none; 7-day alarm at 164.7 h; moisture 8.7 g/m3; peak after 2.06 h) |
