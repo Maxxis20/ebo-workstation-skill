@@ -205,6 +205,11 @@ Sched, AHU_Run, HV_Fault, CV_Fault), `Meas` (public copies of the measurements f
   bindings were live and 0 was inside the range. After the same kind of restart on build deploy-11 (2026-12-11)
   every room recorded heating max 0.0 % and cooling max 0.0 % in its first minute
   (`results/startup-after-restart.txt`).
+  **What proves the restart** (added 2027-01-01): that record alone does not. It shows that every room's program had started 178 to 196 s
+  before it was read, and a deploy does that too. The server's own log does (`results/startup-server-log.txt`): down at 07:47:16, running again
+  at 07:47:40, the last import three and a half hours earlier; by its file time the record was written at 07:51 on that clock. The record of the first restart, which
+  failed, lies beside it (`results/startup-before-start-hold.txt`: heating 100 % in all 8 rooms). `test.py startup` itself does not check
+  what started the program: after a restart read the server's log as well.
 - **Release rule**: an automatic valve whose loop has no demand shuts: heating is 0 when `T_Good` has been more than 0.3 K above `H_SP` for 600 s, cooling
   is 0 when it has been more than 0.3 K below `C_SP` for 600 s (`Heat_Release`, `Cool_Release`). The integral is not touched by it. (A
   first version cut at the middle of the dead band; the cooling loop then opened below its set value,
@@ -412,7 +417,7 @@ outlasts a 10 minute wait for the stopped AHU (`schedule` and `reset_stop` set `
 
 | Test | What it proves | Result |
 |---|---|---|
-| `startup` | run first after a deploy: every room's own record of its first minute (`Up_T` > 60, `Start_HV_Max`, `Start_CV_Max`, `Start_E_Max`): no valve above what the opening rate gives in the 40 s after the start hold | pass (after a restart of the server, build deploy-11: heating and cooling at most 0.0 % in every room's first minute, `results/startup-after-restart.txt`); rebuilt loops, one room: heating at most 40.2 % of 44.2 % allowed (`results/startup-rebuilt.txt`) |
+| `startup` | run first after a deploy: every room's own record of its first minute (`Up_T` > 60, `Start_HV_Max`, `Start_CV_Max`, `Start_E_Max`): no valve above what the opening rate gives in the 40 s after the start hold | pass (after a restart of the server, build deploy-11: heating and cooling at most 0.0 % in every room's first minute, `results/startup-after-restart.txt`; that it was a restart is shown by `results/startup-server-log.txt`); rebuilt loops, one room: heating at most 40.2 % of 44.2 % allowed (`results/startup-rebuilt.txt`) |
 | `aggregates` | the test's own average / min / max / count of T, CO2, RH over the good rooms equals the floor's points (0.1; CO2 2 ppm), all good and with one room's T broken (count one less, the -40 not the lowest) | one room faulted: pass (count one less, the -40 not the lowest). All good: fail on the comparison only, CO2 and RH still moved between the test's read and the floor's (CO2 highest 573 against 592); not rerun (floor run 12, build deploy-11) |
 | `two_rooms` | two rooms occupied: `Occupied` 2, every other room in standby | pass (floor run 12, build deploy-11) |
 | `night` | schedule closed, AHU stopped; one room forced occupied: `AHU_Request` 1, `After_Hours` 1, AHU runs; override off: request still on for the first 90 s of the 120 s run-on, ends 110..230 s after | pass (floor run 12, build deploy-11; run-on ended 158 s after) |

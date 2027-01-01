@@ -1,0 +1,23 @@
+Enterprise Server 7.1, its own log of the day of the two restarts: every change of the server's state and every import, 03:10 to 14:30 by the log's clock.
+The log's clock is not the clock of the other records: it ran 38 days and 4 h 24 min ahead of it (from the imports of deploy-11, which both clocks have).
+First restart (program before the start hold): startup-before-start-hold.txt. Second restart: startup-after-restart.txt, written at 07:51 by this clock.
+03:22:05.196 Server state = ServerShuttingDown
+03:22:34.461 Server state = ServerStopped
+03:22:40.667 Server mode = Normal
+03:22:40.669 Server state = ServerStarting
+03:22:41.221 Server state = PostLoadConfiguration
+03:22:41.229 Server state = ServerStarting
+03:22:53.959 Server state = ServerRunning
+03:51:06.845 Imported 15 objects.
+04:04:47.069 Imported 26 objects.
+04:09:32.740 Imported 6 objects.
+04:11:19.017 Imported 232 objects.
+04:14:36.626 Imported 264 objects.
+04:17:20.600 Imported 15 objects.
+07:47:16.512 Server state = ServerShuttingDown
+07:47:34.361 Server state = ServerStopped
+07:47:35.508 Server mode = Normal
+07:47:35.509 Server state = ServerStarting
+07:47:35.846 Server state = PostLoadConfiguration
+07:47:35.856 Server state = ServerStarting
+07:47:40.684 Server state = ServerRunning

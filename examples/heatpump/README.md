@@ -221,6 +221,9 @@ afterwards. [results/offline/sensors.txt](results/offline/sensors.txt): 244 case
 `8573458`: 45 of 214 failed. Then 71 scenes that one bad sensor at -10 degC does not show: mild and summer weather, all four sensors of the tank, both units lost,
 a restart of the controller, power readings that fail in the evening of test 16, the COP sums, the travel of the valve, the stop
 of a unit that loses its brine out or condenser out while its demand stays, and the alarm of every sensor and power reading. 71 pass.
+**One of these rows says more than was tested** (found 2027-01-01): "controller restarted, all sensors good, 12 moments" restarted the programs at 6 moments only, four
+at +5 degC outside and two at 0 degC. At the other 6, among them all four at -5 degC, the second unit was already called, and the test skips those without saying so. In the 6, and in the row
+"supply sensor bad, controller restarted", every signal of the six control programs was 0 after the restart and their memories had changed (checked again offline; the record does not show it). On a server: not tested.
 
 - `--record-trace` writes `trace_sets.json`: per test the points it reads and writes (plus the plant clock `Tp` and
   `Warp_Eff`, which the live stage reads); `make_iot.py` builds the live trace from it.

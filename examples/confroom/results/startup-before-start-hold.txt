@@ -1,0 +1,9 @@
+      4s  FAIL  CR101: first minute heating max 100.0, cooling max 0.0, largest error 19.0 K -> limit 77.0 % (up 1954.0 s)
+      4s  FAIL  CR102: first minute heating max 100.0, cooling max 0.0, largest error 19.0 K -> limit 77.0 % (up 1958.0 s)
+      4s  FAIL  CR103: first minute heating max 100.0, cooling max 0.0, largest error 19.0 K -> limit 77.0 % (up 1962.0 s)
+      4s  FAIL  CR104: first minute heating max 100.0, cooling max 0.0, largest error 19.0 K -> limit 77.0 % (up 1963.0 s)
+      4s  FAIL  CR105: first minute heating max 100.0, cooling max 0.0, largest error 19.0 K -> limit 77.0 % (up 1941.0 s)
+      4s  FAIL  CR106: first minute heating max 100.0, cooling max 0.0, largest error 19.0 K -> limit 77.0 % (up 1955.0 s)
+      4s  FAIL  CR107: first minute heating max 100.0, cooling max 0.0, largest error 19.0 K -> limit 77.0 % (up 1963.0 s)
+      4s  FAIL  CR108: first minute heating max 100.0, cooling max 0.0, largest error 19.0 K -> limit 77.0 % (up 1955.0 s)
+startup: FAILED
