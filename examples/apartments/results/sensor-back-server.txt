@@ -1,0 +1,62 @@
+Enterprise Server 7.1.1, 2027-01-01, real time: this example's Sub.aut and Fan.aut with their plant models (SubSim.aut, FanSim.aut) and no I/O, -5 degC outside.
+The sensors were taken out of their range for 10 min with the loops settled: supply and fan pressure together, the hot water 40 min later. Shown is the way back. The start after manual, and a switch-on of the two valve loops, did not run.
+sha256 of the files as loaded (LF line ends, as they lie here):
+  Sub.aut b9cda0ccf9d5677ffdda6b0d93846926a8d9b44140399391525ef62531ea5fc2
+  Fan.aut c9bb6cdd261a903007203ebf94145ab3e822d17be770bf42f937f958fcb46e56
+The trace of the run is not shipped, so these rows cannot be made again from the files here. It has one row every 10 s and does not hold the reading the loop used, nor the set value.
+Set value: hot water 58 degC and fan 120 Pa are where the loop had settled; for the supply that is 44.8 degC, and it still rose slowly in this run.
+s = seconds from the moment the sensor is back; "before" = settled, just before the loss.
+
+Hot water (gain 3 %/K, set value 58 degC)
+       s   output %    water degC
+  before       68.6          58.0
+      -6        0.0          10.0
+       4      100.0          15.1
+      14       99.3          29.6
+      24       90.2          39.9
+      34       83.5          46.7
+      44       78.6          51.1
+      54       75.2          53.9
+      64       72.9          55.7
+      74       71.3          56.7
+      84       70.3          57.3
+      94       69.6          57.7
+     104       69.2          57.9
+     114       68.9          58.0
+     124       68.8          58.0
+
+Supply (gain 2 %/K, set value about 44.8 degC)
+       s   output %   supply degC
+  before       35.4          44.8
+      -6       30.0          39.7
+       4       40.7          39.7
+      14       42.4          39.7
+      24       43.2          40.3
+      34       43.0          41.1
+      44       42.5          41.9
+      54       41.9          42.6
+      64       41.3          43.3
+      74       40.6          43.8
+      84       39.9          44.3
+      94       39.3          44.7
+     104       38.7          45.0
+     114       38.1          45.2
+     124       37.5          45.4
+
+Extract fan (gain 0.2 %/Pa, set value 120 Pa)
+       s   output %       duct Pa
+  before       69.3         120.0
+      -6       60.0          90.0
+       4       66.5          95.5
+      14       66.2         104.7
+      24       66.7         108.6
+      34       67.2         111.1
+      44       67.7         113.0
+      54       68.0         114.4
+      64       68.3         115.6
+      74       68.5         116.5
+      84       68.7         117.3
+      94       68.8         117.8
+     104       68.9         118.3
+     114       69.0         118.6
+     124       69.0         118.9

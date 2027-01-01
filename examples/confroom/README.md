@@ -136,6 +136,7 @@ before the change to automatic. If exactly that reading is wrong, the loop start
 - *Size.* Offline in the interpreter, with the example's room model, beside an undisturbed twin, heating, outdoor -15 degC, valve released at 30 %: one reading 10 K too high
   after the release shuts the valve, which opens again at its 2 % per s: 26 to 44 % off, more than 1 % for 47 to 56 s, the room up to 0.7 K off. 10 K too low, or 3 K either way, moves nothing (0.3 % at most).
   Not measured on a server (`python3 wrong_start.py`, table in `results/wrong-start.txt`; the script also covers the loops of the examples beside this one).
+  For those loops some rows do not show what a server does: `../apartments` "sensor back", its supply "manual to auto" and its rows in the table of the last wild reading, and all rows of `../dh-ex2`: the interpreter did not delay their hold block (`SHR`) by the one cycle a server has (found 2027-01-01, see `../apartments/README.md`). This example has no such block; its own rows came out the same with the delay built in (run not shipped).
 - *The last reading before a sensor fault.* A failing sensor often gives a wild value just before it leaves its range. The loop holds that reading for the 5 s until the fault
   position takes over. Offline as above, outdoor -15 degC, valve at 100 %, last reading 10 K too high: the valve goes to 0 %. With a long outage that lasts 4 s, then `HV_FaultPos` ends
   it; when the sensor is back after 3 s the valve is more than 1 % off for 52 s and the room up to 1.0 K too cold.

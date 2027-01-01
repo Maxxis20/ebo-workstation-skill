@@ -60,7 +60,7 @@ the valve by at most 0.6 % once the reading is right again; 5 s and more trip th
 minutes.** The supply valve, the hot water valve and the extract fan share one PI (`vpi` in `aptlib.py`). It started each cycle from the
 final command, so a reading that drove the output to a limit for one cycle overwrote what the loop had found. Now it has an integral of its
 own (`TV1_PI_I`, `TV2_PI_I`, `Fan_PI_I`), which follows the final command only for a named cause: manual, high limit, sensor fault, switched
-off. A limit alone leaves it alone. Beside a plain PI law on the same plant models (`loop_check.py`,
+off. (How it starts after a sensor fault on a server: see "Each PI loop starts from ONE reading" below.) A limit alone leaves it alone. Beside a plain PI law on the same plant models (`loop_check.py`,
 [results/offline/loop-check.txt](results/offline/loop-check.txt)), one wrong cycle of 1 s, largest difference afterwards to the same run without it:
 
 | Loop, wrong reading | Before | Now | Plain PI law |
@@ -103,7 +103,7 @@ sensors were silent together, for example after a failed radio gateway, and fewe
 
 **Repaired (2026-12-30): after a restart or a stop the extract fan came up too slowly.** The integral of `vpi` had 0 as its lower bound and not what is missing to the fan's minimum of 20 %, so after a restart the fan stood at 20 % for 10 s and was up to 17.5 % too slow.
 Now the bound follows the P part. Offline, at 70, 120 and 160 Pa, after a restart, a stop of 5 min and a lost sensor: no difference to the plain PI law ([results/offline/fan-start.txt](results/offline/fan-start.txt); the program before:
-`fan-start-before.txt`). On the server ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), with the sha256 of the programs, of the files with CRLF line ends as they were loaded; the files here have LF), difference of the fan command to the plain law:
+`fan-start-before.txt`). (Corrected 2027-01-01: for the lost sensor this does not hold on a server, there the fan jumps, see "Each PI loop starts from ONE reading". The run for the restart was made without the one cycle of delay that the hold block has on a server too, so it does not show what a server does. Corrected numbers come with the next version.) On the server ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), with the sha256 of the programs, of the files with CRLF line ends as they were loaded; the files here have LF), difference of the fan command to the plain law:
 
 | Event | Now | Before |
 |---|---|---|
@@ -446,6 +446,12 @@ tiles say "not built", and the fans (S4) show no values.
   models, beside an undisturbed twin, that one reading wrong: supply valve, 10 K: 20 % off, more than 1 % for 248 to 255 s, supply 5.1 K off;
   hot water valve, 10 K: up to 30 %, 25 to 51 s, 4.9 K; extract fan, 50 Pa: 10 %, 64 to 83 s, 16 Pa. Not measured on a server
   (`wrong_start.py` in the example `confroom`, table in its `results/wrong-start.txt`).
+  **Corrected 2027-01-01: after a SENSOR FAULT a server starts these loops differently.** Measured (7.1.1, one run, sensors lost for 10 min, [results/sensor-back-server.txt](results/sensor-back-server.txt)): in the first row of the trace, 4 s after the sensor is back (one row every 10 s), the output has jumped, where the offline
+  runs named here show a start without a jump: hot water valve from 0 to 100 % (the water had cooled to 10 °C), supply valve from 30.0 to 40.7 %, fan from 60.0 to 66.5 %. That is about gain x error, with the first 4 s of control on top: 10.7 % against 2 x 5.1 = 10.2 %, 6.5 % against 0.2 x 30 = 6.0 %, the hot water cut at 100 %.
+  *Why:* the loop reads its temperature or pressure from a sample and hold block (`SHR`), and on a server that block shows a new sample one cycle later (`reference/findings.md`, "An SHR shows its sample one cycle later"). So the start is made on the value held from BEFORE the fault, and the true one comes a cycle later as a step.
+  The interpreter of the scripts named here (`../heatpump/autsim.py`) has no such delay. With it built in, the output follows the server within 1.0 % in all three loops; what the loop controls is up to 1.6 K and 1.6 Pa off in the first row ([results/sensor-back-offline.txt](results/sensor-back-offline.txt)).
+  So the offline numbers named here do not hold on a server for a start after a sensor fault. There a wild LAST reading before the fault counts at the return, instead of a wrong first one after it (by reading, and by offline runs that are not shipped; it did not run on a server). Corrected numbers come with the next version.
+  The start after manual, and a switch-on of the two valve loops, did not run on a server.
   A wild last reading before the sensor leaves its range is held for 5 s, until the fault position takes over (same script): 10 K wrong, supply valve 22 %, hot water
   valve 35 % off, 50 Pa wrong, fan 13 % off, for 4 s; when the sensor is back after 3 s, more than 1 % off for up to 16 s, 36 s and 4 s.
   The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it

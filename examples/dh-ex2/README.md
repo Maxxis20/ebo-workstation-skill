@@ -21,7 +21,7 @@ at -5 °C outdoors:
 | 10 cycles, P2 fault contact | 24 % (shut, as meant) | 184 to 209 s | 5 to 7 K |
 
 Offline with the example's plant model (`wrong_state.py`, table `wrong-state.txt`), with both assumptions about what the block PIDA
-remembers while it is forced to 0 %. The alarm for a pump fault still comes at once, the one for a sensor fault after the 5 s; the server record below does not show that sensor
+remembers while it is forced to 0 %. (Found 2027-01-01: the interpreter did not delay the hold block behind `TE1_GOOD` and `TE2A_GOOD` by the one cycle a server has, so the rows with 10 cycles, where the controller comes back after a fault, do not show what a server does. Corrected numbers come with the next version.) The alarm for a pump fault still comes at once, the one for a sensor fault after the 5 s; the server record below does not show that sensor
 alarm (one row in 10 s, no row fell into the few seconds it stood), only the valve that the fault shuts. A wrong value INSIDE the sensor range still reaches the controller.
 
 **Repaired (2026-12-30): a not-a-number reading counted as good.** The range check was written `A<-20|A>120`, which is false for not-a-number, so such a value was kept as the last good reading; offline ONE of them from TE1 or TE2A took the output of the controller away
@@ -55,6 +55,7 @@ that moment is 10 K too high, TV2 is up to 25 % off, more than 1 % for up to 173
 if the block PIDA takes the measured value into its memory while it is forced to 0 %; if it does not, it is 3.5 %, 26 s
 and 2.8 K. On the server it behaves like the second: one cycle at 150 °C, with the controller forced to 0 %, is not followed by an opening of the valve, which the first would give (+64 %). Hot water: up to 17 %, 42 s, 5.9 K. Offline in the interpreter with the
 example's plant model, not on a server (`../confroom/wrong_start.py`, table `../confroom/results/wrong-start.txt`).
+These runs too were made without the one cycle of delay that the hold block has on a server (see above).
 
 ![The operator graphic in WorkStation, live values](hmi-normal.png)
 
