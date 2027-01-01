@@ -333,6 +333,14 @@ run will do), `results/live/`; one file per test, ending in `<test>: PASSED`; `r
 (A run also appends its verdicts to a running log in its folder, every try with its time; not included here.)
 
 S1 offline: 11 of 11 pass in all three modes (full, short, short live-like).
+
+**Known fault of this version (found 2027-01-01): the records of the two short modes are older than the program.** `results/offline-short/` and `results/offline-livelike-short/` are from the first publication (2026-12-16); the program and its tests were
+changed after that, last on 2026-12-27 and 2026-12-30. `results/offline/` (full delays) belongs to this program.
+*What it changes:* no verdict. The published program, run again offline on 2027-01-01 in the interpreter (not EBO), passes 11 of 11 in both modes, and 21 of 21 with full delays. But values differ: in all 11 files of `offline-short/` and in 3 of 11 of `offline-livelike-short/`
+(`curve`, `leaks`, `retn`). For example the flat-line fault in `offline-short/meter.txt`: after 60 min, the file says 48; the 7-day mean in `humid.txt`: after 166.33 h, the file says 165.92.
+*What to do today:* before you compare a run with these files, make them again: `python3 test.py --short s1` and `python3 test.py --live-like --short s1`.
+`Block-iot.xml` and `iot.json` as shipped are older than the program too: four traced points of the substation are missing (`HL_Over`, `HL_Over_T`, `TV1_PI_I`, `TV2_PI_I`); no test reads them. `deploy.sh` writes both files anew; by hand: `python3 make_iot.py --stage S1`.
+That the harness loses messages is the known fault at the top of this file and stays so with the new files. Repaired in the next version.
 Live S1 needs about 8 h of server time at the live-like pace (leaks 2 h 30, curve 1 h 35, humid 50 min,
 dhw 45 min, summer 30 min, cold 30 min, stale 25 min, window 20 min, meter 15 min, retn 10 min, clock 5 min), plus
 the MQTT round trips.
