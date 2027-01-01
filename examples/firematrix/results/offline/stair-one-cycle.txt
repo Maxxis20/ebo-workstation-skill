@@ -1,0 +1,6 @@
+Stair.aut sha256 717d6dd5d37cd148b2f4e1554e9b1fec1df75a3d4e543ad9785c14d5540d6944
+The stair fan after one wrong cycle of 1 s, beside an undisturbed twin at 75.0 % and 45.0 Pa. Offline interpreter, not EBO.
+
+fan off by %, second       0      1      2      3      4      5     10     20     30     35   largest   more than 1 %   pressure off, lowest .. highest
+no fan command         -75.0  -16.0  -14.1  -12.6  -11.4  -10.3   -6.7   -2.9   -1.2   -0.8     -16.0            32 s           -15.7 .. -0.0 Pa
+reading of 300 Pa      -75.0  +25.0  +16.5  +12.3   +9.9   +8.5   +5.1   +2.2   +0.9   +0.6     +25.0            29 s           -15.0 .. +11.5 Pa

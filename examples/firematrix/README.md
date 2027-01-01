@@ -40,6 +40,7 @@ pressurisation fans `PFA` / `PFB`, door magnets `D1` .. `D4`, lifts `L1`, `L2`, 
 | `tgml_live_preview.py` | page previews with values (copied from `../confroom`, dashed strokes added) |
 | `make_iot.py` -> `Fire-iot.xml`, `Fire-logs.xml`, `iot.json` | MQTT test harness (commands in, a small trace per test: `TRACE=`) and the event log (205 change-of-value trend logs); imported by `deploy.sh` steps 10 and 11 |
 | `autsim.py` | offline interpreter, copied from `../apartments` and extended: several cycle times on one 0.1 s tick, simulated clock |
+| `stair_one_cycle.py` | offline check: the stair fan second by second after one wrong cycle (known fault below) |
 | `benchlib.py`, `test.py` | the benches (offline on `autsim.py`, live over the MQTT harness) and the scripted tests D1..D7, T1..T11, T7S, ST1, ST2; results in `results/offline/` and `results/live/` |
 
 Largest program: `Cause` with 267 blocks (programs of up to about 490 blocks run on a production EBO site: skill
@@ -132,8 +133,9 @@ Known limit (by reading, not measured): the PI starts each cycle from its own cl
 75 % speed that takes one wrong pressure reading roughly 125 Pa too high or 42 Pa too low (1 s cycle); smaller errors do not reach a limit.
 
 **Known fault, found 2026-12-30, offline, not repaired: ONE not-a-number pressure reading takes the stair fan's control away for good.** The PI starts each cycle from its own output of the cycle before and the reading has no
-range check, so one such reading leaves not-a-number in its memory, and the speed command stays not-a-number although the readings are right again. Seen offline in the interpreter. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)`, which gives not-a-number there and spoils a memory it enters once for good. Whether a sensor or a binding ever delivers such a value is not measured, nor what the fan makes of the command. Two shorter wrong values, beside an undisturbed twin at 75 % and 45 Pa: one cycle (1 s) without the fan command sets the PI back to its start value, 12.6 % too slow afterwards, more than 1 % for 33 s, up to
-15.7 Pa too low; one reading of 300 Pa makes the fan up to 12.3 % too fast afterwards, more than 1 % for 30 s, after 1 s at 0 %. *What to do today:* taking the fan command away for one cycle clears it (offline: 74.5 % again after 40 s), but
+range check, so one such reading leaves not-a-number in its memory, and the speed command stays not-a-number although the readings are right again. Seen offline in the interpreter. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)`, which gives not-a-number there and spoils a memory it enters once for good. Whether a sensor or a binding ever delivers such a value is not measured, nor what the fan makes of the command. Two shorter wrong values, beside an undisturbed twin at 75 % and 45 Pa: one cycle (1 s) without the fan command sets the PI back to its start value, up to 16.0 % too slow afterwards, more than 1 % for 32 s, up to
+15.7 Pa too low; one reading of 300 Pa makes the fan up to 25.0 % too fast afterwards (100 %), more than 1 % for 29 s, after 1 s at 0 % (`stair_one_cycle.py`, [results/offline/stair-one-cycle.txt](results/offline/stair-one-cycle.txt)).
+Corrected 2027-01-01: this note said 12.6 and 12.3 %, which was too mild, because the first two seconds after the wrong cycle were left out. *What to do today:* taking the fan command away for one cycle clears it (offline: 74.5 % again after 40 s), but
 nobody will do that in a fire: before the program is used in a building give `DP` a range check, `!((A>=lo)&(A<=hi))`, that holds the last good reading.
 
 Make-up air (a damper per side that opens before extract and closes after it) is NOT built: it needs two more
