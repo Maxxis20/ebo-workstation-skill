@@ -1,5 +1,5 @@
 Enterprise Server 7.1, its own log of the day of the two restarts: every change of the server's state and every import, 03:10 to 14:30 by the log's clock.
-The log's clock is not the clock of the other records: it ran 38 days and 4 h 24 min ahead of it (from the imports of deploy-11, which both clocks have).
+The log's clock is not the clock of the other records: the import of deploy-11 that this log has at 04:14:36 on 2026-01-18 ended at 23:51 on 2026-12-10 by the other clock.
 First restart (program before the start hold): startup-before-start-hold.txt. Second restart: startup-after-restart.txt, written at 07:51 by this clock.
 03:22:05.196 Server state = ServerShuttingDown
 03:22:34.461 Server state = ServerStopped
