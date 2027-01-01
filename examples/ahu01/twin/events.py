@@ -29,7 +29,14 @@ short(True)
 for n in (1, 4):
     ev(f"schedule off for {n}", "nothing", (0, n, "Time_Schedule", 0, "NO"))
 short(False)
-ev("TE1 = 5 for 3, 1 good, 3 more", "nothing", (0, 3, "TE1", 5, "NO"), (4, 3, "TE1", 5, "NO"))
+# interrupted causes: this program adds the wrong seconds up and only 5 good ones in a row clear the sum, the older one began again after one good
+every = lambda s, v, n, gap, times: [(i * (n + gap), n, s, v, "NO") for i in range(times)]
+ev("TE1 = 5 for 1, 7 good, 5 times", "nothing", *every("TE1", 5, 1, 7, 5))
+ev("HN_Pres_In = 1 for 1, 7 good, 5 times", "nothing", *every("HN_Pres_In", 1, 1, 7, 5))
+ev("TE1 = 5 for 3, 1 good, 3 more", "trip", (0, 3, "TE1", 5, "NO"), (4, 3, "TE1", 5, "NO"))
+ev("HN_Pres_In = 1 for 3, 1 good, 3 more", "trip", (0, 3, "HN_Pres_In", 1, "NO"), (4, 3, "HN_Pres_In", 1, "NO"))
+ev("TE1 = 5 every second cycle for 20", "trip", *every("TE1", 5, 1, 1, 10))
+ev("TE1 = 5 every fifth cycle for 30", "trip", *every("TE1", 5, 1, 4, 6))
 for n in (5, 6, 10):
     for s, v in CAUSES:
         if n in (5, 10) or (s, v) in (("TE1", 5), ("TE2", 5), ("HN_Pres_In", 1)):

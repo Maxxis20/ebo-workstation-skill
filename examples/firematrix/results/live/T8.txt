@@ -1,13 +1,14 @@
-   150.5s  live reset: 112 fault and test inputs back to their deployed values
-   221.7s  set {'Fire/Plant/Panel/Reset': 1}
-   280.8s  set {'Fire/Plant/Panel/Reset': 0}
-   483.6s  live reset: normal after 484 s
-   539.8s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
-   560.4s  duct pressure AH1 147 Pa, AH2 147 Pa
-   621.3s  set {'Fire/Cause/Drill/Zone': 8, 'Fire/Cause/Drill/Mode': 1}
-   683.3s  set {'Fire/Cause/Drill/Start': 1}
-   818.2s  PASS  T8 every effect shows row Z4B, marked DRILL
-   830.0s  PASS  T8 physical outputs before and after identical (29)
-   884.0s  set {'Fire/Cause/Drill/Stop': 1}
-   915.4s  PASS  T8 drill ended on demand; simulated drill needs no restart
+   153.6s  live reset: 112 fault and test inputs back to their deployed values
+   187.0s  set {'Fire/Plant/Panel/Reset': 1}
+   197.6s  set {'Fire/Plant/Panel/Reset': 0}
+   282.9s  live reset: normal after 283 s
+   329.7s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   335.5s  duct pressure AH1 147 Pa, AH2 147 Pa
+   346.0s  set {'Fire/Cause/Drill/Zone': 8, 'Fire/Cause/Drill/Mode': 1}
+   358.2s  set {'Fire/Cause/Drill/Start': 0}
+   488.7s  PASS  T8 every effect shows row Z4B, marked DRILL
+   493.3s  PASS  T8 physical outputs before and after identical (29)
+   503.8s  set {'Fire/Cause/Drill/Stop': 0}
+   512.2s  PASS  T8 drill ended on demand; simulated drill needs no restart
+calls 88, answers of another call refused 7
 T8: PASSED

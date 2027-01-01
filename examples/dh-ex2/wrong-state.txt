@@ -1,4 +1,4 @@
-One input wrong for a few cycles, beside an undisturbed twin. Offline interpreter, not EBO.
+One input wrong for a few cycles, beside an undisturbed twin. Offline interpreter, not EBO. Watched for 1800 s after the last wrong cycle.
 wrong input       value  cycles  PIDA takes MV  valve before  valve off by (low, high)  > 1 % for  last at  temperature off
                                  while forced             %                         %          s        s                K
 TE1                 -50       1  yes                    40.0             0.0       0.0          0        0              0.0
@@ -7,12 +7,21 @@ TE1                 -50      10  yes                    40.0           -40.0    
 TE1                 150       1  yes                    40.0             0.0       0.0          0        0              0.0
 TE1                 150       2  yes                    40.0             0.0       0.0          0        0              0.0
 TE1                 150      10  yes                    40.0           -40.0       9.0         79       84             27.6
+TE1                 nan       1  yes                    40.0             0.0       0.0          0        0              0.0
+TE1                 nan       2  yes                    40.0             0.0       0.0          0        0              0.0
+TE1                 nan      10  yes                    40.0           -40.0       9.0         79       84             27.6
 TE2A                -50       1  yes                    24.4            -0.0       0.0          0        0              0.0
 TE2A                -50       2  yes                    24.4            -0.0       0.0          0        0              0.0
 TE2A                -50      10  yes                    24.4           -24.4       0.0        184      188              5.2
 TE2A                150       1  yes                    24.4            -0.0       0.0          0        0              0.0
 TE2A                150       2  yes                    24.4            -0.0       0.0          0        0              0.0
 TE2A                150      10  yes                    24.4           -24.4       0.0        184      188              5.2
+TE2A                nan       1  yes                    24.4            -0.0       0.0          0        0              0.0
+TE2A                nan       2  yes                    24.4            -0.0       0.0          0        0              0.0
+TE2A                nan      10  yes                    24.4           -24.4       0.0        184      188              5.2
+TE2B                nan       1  yes                    24.4            -0.0       0.0          0        0              0.0
+TE2B                nan       2  yes                    24.4            -0.0       0.0          0        0              0.0
+TE2B                nan      10  yes                    24.4            -0.1       0.0          0        0              0.0
 P2 fault contact      1       1  yes                    24.4             0.0       0.0          0        0              0.0
 P2 fault contact      1       2  yes                    24.4             0.0       0.0          0        0              0.0
 P2 fault contact      1      10  yes                    24.4           -24.4       0.0        209      213              6.9
@@ -22,12 +31,73 @@ TE1                 -50      10  no                     40.0           -40.0    
 TE1                 150       1  no                     40.0             0.0       0.0          0        0              0.0
 TE1                 150       2  no                     40.0             0.0       0.0          0        0              0.0
 TE1                 150      10  no                     40.0           -40.0       9.0         79       84             27.6
+TE1                 nan       1  no                     40.0             0.0       0.0          0        0              0.0
+TE1                 nan       2  no                     40.0             0.0       0.0          0        0              0.0
+TE1                 nan      10  no                     40.0           -40.0       9.0         79       84             27.6
 TE2A                -50       1  no                     24.4            -0.0       0.0          0        0              0.0
 TE2A                -50       2  no                     24.4            -0.0       0.0          0        0              0.0
 TE2A                -50      10  no                     24.4           -24.4       0.0        184      188              5.2
 TE2A                150       1  no                     24.4            -0.0       0.0          0        0              0.0
 TE2A                150       2  no                     24.4            -0.0       0.0          0        0              0.0
 TE2A                150      10  no                     24.4           -24.4       0.0        184      188              5.2
+TE2A                nan       1  no                     24.4            -0.0       0.0          0        0              0.0
+TE2A                nan       2  no                     24.4            -0.0       0.0          0        0              0.0
+TE2A                nan      10  no                     24.4           -24.4       0.0        184      188              5.2
+TE2B                nan       1  no                     24.4            -0.0       0.0          0        0              0.0
+TE2B                nan       2  no                     24.4            -0.0       0.0          0        0              0.0
+TE2B                nan      10  no                     24.4            -0.1       0.0          0        0              0.0
+P2 fault contact      1       1  no                     24.4             0.0       0.0          0        0              0.0
+P2 fault contact      1       2  no                     24.4             0.0       0.0          0        0              0.0
+P2 fault contact      1      10  no                     24.4           -24.4       0.0        184      188              5.2
+
+The same with the older program: one wrong sample repaired, not-a-number not (until 2026-12-30)
+wrong input       value  cycles  PIDA takes MV  valve before  valve off by (low, high)  > 1 % for  last at  temperature off
+                                 while forced             %                         %          s        s                K
+TE1                 -50       1  yes                    40.0             0.0       0.0          0        0              0.0
+TE1                 -50       2  yes                    40.0             0.0       0.0          0        0              0.0
+TE1                 -50      10  yes                    40.0           -40.0       9.0         79       84             27.6
+TE1                 150       1  yes                    40.0             0.0       0.0          0        0              0.0
+TE1                 150       2  yes                    40.0             0.0       0.0          0        0              0.0
+TE1                 150      10  yes                    40.0           -40.0       9.0         79       84             27.6
+TE1                 nan       1  yes                    40.0            lost for good
+TE1                 nan       2  yes                    40.0            lost for good
+TE1                 nan      10  yes                    40.0            lost for good
+TE2A                -50       1  yes                    24.4            -0.0       0.0          0        0              0.0
+TE2A                -50       2  yes                    24.4            -0.0       0.0          0        0              0.0
+TE2A                -50      10  yes                    24.4           -24.4       0.0        184      188              5.2
+TE2A                150       1  yes                    24.4            -0.0       0.0          0        0              0.0
+TE2A                150       2  yes                    24.4            -0.0       0.0          0        0              0.0
+TE2A                150      10  yes                    24.4           -24.4       0.0        184      188              5.2
+TE2A                nan       1  yes                    24.4            lost for good
+TE2A                nan       2  yes                    24.4            lost for good
+TE2A                nan      10  yes                    24.4            lost for good
+TE2B                nan       1  yes                    24.4           -24.4       0.0       1801     1801             20.2
+TE2B                nan       2  yes                    24.4           -24.4       0.0       1802     1802             20.2
+TE2B                nan      10  yes                    24.4           -24.4       0.0       1810     1810             20.2
+P2 fault contact      1       1  yes                    24.4             0.0       0.0          0        0              0.0
+P2 fault contact      1       2  yes                    24.4             0.0       0.0          0        0              0.0
+P2 fault contact      1      10  yes                    24.4           -24.4       0.0        209      213              6.9
+TE1                 -50       1  no                     40.0             0.0       0.0          0        0              0.0
+TE1                 -50       2  no                     40.0             0.0       0.0          0        0              0.0
+TE1                 -50      10  no                     40.0           -40.0       9.0         79       84             27.6
+TE1                 150       1  no                     40.0             0.0       0.0          0        0              0.0
+TE1                 150       2  no                     40.0             0.0       0.0          0        0              0.0
+TE1                 150      10  no                     40.0           -40.0       9.0         79       84             27.6
+TE1                 nan       1  no                     40.0            lost for good
+TE1                 nan       2  no                     40.0            lost for good
+TE1                 nan      10  no                     40.0            lost for good
+TE2A                -50       1  no                     24.4            -0.0       0.0          0        0              0.0
+TE2A                -50       2  no                     24.4            -0.0       0.0          0        0              0.0
+TE2A                -50      10  no                     24.4           -24.4       0.0        184      188              5.2
+TE2A                150       1  no                     24.4            -0.0       0.0          0        0              0.0
+TE2A                150       2  no                     24.4            -0.0       0.0          0        0              0.0
+TE2A                150      10  no                     24.4           -24.4       0.0        184      188              5.2
+TE2A                nan       1  no                     24.4            lost for good
+TE2A                nan       2  no                     24.4            lost for good
+TE2A                nan      10  no                     24.4            lost for good
+TE2B                nan       1  no                     24.4           -24.4       0.0       1801     1801             20.2
+TE2B                nan       2  no                     24.4           -24.4       0.0       1802     1802             20.2
+TE2B                nan      10  no                     24.4           -24.4       0.0       1810     1810             20.2
 P2 fault contact      1       1  no                     24.4             0.0       0.0          0        0              0.0
 P2 fault contact      1       2  no                     24.4             0.0       0.0          0        0              0.0
 P2 fault contact      1      10  no                     24.4           -24.4       0.0        184      188              5.2

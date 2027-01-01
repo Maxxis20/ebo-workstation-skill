@@ -7,8 +7,8 @@
     1.3s  PASS  too cold: back to normal, alarm cleared
     1.3s  set {'Apts/A11/Sim/Test/T_Force': 25.5}
     1.3s  PASS  sensor reads 25.50
-    1.4s  PASS  too warm alarm (6.00 h delay; none at 5.83 h): after 5.98 h (allowed 5.83 h .. 6.05 h)
-    1.4s  PASS  Any_Alarm follows
+    1.3s  PASS  too warm alarm (6.00 h delay; none at 5.83 h): after 5.98 h (allowed 5.83 h .. 6.05 h)
+    1.3s  PASS  Any_Alarm follows
     1.4s  set {'Apts/A11/Sim/Test/T_Force': -99}
     1.4s  PASS  too warm: back to normal, alarm cleared
     1.4s  set {'Substation/Sub/TV1/Heat_Enable': 0, 'Apts/A11/Sim/Test/T_Force': 19.5}

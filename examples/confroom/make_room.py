@@ -12,7 +12,8 @@ Control description: README.md, "The room program".
 import json, os
 from roomlib import P, HERE
 
-CHANGE_WAIT, OPEN_RATE, RELEASE_T = 120, 2, 600                    # s, % per s, s (the valve loops)
+OPEN_RATE, RELEASE_T = 2, 600                                      # % per s, s (the valve loops)
+WAIT_MIN, WAIT_MAX = 30, 120                                       # s, the wait between heating and cooling
 Q = {"Q_Max": 96, "Q_Occ": 38, "Q_Stby": 12, "Q_Unocc": 0}          # CR103 Pine; each room gets its own values
 
 
@@ -54,6 +55,7 @@ def room():
     Rogue_T = r.pvr("Rogue_Time", 1800, "s")           # damper above 95 % this long with its airflow alarm: rogue              # airflow alarm only above this duct pressure
     Ti = r.pvr("Ti", 300, "s"); G = r.pvr("Gain", 20)  # temperature PI: 5 K band, 300 s
     Latch_Reset = r.pvb("Latch_Reset", 0)              # clears the both-valves-open latch (test)
+    Change_Wait = r.pvr("Change_Wait", WAIT_MAX, "s")  # wait between heating and cooling; per room, rooms.json: time constant of the room / 10
     five = r.blk("OpR", "", [5], module=C, public=False)
     # --- occupancy mode, override as an enumeration with expiry ----------------------------------------------
     Occ = r.off_delay(PIR, PIR_Delay, "Occ", C)
@@ -132,7 +134,7 @@ def room():
     # --- temperature sequence -------------------------------------------------------------------------------
     # Two PI, u = G*e + I, clamped 0..100, each with an integral of its own (Heat_I, Cool_I), apart from the valve.
     # Only a NAMED cause makes the integral follow the valve (I = valve - G*e, so the loop starts from what the valve really got):
-    # manual, sensor fault, for cooling also the condensation guard and a heating valve open for more than 120 s. A limit,
+    # manual, sensor fault, for cooling also the condensation guard and a heating valve open for longer than the changeover wait. A limit,
     # the release rule, the opening rate and the changeover wait act on the valve and leave the integral alone: an earlier form that
     # started each cycle from the final valve command lost it to every one of them (README, "The valve loops").
     # Integral: upwards by G*e*dt/Ti while the output is below 100 %, downwards to 0, also while the valve is shut, so a long
@@ -145,9 +147,11 @@ def room():
     up_p = r.blk("DELR", "", [0], module=C, public=False)
     up = r.xr("A<99999?A+B:A", {"A": up_p, "B": r.tcyc(C)}, "Up_T", C, "s"); r.p.wire(up, up_p)
     hman = r.xb("A>=0", {"A": HV_Man}, "", C); cman = r.xb("A>=0", {"A": CV_Man}, "", C)
-    # Changeover: "recently open" = open now or within the last 120 s (model valve: 60 s lag). A SHUT automatic valve waits for the other
+    # Changeover: "recently open" = open now or within the last Change_Wait seconds (model valve: 60 s lag). A SHUT automatic valve waits for the other
     # one; an open one is never shut by it. Heating does not wait for a cooling valve in manual (frost side).
-    wait_t = r.blk("OpR", "", [CHANGE_WAIT], module=C, public=False)
+    # A value outside 30 .. 120 s, or not a number, counts as 120 s: a client that writes 0, -1 or 1E9 neither takes the protection against a
+    # short wrong reading away nor keeps the other valve shut for good. Written so that not-a-number fails the comparison.
+    wait_t = r.xr(f"(A>={WAIT_MIN})&(A<={WAIT_MAX})?A:{WAIT_MAX}", {"A": Change_Wait}, "Wait_Used", C, "s")
     h_rec = r.off_delay(r.xb("A>0.5", {"A": hvp}), wait_t, "HV_Recent", C)
     c_rec = r.off_delay(r.xb("A>0.5", {"A": cvp}), wait_t, "CV_Recent", C)
     h_wait = r.xb("s&!m&(A<=0.5)", {"s": c_rec, "m": cman, "A": hvp}, "Heat_Wait", C)

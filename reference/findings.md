@@ -304,8 +304,8 @@ that blocks inbound 1881 (FUXA 1.3.5 ignores `uiHost`).
 - A Data Group is `iot.DataGroup` with `<PI Name="DataPoints">` holding one `<Reference Object= Property=
   DeltaFilter="0" Retransmit="0" TransferRate="10"/>` per point (Object relative to the group), and the values
   EnableInterval, EventDriven, Interval. `objects.py` `mqtt_group()` writes it; import below the MQTT client
-  (`ObjectSet(parent='/Server 1/IoT/Broker')`). 92 points in three groups came in in 40 s and all 92 topics
-  arrived. The MQTT client itself (`iot.StandardMQTT`: URL, EnableTLS, ValueFormat) comes back from its own
+  (`ObjectSet(parent='/Server 1/IoT/Broker')`). 92 points in three groups came in in 40 s. That all 92 topics
+  arrived is not proven (one unprotected call, no record kept). The MQTT client itself (`iot.StandardMQTT`: URL, EnableTLS, ValueFormat) comes back from its own
   Special export the same way.
 - Picking data points in the dialog (`Mq-Group` / `Mq-Points`) is only safe for small modules: on modules with 60
   to 70 signals it picked neighbouring rows (32 of 92 right, 26 wrong ones added).
@@ -536,7 +536,7 @@ Sources: 256 files of the shipped macro library
   judges only a value inside the sensor range that has stood for 5 s; out of range is a sensor fault, not a high temperature.
   Price: a real over-temperature of up to 4 s no longer trips, a longer one trips 4 s later (apartments model: peak +0.36 K, 5 s longer above the limit), and a reading above 120 degC counts as a sensor fault, not as a trip.
   A reading that dithers across the limit starts the 5 s again with every good sample: calculated for 0.01 K per s, the trip comes 10 s after the true crossing with +-0.1 K, 19 s with +-0.3 K.
-  Write the range check as `!((A>=lo)&(A<=hi))`: the new checks of DH-ex2 and AHU01 are in the form `A<lo|A>hi`, which takes not-a-number as good (that form was measured on a server; the two programs are not repaired yet).
+  Write the range check as `!((A>=lo)&(A<=hi))`: the new checks of DH-ex2 and AHU01 are in the form `A<lo|A>hi`, which takes not-a-number as good (that form was measured on a server; both are repaired since).
   The apartments supply loop also has the fault of the conference room's valve loops: one reading of 74 degC, below the limit,
   leaves its valve 22 to 34 % too far open, more than 1 % off for 263 to 323 s; since the repair of the limit 90 degC did the same.
   All three PI loops of that example (supply, hot water, fan) are now repaired, also measured on the server: an integral of their own that follows the final
@@ -1190,18 +1190,18 @@ Worked example `examples/confroom` (one room program copied per room, floor prog
   other valve open for more than 120 s). The release (600 s without demand), the opening rate (2 % per s) and the changeover wait (120 s) act on the valve and
   leave the integral alone. Ten hours on the server beside a plain PI law: 30 min room settled 0.00 K from it, the old form -1.64 .. +0.23 K; 300 s room after
   one reading 10 K wrong -0.28 .. +0.14 K, the old form -2.58 .. +0.42 K (`examples/confroom/twin/`). Price: a real changeover up to 120 s late (300 s room
-  up to 5.7 K too warm, 30 min room 0.13 K). General: a rule may shut a valve, it must not empty the controller's integral; test a
+  up to 5.7 K too warm, 30 min room 0.13 K). A shorter wait moves the price: with 30 s 1.3 K, but a reading 10 K too high for 45 to 120 s then opens the cooling
+  valve (300 s room at worst 6.3 K too cold, 3.5 K with 120 s; offline). General: a rule may shut a valve, it must not empty the controller's integral; test a
   loop with a plant several times slower than the first model, for hours, beside the plain law.
 - **Range checks and not-a-number**: every comparison with NaN is false, so `(A<lo)|(A>hi)` calls a NaN reading
   good. Write `!((A>=lo)&(A<=hi))`. Measured on a server (7.1.1,
   2026-12-30): `LN(-1)` is not-a-number and all four comparisons with it are false; the first form lets it pass, the
   second catches it. A clamp `A<0?0:(A>9?9:A)` and ABS pass it on, and a DELR memory it enters once stays not-a-number for good. `SQRT(-1)` is 0.
-  Whether a sensor or a binding ever delivers such a value is not measured.
-- **Division by zero gives the dividend**: `6/0` = 6, no error, no infinity (7.1.1, measured). The offline interpreters of the examples give 0 in this version.
+- **Division by zero gives the dividend**: `6/0` = 6, no error, no infinity (7.1.1, measured). The offline interpreters gave 0 until 2026-12-30.
   Guard every divisor in the program (`(B>0)?A/B:0`): in a PI written as expressions an integral time of 0 otherwise gives the fastest integral, not none (by reading).
-  Not measured: MOD by zero, and an integral time of 0 inside a PIDA or PIDP block. A program whose START values divide by zero is refused by the editor ("Division by zero").
-- **A program with `A=A` and `A<>A` crashes the Function Block editor at the save** (tried only as a pair): `Tam32.exe`, c0000005, without a message; the program on
-  the server stays empty, and the editor's Simulate said "compiles". So do not write the usual not-a-number test; use the range form above.
+  Not measured: MOD by zero, LN(0) (the offline interpreters assume -1e9), and an integral time of 0 inside a PIDA or PIDP block. A program whose START values divide by zero is refused by the editor ("Division by zero").
+- **A program with `A=A` and `A<>A` crashes the Function Block editor at the save** (tried only as a pair) (`Tam32.exe`, c0000005) without a message; the program on the server stays empty,
+  and the editor's Simulate said "compiles". So do not write the usual not-a-number test; use the range form above. `ebo.ps1` now reports a crashed editor.
 - **An input reads 0 before its binding is live**: after a deploy the rooms read T = 0 degC for the first seconds
   (each room's own first-minute record: largest loop error 16 K). A range that admits 0 does not see it; what a
   binding to a source that has gone away reads was not measured. Ranges for linked inputs should exclude 0 where
@@ -1323,6 +1323,15 @@ Worked example: `examples/apartments` (site clock with a time warp, substation, 
 - **Writes over MQTT get lost now and then** (1 of a burst of 116): write, read back, send the missing ones again
   after 30 s. **A read of the trace can come back short or odd** (empty, or one value from long ago): read again
   before believing a missing point or a clock that runs backwards.
+  Cause of the odd value, found 2026-12-31: the answer of an earlier call, next point.
+- **An EBO machine driven through its hypervisor's agent: a call can return the output of an EARLIER call**, exit code 0, no error. Measured 2026-12-31 with a number in every call:
+  7 of 250 calls; over these and about 6 h of tests after them 83 foreign answers, 50 of them with a number, every one the own answer of a call that had been refused before, none twice. So the refused call DID run, only its answer was
+  lost, and it came later to somebody else. On a second machine the hypervisor's own tool reported it in its log: a result of another process id, left in the agent's buffer, was skipped. By inference: the agent keeps answers nobody fetched (a call killed or timed out)
+  by process id, and Windows gives the ids out again. What to do: print a fresh number first in every command, take an answer only when it begins with that number, ask again only what may run twice, and never repeat a command blindly.
+  Give traces a time of their own, so that an old answer cannot pass as the present one. `scripts/ebo.sh` run on the EBO machine itself starts PowerShell directly and does not use this path. Statements in this file that rest on a
+  single call were read before this was known and were not gone through again.
+- **A binding between two programs on one server carries the value in every cycle, whatever its `TransferRate`** (measured 2026-12-31, Enterprise Server 7.1.1, both programs in the same 1 s task: 1, 3, 10 and 30 alike, 682 cycles, all
+  19 pulses of 3 s arrived). `TransferRate` 10 in an export is a setting, not the interval at which the value comes. Not measured: bindings between servers, other task cycles, hardware points.
 - **The driver can answer empty for a step that worked** (Fb-Check once, Fb-Load once): judge by a positive word
   (`compiles`) or by reading the result back, never by the absence of an error.
 - **Timing a delay on a live bench**: change the warp BEFORE the stimulus (a warp write at warp 60 takes ~10 s

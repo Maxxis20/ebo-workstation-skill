@@ -1,0 +1,12 @@
+   70.6s  set 116 values
+  253.9s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  259.5s  PASS  start: primary return 33.8 degC, no alarm
+  287.3s  set {'Substation/SubSim/Test/TRP_Add': 16.228656768798828}
+  744.1s  PASS  primary return 50 degC: alarm after 30.0 min: after 30.0 min (allowed 28.0 min .. 33.0 min)
+  790.2s  set {'Substation/Sub/TV1/Heat_Enable': 0}
+  803.0s  PASS  heating off: no primary return alarm
+  897.9s  PASS  heating off, return still 50 degC for 90.0 min: no alarm
+  942.6s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+  966.4s  NOT JUDGED  the trace could not be checked for holes: ValueError("time data '2026-02-01T05.07.21+02:00' does not match format '%Y-%m-%dT%H:%M:%S%z'")
+retn: NOT JUDGED
+The hole check of this run stopped on the server's time format (05.07.21), so the bench gave no verdict. The trace read afterwards by hand: no point without a sample for more than 25 s. Rerun on the changed bench.

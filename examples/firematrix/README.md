@@ -246,7 +246,7 @@ happened in these runs (publish round, snapshot round of 60 s, poll), so every l
 (`benchlib.Live.LAG`) and every live delay is judged with `-10 / +75 s` around its offline window
 (`test.py LIVE_EARLY, LIVE_LATE`; first `+30 s`, widened to `+75 s` after a T4 line-fault alarm read 54.7 s with the
 program's own delay at 2 s). `T.delay` counts from the poll that first shows the stimulus in the trace when the
-trace carries it in time (ST1: the fan's run feedback), else from the write (T3: "no echo", in its result file).
+trace carries it in time (T3, T4, ST1), else from the write ("no echo" in the result file; none in the last run).
 Live checks prove what acts and in what order; the exact delays (2 s, 22.5 s, 60 s ...) are proven offline only.
 The live limits that are wider than a row reads are listed in footnote ².
 
@@ -261,18 +261,18 @@ The live limits that are wider than a row reads are listed in footnote ².
 | D7 | override closed while the matrix says open -> closes, source override; released -> matrix within 2 s | PASS (0.2 s) | PASS (stage 1) ¹ ² |
 | T1 | each zone alone (8 runs): after 120 s all 29 effects as the row of `matrix.csv`, confirmed; order (supply damper after AHU off or 20 s; extract fan after its open damper is proven); latch holds | PASS | PASS (8 zones) |
 | T2 | Z1A, 10 s later Z3A -> first Z1A, X1A open, X3A closed, EFA; then Z2B -> X2B open, EFB | PASS | PASS |
-| T3 | panel common fault -> alarm within 2 s, no output moves | PASS (1.1 s) | PASS (16.7 s ² ³) |
-| T4 | open circuit Z2B -> only the safe cells act; no EFB, PFA, PFB, lifts, access; alarm within 2 s | PASS (1.1 s) | PASS (30.2 s ² ³) |
-| T5 | S3A stuck open, Z3A -> S3A failed 22.5 +- 1 s after its close command; rest confirmed | PASS (23.0 s) | PASS (18.7 s ² ³) |
-| T6 | reset refused while Z1A in alarm; with it normal nothing moves until Restart; steps in order, AHU02 >= 60 s after AHU01 | PASS (61 s) | PASS (step 4 held 57 s ² ⁴) |
+| T3 | panel common fault -> alarm within 2 s, no output moves | PASS (1.1 s) | PASS (0.0 s ² ⁹) |
+| T4 | open circuit Z2B -> only the safe cells act; no EFB, PFA, PFB, lifts, access; alarm within 2 s | PASS (1.1 s) | PASS (0.0 s ² ⁹) |
+| T5 | S3A stuck open, Z3A -> S3A failed 22.5 +- 1 s after its close command; rest confirmed | PASS (23.0 s) | PASS (25.6 s ² ³) |
+| T6 | reset refused while Z1A in alarm; with it normal nothing moves until Restart; steps in order, AHU02 >= 60 s after AHU01 | PASS (61 s) | PASS (step 4 held 63 s ² ⁴) |
 | T7 | full damper test, S2B slow x 1.8 -> 16 lines, 15 PASS, S2B FAIL + maintenance alarm; one damper away at most; <= 450 Pa | PASS (max 55 Pa) | PASS (max 147 Pa polled ⁷) |
 | T7S | weekly schedule starts the test; with a line fault it is skipped and counted | PASS | not live-able ⁵ |
 | T8 | simulated drill Z4B -> every effect shows the row, marked drill; physical outputs identical | PASS | PASS |
 | T9 | Z3A / AH2 `-` -> `S`, regenerate -> `.aut` sha256 unchanged, Z3A stops AHU02; restored | PASS | PASS (files; row run offline ⁶) |
 | T10 | during Z1A firefighter extract on Z2A -> X2A opens, X1A closes, EFA runs on; auto -> matrix returns | PASS | PASS |
 | T11 | Z1B during a damper test -> the damper's test aborted within 2 s of the cause, the row runs | PASS (0.2 s) | PASS (no time ²) |
-| ST1 | stretch: Z1A, both stair fans run -> each stair 45 +- 3 Pa within 60 s of its fan's feedback, never > 60 Pa | PASS (20.5 s, max 45 Pa) | PASS (19.7 s; 0.0 s ² ⁸, max 45 Pa) |
-| ST2 | stretch: stair A door opens -> speed +40 % within 2 s, PI held; door closes -> 45 +- 3 Pa within 60 s, <= 60 Pa | PASS (1.1 s; 23.6 s, max 48.9 Pa) | PASS (28.3 s; 52.2 s, max 45 Pa ² ³) |
+| ST1 | stretch: Z1A, both stair fans run -> each stair 45 +- 3 Pa within 60 s of its fan's feedback, never > 60 Pa | PASS (20.5 s, max 45 Pa) | PASS (21.8 s; 0.0 s ² ⁸, max 45 Pa) |
+| ST2 | stretch: stair A door opens -> speed +40 % within 2 s, PI held; door closes -> 45 +- 3 Pa within 60 s, <= 60 Pa | PASS (1.1 s; 23.6 s, max 48.9 Pa) | PASS (5.9 s; 12.7 s, max 45 Pa ² ³) |
 
 ¹ D1..D7 ran live at stage 1 (`deploy.sh --stage1`, one damper driven by `Fire/Stim`) on 2026-12-16, on the Damper
 program before a later change of two signal types of its test path (`Test/Phase` and one internal code XPI -> XPR);
@@ -284,17 +284,18 @@ within 2 s" accepts up to 77 s and "45 +- 3 Pa within 60 s" up to 135 s; D1..D7 
 15 +- 2 s; T11 checks the verdict ABORTED and that no further damper started, not the 2 s; T6 accepts the refused
 reset by its effect (row stays, first-zone time unchanged) without the `Reset_Refused` pulse (this run saw it
 anyway), and AHU02's step >= 40 s after AHU01's (footnote ⁴). ³ From the write: the trace lag is included.
-⁴ Live the restart is judged by the steps seen rising (a step of a few seconds, here 2,
+⁴ Live the restart is judged by the steps seen rising (a step of a few seconds, here 1,
 can fall between the trace's rounds), by how long step 4 is held before AHU02's step, and by the physical order
 (fans stopped, every damper OPEN, AHU01 running, lifts and access normal). The live limit for AHU02 after AHU01
 is >= 40 s (`test.py`: 60 - 20, the steps are read from polls); the 60 s is proven offline only. ⁵ The server's clock cannot be set: the
 schedule is proven offline only. ⁶ The edit and the checksums are file work; the edited row runs on the offline
 bench (a live check would need a redeploy of the values). ⁷ The duct pressure is read at the polls (147 Pa is the
 value with every supply damper open at 70 %, the 40 % test level gives less), not a continuous maximum; the 16 report
-lines and verdicts come from the sequencer's report, four dampers' test phases (S3A, S2B, S3B, S4B) fell between the
-polls and were counted by the sequencer index in the trace. ⁸ From each fan's run feedback seen in the trace;
+lines and verdicts come from the sequencer's report. In this run the polls saw the test phase of all 16 dampers (in the run of 2026-12-18 four fell between
+the polls and were counted by the sequencer index in the trace). ⁸ From each fan's run feedback seen in the trace;
 stair B was already in the band at the poll that first showed its fan running (0.0 s). The highest pressure is the
-highest of every value the trace carried for the point, not a polled sample.
+highest of every value the trace carried for the point, not a polled sample. ⁹ From the stimulus seen in the trace: cause and alarm stood in
+the same poll (one poll is about 5 s), so 0.0 s means "within one poll", not "at once".
 
 Not tested (built): bus heartbeat loss, live drill, zone and single-damper operator tests, monthly period,
 pressure abort, effect failure of fans / doors / lifts (`No_Start`, `No_Stop`, `Wedged`), restart step failure,
@@ -304,17 +305,25 @@ the programs running (and the power alarm at start, see HMI).
 
 ## Live on the server
 
-**Known weakness of these results (found 2026-12-31): they were read over a path that can give an old answer.** The bench read the server machine through its hypervisor's agent, and that path sometimes hands out the answer of an EARLIER call, without an error. Measured on 2026-12-31 on the same machine, with a number in every call: 7 foreign answers in 250 calls. How often it happened on the days of these tests is not known.
-*What it could have done (by reading):* the bench took the newest value of each point from an answer and had no time beside it, so an older full reading would have counted as the present one. A check that waits for a state could then pass on an old reading in which that state stood; a check that a state holds in every sample could fail for nothing. The event files and the damper test report in `results/live/` come from the same readings. The programs are not concerned, only the proof. No test was found wrong; none was rerun yet with a reader that refuses such answers. **Take "pass" in the live results as "passed, read without this protection".** The offline results are not concerned.
+**Read again in the night of 2026-12-31 to 2027-01-01 with a reader that refuses such answers: T1 to T8, T10, T11, ST1 and ST2 all pass** (on the server, same programs, same limits; the programs, references and 831 operator
+values were read back just before, 0 differ). Every call into the server machine carried a number that its answer had to begin with. In 2359 calls 134 answers of other calls were refused; the count stands in the result file of each test.
+The table above and `results/live/` hold this run. T9 has its live part in files and its row on the offline bench (footnote ⁶), no call of it counts here. Its first run passed every check and then ended in an error of a harness line that was new
+for this rerun (it asked the offline bench for its number of calls): FAILED, kept in [results/live/T9-first-run.txt](results/live/T9-first-run.txt). The line was corrected and the second run passes (`T9.txt`).
+**D1 to D7 were not repeated** (they need the stage-1 build): for them the paragraph below still holds.
+*What this rerun does not show:* the trace is sent on change and carries no time of its own, so a gap in it would not be noticed; only answers of other calls are excluded.
+The paragraph below is about the runs of 2026-12-16 to 2026-12-18 and is kept as history.
+
+**Known weakness of the earlier results (found 2026-12-31): they were read over a path that can give an old answer.** The bench read the server machine through its hypervisor's agent, and that path sometimes hands out the answer of an EARLIER call, without an error. Measured on 2026-12-31 on the same machine, with a number in every call: 7 foreign answers in 250 calls. How often it happened on the days of these tests is not known.
+*What it could have done (by reading):* the bench took the newest value of each point from an answer and had no time beside it, so an older full reading would have counted as the present one. A check that waits for a state could then pass on an old reading in which that state stood; a check that a state holds in every sample could fail for nothing. The event files and the damper test report in `results/live/` come from the same readings. The programs are not concerned, only the proof. No test was found wrong; none had been rerun yet with a reader that refuses such answers when this was written. **Take "pass" of D1 to D7, and of every run up to 2026-12-18, as "passed, read without this protection".** The offline results are not concerned.
 On the EBO machine itself, where the published `scripts/ebo.sh` runs, PowerShell is started directly and this path is not used.
 
-All live results in `results/live/` except D1..D7 (footnote ¹) ran on the build deployed on 2026-12-17/18 (`deploy.sh` steps 1..12, read
+All live runs except D1..D7 (footnote ¹), the rerun of 2026-12-31 included, ran on the build deployed on 2026-12-17/18 (`deploy.sh` steps 1..12, read
 back 831 values / 0 differ) after its 16 files on the server machine were checked equal to the local ones by
 SHA-256. Earlier live runs of T1, T6 and T7 had run on older Cause / DTest / Damper programs (a file copy to the
-server machine had failed without an error, so a redeploy loaded old files) and are replaced. Rerun on this build:
+server machine had failed without an error, so a redeploy loaded old files) and are replaced. Runs on this build up to 2026-12-18:
 T2, T4, T5, T8, T9, T11, ST2 (first run), T1, T3, T6, T10 (second), T7 (third), ST1 (fourth).
 
-The trace of these tests lost no message by the server's own log: it names no dropped message of this example's clients while the published tests ran, and at most 51 points per client stay below the about 100 that
+The trace of these tests lost no message by the server's own log: it names no dropped message of this example's clients while the tests ran (December 2026, and read again after the rerun of 2026-12-31), and at most 51 points per client stay below the about 100 that
 one client can hold.
 
 What the live runs changed: only the harness, never the programs. The MQTT trace (`make_iot.py`, `benchlib.Live`)
@@ -408,7 +417,6 @@ files, bound by `binds.json` and set up by `instances.json`, so a wrong pin or b
 show: the compiler's rules, the server's execution order and binding latency, 32-bit rounding, the task cycle.
 Assumed semantics (each a point to confirm on the server): C operator precedence, true = 1, `%` = fmod, `INT`
 truncates, a DELR / DELB gives last cycle's value, a binding delivers the source's value of the tick before.
-Division by zero gives 0 in this version of the interpreter; a server gives the dividend (7.1.1, measured); on the development state the offline tests and checks were run under both rules, 365 output and result files, none differs, and no test divides a value other than 0 by 0.
 
 ## What only the server can decide
 

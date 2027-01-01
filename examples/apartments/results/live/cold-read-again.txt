@@ -1,0 +1,21 @@
+    0.0s  NOT A LIVE PASS OF ITS OWN: the live run of cold on the server that began at 10:26:37 (server time, 2026-02-01), read afterwards from its kept raw trace, whole, by the test's own code with unchanged limits; nothing was written to the server. Why: the live reader lost one stretch of the trace, so the live record is NOT JUDGED.
+    0.0s  set 116 values
+    0.0s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+    0.0s  set {'Apts/A11/Sim/Test/T_Force': 19.5}
+    0.0s  PASS  sensor reads 19.44
+    0.1s  PASS  too cold alarm (60.0 min delay; none at 50.0 min): after 60.0 min (allowed 50.0 min .. 63.7 min)
+    0.1s  PASS  Any_Alarm follows
+    0.1s  set {'Apts/A11/Sim/Test/T_Force': -99}
+    0.1s  PASS  too cold: back to normal, alarm cleared
+    0.1s  set {'Apts/A11/Sim/Test/T_Force': 25.5}
+    0.1s  PASS  sensor reads 25.60
+    0.1s  PASS  too warm alarm (60.0 min delay; none at 50.0 min): after 60.0 min (allowed 50.0 min .. 63.7 min)
+    0.1s  PASS  Any_Alarm follows
+    0.1s  set {'Apts/A11/Sim/Test/T_Force': -99}
+    0.1s  PASS  too warm: back to normal, alarm cleared
+    0.1s  set {'Substation/Sub/TV1/Heat_Enable': 0, 'Apts/A11/Sim/Test/T_Force': 19.5}
+    0.1s  PASS  heating off: 19.5 degC for 2.00 h gives no too-cold alarm
+    0.1s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+    0.1s  the times at the left are of this reading, not of the run
+    0.1s  trace whole from 10:31:06 to 10:50:17: no group more than 25 s without a complete round (incomplete rounds 0, sent again 0, whole test)
+cold: PASSED

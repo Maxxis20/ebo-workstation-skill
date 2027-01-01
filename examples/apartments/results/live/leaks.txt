@@ -1,23 +1,58 @@
-   71.4s  set 116 values
-  146.1s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
- 3046.6s  PASS  normal use 48 h (showers, flushes, taps, dishwasher, laundry; 420 l on the busiest day): no leak alarm (none sampled, Leak_Since unchanged)
- 3069.2s  set {'Apts/A11/Sim/Test/Leak': 2}
- 3313.4s  PASS  running toilet 6 l/h detected: after 2.76 h (allowed 2.75 h .. 3.38 h)
- 3327.3s  set {'Apts/A11/Sim/Test/Leak': 0}
- 3389.3s  PASS  running toilet stopped: alarm clears
- 3426.5s  set {'Apts/A11/Sim/Test/Leak': 3}
- 3516.3s  PASS  burst 25 l/min detected: after 5.3 min (allowed 4.0 min .. 8.0 min)
- 3681.9s  PASS  litres lost since detection counted: 278 l in 10.7 min = 26.1 l/min (25), 25 l when first seen
- 3704.4s  set {'Apts/A11/Sim/Test/Leak': 0}
- 4626.4s  set {'Apts/A11/Sim/Test/Use_Lpm': 15}
- 4798.2s  set {'Apts/A11/Sim/Test/Use_Lpm': 0}
- 5708.6s  PASS  bath fill 15 l/min for 10 min: no burst alarm
- 5728.6s  set {'Apts/A11/Sim/Test/Wet': 1}
- 5738.0s  PASS  wet leak sensor: immediate (within two observations of the write): after 0.7 min (allowed 0.0 min .. 2.0 min)
- 5758.7s  set {'Apts/A11/Sim/Test/Wet': 0}
- 7472.0s  PASS  night count 0 after a clean night
- 7493.5s  set {'Apts/A11/Sim/Test/Leak': 1}
- 9620.2s  PASS  drip 3 l/h: night flow on the 3rd night (05:00): after 69.52 h (allowed 68.32 h .. 70.82 h)
- 9620.2s  PASS  drip never taken for a running toilet (gaps > 15 min)
- 9670.0s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+   90.8s  set 116 values
+  183.5s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+ 3072.1s  PASS  normal use 48 h (showers, flushes, taps, dishwasher, laundry; 420 l on the busiest day): no leak alarm (none sampled, Leak_Since unchanged)
+ 3087.5s  set {'Apts/A11/Sim/Test/Leak': 2}
+ 3267.9s  PASS  running toilet 6 l/h detected: after 3.00 h (allowed 2.58 h .. 3.42 h)
+ 3278.3s  set {'Apts/A11/Sim/Test/Leak': 0}
+ 3348.9s  PASS  running toilet stopped: alarm clears
+ 3377.5s  set {'Apts/A11/Sim/Test/Use_Off': 1}
+ 3388.0s  set {'Apts/A11/Sim/Test/Leak': 3}
+ 3464.1s  PASS  burst 25 l/min detected: after 5.8 min (allowed 3.2 min .. 7.8 min)
+ 3745.4s  PASS  litres lost since detection counted: 521 l in 20.8 min = 25.0 l/min (25), 75 l at the start of the count (at most 113)
+ 3755.8s  set {'Apts/A11/Sim/Test/Leak': 0, 'Apts/A11/Sim/Test/Use_Off': 0}
+ 4498.5s  set {'Apts/A11/Sim/Test/Use_Lpm': 15}
+ 4625.6s  set {'Apts/A11/Sim/Test/Use_Lpm': 0}
+ 4625.6s  the bath fill lasted 10.8 min in the program
+ 5353.8s  PASS  bath fill 15 l/min for 10 min: no burst alarm
+ 5369.0s  set {'Apts/A11/Sim/Test/Wet': 1}
+ 5371.8s  PASS  wet leak sensor: immediate (within two observations of the write): after 0.0 min (allowed 0.0 min .. 1.7 min)
+ 5398.7s  set {'Apts/A11/Sim/Test/Wet': 0}
+ 7056.3s  PASS  night count 0 after a clean night
+ 7066.4s  set {'Apts/A11/Sim/Test/Leak': 1}
+ 9208.7s  PASS  drip 3 l/h: night flow on the 3rd night (05:00): after 70.22 h (allowed 68.90 h .. 71.23 h)
+ 9208.7s  PASS  drip never taken for a running toilet (gaps > 15 min)
+ 9253.2s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+ 9256.1s  trace whole from 14:27:23 to 16:57:49: no group more than 25 s without a complete round (incomplete rounds 0, sent again 0, whole test)
+          answer of another call refused at 12:23:19: asked #27911.2#, got '#4307.132#' (4876 characters)
+          answer of another call refused at 12:25:02: asked #27911.30#, got 'tV1Zc9tGEn7G/op93zI5FzAzedNhha7oWhKxap9QiAjJKJOElgR9pPbH7xyg' (4817 characters)
+          answer of another call refused at 12:31:17: asked #27911.75#, got '#63305.161#' (4849 characters)
+          answer of another call refused at 12:34:54: asked #27911.95#, got 'vV1Zc9vIEX5GfkXeUwLnxGD2jaQs02VdIbBW5QmFFSEZZZJQSNBHKj8+c4AS' (4845 characters)
+          answer of another call refused at 12:42:12: asked #27911.134#, got '#4307.610#' (16 characters)
+          answer of another call refused at 12:43:16: asked #27911.140#, got '#63653.148#' (6621 characters)
+          answer of another call refused at 12:52:38: asked #27911.192#, got '#27911.134#' (4837 characters)
+          answer of another call refused at 12:53:32: asked #27911.197#, got 'Server 1/Floor1/CR102/Room/Air/VAV_Cmd\t23' (13869 characters)
+          answer of another call refused at 13:01:31: asked #27911.241#, got '#63653.270#' (5741 characters)
+          answer of another call refused at 13:14:49: asked #27911.320#, got '#27911.95#' (4980 characters)
+          answer of another call refused at 13:31:37: asked #27911.435#, got '#27911.30#' (4972 characters)
+          answer of another call refused at 13:36:50: asked #27911.464#, got 'Server 1/Block/Substation/SubSim/Test/Stuck_AN\t0' (17669 characters)
+          answer of another call refused at 13:48:28: asked #27911.535#, got '#42717.15#' (25 characters)
+          answer of another call refused at 13:51:09: asked #27911.550#, got '#42717.213#' (26 characters)
+          answer of another call refused at 13:55:03: asked #27911.580#, got '#4307.551#' (4856 characters)
+          answer of another call refused at 13:55:18: asked #27911.583#, got '#63653.51#' (4888 characters)
+          answer of another call refused at 13:56:04: asked #27911.595#, got '#27911.464#' (5393 characters)
+          answer of another call refused at 13:56:07: asked #27911.596#, got '#4307.579#' (5464 characters)
+          answer of another call refused at 14:08:43: asked #27911.671#, got '#27911.75#' (4812 characters)
+          answer of another call refused at 14:08:52: asked #27911.672#, got '#27911.320#' (3325 characters)
+          answer of another call refused at 14:11:01: asked #27911.684#, got '3' (2 characters)
+          answer of another call refused at 14:11:11: asked #27911.685#, got '#42717.26#' (25 characters)
+          answer of another call refused at 14:11:32: asked #27911.687#, got '#4307.505#' (5416 characters)
+          answer of another call refused at 14:16:24: asked #27911.714#, got '#27911.550#' (5369 characters)
+          answer of another call refused at 14:23:38: asked #27911.762#, got '#27911.580#' (4965 characters)
+          answer of another call refused at 14:28:46: asked #27911.790#, got '#27911.241#' (5469 characters)
+          answer of another call refused at 14:30:56: asked #27911.802#, got '#27911.672#' (8601 characters)
+          answer of another call refused at 14:31:51: asked #27911.807#, got '#27911.802#' (5005 characters)
+          answer of another call refused at 14:46:38: asked #27911.888#, got '#27911.197#' (4865 characters)
+          answer of another call refused at 14:47:20: asked #27911.892#, got '#27911.888#' (5645 characters)
+          answer of another call refused at 14:56:30: asked #27911.946#, got '#27911.596#' (1545 characters)
+          answer of another call refused at 14:56:47: asked #27911.951#, got '#27911.2#' (19 characters)
 leaks: PASSED

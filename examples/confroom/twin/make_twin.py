@@ -8,6 +8,8 @@ Writes the programs and import files of a folder <server>/VL: for a room of 300 
     N  the room program (../Room.aut)     O  the older one     P  the plain law (Plain.aut)
 every one with its own copy of the room model, all under the same driver `Drv`: outdoor 0 degC; at 3 h ONE wrong reading of +10 K
 (3 s), at 4 h one of -10 K; from 6 h to 8 h outdoor +17 degC (a real warm spell). At 5 h run.ps1 puts every heating valve on 100 % by hand for 180 s.
+From 10 h to 12 h it gives every room 3000 W: heating, cooling and heating again. N waits 30 s between the two in the 300 s room and 120 s in the slow one
+(Room/Set/Change_Wait, the time constant / 10 within 30 .. 120 s); the plain law does not wait.
 Trace: MQTT client VL_IoT/Mqtt, one group every 10 s, topics "Server 1/VL/<x><tau>/...". See judge.py. To load: import the written files
 with the driver, load the .aut programs, bind an export of the folder with `assemble`, import it again, start run.ps1 on the server machine.
 """
@@ -17,8 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); CR = os.path.join(HERE, "..")
 sys.path.insert(0, CR)
 from roomlib import P                                          # noqa: E402
 from objects import ObjectSet                                  # noqa: E402
+from clone import set_value                                    # noqa: E402
 
-SRV, TAUS, KINDS = "/Server 1", (300, 1800), "NOP"
+SRV, TAUS, KINDS, WAIT = "/Server 1", (300, 1800), "NOP", {300: 30, 1800: 120}
 
 
 def plain():
@@ -67,6 +70,8 @@ def assemble(src, dst):
             d = ET.SubElement(vl, "OI", {"NAME": f"{k}{tau}", "TYPE": "system.base.Folder"})
             for name, o in (("Room", prog[k]), ("Sim", prog[f"Sim{tau}"])):
                 o = copy.deepcopy(o); o.set("NAME", name); d.append(o)
+                if k == "N" and name == "Room":
+                    set_value(o, "Set", "Change_Wait", WAIT[tau])
     buf = io.BytesIO(); tree.write(buf, encoding="UTF-8", xml_declaration=True)
     text = re.sub(r"(<FileContents\b[^>]*>)([^<]+)(</FileContents>)", r"\1<![CDATA[\2]]>\3", buf.getvalue().decode("utf-8"))
     open(dst, "w", encoding="utf-8", newline="").write(text)                    # program texts as CDATA, as the server writes them
@@ -105,10 +110,11 @@ if __name__ == "__main__":
         "JsonPtrPointID": "/pointId", "JsonPtrValue": "/value", "ScaleToBaseSIUnit": 0})
     xs = [f"{k}{tau}" for tau in TAUS for k in KINDS]
     man = lambda x: f"{B}/{x}/Room/Set/HV_Man"
-    g = s.mqtt_group(c, "In", [man(x) for x in xs], event_driven=False)
+    g = s.mqtt_group(c, "In", [man(x) for x in xs] + [f"{B}/{x}/Sim/Test/Gain_W" for x in xs], event_driven=False)
     g.find("PI[@Name='EnableInterval']").set("Value", "0"); ET.SubElement(g, "PI", {"Name": "AllowSubscription", "Value": "1"})
     s.mqtt_group(c, "Tr", [D + n for n in ("Time", "Wrong", "OT")] +
                  [f"{B}/{x}/{n}" for x in xs for n in ("Sim/Model/T_Room", "Room/Ctrl/HV_Cmd", "Room/Ctrl/CV_Cmd", "Room/Set/HV_Man")] +
-                 [f"{B}/{x}/Room/Ctrl/Heat_I" for x in xs if x[0] != "O"], event_driven=False, publish_all=True)
+                 [f"{B}/{x}/Room/Ctrl/Heat_I" for x in xs if x[0] != "O"] + [f"{B}/{x}/Sim/Test/Gain_W" for x in xs] +
+                 [f"{B}/N{tau}/Room/Ctrl/Wait_Used" for tau in TAUS], event_driven=False, publish_all=True)
     s.save(f("VL-iot.xml"))
     print(len(binds), "bindings")

@@ -15,5 +15,5 @@
     1.3s  set {'Substation/Sub/TV1/Heat_Enable': 0, 'Apts/A11/Sim/Test/T_Force': 19.5}
     1.3s  PASS  heating off: 19.5 degC for 2.00 h gives no too-cold alarm
     1.3s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
-cycles 447 (= 7 min real time on the server)
+cycles 448 (= 7 min real time on the server)
 cold: PASSED

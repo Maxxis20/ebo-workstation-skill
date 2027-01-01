@@ -6,28 +6,30 @@ with the requirements and the pass limits this README, the tests and the results
 
 **State**: only stage **S1 ran on the server** (EBO 7.1 Enterprise Server: the site, the substation and its model,
 the building aggregate and one apartment, A11, with its model, the four pages and the pop-up): all six S1 programs
-compile and load, and the 11 S1 tests pass live against the server (EBO column of the test table). Stages **S2..S4**
+compile and load. Of the 11 S1 tests, run on the server on 2026-12-31 with the present program, 8 passed, `stale` failed on a known fault of the program (below), and `humid` and `cold` were NOT JUDGED live because the test's reader
+lost samples; read afterwards from the kept trace of the same runs, every check of the two passes (EBO column of the test table). Stages **S2..S4**
 (30 apartments, fans) ran **only in the offline simulator** `autsim.py` (NOT EBO, see "Offline model check"); of them
 only the fan program and its model have been loaded on a server, for the comparison of the loops below. Offline, run on
 2026-12-27 and, for `leaks`, on 2026-12-30: 21 of 21 tests pass. `leaks` failed on 2026-12-27 because of the test, now repaired: it took the start value of the
 litre counter in the one cycle in which a leak is found.
 
-**Known fault (measured 2026-12-30): the test harness loses about 5 % of its trace messages for as long as it is there.** `deploy.sh` leaves it in place: the IoT Interfaces `Block_IoT`
-and those numbered after it. The programs, the pages and the trend logs do not use it.
+**Repaired (2026-12-31): the test harness lost about 5 % of its trace messages.** Every version published before had this fault. Six of the eight trace clients each lost 21 messages a minute, 126 together ("Publish MQTT message failed: Buffer full, dropping new
+message" in the server's `trace.log`): each carried an event group of 60 points and a snapshot group of 61, once a minute both went out together, and about 100 messages fit. For each lost message the server also wrote an event and an alarm record.
 
-- *What you get.* At stage S1 six of the eight trace clients each lose 21 messages a minute, 126 a minute together ("Publish MQTT message failed: Buffer full, dropping new message" in the
-  server's `trace.log`, about every five minutes with a count). For each lost message the server also writes an event and an alarm record.
-- *Since when.* Since the harness has this form (2026-12-12), so in every version published here.
-- *Why.* Each client carries an event group of 60 points and a snapshot group of 61. Once a minute both go out together, 121 messages, and about 100 fit.
-- *What it does to a reading.* In a listening time of 3 x 75 s every point of every group arrived; none is lost for good. A lost value comes with the next round, 10 s later.
-- *The live results below rest on this trace* (all 11, EBO column). `clock` ran on an earlier form with all points on one client, which lost far more; it compares one hour, date and weekday
-  with the server's clock, and they agreed. The ten others ran on the present form. What a test saw happen did happen in the program, and the times allow for a late reading. A check that something did NOT
-  happen (no alarm, no second flag) can have missed a state shorter than the time between two readings, about 15 s, up to 10 s longer where a message was lost. The raw traces were not kept, so
-  the results cannot be judged again, and the tests have not been repeated. The offline results do not use the harness. The server comparison of the loops (`twin/`) has a
-  harness of its own with 23 points on one client, too few to overflow.
-- *What to do today.* When the tests are done, delete `Block_IoT` and the numbered ones in WorkStation; importing `Block-iot.xml` brings them back.
-- *Repair, not made here yet:* the form of `../confroom/make_iot.py`: every group as a whole at a fixed interval of 10 s, not on change, at most 60 points per client and one group per client. There it took the
-  dropped messages to none. The live tests must be run again after it.
+- *Now* (`make_iot.py`): every group goes out as a whole every 10 s, at most 60 points per client, one group per client. In the 9 h of the live tests of 2026-12-31 the server's log names no dropped message.
+- *A block deployed before the repair* still has the old harness: delete `Block_IoT` and those numbered after it in WorkStation and import the new `Block-iot.xml`. The harness is for tests only; programs, pages and trend logs do not use it.
+
+**How the live tests read, changed on 2026-12-31, after the traces kept until then had been searched for holes.** *Before:* the newest value of each point at the moment it arrived. *Now:* every sample carries the server's own time stamp and is judged in order with its own time, late or not (`trace_rows.py`).
+A delay counts from the round in which the program shows the write, not from when the test meant to write; this touches every test that writes and waits: `stale`, `window`, `cold`, `humid`, `meter`, `curve`, `retn`, `summer`, `dhw`, `leaks`. *Unchanged:* the limit of 25 s. If a group of points is without a complete round for longer
+than that in the time a test judges, the result is `NOT JUDGED`, neither passed nor failed: a hole can hide a fault as well as make one. The records that ended so are kept with their holes (`results/live/*-not-judged-*.txt`, `humid.txt`, `cold.txt`).
+
+- *Property of this bench server:* about once an hour it sends nothing for 26 to 45 s, on nearly all points at once, and then every sample of that time; the cause was not found. EBO's own **scheduled backup** locks the server while it copies the configuration, here every **Sunday at 03:00** for 72 to 112 s. Look up the hour on your server and run no test across it.
+- *Old answers, found the same day:* the bench reads the server machine through its hypervisor's agent, and that path sometimes hands out the answer of an earlier call without an error (7 of 250 numbered calls). In the first seven tests of the day this cost the reader whole stretches of the trace: four holes of 30 s in `humid`, one in `cold`.
+  An old value could not count as new, the time stamps exclude it. From `dhw` on every call carries a number and a foreign answer is refused (76 in four tests); those traces have no hole. On the EBO machine itself, where `scripts/ebo.sh` runs, this path is not used.
+
+**Repaired (2026-12-31): a meter change counted as water drawn.** When a water meter was replaced and its count started at 0 again, the program added the old count one cycle too late: for that cycle the total lost the count of the old meter, and its way back showed as the flow of one minute, the whole history of the meters
+(offline 644 l/min with 644 l on two meters). With `Set/Burst_Fast_Delay` at 120 s or less it tripped a false burst alarm; a figure taken in that very second (midnight, 02:00, 05:00, full hour) stayed wrong. Now the total of the cycle of the change is worked out from the last count. The test `meter` could not find the fault,
+it never compared the total before the change with the one after; now it does: it fails on the program before the repair (offline, `results/offline/meter-before.txt`) and passes on this one, offline and on the server (141 -> 153 l across the change, 2026-12-31).
 
 **Known property: in that one cycle `Leak_Lost` shows a wrong figure**, the litres since an older starting point (151 l in the test), because the stored
 starting point follows one cycle later. From the next cycle on it counts right (25.0 l/min at 25 l/min). It is a display value; no alarm uses it.
@@ -37,16 +39,19 @@ The high limit compared the raw sensor value, so `TS` above 75 °C for one cycle
 150 °C, latched `HL_Trip`. Now it judges only a value inside the sensor range (0 to 120 °C), and only after it has stood for 5 s
 (`HL_Over`). A value out of range is the sensor fault: last good value at once, `TV1_FaultPos` after 5 s. Offline (`high_limit.py`,
 [results/offline/high-limit.txt](results/offline/high-limit.txt)): 150 °C for 1 or 2 cycles does nothing, for 10 cycles it is a sensor
-fault without a latch; 90 °C latches after 10 cycles and not after 2. The live results below are from the program before this repair.
+fault without a latch; 90 °C latches after 10 cycles and not after 2. The live results below (2026-12-31) are from the program with this repair.
 
-*The price of the repair.* At the cycle of 1 s it takes 5 cycles in a row above 75 °C (and at most 120 °C) to trip; before it was one.
+*The price of the repair.* At the cycle of 1 s it takes 5 cycles above 75 °C (and at most 120 °C) to trip; before it was one.
 A REAL over-temperature of up to 4 s is therefore not caught any more, and a longer one shuts the valve 4 s later than before. A reading
 above 120 °C never trips the limit: if the supply really got there without having stood between 75 and 120 °C for 5 s, the program would
 call it a sensor fault and hold the valve at `TV1_FaultPos` (30 %), where it used to shut it. The limit in the program does not replace a
 separate safety thermostat.
 
-What the 4 s are worth, offline on the plant model with the valve at 100 % by hand, outdoor -5 °C: the supply peaks at 77.0 °C, before it was 76.6 (+0.36 K), and stays above 75 °C for 24 s, before it was 19 s. A reading that
-dithers across the limit trips later still, because every reading below it starts the 5 s again: calculated without a plant, for a change of 0.01 K per s, 10 s after the true crossing with a dither of +-0.1 K, 19 s with +-0.3 K.
+What the 4 s are worth, offline on the plant model with the valve at 100 % by hand, outdoor -5 °C: the supply peaks at 77.0 °C, before it was 76.6 (+0.36 K), and stays above 75 °C for 24 s, before it was 19 s. 
+
+**Repaired (2026-12-30): the 5 s are the sum of the time above the limit, not one unbroken stretch.** Before, every good reading started the 5 s again. Now the seconds add up and only 5 good ones in a row clear the sum: 90 °C for 3 s, 1 s good and 90 °C for 3 s
+latches the limit, on the server too, where the version before did not. *The price:* one reading above 75 °C every 5 s trips after about 20 s. With the supply rising 0.01 K per s through 75 °C and a dither of +-0.3 K the trip comes
+6 s before to 10 s after the true crossing, before it was up to 31 s after it (offline, [results/offline/high-limit.txt](results/offline/high-limit.txt)).
 
 **On the server** (Enterprise Server 7.1, 5.3 h in real time; `twin/`, [results/twin-server.txt](results/twin-server.txt)): a supply reading of 90 °C for 2, 3 and 4 s trips nothing any more and moves
 the valve by at most 0.6 % once the reading is right again; 5 s and more trip the limit. The program before tripped at the first of them, 2 s, and the heating stayed shut.
@@ -87,24 +92,6 @@ less as the filter catches up, and set it back to 0 after some hours.
 **Known fault, by reading from the measured rule, not run (2026-12-30): an integral time of 0 gives the FASTEST integral, not none.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moves by gain x error in every cycle, as with 1 s. Here that is `TV1/TV1_Ti`
 (60 s), `DHW/TV2_Ti` (30 s) and `Set/Ti` of the fan (20 s). The program does not limit them. *What to do today:* never set them to 0; for a loop almost without an integral set a large value.
 
-**Known fault, NEW in this version (found 2026-12-30): after a restart of the program the extract fan comes up slower than before, without any wrong reading.** Offline on the plant model, all memories lost,
-set value 120 Pa: the fan stays at its minimum of 20 % for the first 10 s, and the duct pressure falls to 27.7 Pa; with the program before it fell to 48.3 Pa. The fan command is up to 17.5 % below that of the program
-before, more than 1 % for 132 s. Beside the plain law, which keeps its integral, it is more than 1 % off for 175 s (154 s before). The cause: when the P part is
-below the fan's minimum of 20 %, the integral of `vpi` has 0 as its lower bound and not what is missing to 20 %. After a restart it begins at 0, and the sum of both has to climb to 20 % before the fan follows. A fan that is stopped and started again in normal operation is affected at the low set value
-of 70 Pa: up to 5.9 % too slow beside a plain PI law, more than 1 % for 109 s; at 120 and 160 Pa it is not (offline, stopped for 5 min; the record follows with the next version). The two valves are not affected (at most 0.13 % apart). Not repaired yet.
-
-**Known fault: a meter change counts as water drawn.** Found 2026-12-31 by reading and running this program OFFLINE (interpreter, not EBO); on a server it was not looked for. When a water meter is replaced and its count starts at 0 again, the program adds the old
-count as an offset, but one cycle too late. For that one cycle `Water/Cold_Total`, `Water/Hot_Total` and `Bldg/W_Month` lose the count of the old meter, and the day litres go below zero by what the meter showed at midnight. The way back counts as water drawn: `Water/Flow_Lpm` shows the
-**whole history of the meters** as the flow of one minute. With nobody drawing: 170 l/min with 170 l on the two meters (test clock 60 times faster), 644 l/min with 644 l and 25 064 l/min with 25 064 l, each for 60 s (real clock speed).
-*What follows from it, run in this program with both meters changed at once:*
-- **Burst alarm: no** with the delays as delivered (`Set/Burst_Fast_Delay` 300 s; also none at 150 and 180 s). **With 120 s or less it trips falsely** (tried 60, 90, 120 s). No running-water alarm, no other alarm in the 30 h after it.
-- **Total, day, month and night figures: right again one cycle later** and 30 h later the same as without a change, if the change falls at any ordinary moment.
-- **If the change falls exactly into the cycle in which a figure is taken** (one second each), that figure stays wrong. At midnight: the day litres hold the whole history of the meter all day and then stand in `Cold_Last_Day` (15 406 instead of 252 l), or, one second earlier, `Cold_Last_Day` is
-below zero (-14 903 l). At 02:00 one night counts towards the night-flow alarm (`Nights_Flow` 1; the alarm needs 3). At 05:00 `Night_L` is below zero (-24 839 l) until the next night. On a full hour the litres of that hour hold the whole history.
-
-*What to do today:* do not change a meter on the full hour, and leave `Burst_Fast_Delay` at 300 s. **The test `meter` of this version could not find this:** it printed the total from before the change and never compared it with the one after. Its "passed" in the table below, offline and
-on the server, says nothing about "total never falls". Not repaired in this version; repaired in the next.
-
 **Known fault: a room sensor that comes back after a long silence counts as stuck.** The check for a value that does not move (`Sensor/T_Flat`) also runs its timer while no report comes, and in that time the held value cannot move.
 *Measured on the server (7.1.1, 2026-12-31, test `stale` with its short times: `Set/Flat_Time` 1 h, test clock 60 times faster):* after about 3 h without a report the reports came back; `Age`, `Stale` and `Missing` were right at once, but `Sensor_Fault` came on and `T_Valid`
 stayed 0 for 30 min of simulated time, until the value had moved more than 0.05 K from the one before the silence (22.07, then 22.05, 22.04, 22.01 °C). Earlier runs of the same test passed: there the first report happened to differ enough.
@@ -114,8 +101,20 @@ stayed 0 for 30 min of simulated time, until the value had moved more than 0.05 
 sensors were silent together, for example after a failed radio gateway, and fewer than 60 % are valid (`Comp/Valid_Min`), the compensation stays off (target 0, alarm `Few_Valid`) until enough values have moved.
 *What to do today:* after a long silence, look at the value and its age before you change a sensor. Not repaired in this version.
 
-*On the server*, this program, the one before and the plain law side by side on three copies of the plant models ([results/twin-server.txt](results/twin-server.txt)).
-The record carries the date but no fingerprint of the program that ran; `Sub.aut` and `Fan.aut` have not been changed since.
+**Repaired (2026-12-30): after a restart or a stop the extract fan came up too slowly.** The integral of `vpi` had 0 as its lower bound and not what is missing to the fan's minimum of 20 %, so after a restart the fan stood at 20 % for 10 s and was up to 17.5 % too slow.
+Now the bound follows the P part. Offline, at 70, 120 and 160 Pa, after a restart, a stop of 5 min and a lost sensor: no difference to the plain PI law ([results/offline/fan-start.txt](results/offline/fan-start.txt); the program before:
+`fan-start-before.txt`). On the server ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), with the sha256 of the programs, of the files with CRLF line ends as they were loaded; the files here have LF), difference of the fan command to the plain law:
+
+| Event | Now | Before |
+|---|---|---|
+| fan off for 5 s, 70 Pa | 0.0 .. +0.9 % | -11.6 .. 0.0 % |
+| fan off for 5 min, 70 Pa | 0.0 .. +0.3 % | -5.1 .. +0.3 % |
+| fan off for 5 s, 160 Pa | -1.1 .. +1.7 % | -4.9 .. 0.0 % |
+
+In the other events of that run (wrong readings of the three loops, set value step, lost sensors) both versions are within 1.1 % of each other. *The price:* after a wrong pressure reading of 0 Pa for 10 s the fan is up to 1.1 % too slow, before it was 0.7 %.
+
+*The three loops on the server*, the repair of 2026-12-27 beside the program before it and the plain law on three copies of the plant models (run of 2026-12-28, [results/twin-server.txt](results/twin-server.txt), without a fingerprint of the programs;
+the present program is in `twin-server-20261230.txt`).
 Difference to the plain law, lowest .. highest, from 3 s after the wrong reading:
 
 | Event | Now, output | plant | Before, output | plant |
@@ -136,10 +135,10 @@ plain law does not; there they differ from it by the same amount. Hand operation
 | Program | Where (below `/Server 1/Block`) | Blocks | What |
 |---|---|---|---|
 | `Site.aut` | `Site` | 56 | simulated clock with a time warp (`Clock/Warp`), set by test or following the server clock (`Real_Clock`); hour, weekday, day / month counters, `Sim_S`; outdoor test conditions, sun, outdoor absolute humidity |
-| `Sub.aut` | `Substation/Sub` | 348 | radiator circuit TV1 (curve + shift, supply PI, high limit latched, sensor fault, manual, summer shut-off on a full 24 h mean, Monday exercise, primary return watch), DHW (58 degC PI, legionella alarms, weekly thermal disinfection with log), water main (flow, day / month, night minimum, building burst, optional main valve) |
+| `Sub.aut` | `Substation/Sub` | 350 | radiator circuit TV1 (curve + shift, supply PI, high limit latched, sensor fault, manual, summer shut-off on a full 24 h mean, Monday exercise, primary return watch), DHW (58 degC PI, legionella alarms, weekly thermal disinfection with log), water main (flow, day / month, night minimum, building burst, optional main valve) |
 | `SubSim.aut` | `Substation/SubSim` | 191 (30 apts) | substation model: valve dead time 15 s + lag 90 s, building return, DHW exchanger, six riser returns, main and DHW meters |
 | `Bldg.aut` | `Bldg` | 696 (30 apts) | aggregates over the apartments and the room compensation of the curve (generated from `apartments.json`) |
-| `Apt.aut` | `Apts/<id>/Apt` | 386 | THE apartment unit: sensor health, window, comfort and moisture alarms, water metering, leak watch, monthly figures. Identical in every apartment |
+| `Apt.aut` | `Apts/<id>/Apt` | 389 | THE apartment unit: sensor health, window, comfort and moisture alarms, water metering, leak watch, monthly figures. Identical in every apartment |
 | `Sim.aut` | `Apts/<id>/Sim` | 121 | apartment model: heat and moisture balance, wireless sensor, water use and injectable leaks; its `Apt/*` values per apartment (written by `clone.py`) |
 | `Fan.aut`, `FanSim.aut` | `Fan<A|B|C>/Fan`, `/FanSim` | 73, 12 | extract fan per stairwell: duct pressure PI on the VFD, time programme, frost reduction, belt / VFD fault; fan model |
 | `Overview.tgml` | `Pages/Overview` | 369 binds | building elevation, building card, ventilation strip |
@@ -303,7 +302,7 @@ id pointer `/deviceInfo/devEui`), four clients per IoT Interface. The age comes 
 Regenerate for the stage first (`python3 make_substation.py --stage S1; python3 make_building.py --stage S1`:
 `Bldg.aut` and `SubSim.aut` in this folder are the 30-apartment ones), or let `deploy.sh --check-only --stage S1`
 do generation, upload and checks. Order: `Site.aut`, `Sub.aut`, `SubSim.aut`, `Bldg.aut`, `Apt.aut`, `Sim.aut`,
-then (S4) `Fan.aut`, `FanSim.aut`. `Bldg.aut` (696 blocks, 83 kB) and `Apt.aut` (386 blocks) are the big ones.
+then (S4) `Fan.aut`, `FanSim.aut`. `Bldg.aut` (696 blocks, 83 kB) and `Apt.aut` (389 blocks) are the big ones.
 First things to look at in the compiler's answer: `INT(...)` on an expression (only `INT(X)` on a signal was
 compiled before, ahu01), `%` on reals (Site weekday), the size of `Bldg` (696 blocks, 154 RI / BI; the largest
 program compiled so far had 490). Negative literals: after `?`, `:`, `<`, `(` they are in programs that compiled
@@ -330,34 +329,31 @@ primary return 30 min); the windows follow the delay in force, the task's values
 run and are what restore() writes back and reads back.
 Results: `results/offline/` (full delays), `results/offline-short/`, `results/offline-livelike-short/` (what the live
 run will do), `results/live/`; one file per test, ending in `<test>: PASSED`; `results/offline/monthly_report.csv`.
+`--live-sim` runs the live code against a made-up server on this computer (`benchlib.LiveSim`): it proves the test logic, not the server.
 (A run also appends its verdicts to a running log in its folder, every try with its time; not included here.)
 
 S1 offline: 11 of 11 pass in all three modes (full, short, short live-like).
-
-**Known fault of this version (found 2027-01-01): the records of the two short modes are older than the program.** `results/offline-short/` and `results/offline-livelike-short/` are from the first publication (2026-12-16); the program and its tests were
-changed after that, last on 2026-12-27 and 2026-12-30. `results/offline/` (full delays) belongs to this program.
-*What it changes:* no verdict. The published program, run again offline on 2027-01-01 in the interpreter (not EBO), passes 11 of 11 in both modes, and 21 of 21 with full delays. But values differ: in all 11 files of `offline-short/` and in 3 of 11 of `offline-livelike-short/`
-(`curve`, `leaks`, `retn`). For example the flat-line fault in `offline-short/meter.txt`: after 60 min, the file says 48; the 7-day mean in `humid.txt`: after 166.33 h, the file says 165.92.
-*What to do today:* before you compare a run with these files, make them again: `python3 test.py --short s1` and `python3 test.py --live-like --short s1`.
-`Block-iot.xml` and `iot.json` as shipped are older than the program too: four traced points of the substation are missing (`HL_Over`, `HL_Over_T`, `TV1_PI_I`, `TV2_PI_I`); no test reads them. `deploy.sh` writes both files anew; by hand: `python3 make_iot.py --stage S1`.
-That the harness loses messages is the known fault at the top of this file and stays so with the new files. Repaired in the next version.
+**Repaired (2027-01-01):** in the version before, the records in `results/offline-short/` and `results/offline-livelike-short/` and the files `Block-iot.xml` and `iot.json` were older than the program. All are made again; no verdict changed.
 Live S1 needs about 8 h of server time at the live-like pace (leaks 2 h 30, curve 1 h 35, humid 50 min,
 dhw 45 min, summer 30 min, cold 30 min, stale 25 min, window 20 min, meter 15 min, retn 10 min, clock 5 min), plus
 the MQTT round trips.
 
+EBO column: runs of 2026-12-31 on the server, programs as they are here (files on the server machine compared by hash; the substation's model in its form for one apartment), short delays, trace with time stamps.
+The server's own clock was not set to the real date: where a record carries its time, the same runs say 2026-02-01.
+
 | # | Test | Pass condition (short) | Offline (autsim) | EBO (live, S1) |
 |---|---|---|---|---|
 | A6 | `clock` | DST on / off (last Sundays of March, October), Monday 1 March, 31 Dec -> Fri 1 Jan, leap day: hour, weekday, date right, new days / months only on a date change; sim clock set to the same date: no new day. Live: the Site clock = the server machine's local time, WDay_Ofs found | passed | passed (hour, date, weekday = the server's local time) |
-| 1 | `stale` | stale seen at age 45..46 min, missing at 6 h (2 h short); consistent at every sample; while stale: value held, T_Use -99, N_Valid 0, no alarm; missing -> alarm; back within 11 min (**this last check passes or fails by the chance of the first value after the silence, see the known fault above**) | passed | passed (stale at 46.2 min, missing at 2.02 h); a later run failed: back after 30 min |
-| 2 | `window` | 2 K drop -> flag within 20 min, off 59..61 min later (1 min resolution), T_Use -99 | passed | passed (flag after 2 min, off after 58 min) |
-| 3 | `cold` | 19.5 degC: alarm between delay - 10 min and delay + 2 min (6 h; 1 h short); too warm 25.5 the same; none with the heating off | passed | passed (57.5 / 56.7 min of 60) |
-| 4 | `humid` | 2 h at 85 %: none; 65 % -> 7-day alarm at the 7th midnight (-30 min .. +1 h), none before; moisture excess with it (8.6 g/m3); 80 % -> peak alarm after the delay (-10 .. +12 min) | passed | passed (100 min at 85 %: none; 7-day alarm at 164.7 h; moisture 8.7 g/m3; peak after 2.06 h) |
-| 5 | `leaks` | 48 h normal: none (Leak_Since unchanged); toilet 6 l/h 2 h 45..3 h 15; burst 4..7 min (5.0 min at warp 60, 6.1 min at warp 4), 250 l lost in 10 min; bath 15 l/min 10 min: none; wet at once; drip: night rule on the 3rd night, never "running" | passed | passed (toilet 2.76 h; burst 5.3 min, 26.1 l/min counted; bath none; wet 0.7 min; drip 3rd night) |
-| - | `meter` | meter swap: total never falls and counts on (**not proven by this test, see the known fault above**); battery 15 % -> low at next report; stuck value -> flat fault delay -20 .. +20 min, clears | passed | passed (flat fault at 58.1 min of 60) |
-| 6 | `curve` | -20 / 0 / +10 -> SP and supply 59 / 41 / 30 +-1 for 10 min; +5 K step settles in 84 s real (limit 600); 3 s spike of -40 degC: valve moves 0.01 % (<= 2), no fault; manual 60 % -> auto: no rise, closes; HL trips, beats manual 60 %, latched, bumpless reset | passed | passed (59.0 / 41.0 / 30.0; step settles in 80 s; spike 0.34 %; bumpless; HL latched) |
-| A2 | `retn` | primary return 50 degC: alarm after the delay +-2 min (1 h; 30 min short); heating off: none | passed | passed (30.0 min of 30; velocity PI build) |
-| 7 | `summer` | mean 16: stays on; 20 -> summer, pump off, valve 0; Monday 10:00 exercise 5 min, valve 100 then 0; none Tuesday; 16 holds; 10 -> back | passed | passed (exercise 10:00 for 5 min, pump on, valve 100 then 0; none Tuesday; hysteresis) |
-| 8 | `dhw` | riser 52 degC: alarm 60..90 min; 48: high 30..45 min; disinfection passes, log row; stuck riser fails at 2 h (-2 .. +3 min) | passed | passed (63.3 / 36.7 min; disinfection 16.4 min with log row; stuck riser fails at 119.3 min) |
+| 1 | `stale` | stale seen at age 45..46 min, missing at 6 h (2 h short); consistent at every sample; while stale: value held, T_Use -99, N_Valid 0, no alarm; missing -> alarm; back within 11 min (**this last check passes or fails by the chance of the first value after the silence, see the known fault above**) | passed | **failed**: back after 30.0 min (allowed 21), the known fault above; every other check passed (stale seen at 45.1 min, missing at 2.00 h) |
+| 2 | `window` | 2 K drop -> flag within 20 min, off 59..61 min later (1 min resolution), T_Use -99 | passed | passed (flag after 4.2 min, off after 60.0 min) |
+| 3 | `cold` | 19.5 degC: alarm between delay - 10 min and delay + 2 min (6 h; 1 h short); too warm 25.5 the same; none with the heating off | passed | **not judged** live (a hole of 30 s, made by the reader); read afterwards from the kept trace of the same run, by the test's own code with unchanged limits: every check passes (60.0 / 60.0 min of 60; `cold-read-again.txt`) |
+| 4 | `humid` | 2 h at 85 %: none; 65 % -> 7-day alarm at the 7th midnight (-30 min .. +1 h), none before; moisture excess with it (8.6 g/m3); 80 % -> peak alarm after the delay (-10 .. +12 min) | passed | **not judged** live (four holes of 30 s, made by the reader); read afterwards from the kept trace of the same run, by the test's own code with unchanged limits: every check passes (100 min at 85 %: none; 7-day alarm at 164.33 h; moisture 8.6 g/m3; peak after 2.00 h; `humid-read-again.txt`) |
+| 5 | `leaks` | 48 h normal: none (Leak_Since unchanged); toilet 6 l/h 2 h 45..3 h 15; burst 4..7 min (5.0 min at warp 60, 6.1 min at warp 4), 250 l lost in 10 min; bath 15 l/min 10 min: none; wet at once; drip: night rule on the 3rd night, never "running" | passed | passed (toilet 3.00 h; burst 5.8 min, 25.0 l/min counted; bath none; wet at once; drip 3rd night) |
+| - | `meter` | meter swap: total never falls and counts on; battery 15 % -> low at next report; stuck value -> flat fault delay -20 .. +20 min, clears | passed | passed (total 141 -> 153 l across the change; flat fault at 60.0 min of 60) |
+| 6 | `curve` | -20 / 0 / +10 -> SP and supply 59 / 41 / 30 +-1 for 10 min; +5 K step settles in 84 s real (limit 600); 3 s spike of -40 degC: valve moves 0.01 % (<= 2), no fault; manual 60 % -> auto: no rise, closes; HL trips, beats manual 60 %, latched, bumpless reset | passed | passed (59.0 / 41.0 / 30.0; step settles in 80 s; spike 0.35 %; bumpless; HL latched) |
+| A2 | `retn` | primary return 50 degC: alarm after the delay +-2 min (1 h; 30 min short); heating off: none | passed | passed (30.0 min of 30) |
+| 7 | `summer` | mean 16: stays on; 20 -> summer, pump off, valve 0; Monday 10:00 exercise 5 min, valve 100 then 0; none Tuesday; 16 holds; 10 -> back | passed | passed (exercise 10:00 for 5 min, pump on, valve 100 then 0; none Tuesday; hysteresis); the run before it **failed** by an 80 s hole in the trace at the closing half of the exercise, by the times the server's scheduled backup (`summer-miss-1.txt`) |
+| 8 | `dhw` | riser 52 degC: alarm 60..90 min; 48: high 30..45 min; disinfection passes, log row; stuck riser fails at 2 h (-2 .. +3 min) | passed | passed (60.0 / 36.7 min; disinfection 17.8 min with log row; stuck riser fails at 2.00 h) |
 | 9 | `bldg_mean` | one window, one stale: 28 of 30, T_Bldg within 0.2 K of the others' mean | passed | offline only (needs S2..S4) |
 | A1 | `agg_fault` | -40 degC sensor: 29 of 30, coldest / warmest / mean of the others; all silent: -99, no compensation, alarm | passed | offline only (needs S2..S4) |
 | 10 | `shift_rate` | all 23.5: fastest fall <= 1 K/h over any 30 min, stops at -6.000 | passed | offline only (needs S2..S4) |
@@ -379,8 +375,7 @@ only run on a hand-made export).
 `autsim.py` parses the generated `.aut` text (block lines, wires with their pin numbers, constants) and runs the
 programs once per 1 s cycle, bound by the same list `make_binds.py` writes for the server, a binding giving the
 source's value of the cycle before. Semantics assumed (each to confirm on EBO): blocks in data-flow order, a delay
-(DELR / DELB / DELI) gives last cycle's input, C precedence in expressions, division by zero = 0 (this interpreter, in this version; a server gives the dividend,
-7.1.1, measured; on the development state the offline tests and checks were run under both rules, 365 output and result files, none differs, and no test divides a value other than 0 by 0), PIDA velocity
+(DELR / DELB / DELI) gives last cycle's input, C precedence in expressions, X/0 = X (measured on a server, 7.1.1), PIDA velocity
 form `u = TSg + G (de + e dt / Ti)` clamped, mode 0 follows TSg, 2 / 3 forced to UMax / UMin; ALARM blocks pass
 their input. It cannot show compiler rules, the real PIDA, the editor's execution order, binding latency or
 32-bit rounding. It found two real faults while this example was built: the 1 s dead-time chain plus a PI that read

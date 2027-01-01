@@ -1,0 +1,20 @@
+Failed by a hole in the trace, not by a fault seen in the program: 80 s of samples (320 s of simulated time), the whole closing half of the exercise, never came. By the times the cause is the server's scheduled backup, which locked it for 112 s. The trace shows the valve at 100 % before and at 0 after. The test runs again.
+
+  175.7s  set 116 values
+  332.7s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  376.3s  set {'Site/Env/OT_Set': 16}
+  743.4s  PASS  24 h mean 16 (between 15 and 17): heating stays on
+  753.8s  set {'Site/Env/OT_Set': 20}
+  854.6s  PASS  24 h mean above 17 -> summer: after 8.33 h (allowed 3.00 h .. 25.00 h)
+  877.0s  PASS  summer: heating off, pump off, valve shut
+ 1408.8s  PASS  exercise from 10:00 for 5 min: 6 samples, hours [10.002, 10.013, 10.013]..
+ 1408.8s  PASS  pump on during the exercise
+ 1408.8s  FAIL  valve full stroke: open, then shut
+ 1408.8s  PASS  after the exercise: pump off
+ 1949.9s  PASS  no exercise on a Tuesday
+ 2016.4s  set {'Site/Env/OT_Set': 16}
+ 2375.2s  PASS  24 h mean 16: summer holds (hysteresis)
+ 2383.6s  set {'Site/Env/OT_Set': 10}
+ 2443.2s  PASS  24 h mean below 15 -> heating back: after 5.00 h (allowed 60.0 min .. 25.00 h)
+ 2479.3s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+summer: FAILED

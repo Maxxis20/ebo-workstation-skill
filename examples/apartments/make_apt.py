@@ -121,7 +121,9 @@ def apt():
         offp = r.blk("DELR", "", [0], module=W, public=False)
         off = r.hold(r.xr("A+B-C", {"A": offp, "B": rp, "C": raw}), swap, f"{q}_Auto_Offset", W, unit="l")
         r.p.wire(off, offp)
-        c = r.xr("A+B+C", {"A": raw, "B": off, "C": man}, f"{q}_Total", W, "l")
+        # the stored offset shows one cycle after the swap: in the cycle of the swap itself the total is worked out from the last count. Without it the
+        # total read 0 for one cycle and its way back counted as water drawn: the flow of that minute was the whole history of the meter
+        c = r.xr("s?D+E+C:A+B+C", {"s": swap, "A": raw, "B": off, "C": man, "D": offp, "E": rp}, f"{q}_Total", W, "l")
         cp = r.prev(c, 0, W)
         out = {}
         for per, tick in (("Hour", new_h), ("Day", new_d), ("Month", new_m)):

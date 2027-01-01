@@ -1,4 +1,4 @@
-    1.2s  set 116 values
+    1.3s  set 116 values
     1.3s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
     1.3s  PASS  start: valid, T_Use 21.08, N_Valid 1
     1.3s  set {'Apts/A11/Sim/Test/Drop': 1}

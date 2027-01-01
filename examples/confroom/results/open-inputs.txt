@@ -1,0 +1,8 @@
+282 inputs of 17 programs, 16 without a binding: Room/Inputs/CV_Fault, Room/Inputs/HV_Fault (8 of each)
+pass  only the two valve faults are open (bindings `none` in floor.json)
+pass  check: a binding taken away is found
+pass  check: both valves are used in the 2 h (highest 91 and 100 %)
+pass  HV_Fault = 1 for 2 h: valves and airflow set value unchanged; changed: Alarms/Alm_HV, Alarms/Any_Alarm
+pass  CV_Fault = 1 for 2 h: valves and airflow set value unchanged; changed: Alarms/Alm_CV, Alarms/Any_Alarm
+pass  check: T_St = 1 does move Air/VAV_Cmd, Ctrl/CV_Cmd, Ctrl/HV_Cmd
+fail 0

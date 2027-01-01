@@ -40,10 +40,10 @@ def build():
         return d
 
     def sensor(m, name, start):
-        """Temperature -> (reading, value for the loop, fault). Out of range: the loop gets the last good reading at once, the
+        """Temperature -> (reading, value for the loop, fault). Out of range or not-a-number: the loop gets the last good reading at once, the
         fault that closes the valve comes after SENS_DLY. One bad sample must not switch the PID off: that empties its memory."""
         te = x(m, "XPR", name, "A", {"A": p.block("RI", name + "_IN", [0], module=m)}, True)
-        bad = x(m, "XPB", name + "_BAD", "A<-20|A>120", {"A": te})
+        bad = x(m, "XPB", name + "_BAD", "!((A>=(-20))&(A<=120))", {"A": te})
         good = p.block("SHR", name + "_GOOD", [start], public=True, module=m)
         p.wire(te, good, "D"); p.wire(x(m, "XPB", name + "_OK", "!b", {"b": bad}), good, "c")
         return te, good, late(m, name + "_FAULT", bad, True)
@@ -52,7 +52,7 @@ def build():
     m = "OUTDOOR"
     te2b_in = p.block("RI", "TE2B_IN", [0], module=m)
     te2b = x(m, "XPR", "TE2B", "A", {"A": te2b_in}, True)
-    f2b = x(m, "XPB", "TE2B_FAULT", "A<-45|A>50", {"A": te2b}, True)
+    f2b = x(m, "XPB", "TE2B_FAULT", "!((A>=(-45))&(A<=50))", {"A": te2b}, True)
     sel = x(m, "XPR", "TE2B_SEL", "f?B:A", {"A": te2b, "B": sv(m, "TOUT_FALLBACK", 0), "f": f2b})
     te2b_f = p.block("FILT", "TE2B_F", ["TOUT_FILT_T"], public=True, module=m); p.wire(sel, te2b_f)
 

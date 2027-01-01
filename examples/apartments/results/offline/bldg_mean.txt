@@ -4,6 +4,6 @@
     3.1s  PASS  A22 window, B42 stale
     3.1s  PASS  valid apartments 28 of 30
     3.1s  PASS  building 21.50 vs mean of the 28 others 21.50
-    3.2s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
+    3.1s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
 cycles 460 (= 8 min real time on the server)
 bldg_mean: PASSED

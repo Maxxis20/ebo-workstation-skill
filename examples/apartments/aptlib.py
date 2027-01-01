@@ -156,6 +156,17 @@ class P:
         self.p.wire(t, prev)
         return self.xb("k&(A>=B)", {"k": cond, "A": t, "B": delay}, name, module, public=True)
 
+    def on_total(self, cond, delay, name, module):
+        """For a protection: `cond` was there for `delay` seconds in all (real time) -> true while `cond` is there. Only `delay` seconds in a
+        row without it set the sum `<name>_T` back to 0. on_delay begins again at every good reading, so a reading that dithers across its
+        limit holds the trip off for as long as it dithers (high_limit.py)."""
+        d, dt = self.k(delay, module), self.tcyc(module)
+        cp, tp = (self.blk("DELR", "", [0], module=module, public=False) for _ in range(2))
+        clean = self.xr("k?0:(B<D?B+C:B)", {"k": cond, "B": cp, "C": dt, "D": d}, "", module, public=False)
+        t = self.xr("k?(B<D?B+C:B):(E>=D?0:B)", {"k": cond, "B": tp, "C": dt, "D": d, "E": clean}, f"{name}_T", module, "s", public=True)
+        self.p.wire(clean, cp); self.p.wire(t, tp)
+        return self.xb("k&(A>=B)", {"k": cond, "A": t, "B": d}, name, module, public=True)
+
     def pulse_hold(self, trig, hold, name, module, warped=True):
         """True for `hold` seconds after each rising edge of `trig` (one-shot, retriggered by a new edge)."""
         if isinstance(hold, (int, float)):
@@ -188,9 +199,9 @@ class P:
         follows the final command (I = final_prev - G*e), also once more in the cycle in which it ends, so the loop starts from what
         the output really got. A limit alone never touches it: an earlier form that started each cycle from the final command lost its
         integral to one wrong reading that drove the output to a limit for one cycle (loop_check.py).
-        Range of the integral: 0..100. It is not moved further into a limit: upwards it stops while u is at `hi`, downwards at `lo`.
-        Only a start with a large positive error takes it below 0: a start offset, so that the P part is no step. It is never lower than
-        what puts u at `lo` (a reading that comes alive later would else hold the output shut), and it is gone once I reaches 0.
+        Range of the integral: lo..100. It is not moved further into a limit: upwards it stops while u is at `hi`, downwards at `lo`.
+        Only a start with a positive error takes it below `lo`: a start offset, so that the P part is no step. It is never lower than
+        what puts u at `lo` (else the output stands at `lo` until the integral has climbed there: the fan after a restart, fan_start.py).
         NOT a PIDA: on EBO a PIDA whose TSg is the final command through a DELR swings between its limits every cycle
         (seen: confroom spike test; apartments DHW 0 <-> 100 %)."""
         dt = self.tcyc(module)
@@ -199,7 +210,7 @@ class P:
         ip = self.blk("DELR", "", [0], module=module, public=False)
         i1 = self.xr(f"((B>0)&(D*B+A>={num(hi)}))|((B<0)&(D*B+A<={num(lo)}))?A:A+D*B*F/E", {"A": ip, "B": e, "D": gain, "E": ti, "F": dt}, "", module, public=False)
         i2 = self.xr("s|t?C-D*B:A", {"s": idle, "t": was, "C": final_prev, "D": gain, "B": e, "A": i1}, "", module, public=False)
-        low = self.xr(f"D*B>{num(lo)}?{num(lo)}-D*B:0", {"B": e, "D": gain}, "", module, public=False)
+        low = self.xr(f"D*B>0?{num(lo)}-D*B:{num(lo)}", {"B": e, "D": gain}, "", module, public=False)
         i_ = self.xr("A<B?B:(A>100?100:A)", {"A": i2, "B": low}, f"{name}_I", module, "%")
         self.p.wire(i_, ip)
         u = self.xr("D*B+A", {"A": i_, "B": e, "D": gain}, "", module, public=False)

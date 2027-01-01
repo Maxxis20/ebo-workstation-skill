@@ -1,0 +1,13 @@
+T9, first run of the rerun of 2026-12-31 (2027-01-01 00:10): every check passed, then the harness crashed and the run counts as FAILED.
+Lines as that run printed them. The crash: a line new for the rerun asked the offline bench, which T9 uses, for its number of calls to the server.
+
+   122.9s  PASS  T9 Z3A / AH2 is '-' before the edit
+   123.5s  PASS  T9 logic sources unchanged after the edit (9 .aut files, sha256 equal)
+   123.5s  PASS  T9 only the instance values changed (instances.json)
+    40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+    40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+    40.0s  alarm Z3A
+   160.0s  PASS  T9 Z3A now also stops AHU02 (offline bench)
+   160.0s  PASS  T9 matrix restored, regenerated, files as before
+AttributeError: 'Offline' object has no attribute 'ask_'
+T9: FAILED

@@ -5,8 +5,9 @@ real sensor path.
     Block-iot.xml      import below <server>: IoT Interface Block_IoT, MQTT client Harness on the local broker.
                        Commands in: topic apartments/cmd, {"pointId": "<server>/Block/Apts/A11/Sim/Test/T_Force",
                        "value": 19.5}, written to any operator value or test input of every program (groups In*).
-                       Trace out: groups Tr_* publish the signals the tests read under their EBO path, on change and
-                       every 10 s (building, substation, fans) or 60 s (apartments; 10 s at S1).
+                       Trace out: one client Trace_* per group of at most 60 points; it publishes the signals the tests
+                       read under <group>/ + their EBO path, the whole group every 10 s, not on change, each value with the server's
+                       time stamp (`<value>|<unix time>`): a sample that arrives late still has its own time.
     AptLogs.xml        import below ONE apartment folder (the template, deploy.sh): Logs/T, Logs/RH (interval
                        10 min), Logs/Water (cold + hot litres, interval 1 h), Logs/Chart. Copied with the folder.
     SiteLogs.xml       import below the site (deploy.sh): Logs/Flow (main flow, 5 min), Logs/NightMin (night minimum,
@@ -56,7 +57,7 @@ APT_READ = ["Inputs/T", "Inputs/RH", "Inputs/Batt", "Sensor/Age", "Sensor/Stale"
                                         "H_Hi", "H_RH60", "Hours", "Avail", "Cold_m3", "Hot_m3")]
 SIM_READ = ["Model/T", "Model/RH", "Water/F"]
 # With many apartments (S2..) only the first one (the S1 test apartment) is traced in full; the others carry what
-# the building tests read and the test inputs they write (one MQTT client sends only ~88 points per round, so the
+# the building tests read and the test inputs they write (one MQTT client sends only about 90 to 105 points per round, so the
 # trace is split into clients of <= 60 points: a full trace of 30 apartments would need ~60 clients).
 APT_READ_MANY = ["Inputs/T", "Sensor/Stale", "Sensor/Window", "Sensor/Sensor_Fault", "Sensor/T_Valid", "Bldg/T_Use",
                  "Bldg/Any_Alarm", "Bldg/Leak", "Leak/Leak_Night", "Leak/Leak_Type", "Leak/Leak_Since",
@@ -66,7 +67,11 @@ APT_READ_MANY = ["Inputs/T", "Sensor/Stale", "Sensor/Window", "Sensor/Sensor_Fau
 SIM_READ_MANY = ["Model/T", "Test/T_Force", "Test/Drop", "Test/Leak", "Test/Wet"]
 
 
+PER_CLIENT = 60
+
+
 def build(apts, fans):
+    build.groups = {}
     d = io()
     s = ObjectSet(SRV)
     iot = s.obj(None, "iot.IoTInterface", f"{SITE}_IoT")
@@ -97,39 +102,36 @@ def build(apts, fans):
         g = s.mqtt_group(c, f"In{i // 120 + 1}", ins[i:i + 120], event_driven=False)
         g.find("PI[@Name='EnableInterval']").set("Value", "0")
         ET.SubElement(g, "PI", {"Name": "AllowSubscription", "Value": "1"})
-    # Trace (as seen live at S1). Tr_*: event driven, every change at once (~9 s end to end); a group that is not
-    # event driven sends a changed flag only in its own slow round. Sn_*: every point once a minute under the topic
-    # prefix "snap/", for the points that never change (a group sends a point only when it changes, so those would
-    # never be in a trace started later). Each Sn group has its OWN client: one client sends only about 88 points per
-    # round, so several snapshot groups on one client built a queue and replayed values 28 simulated hours old (Sim_S
-    # ran backwards). The reader (benchlib) takes a snap/ value only for a point with no event value in the trace.
-    # At most 60 points per group, each Sn group with the always-moving Sim_S (PublishAllOnCOV needs one change).
+    # Trace: every group as a whole every 10 s, NOT on change, one group per client and at most PER_CLIENT points in it. An interval below
+    # 10 s is refused by the server and nothing is sent. The form before (an event group of 60 and a snapshot group of 61 points on one client)
+    # sent 121 messages together once a minute; about 100 fit, the server dropped the rest and wrote an event and an alarm record for each.
+    # Each group carries the always-moving Sim_S: PublishAllOnCOV needs one change, and a group whose values stand still would never go out.
     live = f"{B}/Site/Clock/Sim_S"
-    tick = lambda pts: pts if live in pts else pts + [live]
-    N = 60
-    chunks = [("Bldg" + str(i // N + 1), tr_bldg[i:i + N]) for i in range(0, len(tr_bldg), N)]
-    small = []                    # reduced apartments: APT_PER_CLIENT per chunk (2 = 66 points; to prove at S2)
+    N = PER_CLIENT - 1
+    full, short = [("Bldg", tr_bldg)], []
     for a, pts in tr_apt.items():
-        if len(pts) < 40:
-            small.append((a, pts)); continue
-        chunks += [(a + (f"_{i // N + 1}" if i else ""), pts[i:i + N]) for i in range(0, len(pts), N)]
-    k = int(os.environ.get("APT_PER_CLIENT", "2"))
-    for i in range(0, len(small), k):
-        chunks.append(("_".join(x for x, _ in small[i:i + k]), [p for _, ps in small[i:i + k] for p in ps]))
-    # The event groups need their own clients too: with all of them on the harness client a point that changes every
-    # cycle (a sensor age) arrived only every ~100 s real, so a test read an age 80 simulated minutes old. One client
-    # per chunk carries its Tr_ (events) and Sn_ (snapshot) group: about 66 points per 10 s round, under the ~88.
+        (full if len(pts) >= 40 else short).append((a, pts))
+    chunks = [(n + (f"_{i // N + 1}" if i else ""), pts[i:i + N]) for n, pts in full for i in range(0, len(pts), N)]
+    rest = [p for _a, pts in short for p in pts]               # the reduced apartments, one after the other
+    chunks += [(f"Apts_{i // N + 1}", rest[i:i + N]) for i in range(0, len(rest), N)]
     ifs = [iot]
     for j, (name, pts) in enumerate(chunks):
         if (j + 1) % 4 == 0:                           # at most 4 clients per IoT Interface (Harness + 3, then 4)
             ifs.append(s.obj(None, "iot.IoTInterface", f"{SITE}_IoT{len(ifs) + 1}"))
         sc = s.obj(ifs[-1], "iot.StandardMQTT", f"Trace_{name}", {
-            "URL": "127.0.0.1", "EnableTLS": 0, "Enabled": 1, "ValueFormat": "@(Value)", "ScaleToBaseSIUnit": 0})
-        s.mqtt_group(sc, f"Tr_{name}", pts, seconds=10 if len(tr_apt) <= 3 else 60)
-        g = s.mqtt_group(sc, f"Sn_{name}", tick(pts), seconds=60, event_driven=False, publish_all=True)
-        ET.SubElement(g, "PI", {"Name": "Prefix", "Value": "snap/"})
+            "URL": "127.0.0.1", "EnableTLS": 0, "Enabled": 1, "ValueFormat": "@(Value)|@(TimeNowUnix)", "ScaleToBaseSIUnit": 0})
+        pts = pts if live in pts else pts + [live]
+        g = s.mqtt_group(sc, f"Tr_{name}", pts, seconds=10, publish_all=True)
+        ET.SubElement(g, "PI", {"Name": "Prefix", "Value": f"g{j + 1}/"})       # which group a sample belongs to; the stamp: when it was made
+        build.groups[f"g{j + 1}"] = [p[len(B) + 1:] for p in pts]
     build.interfaces = [x.get("NAME") for x in ifs]
     return s, ins, tr_bldg, tr_apt
+
+
+def group_points(apts, fans):
+    """{group: [points below the site]} as the trace carries them (benchlib.LiveSim)."""
+    build(apts, fans)
+    return build.groups
 
 
 def logs(base):
@@ -198,7 +200,7 @@ if __name__ == "__main__":
     vs, b = sensors(apts)
     if vs:                                     # the value folders go into the apartment copies (clone.py)
         b.save(os.path.join(HERE, "Sensors-iot.xml"))
-    json.dump({"in": ins, "trace_building": trb, "trace_apartments": tra}, open(os.path.join(HERE, "iot.json"), "w"),
+    json.dump({"in": ins, "trace_building": trb, "trace_apartments": tra, "groups": build.groups}, open(os.path.join(HERE, "iot.json"), "w"),
               indent=0)
     print(f"{SITE}-iot.xml: {len(ins)} command points, building trace {len(trb)}, {len(tra)} apartment traces of "
           f"{len(next(iter(tra.values())))}; AptLogs.xml, SiteLogs.xml; sensors over MQTT: "

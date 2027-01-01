@@ -215,6 +215,8 @@ function Fbe-Save($p) {
     }
     Start-Sleep -Milliseconds 300
   }
+  # an editor that crashed (seen with the expression A=A: Tam32.exe c0000005) leaves another program's editor in front, which looked like a finished save
+  $p.Refresh(); if ($p.HasExited) { throw 'the editor crashed while saving; the program on the server is unchanged or empty' }
   if ((Fg-Title) -notlike '*Function Block Editor') { throw "after Save the foreground window is '$(Fg-Title)'" }
   Start-Sleep -Milliseconds 500
 }

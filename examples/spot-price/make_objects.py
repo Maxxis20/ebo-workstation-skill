@@ -75,7 +75,7 @@ i = b.obj(None, "iot.IoTInterface", f"{a.folder}_IoT")
 client(i, "Prices", f"spot/{a.area}/points", "/id", "/v", root="", targets=[f"{base}/Spot/{n}/Value" for n in SPOT])
 t = client(i, "Test", "spotprice/cmd", "/pointId", "/value", targets=[f"{base}/Set/{n}/Value" for n in SET])
 for k, grp in enumerate(OUT, 1):
-    b.mqtt_group(t, f"Out{k}", [f"{base}/SPOT/{s}" for s in grp], seconds=10)
+    b.mqtt_group(t, f"Out{k}", [f"{base}/SPOT/{s}" for s in grp], seconds=10, event_driven=True)
 b.save(os.path.join(HERE, "SpotPrice-iot.xml"))
 
 out = [[f"{a.folder}/SPOT/{x['module']}", x["tag"], f"{base}/{x['source']}/Value"] for x in io["inputs"]]

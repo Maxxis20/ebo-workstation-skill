@@ -9,3 +9,25 @@ TS reads  cycles  before %  1800 s later %  > 1 % off for s  high limit latched
      150       1      40.1            40.1                0  no
      150       2      40.1            40.1                0  no
      150      10      40.1            30.0             1806  no
+
+2. Readings of 90 degC (1) and 50 degC (0), one per cycle: the high limit trips in cycle
+                                      this program                     older one      
+1111                                            no  pass                      no  pass
+11111                                            5  pass                       5  pass
+1110111                                          6  pass                      no  FAIL
+10101010101010...                                9  pass                      no  FAIL
+10000100001000...                               21  pass                      no  FAIL
+10000010000010...                               no  pass                      no  pass
+11100000111                                     no  pass                      no  pass
+
+3. The supply rises through 75 degC, the reading dithers by +-a: seconds from the true crossing to the trip, median / latest of 41 runs.
+   Allowed: median 6 s, latest 5 s after the reading has left the band for good (a / rate + 6)
+                                      this program                     older one      
+0.01 K/s, a = 0.0 K                      +5 / +5 s  pass               +5 / +5 s  pass
+0.01 K/s, a = 0.1 K                      +4 / +9 s  pass             +10 / +14 s  FAIL
+0.01 K/s, a = 0.3 K                     -6 / +10 s  pass             +15 / +31 s  FAIL
+0.05 K/s, a = 0.0 K                      +5 / +5 s  pass               +5 / +5 s  pass
+0.05 K/s, a = 0.1 K                      +5 / +6 s  pass               +5 / +6 s  pass
+0.05 K/s, a = 0.3 K                      +5 / +9 s  pass              +7 / +10 s  FAIL
+
+tables 2 and 3, this program: 0 of 13 cases fail; older one: 6 of 13 cases fail

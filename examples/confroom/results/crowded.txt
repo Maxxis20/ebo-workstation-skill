@@ -1,15 +1,40 @@
-      8s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 1, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
-     11s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 1}
-     19s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 0}
-     25s  PASS  start state: room empty, latch reset 0 (within 90 s)
-     28s  PASS  room empty for 40 s (within 90 s)
-     31s    set {'CR103/Room/Set/PIR_Delay': 30}
-     57s  PASS  off-delay raised 1 -> 30 s after 40 s empty: stays empty
-     60s    set {'CR103/Room/Set/PIR_Delay': 1}
-     63s    set {'CR103/Room/Set/CO2_Alm_Delay': 120, 'CR103/Sim/Test/People': 24}
-    137s  PASS  crowded: airflow at the room maximum (within 1200 s)
-    332s  PASS  CO2-high alarm (within 900 s)
-   2156s  PASS  held: maximum airflow, alarm on, no sensor fault, counted (45 samples; off: [])
+2026-12-31 19:47 Room.aut 2ce000ea7b21, Floor.aut 7c807cc317ee, RoomSim.aut 743ccdc4f4c6 (sha256)
+     31s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 1, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
+     33s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 1}
+     41s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 0}
+     50s  PASS  start state: room empty, latch reset 0 (within 90 s)
+     53s  PASS  room empty for 40 s (within 90 s)
+     56s    set {'CR103/Room/Set/PIR_Delay': 30}
+     89s  PASS  off-delay raised 1 -> 30 s after 40 s empty: stays empty
+     91s    set {'CR103/Room/Set/PIR_Delay': 1}
+     94s    set {'CR103/Room/Set/CO2_Alm_Delay': 120, 'CR103/Sim/Test/People': 24}
+    147s  PASS  crowded: airflow at the room maximum (within 1200 s)
+    354s  PASS  CO2-high alarm (within 900 s)
+   2156s  PASS  held: maximum airflow, alarm on, no sensor fault, counted (180 samples; off: [])
    2161s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 900, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
-   2188s  PASS  restore read back: Mode_Ovr=0.0, Offset=0.0, HV_Man=-1.0, CV_Man=-1.0, PIR_Delay=900.0, CO2_Alm_Delay=600.0, Flat_Time=28800.0, CO2_Lim=1000.0, Ovr_Time=14400.0, Flow_Alm_Delay=300.0, Temp_Alm_Delay=900.0, Mode_Hold=3600.0, CHW_T=15.0, Latch_Reset=0.0, Sens_Alm_Delay=30.0, Rogue_Time=1800.0, People=0.0, Gain_W=0.0, RH_Add=0.0, T_Broken=0.0, VAV_Fail=0.0, Freeze=0.0, Spike=0.0, T_StBad=0.0, RH_StBad=0.0, CO2_StBad=0.0, Link_Broken=0.0, OT=0.0, Sched_Ovr=1.0, Run_On=900.0
+   2167s  PASS  restore read back: Mode_Ovr=0.0, Offset=0.0, HV_Man=-1.0, CV_Man=-1.0, PIR_Delay=900.0, CO2_Alm_Delay=600.0, Flat_Time=28800.0, CO2_Lim=1000.0, Ovr_Time=14400.0, Flow_Alm_Delay=300.0, Temp_Alm_Delay=900.0, Mode_Hold=3600.0, CHW_T=15.0, Latch_Reset=0.0, Sens_Alm_Delay=30.0, Rogue_Time=1800.0, People=0.0, Gain_W=0.0, RH_Add=0.0, T_Broken=0.0, VAV_Fail=0.0, Freeze=0.0, Spike=0.0, T_StBad=0.0, RH_StBad=0.0, CO2_StBad=0.0, Link_Broken=0.0, OT=0.0, Sched_Ovr=1.0, Run_On=900.0
+   2170s  trace whole from 21:14:10 to 21:48:34: no group more than 25 s without a complete round (incomplete rounds 1, sent again 0, whole test)
+          answer of another call refused at 19:12:16: asked #24968.976#, got '#24968.621#' (2365 characters)
+          answer of another call refused at 19:14:55: asked #24968.1014#, got '#15944.1474#' (18 characters)
+          answer of another call refused at 19:19:20: asked #24968.1070#, got '#24968.421#' (17 characters)
+          answer of another call refused at 19:22:17: asked #24968.1107#, got '#27911.535#' (5085 characters)
+          answer of another call refused at 19:22:55: asked #24968.1115#, got '#24968.976#' (3809 characters)
+          answer of another call refused at 19:28:13: asked #24968.1182#, got '#24968.875#' (14 characters)
+          answer of another call refused at 19:28:40: asked #24968.1188#, got '5' (2 characters)
+          answer of another call refused at 19:29:22: asked #24968.1197#, got '#24968.1188#' (18 characters)
+          answer of another call refused at 19:30:32: asked #24968.1212#, got '#15944.922#' (3137 characters)
+          answer of another call refused at 19:31:44: asked #24968.1227#, got '#24968.911#' (14 characters)
+          answer of another call refused at 19:33:24: asked #24968.1248#, got '#24968.952#' (2369 characters)
+          answer of another call refused at 19:33:28: asked #24968.1249#, got '#15944.1574#' (15 characters)
+          answer of another call refused at 19:33:31: asked #24968.1250#, got '#24968.651#' (17 characters)
+          answer of another call refused at 19:35:16: asked #24968.1272#, got '#24968.1070#' (18 characters)
+          answer of another call refused at 19:37:11: asked #24968.1296#, got '#24968.18#' (16 characters)
+          answer of another call refused at 19:37:29: asked #24968.1300#, got '#15944.1268#' (1758 characters)
+          answer of another call refused at 19:38:12: asked #24968.1309#, got '#24968.1212#' (18 characters)
+          answer of another call refused at 19:38:45: asked #24968.1316#, got '#63305.380#' (12 characters)
+          answer of another call refused at 19:41:23: asked #24968.1349#, got '#15944.943#' (501 characters)
+          answer of another call refused at 19:43:53: asked #24968.1380#, got '1464' (5 characters)
+          answer of another call refused at 19:44:21: asked #24968.1386#, got '#24968.1250#' (2362 characters)
+          answer of another call refused at 19:44:54: asked #24968.1393#, got '#15944.1104#' (15 characters)
+          answer of another call refused at 19:46:30: asked #24968.1413#, got '#24968.59#' (2372 characters)
 crowded: PASSED

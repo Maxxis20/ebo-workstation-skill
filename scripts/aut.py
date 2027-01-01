@@ -364,7 +364,7 @@ class Program:
                 ins_t = num.get(b.typ, ([], []))[0]
                 for i, s in got.items():
                     sb = _b(s)
-                    if isinstance(sb, HFB) or i >= len(ins_t):
+                    if isinstance(sb, HFB) or i >= len(ins_t) or sb.typ == "HFAI" or b.typ == "HFAO":     # terminals carry what is wired outside
                         continue
                     o = "integer" if sb.typ == "XPI" else "real" if sb.typ == "XPR" else (num.get(sb.typ, ([], [None]))[1] or [None])[0]
                     if {o, ins_t[i]} == {"integer", "real"}:
@@ -375,10 +375,9 @@ class Program:
                 # manual level): on EBO the output swings between its limits every cycle (seen: conference room floor,
                 # apartment block DHW 0 <-> 100 %). Write such a loop as a velocity PI in
                 # expressions (findings, "PIDA with TSg = the FINAL valve command").
-                names = [i.get("name") for blk in ET.parse(CATALOGUE).getroot().iter("block")
-                         if blk.get("name") == b.typ for i in blk.findall(".//input")]
-                if "TSg" in names and names.index("TSg") in got and _b(got[names.index("TSg")]) is not b:
-                    src = _b(got[names.index("TSg")])
+                pin = PINS[b.typ]["TSg"]                       # the file's pin number, not the drawn order of the catalogue
+                if pin in got and _b(got[pin]) is not b:
+                    src = _b(got[pin])
                     bad.append(f"{label}: TSg from {src.typ} {src.full_name or '(no name)'}, not from its own output "
                                f"(swings 0 <-> max on EBO; use a velocity PI in expressions)")
             if isinstance(b, HFB):

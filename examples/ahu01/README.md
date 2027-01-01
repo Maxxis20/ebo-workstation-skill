@@ -27,29 +27,38 @@ after a real cause nothing is taken away; a cause shorter than that does not sto
 | fire input `FA01`, stop button `SB01` | in the 1st cycle | the same |
 | schedule off | 1 and 4 cycles nothing, off after 5 s | off in the 1st |
 
-Three wrong cycles, a good one and three more do not trip either. A value out of the sensor range (150 °C) for 1 or 4 cycles, `HN_Pres_In`, `HN_Temp_In` or the schedule wrong for 1 to 4 cycles
+A value out of the sensor range (150 °C) for 1 or 4 cycles, `HN_Pres_In`, `HN_Temp_In` or the schedule wrong for 1 to 4 cycles
 leave `TV1` within -0.5 .. +0.3 % and the supply air within 0.1 K of an undisturbed copy of the unit. A start with three wrong outdoor readings around it decides the pre-heat as the undisturbed copy does,
-on a cold and on a warm day; the program before got it wrong both times. All 50 cases of `twin/` pass (`results/twin-server.txt`); no I/O, the plant is the model `AHU01-SIM.aut`.
-The record carries the date but no fingerprint of the program that ran; `AHU01.aut` has not been changed since.
+on a cold and on a warm day; the program before the repair got it wrong both times. The column "Before" is from the run of 2026-12-28 ([results/twin-server.txt](results/twin-server.txt)); the present program ran
+again on 2026-12-30, 4.5 h beside the published one before it and an undisturbed copy: 55 of 55 cases pass ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), with the sha256 of both programs, of the file with CRLF line ends as it was loaded; the file here has LF). No I/O, the plant is the model `AHU01-SIM.aut`.
+
+**Repaired (2026-12-30): the 5 s are the sum of the wrong time, not one unbroken stretch.** Before, every good reading started the 5 s again, so a contact that chatters or a temperature that dithers across its limit tripped late or never.
+Now the wrong seconds add up, and only 5 good seconds in a row clear the sum. On the server, in cycles from the first wrong one:
+
+| Wrong readings | Now | Before |
+|---|---|---|
+| 3 wrong, 1 good, 3 wrong | trips at the 7th | no trip |
+| every second cycle wrong | trips at the 11th | no trip in 20 |
+| every fifth cycle wrong | trips at the 26th | no trip in 30 |
+| 1 wrong, 7 good, five times over | no trip | no trip |
+
+*The price:* a disturbance that comes back within 5 s now stops the unit; one wrong reading every 5 s is enough after about 25 s. A temperature that crosses its limit at 0.01 K per s with a dither of +-0.3 K trips -5 to +12 s
+around the true crossing, before it was up to 34 s after it (offline, [results/protect-offline.txt](results/protect-offline.txt), 41 runs each). This holds for freeze and fire temperature and for the two contacts of the heat supply.
 
 During the 5 s of a freeze the return water control of the heating coil works on: it is active below about 20 °C return water and opens `TV1` by
 itself, on the last good reading if TE1 has left its range. A freeze thermostat or fire function that must not wait belongs in hardware or on `FA01`.
 
-**A reading that dithers across a limit trips later than 5 s after the true crossing**, because every good reading starts the 5 s again. Calculated, no plant and no server: a temperature that falls
-0.01 K per s with a dither of +-0.1 K trips 10 s after it has really crossed the limit, with +-0.3 K 19 s after it; without dither 5 s. This holds for freeze and fire temperature, and for a contact that chatters.
+**Repaired (2026-12-30): a not-a-number reading counted as good.** The range check was written `(A<MinTemp)|(A>MaxTemp)`, which is false for not-a-number, so such a value was kept as the last good reading, and ONE of them took the
+heating valve `TV1` away until the program started with empty memories. Now it is `!((A>=MinTemp)&(A<=MaxTemp))`, and such a reading is a sensor fault like any other out of range. Offline, twelve temperatures with 1, 3 and 30 such readings: every output stays a number
+([results/protect-offline.txt](results/protect-offline.txt)). That a server makes not-a-number and that comparisons with it are false was measured with `LN(-1)` (7.1.1, 2026-12-30); whether a sensor or a binding ever delivers one is not measured.
 
-**Known fault, by reading: a not-a-number reading counts as good.** The range check is written `(A<MinTemp)|(A>MaxTemp)`, which is false for not-a-number, so such a value would be kept as the last good
-reading. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)`, which gives not-a-number there: a range check in this form lets it pass, `!((A>=lo)&(A<=hi))` catches it, and a memory it enters once stays spoiled. Whether a sensor or a binding ever delivers such a value is not measured. Offline in the interpreter (found 2026-12-30, unit running at 0 °C outside, nested blocks laid flat, PIDP taken as PIDA) ONE such reading takes the heating valve `TV1` away
-for good: after TE1 its command is not-a-number, after TE2 or TE7 it stays at 0 % with the unit running, and there is no trip; the fans, the cooling valve and the heat recovery go on. Neither `Reset` nor 60 s without the schedule brings
-it back; a new start of the program with empty memories does. The right form is `!((A>=MinTemp)&(A<=MaxTemp))`; not changed yet.
-
-**Known fault: ONE wrong reading inside the sensor range can move the supply air for three quarters of an hour.** Calculated OFFLINE with this program and its plant model in the interpreter (nested blocks laid flat, PIDP taken as PIDA), not run on a server
-as a single event: unit running at 0 °C outside, `TE2` reads 60 °C for 1 s. The heating valve `TV1` opens from 10 to 61 %, the supply air goes up to 6.2 K too warm and then 3.7 K too cold, and it takes 47 min until it stays within 0.5 K of the
-undisturbed run. *Why:* the heating controller goes on from the final command of the cycle before; the high reading drives that command to 0, and the next good reading adds the whole jump of the error on top of the 0. The same second with `TE2` = 5, 15 or 25 °C,
-`TE1` = 5 °C or `TE7` = 60 °C moves the valve in that one second only (by up to 56 %) and the supply air by 0.1 K at most.
-
-*Seen on the server* (7.1, 2026-12-28), where the wrong readings of the test follow each other every 240 s and the unit had not settled in between: after `TE2` = 5 °C for one cycle `TV1` was 12 to 22 % further open than in the undisturbed copy; after `TE2` = 60 °C
-for one cycle, the next event, 10 to 40 %, and the supply air up to 4.7 K warmer. A part of the second is left over from the first. It was not compared with a plain PI law. Not repaired.
+**Known fault: ONE wrong reading inside the sensor range can move the supply air for three quarters of an hour.** Offline with the plant model, 0 °C outside, one reading of 1 s ([results/one-sample.txt](results/one-sample.txt), `one_sample.py`):
+`TE2` = 60 °C opens `TV1` from 10 to 61 %, the supply air goes up to 6.2 K too warm and 3.7 K too cold, and it takes 47 min until it stays within 0.5 K. `TE2` = 5, 15 or 25 °C, `TE1` = 5 °C and `TE7` = 60 °C move the valve offline in that one
+second only (by up to 56 %) and the supply air by 0.1 K at most. *Why:* the heating controller goes on from the final command of the cycle before. The high reading drives the command to 0, the next good one adds the whole jump of the error back,
+and what the loop had found is gone. The version before does exactly the same. **On the server it is worse than offline** ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), rows "`TE2` = 5 for 1" and "`TE2` = 60 for 1"): in the 4 min after ONE such reading `TV1` was 12 to 22 % further open than in the undisturbed copy
+after `TE2` = 5 °C, and 10 to 40 % after `TE2` = 60 °C, the supply air up to 2.5 and 4.7 K too warm. The offline interpreter does not show the `TE2` = 5 °C case. The next event came after 240 s, before the unit had settled, so how long it lasts on the server is not known, and the row after
+`TE2` = 60 still carries its rest.
+It was not compared with a plain PI law. Not repaired; `../confroom` shows the form that does not do this (an integral of its own).
 
 **Known fault: with little heat asked for, the supply air can swing without end.** Seen on the server (7.1.1, 2026-12-31) with the program, its plant model as a second program, and the conference room floor (`../confroom`) on the unit; -5 °C outside, set value curve lowered
 to 17.5 / 12 °C (`ST/SP_Y1`, `ST/SP_Y2`; the example has 21.5 / 16), heating coil controller as delivered: `ST/HC_Gain` 1.5, `ST/HC_Ti` 45 s. The supply air went between 13.2 and 18.0 °C, one swing in 10 to 11 min, the heating valve `TV1` between 0 and 17 %. It did not
@@ -59,6 +68,10 @@ Measured since, on the same server with two small programs in the same 1 s task:
 *What the offline interpreter says (with the plant model, not EBO):* with values passed every second, as on the server, the same case settles, so the interpreter does not reproduce the swing. With an artificial interval of 10 s it gives nearly the same swing (13.4 to 18.4 °C, valve 0 to 18 %, 10.4 min in
 the third hour). So the loop has little margin against a delay, and something this model lacks is in play on the server; what it is, is not known. *Softer settings, offline only, with that artificial interval:* gain 1.0 with 200 s, and 0.7 with 120 s, end the swing at -5, 0 and 5 °C outside. **Neither has run on a server, and how they answer
 a cold start, a freeze and a changed set value was not looked at, so they are not a recommendation**, and with the 10 s gone as a cause there is less behind them than this note said before. Not repaired.
+
+**Four findings of the program check are let through.** `check()` in `scripts/aut.py` reports the four stage controllers of the supply temperature (`HRU_PIDA`, `CCH_PIDA`, `HC_PIDA`, `Cool_PIDA`): their tracking signal comes from the final command of the stage, not from the block's own output.
+`make_program.py` names these four and lets them through; any other finding stops the load. Loops built like that swung between their limits on a server, with the command of the cycle BEFORE as the tracking signal; here it is the command of the same cycle. That this makes the difference is not proven,
+and `HC_PIDA` is the controller of the swing above. They are let through because the program has run with them from the start, not because they are known to be sound.
 
 **Known property: some starts may rest on ONE reading.** The temperature and fan controllers are the blocks PIDA and PIDP. How they take their start when they are released was not measured on this unit, and the
 offline interpreter runs this program only with its nested blocks laid flat and PIDP taken as PIDA, so it does not answer that. What another example shows on the server (`../dh-ex2/wrong-state-server.txt`, the program before its
@@ -72,6 +85,8 @@ alarms and `Critical_Alarm` are computed values, and none of the three ways that
 - An MQTT message that writes 0 to `Freeze_Latch` changes nothing (the latch stood at 1; a small program that read it once a second never saw it at 0). The same
   client changed the set value `Freeze_SP` at once.
 - WorkStation refuses to bind the output of another program to `Freeze_Latch` or to `Critical_Alarm`.
+
+How the small program's counts were read is not in the record: most likely by single calls through the hypervisor's agent, which can return the answer of an earlier call (found 2026-12-31, `../confroom/README.md`). Take that one point as read without protection; the greyed-out rows and the refused binding were seen on the screen.
 
 Not tried: a binding brought in by an import file, a Script program, the program in a controller.
 
@@ -94,7 +109,7 @@ in that duct. Until this is changed, look at the fan first when the supply tempe
 |---|---|
 | `DESCRIPTION.md` | description of operation: plant, I/O list, functions, alarms, setpoints, texts of the info boxes |
 | `FUNCTIONAL_DESCRIPTION.html` | the same unit as an engineer's functional description (open in a browser): plant, the MP-C-36A in a distributed BACnet/IP system, I/O list, description of operation, alarms, setpoints. Checked against the program on 2026-11-22 |
-| `make_program.py` -> `AHU01.aut`, `io.json` | controller program: about 600 blocks in 20 hierarchical blocks, 33 alarm blocks, 8 modules, one PID per heating / cooling stage. `--only NAME` builds one function group alone. Notes and a test plan: `PROGRAM_NOTES.md` |
+| `make_program.py` -> `AHU01.aut`, `io.json` | controller program: about 730 blocks in 20 hierarchical blocks, 33 alarm blocks, 8 modules, one PID per heating / cooling stage. `--only NAME` builds one function group alone. Notes and a test plan: `PROGRAM_NOTES.md` |
 | `make_sim.py` -> `AHU01-SIM.aut`, `sim_io.json` | plant simulation (175 blocks) from a model fitted to trend data of a real unit (not included): test conditions and fault switches in module `TEST`. `SIM_NOTES.md`, `check_sim.py` |
 | `make_hmi.py [--bench]` -> `AHU01-HMI.tgml`, `hmi_binds.json` | operator graphic: two ducts, components in plant order, turning fans, drifting air and running water marks, air colours by season, an info box per component, setpoints, alarm lamps, test bench panel. `HMI_NOTES.md`, preview `AHU01-HMI_preview.png` |
 | `make_dashboard.py` -> `AHU01-objects.xml` | 20 trend logs, 3 trend charts, the dashboard `Measurements` (WebStation), the two weekly schedules (`Schedules/Time_Schedule`, `Schedules/Night_Schedule`) |
@@ -155,7 +170,9 @@ Terminals: `MPC_IO.md`. 34 points are wired; outdoor temperature, the three room
 reset come in as BACnet values, because 39 points do not fit on 36 terminals (an IP-IO-DI10 beside the
 controller is the other way). An automation server (AS-P) cannot be prepared like this: it needs a connection.
 
-## Over MQTT, with a FUXA view (seen working 2026-11-22: 92 of 92 topics on the broker, live values in FUXA)
+## Over MQTT, with a FUXA view (live values seen in FUXA 2026-11-22; 92 of 92 topics on the broker: not proven, no record)
+
+The count of 92 is not proven: it comes from one call through the hypervisor's agent, read without protection against the answer of an earlier call (found 2026-12-31, `../confroom/README.md`), and no record of it was kept. The live values were seen on the FUXA page.
 
 `./deploy_fuxa.sh` (same arguments as `deploy.sh`), after `deploy.sh`. It has EBO publish 92 signals of the
 program to the Mosquitto broker on the same machine and loads a FUXA view of the unit that reads them back

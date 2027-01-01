@@ -3,6 +3,15 @@
 undisturbed copy U. Counts start at the first wrong cycle the driver sent and hold the way to the program and back."""
 import re, sys
 from events import EVENTS, END
+
+
+def hole(times, a, b, limit=25):
+    """The first stretch longer than limit s of the program's own clock without a row that touches a..b, or None. A row comes every 10 s: one lost
+    row is allowed, two are not. A hole can hide a fault as well as make one, so such a window is not judged. A late row is no hole here."""
+    t = sorted(times)
+    return next(((x, y) for x, y in zip([a] + t, t + [b]) if y - x > limit and y > a and x < b), None)
+
+
 KEY = ["Drv/Out/Time"] + [f"Drv/Out/First_{n}_{k}" for k in "NO" for n in ("Crit", "Run", "Fan")]
 rows, cur = [], {}
 for line in open(sys.argv[1], encoding="utf-8", errors="replace"):
@@ -21,6 +30,9 @@ for a, text, want in EVENTS:
     before = [r for r in rows if a - 100 <= T(r) < a]; w = [r for r in rows if a + 2 <= T(r) < a + 235]    # the counts stand until the next event
     if not before or len(w) < 3:
         print(f"{text:44s} no rows"); bad += 1; continue
+    h = hole(map(T, rows), a - 100, a + (850 if want == "as U" else 235))
+    if h:
+        print(f"{text:44s} NOT JUDGED: hole in the trace from {h[0]:.0f} to {h[1]:.0f} s"); bad += 1; continue
     f = lambda k: [w[-1][f"Drv/Out/First_{n}_{k}"] for n in ("Crit", "Run", "Fan")]
     s = lambda k: " / ".join("-" if x == 0 else f"{x:.0f}" for x in f(k))
     d = lambda p, q="N": [r[f"{q}/{p}"] - r[f"U/{p}"] for r in w if T(r) >= a + 15]
@@ -34,7 +46,11 @@ for a, text, want in EVENTS:
         extra = ""
         ok = {"nothing": c == [0, 0, 0], "trip": min(c) > 0, "at once": min(c) > 0, "stop": c[0] == 0 and min(c[1:]) > 0, "": True}[want]
         if want == "nothing" and (" = 150 " in text or "HN_" in text or "schedule" in text):    # a wrong value in range reaches the controllers: shown, not judged
-            ok = ok and max(map(abs, v)) <= 2
+            off = max(abs(r["N/AHU/Outputs/TV1_Ctrl"] - r["U/AHU/Outputs/TV1_Ctrl"]) for r in before)
+            if off > 2:                                      # N still swings from an earlier event (the loop needs far longer than the 4 min between two): the valve says nothing about this one
+                extra = f"valve not judged: N was up to {off:.0f} % away from U before the event"
+            else:
+                ok = ok and max(map(abs, v)) <= 2
     ok = ok and ran[0] == 1; bad += not ok
     print(f"{text:44s} {s('N'):>14s} {s('O'):>14s}  {ran[0]:.0f} / {ran[1]:.0f}{'':9s} {min(v):+6.1f} .. {max(v):+6.1f} {min(tt):+6.1f} .. {max(tt):+6.1f}  {want or 'recorded':14s}  {'pass' if ok else 'FAIL'}  {extra}")
-print(f"{bad} of {len(EVENTS)} fail")
+print(f"{bad} of {len(EVENTS)} fail or are not judged")

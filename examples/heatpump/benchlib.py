@@ -54,6 +54,28 @@ def call(cmd, timeout):
     return subprocess.CompletedProcess(cmd, p.returncode, out, err)
 
 
+class Ask:
+    """Calls into the EBO machine, every one with a number of its own that the answer must begin with. An answer without it belongs to an earlier call and is
+    refused: an old reading would count as the present one. The refused call did run: only questions are asked again."""
+
+    def __init__(self, call):
+        self.call, self.n, self.refused = call, 0, 0
+
+    def __call__(self, ps, tries=1):
+        """The text of the answer (may be empty); None when no answer with the right number came."""
+        for _ in range(tries):
+            self.n += 1
+            tag = f"#{os.getpid()}.{self.n}#"
+            out = (self.call(f"'{tag}'; {ps}") or "").lstrip()
+            if out.startswith(tag):
+                return out[len(tag):].lstrip("\r\n")
+            self.refused += bool(out)
+        return None
+
+
+ASK = Ask(lambda ps: call([os.environ.get("EBO_DRIVER") or os.path.join(SCRIPTS, "ebo.sh"), "sys", ps], 240).stdout)
+
+
 class Offline:
     def __init__(self, copies=("Main",)):
         import autsim
@@ -172,8 +194,8 @@ class Live:
         return self.now() + self.skew
 
     # --- the EBO machine ----------------------------------------------------------------------------------------
-    def sh(self, ps, timeout=180):
-        return call([self.E, "sys", ps], timeout + 60).stdout
+    def sh(self, ps):
+        return ASK(ps) or ""                                   # "": the answer was lost or belonged to another call; every caller reads on or asks again
 
     def start_trace(self):
         # through WMI: a process started from the command channel's own shell keeps that call open until its timeout

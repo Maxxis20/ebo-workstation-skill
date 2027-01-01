@@ -1,0 +1,12 @@
+This run met every limit, but its trace has a hole in the time it judges (a point silent for more than 25 s): 29 s in the wait for the alarm. The samples came late and in a bunch, none is lost. Found afterwards on the kept trace, so the run counts as not judged and the test runs again.
+
+   53.7s  set 116 values
+  216.4s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  219.1s  PASS  start: primary return 34.1 degC, no alarm
+  254.3s  set {'Substation/SubSim/Test/TRP_Add': 15.873054504394531}
+  711.7s  PASS  primary return 50 degC: alarm after 30.0 min: after 30.0 min (allowed 28.0 min .. 33.0 min)
+  757.9s  set {'Substation/Sub/TV1/Heat_Enable': 0}
+  770.9s  PASS  heating off: no primary return alarm
+  874.6s  PASS  heating off, return still 50 degC for 90.0 min: no alarm
+  911.7s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+retn: PASSED

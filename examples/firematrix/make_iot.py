@@ -149,7 +149,7 @@ if __name__ == "__main__":
         name = f"{j + 1:02d}"
         sc = s.obj(ifs[-1], "iot.StandardMQTT", f"Trace_{name}", {
             "URL": "127.0.0.1", "EnableTLS": 0, "Enabled": 1, "ValueFormat": "@(Value)", "ScaleToBaseSIUnit": 0})
-        s.mqtt_group(sc, f"Tr_{name}", pts, seconds=10)
+        s.mqtt_group(sc, f"Tr_{name}", pts, seconds=10, event_driven=True)
         g = s.mqtt_group(sc, f"Sn_{name}", tick(pts), seconds=60, event_driven=False, publish_all=True)
         ET.SubElement(g, "PI", {"Name": "Prefix", "Value": "snap/"})
     tr = [(f"Trace_{j + 1:02d}", pts) for j, pts in enumerate(chunks)]

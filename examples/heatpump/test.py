@@ -104,11 +104,11 @@ class Restarted(Invalid):
 
 def server_state():
     """(start time, private MB) of the Enterprise Server process on the server machine; None: no answer."""
-    from benchlib import SCRIPTS as sd
+    from benchlib import ASK
     ps = "Get-Process SE.SBO.EnterpriseServer | % { 'ES|'+$_.StartTime.ToString('s')+'|'+[int]($_.PM/1MB) }"
     for _ in range(3):
         try:
-            o = call([os.environ.get("EBO_DRIVER") or os.path.join(sd, "ebo.sh"), "sys", ps], 120).stdout
+            o = ASK(ps) or ""
         except Cut:
             continue
         m = re.search(r"ES\|([^|\s]+)\|(\d+)", o)

@@ -1,29 +1,56 @@
-   59.4s  set 116 values
-  240.8s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
-  249.3s  set {'Site/Env/OT_Set': -20}
- 1391.1s  PASS  outdoor -20: set value 59.0, supply 59.0 (want 59 +-1 for 10 min)
- 1399.6s  set {'Site/Env/OT_Set': 0}
- 2572.9s  PASS  outdoor 0: set value 41.0, supply 41.0 (want 41 +-1 for 10 min)
- 2582.5s  set {'Site/Env/OT_Set': 10}
- 3732.3s  PASS  outdoor 10: set value 30.0, supply 30.0 (want 30 +-1 for 10 min)
- 3739.9s  set {'Site/Env/OT_Set': 0}
- 4294.5s  set {'Substation/Sub/TV1/Shift_Man': 5}
- 5213.3s  PASS  +5 K step: supply within 1 K of 46.0 after 80 s real (limit 600 s); overshoot 0.9 K
- 5221.9s  set {'Substation/Sub/TV1/Shift_Man': 0}
- 5599.6s  set {'Substation/SubSim/Test/TS_Spike': 3}
- 5680.0s  set {'Substation/SubSim/Test/TS_Spike': 0}
- 5680.0s  PASS  3 s spike of -40 degC: valve moved 0.34 % (<= 2), no sensor fault, the loop saw only good values (lowest 41.1)
- 5696.1s  set {'Substation/Sub/TV1/TV1_Man': 60}
- 5841.2s  set {'Substation/Sub/TV1/TV1_Man': -1}
- 5972.9s  PASS  manual 60 % -> automatic: starts at 44.4 %, largest rise 0.00 % per sample, closes towards the set value (0.0 % after 2 min)
- 6281.4s  set {'Substation/SubSim/Test/TS_Ofs': 40}
- 6290.9s  PASS  supply reading above 75: high limit trips
- 6307.6s  set {'Substation/Sub/TV1/TV1_Man': 60}
- 6339.6s  PASS  manual 60 % while tripped: valve command 0, HL_Acting shown
- 6349.9s  set {'Substation/Sub/TV1/TV1_Man': -1, 'Substation/SubSim/Test/TS_Ofs': 0}
- 6369.9s  PASS  reading normal again: still latched, valve 0
- 6379.7s  set {'Substation/Sub/TV1/HL_Reset': 1}
- 6400.0s  set {'Substation/Sub/TV1/HL_Reset': 0}
- 6440.1s  PASS  reset: released, no valve step above 10 % (largest 0.3 % per second)
- 6499.9s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+   66.9s  set 116 values
+  258.8s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  269.1s  set {'Site/Env/OT_Set': -20}
+ 1419.2s  PASS  outdoor -20: set value 59.0, supply 59.0 (want 59 +-1 for 10 min)
+ 1429.5s  set {'Site/Env/OT_Set': 0}
+ 2581.7s  PASS  outdoor 0: set value 41.0, supply 41.0 (want 41 +-1 for 10 min)
+ 2587.3s  set {'Site/Env/OT_Set': 10}
+ 3746.5s  PASS  outdoor 10: set value 30.0, supply 30.0 (want 30 +-1 for 10 min)
+ 3757.2s  set {'Site/Env/OT_Set': 0}
+ 4308.2s  set {'Substation/Sub/TV1/Shift_Man': 5}
+ 5206.6s  PASS  +5 K step: supply within 1 K of 46.0 after 80 s real (limit 600 s); overshoot 0.9 K
+ 5217.1s  set {'Substation/Sub/TV1/Shift_Man': 0}
+ 5597.8s  set {'Substation/SubSim/Test/TS_Spike': 3}
+ 5684.8s  set {'Substation/SubSim/Test/TS_Spike': 0}
+ 5684.8s  PASS  3 s spike of -40 degC: valve moved 0.35 % (<= 2), no sensor fault, the loop saw only good values (lowest 41.0)
+ 5698.2s  set {'Substation/Sub/TV1/TV1_Man': 60}
+ 5830.2s  set {'Substation/Sub/TV1/TV1_Man': -1}
+ 5950.7s  PASS  manual 60 % -> automatic: starts at 58.4 %, largest rise -0.45 % per sample, closes towards the set value (0.0 % after 2 min)
+ 6267.7s  set {'Substation/SubSim/Test/TS_Ofs': 40}
+ 6281.2s  PASS  supply reading above 75: high limit trips
+ 6287.1s  set {'Substation/Sub/TV1/TV1_Man': 60}
+ 6303.7s  PASS  manual 60 % while tripped: valve command 0, HL_Acting shown
+ 6319.4s  set {'Substation/Sub/TV1/TV1_Man': -1, 'Substation/SubSim/Test/TS_Ofs': 0}
+ 6338.8s  PASS  reading normal again: still latched, valve 0
+ 6349.5s  set {'Substation/Sub/TV1/HL_Reset': 1}
+ 6367.8s  set {'Substation/Sub/TV1/HL_Reset': 0}
+ 6403.5s  PASS  reset: released, no valve step above 10 % (largest 0.3 % per second)
+ 6440.0s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+ 6442.8s  trace whole from 12:40:28 to 14:22:53: no group more than 25 s without a complete round (incomplete rounds 2, sent again 0, whole test)
+          answer of another call refused at 10:35:38: asked #4307.10#, got '#63653.25#' (4892 characters)
+          answer of another call refused at 10:45:43: asked #4307.95#, got '#63653.279#' (17 characters)
+          answer of another call refused at 10:46:04: asked #4307.97#, got '#63653.42#' (4804 characters)
+          answer of another call refused at 10:52:14: asked #4307.132#, got '3' (2 characters)
+          answer of another call refused at 10:53:40: asked #4307.140#, got 'vV1Zc9s4En7m/op934qE+5g3H/EoNb5WYsa1TyyORTssS6JXouJka3/8AiDl' (5005 characters)
+          answer of another call refused at 10:59:56: asked #4307.181#, got 'none' (5 characters)
+          answer of another call refused at 11:07:58: asked #4307.231#, got '#42717.178#' (26 characters)
+          answer of another call refused at 11:09:35: asked #4307.240#, got 'vV1Lc9s4Ej5zf8Xet0LhRYCcm2zHo9T4tRInrj2xOBbtsCKLXomKk6398dsA' (4893 characters)
+          answer of another call refused at 11:11:54: asked #4307.253#, got '#63305.357#' (1645 characters)
+          answer of another call refused at 11:21:30: asked #4307.312#, got '#4307.253#' (4868 characters)
+          answer of another call refused at 11:21:55: asked #4307.317#, got '#4307.312#' (5576 characters)
+          answer of another call refused at 11:24:37: asked #4307.334#, got 'vV1Zc9u6kn7m/RXzPhWZ2MH7JjtxlIq3kXTiuk8sHYtxWJFFj5Yst+bHDxYq' (7249 characters)
+          answer of another call refused at 11:41:14: asked #4307.434#, got '#42717.81#' (25 characters)
+          answer of another call refused at 11:47:04: asked #4307.473#, got 'Server 1/Block/Apts/A11/Sim/Test/Stuck\t0' (17689 characters)
+          answer of another call refused at 11:51:56: asked #4307.500#, got '#4307.240#' (4868 characters)
+          answer of another call refused at 11:52:50: asked #4307.505#, got '104' (4 characters)
+          answer of another call refused at 11:52:59: asked #4307.506#, got '#63653.128#' (17 characters)
+          answer of another call refused at 12:00:11: asked #4307.546#, got '#4307.506#' (8780 characters)
+          answer of another call refused at 12:01:05: asked #4307.551#, got 'sent' (5 characters)
+          answer of another call refused at 12:05:39: asked #4307.579#, got '#4307.546#' (4924 characters)
+          answer of another call refused at 12:08:23: asked #4307.598#, got '#63653.252#' (4965 characters)
+          answer of another call refused at 12:09:30: asked #4307.605#, got '#4307.473#' (4924 characters)
+          answer of another call refused at 12:09:50: asked #4307.610#, got 'tV1Zb+M4En7W/op9X7QtXqI4b07SGTcm19qaDvZJ0MRKWohtZW25j8H++OUh' (5233 characters)
+          answer of another call refused at 12:09:57: asked #4307.612#, got '#4307.434#' (16 characters)
+          answer of another call refused at 12:13:53: asked #4307.638#, got 'vV1Lc9s4Ej5zf8Xet0zhSYBzk+04SsWvlThx7YnFsWibFUn0SlScbO2PXzwo' (4845 characters)
+          answer of another call refused at 12:21:58: asked #4307.704#, got '#4307.10#' (3411 characters)
 curve: PASSED

@@ -1,0 +1,137 @@
+AHU01, protections and not-a-number. Offline interpreter with the plant model, not EBO.
+
+1. A temperature reads not-a-number: do the five outputs stay numbers, does the unit stop?
+                                          this program                       older one      
+TE1 for 1 cycles                         outputs right  pass     outputs lost for good  FAIL
+TE1 for 3 cycles                         outputs right  pass     outputs lost for good  FAIL
+TE1 for 30 cycles                 outputs right, stops  pass     outputs lost for good  FAIL
+TE2 for 1 cycles                         outputs right  pass             outputs right  pass
+TE2 for 3 cycles                         outputs right  pass             outputs right  pass
+TE2 for 30 cycles                 outputs right, stops  pass             outputs right  FAIL
+TE3 for 1 cycles                         outputs right  pass             outputs right  pass
+TE3 for 3 cycles                         outputs right  pass             outputs right  pass
+TE3 for 30 cycles                        outputs right  pass             outputs right  pass
+TE4 for 1 cycles                         outputs right  pass             outputs right  pass
+TE4 for 3 cycles                         outputs right  pass             outputs right  pass
+TE4 for 30 cycles                        outputs right  pass             outputs right  pass
+TE5 for 1 cycles                         outputs right  pass             outputs right  pass
+TE5 for 3 cycles                         outputs right  pass             outputs right  pass
+TE5 for 30 cycles                        outputs right  pass             outputs right  pass
+TE6 for 1 cycles                         outputs right  pass             outputs right  pass
+TE6 for 3 cycles                         outputs right  pass             outputs right  pass
+TE6 for 30 cycles                        outputs right  pass             outputs right  pass
+TE7 for 1 cycles                         outputs right  pass             outputs right  pass
+TE7 for 3 cycles                         outputs right  pass             outputs right  pass
+TE7 for 30 cycles                 outputs right, stops  pass             outputs right  FAIL
+TE8 for 1 cycles                         outputs right  pass             outputs right  pass
+TE8 for 3 cycles                         outputs right  pass             outputs right  pass
+TE8 for 30 cycles                        outputs right  pass             outputs right  pass
+TE00 for 1 cycles                        outputs right  pass             outputs right  pass
+TE00 for 3 cycles                        outputs right  pass             outputs right  pass
+TE00 for 30 cycles                       outputs right  pass             outputs right  pass
+TE10_1 for 1 cycles                      outputs right  pass             outputs right  pass
+TE10_1 for 3 cycles                      outputs right  pass             outputs right  pass
+TE10_1 for 30 cycles                     outputs right  pass             outputs right  pass
+TE10_2 for 1 cycles                      outputs right  pass             outputs right  pass
+TE10_2 for 3 cycles                      outputs right  pass             outputs right  pass
+TE10_2 for 30 cycles                     outputs right  pass             outputs right  pass
+TE10_3 for 1 cycles                      outputs right  pass             outputs right  pass
+TE10_3 for 3 cycles                      outputs right  pass             outputs right  pass
+TE10_3 for 30 cycles                     outputs right  pass             outputs right  pass
+
+2. Wrong readings (1) and good ones (0), one per cycle: trips in cycle
+TE1 = 5: 1                                          no  pass                        no  pass
+TE1 = 5: 11                                         no  pass                        no  pass
+TE1 = 5: 111                                        no  pass                        no  pass
+TE1 = 5: 1111                                       no  pass                        no  pass
+TE1 = 5: 11111                                      no  pass                        no  pass
+TE1 = 5: 111111                                      6  pass                         6  pass
+TE1 = 5: 1111111111                                  6  pass                         6  pass
+TE1 = 5: 1110111                                     7  pass                        no  FAIL
+TE1 = 5: 10101010101010...                          11  pass                        no  FAIL
+TE1 = 5: 10000100001000...                          26  pass                        no  FAIL
+TE1 = 5: 10000001000000...                          no  pass                        no  pass
+TE1 = 5: 1110000000000111                           no  pass                        no  pass
+TE2 = 5: 1                                          no  pass                        no  pass
+TE2 = 5: 11                                         no  pass                        no  pass
+TE2 = 5: 111                                        no  pass                        no  pass
+TE2 = 5: 1111                                       no  pass                        no  pass
+TE2 = 5: 11111                                      no  pass                        no  pass
+TE2 = 5: 111111                                      6  pass                         6  pass
+TE2 = 5: 1111111111                                  6  pass                         6  pass
+TE2 = 5: 1110111                                     7  pass                        no  FAIL
+TE2 = 5: 10101010101010...                          11  pass                        no  FAIL
+TE2 = 5: 10000100001000...                          26  pass                        no  FAIL
+TE2 = 5: 10000001000000...                          no  pass                        no  pass
+TE2 = 5: 1110000000000111                           no  pass                        no  pass
+TE2 = 60: 1                                         no  pass                        no  pass
+TE2 = 60: 11                                        no  pass                        no  pass
+TE2 = 60: 111                                       no  pass                        no  pass
+TE2 = 60: 1111                                      no  pass                        no  pass
+TE2 = 60: 11111                                     no  pass                        no  pass
+TE2 = 60: 111111                                     6  pass                         6  pass
+TE2 = 60: 1111111111                                 6  pass                         6  pass
+TE2 = 60: 1110111                                    7  pass                        no  FAIL
+TE2 = 60: 10101010101010...                         11  pass                        no  FAIL
+TE2 = 60: 10000100001000...                         26  pass                        no  FAIL
+TE2 = 60: 10000001000000...                         no  pass                        no  pass
+TE2 = 60: 1110000000000111                          no  pass                        no  pass
+TE7 = 60: 1                                         no  pass                        no  pass
+TE7 = 60: 11                                        no  pass                        no  pass
+TE7 = 60: 111                                       no  pass                        no  pass
+TE7 = 60: 1111                                      no  pass                        no  pass
+TE7 = 60: 11111                                     no  pass                        no  pass
+TE7 = 60: 111111                                     6  pass                         6  pass
+TE7 = 60: 1111111111                                 6  pass                         6  pass
+TE7 = 60: 1110111                                    7  pass                        no  FAIL
+TE7 = 60: 10101010101010...                         11  pass                        no  FAIL
+TE7 = 60: 10000100001000...                         26  pass                        no  FAIL
+TE7 = 60: 10000001000000...                         no  pass                        no  pass
+TE7 = 60: 1110000000000111                          no  pass                        no  pass
+HN_Pres_In = 1: 1                                   no  pass                        no  pass
+HN_Pres_In = 1: 11                                  no  pass                        no  pass
+HN_Pres_In = 1: 111                                 no  pass                        no  pass
+HN_Pres_In = 1: 1111                                no  pass                        no  pass
+HN_Pres_In = 1: 11111                               no  pass                        no  pass
+HN_Pres_In = 1: 111111                               6  pass                         6  pass
+HN_Pres_In = 1: 1111111111                           6  pass                         6  pass
+HN_Pres_In = 1: 1110111                              7  pass                        no  FAIL
+HN_Pres_In = 1: 10101010101010...                        11  pass                        no  FAIL
+HN_Pres_In = 1: 10000100001000...                        26  pass                        no  FAIL
+HN_Pres_In = 1: 10000001000000...                        no  pass                        no  pass
+HN_Pres_In = 1: 1110000000000111                        no  pass                        no  pass
+HN_Temp_In = 1: 1                                   no  pass                        no  pass
+HN_Temp_In = 1: 11                                  no  pass                        no  pass
+HN_Temp_In = 1: 111                                 no  pass                        no  pass
+HN_Temp_In = 1: 1111                                no  pass                        no  pass
+HN_Temp_In = 1: 11111                               no  pass                        no  pass
+HN_Temp_In = 1: 111111                               6  pass                         6  pass
+HN_Temp_In = 1: 1111111111                           6  pass                         6  pass
+HN_Temp_In = 1: 1110111                              7  pass                        no  FAIL
+HN_Temp_In = 1: 10101010101010...                        11  pass                        no  FAIL
+HN_Temp_In = 1: 10000100001000...                        26  pass                        no  FAIL
+HN_Temp_In = 1: 10000001000000...                        no  pass                        no  pass
+HN_Temp_In = 1: 1110000000000111                        no  pass                        no  pass
+
+3. The true value crosses its limit slowly, the reading dithers around it by +-a: seconds from the true crossing to the trip
+   (- = before it), median and latest of 41 runs. Allowed: at most 5 s after the reading has left the band for good (a / rate + 6).
+TE1 0.01 K/s, a = 0.0 K                      +5 / +5 s  pass                 +5 / +5 s  pass
+TE1 0.01 K/s, a = 0.1 K                     +5 / +10 s  pass               +11 / +15 s  FAIL
+TE1 0.01 K/s, a = 0.3 K                      -2 / +8 s  pass               +18 / +34 s  FAIL
+TE1 0.05 K/s, a = 0.0 K                      +5 / +5 s  pass                 +5 / +5 s  pass
+TE1 0.05 K/s, a = 0.1 K                      +6 / +7 s  pass                 +6 / +7 s  pass
+TE1 0.05 K/s, a = 0.3 K                      +5 / +8 s  pass                +9 / +11 s  FAIL
+TE2 0.01 K/s, a = 0.0 K                      +5 / +5 s  pass                 +5 / +5 s  pass
+TE2 0.01 K/s, a = 0.1 K                     +5 / +10 s  pass               +11 / +15 s  FAIL
+TE2 0.01 K/s, a = 0.3 K                     -5 / +12 s  pass               +20 / +32 s  FAIL
+TE2 0.05 K/s, a = 0.0 K                      +5 / +5 s  pass                 +5 / +5 s  pass
+TE2 0.05 K/s, a = 0.1 K                      +6 / +7 s  pass                 +6 / +7 s  pass
+TE2 0.05 K/s, a = 0.3 K                      +6 / +9 s  pass                +8 / +11 s  FAIL
+TE7 0.01 K/s, a = 0.0 K                      +5 / +5 s  pass                 +5 / +5 s  pass
+TE7 0.01 K/s, a = 0.1 K                     +5 / +10 s  pass               +11 / +15 s  FAIL
+TE7 0.01 K/s, a = 0.3 K                     -5 / +12 s  pass               +20 / +32 s  FAIL
+TE7 0.05 K/s, a = 0.0 K                      +5 / +5 s  pass                 +5 / +5 s  pass
+TE7 0.05 K/s, a = 0.1 K                      +6 / +7 s  pass                 +6 / +7 s  pass
+TE7 0.05 K/s, a = 0.3 K                      +6 / +9 s  pass                +8 / +11 s  FAIL
+
+this program: 0 of 126 cases fail; older one: 32 of 126 cases fail

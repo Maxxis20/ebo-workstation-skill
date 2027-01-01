@@ -1,0 +1,12 @@
+The test `meter` of today on the program before the repair of the meter change (Apt.aut sha256 1260bc8a9966 with CRLF line ends). Offline interpreter, not EBO.
+    1.3s  PASS  cold meter running: 141 l
+    1.3s  FAIL  Cold_Total never falls across the swap (141 -> 141 l)
+    1.3s  PASS  offset taken: 141 l
+    1.3s  PASS  day litres keep counting: 141 -> 141 l
+    1.3s  PASS  battery 15 % (< 20): battery low at the next report: after 12.0 min (allowed 0.0 min .. 12.0 min)
+    1.4s  PASS  stuck value (reports go on): flat-line fault after 6.00 h: after 6.02 h (allowed 5.67 h .. 6.35 h)
+    1.4s  PASS  flat: value not used, though not stale
+    1.4s  PASS  value moves again: flat-line fault clears by itself
+    1.4s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+== meter: FAILED
+meter        FAILED

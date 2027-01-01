@@ -1,24 +1,25 @@
-      6s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 1, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 240, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
-      9s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 1}
-     16s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 0}
-     25s  PASS  start state: room empty, latch reset 0 (within 90 s)
-     29s  PASS  room empty for 40 s (within 90 s)
-     32s    set {'CR103/Room/Set/PIR_Delay': 30}
-     48s  PASS  off-delay raised 1 -> 30 s after 40 s empty: stays empty
-     51s    set {'CR103/Room/Set/PIR_Delay': 1}
-     54s    set {'CR103/Sim/Test/People': 2}
-    102s  PASS  room occupied (within 60 s)
-    104s    set {'CR103/Sim/Test/Link_Broken': 1}
-    152s  PASS  damper and airflow links dead: Link_Bad (within 60 s)
-    421s    link fault alarm (delay 240 s): (s after the condition, traced timer, alarm): [(15, 17.0, 0.0), (26, 20.0, 0.0), (40, 30.0, 0.0), (50, 41.0, 0.0), (57, 49.0, 0.0), (74, 61.0, 0.0), (114, 143.0, 0.0), (128, 157.0, 0.0), (142, 168.0, 0.0), (149, 179.0, 0.0), (159, 182.0, 0.0), (165, 192.0, 0.0), (174, 197.0, 0.0), (188, 213.0, 0.0), (235, 223.0, 0.0), (252, 232.0, 0.0), (269, 241.0, 1.0)]
-    421s  PASS  link fault alarm (delay 240 s): absent clearly before (no alarm in the first 120 s)
-    421s  PASS  link fault alarm (delay 240 s): a delay exists (seen absent 60 s or more after the condition)
-    421s  PASS  link fault alarm (delay 240 s): present clearly after (seen at 269 s, delay 240)
-    421s  PASS  left out of the reset (rogue), no airflow / pinned-damper judgement, link alarm: rogue 1.0, flow dev 0.0, pinned 0.0
-    424s    set {'CR103/Sim/Test/Link_Broken': 0}
-    448s  PASS  links back: clears (within 60 s)
-    454s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 900, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
-    561s    restore not read back after 90 s: sent once more
-    567s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 900, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
-    648s  PASS  restore read back: Mode_Ovr=0.0, Offset=0.0, HV_Man=-1.0, CV_Man=-1.0, PIR_Delay=900.0, CO2_Alm_Delay=600.0, Flat_Time=28800.0, CO2_Lim=1000.0, Ovr_Time=14400.0, Flow_Alm_Delay=300.0, Temp_Alm_Delay=900.0, Mode_Hold=3600.0, CHW_T=15.0, Latch_Reset=0.0, Sens_Alm_Delay=30.0, Rogue_Time=1800.0, People=0.0, Gain_W=0.0, RH_Add=0.0, T_Broken=0.0, VAV_Fail=0.0, Freeze=0.0, Spike=0.0, T_StBad=0.0, RH_StBad=0.0, CO2_StBad=0.0, Link_Broken=0.0, OT=0.0, Sched_Ovr=1.0, Run_On=900.0
+2026-12-31 18:03 Room.aut 2ce000ea7b21, Floor.aut 7c807cc317ee, RoomSim.aut 743ccdc4f4c6 (sha256)
+     36s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 1, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 240, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
+     39s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 1}
+     47s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 0}
+     52s  PASS  start state: room empty, latch reset 0 (within 90 s)
+     55s  PASS  room empty for 40 s (within 90 s)
+     58s    set {'CR103/Room/Set/PIR_Delay': 30}
+     92s  PASS  off-delay raised 1 -> 30 s after 40 s empty: stays empty
+     95s    set {'CR103/Room/Set/PIR_Delay': 1}
+     98s    set {'CR103/Sim/Test/People': 2}
+    112s  PASS  room occupied (within 60 s)
+    115s    set {'CR103/Sim/Test/Link_Broken': 1}
+    126s  PASS  damper and airflow links dead: Link_Bad (within 60 s)
+    367s    link fault alarm (delay 240 s): (s after the condition, traced timer, alarm): [(0, 5.0, 0.0), (10, 15.0, 0.0), (20, 25.0, 0.0), (30, 35.0, 0.0), (40, 45.0, 0.0), (50, 55.0, 0.0), (60, 65.0, 0.0), (70, 75.0, 0.0), (80, 85.0, 0.0), (90, 95.0, 0.0), (100, 105.0, 0.0), (110, 115.0, 0.0), (120, 125.0, 0.0), (130, 135.0, 0.0), (140, 145.0, 0.0), (150, 155.0, 0.0), (160, 165.0, 0.0), (170, 175.0, 0.0), (180, 185.0, 0.0), (190, 195.0, 0.0), (200, 205.0, 0.0), (210, 215.0, 0.0), (220, 225.0, 0.0), (230, 235.0, 0.0), (240, 241.0, 1.0)]
+    367s  PASS  link fault alarm (delay 240 s): absent clearly before (no alarm in the first 120 s)
+    367s  PASS  link fault alarm (delay 240 s): a delay exists (seen absent 60 s or more after the condition)
+    367s  PASS  link fault alarm (delay 240 s): present clearly after (seen at 240 s, delay 240)
+    367s  PASS  left out of the reset (rogue), no airflow / pinned-damper judgement, link alarm: rogue 1.0, flow dev 0.0, pinned 0.0
+    370s    set {'CR103/Sim/Test/Link_Broken': 0}
+    381s  PASS  links back: clears (within 60 s)
+    386s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 900, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
+    392s  PASS  restore read back: Mode_Ovr=0.0, Offset=0.0, HV_Man=-1.0, CV_Man=-1.0, PIR_Delay=900.0, CO2_Alm_Delay=600.0, Flat_Time=28800.0, CO2_Lim=1000.0, Ovr_Time=14400.0, Flow_Alm_Delay=300.0, Temp_Alm_Delay=900.0, Mode_Hold=3600.0, CHW_T=15.0, Latch_Reset=0.0, Sens_Alm_Delay=30.0, Rogue_Time=1800.0, People=0.0, Gain_W=0.0, RH_Add=0.0, T_Broken=0.0, VAV_Fail=0.0, Freeze=0.0, Spike=0.0, T_StBad=0.0, RH_StBad=0.0, CO2_StBad=0.0, Link_Broken=0.0, OT=0.0, Sched_Ovr=1.0, Run_On=900.0
+    395s  trace whole from 20:00:00 to 20:04:46: no group more than 25 s without a complete round (incomplete rounds 0, sent again 0, whole test)
+          answer of another call refused at 17:59:12: asked #24968.216#, got '#15944.1213#' (18 characters)
 link: PASSED

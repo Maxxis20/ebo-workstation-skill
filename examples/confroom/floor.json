@@ -87,6 +87,7 @@
     "q_occ": 96,
     "q_stby": 30,
     "q_unocc": 0,
+    "change_wait": 30,
     "plan": [
      24,
      120,
@@ -105,6 +106,7 @@
     "q_occ": 77,
     "q_stby": 23,
     "q_unocc": 0,
+    "change_wait": 30,
     "plan": [
      304,
      120,
@@ -123,6 +125,7 @@
     "q_occ": 38,
     "q_stby": 12,
     "q_unocc": 0,
+    "change_wait": 30,
     "plan": [
      528,
      120,
@@ -141,6 +144,7 @@
     "q_occ": 38,
     "q_stby": 12,
     "q_unocc": 0,
+    "change_wait": 30,
     "plan": [
      24,
      596,
@@ -159,6 +163,7 @@
     "q_occ": 20,
     "q_stby": 6,
     "q_unocc": 0,
+    "change_wait": 30,
     "plan": [
      224,
      596,
@@ -177,6 +182,7 @@
     "q_occ": 20,
     "q_stby": 6,
     "q_unocc": 0,
+    "change_wait": 30,
     "plan": [
      364,
      596,
@@ -195,6 +201,7 @@
     "q_occ": 48,
     "q_stby": 15,
     "q_unocc": 0,
+    "change_wait": 30,
     "plan": [
      504,
      596,
@@ -213,6 +220,7 @@
     "q_occ": 29,
     "q_stby": 8,
     "q_unocc": 0,
+    "change_wait": 30,
     "plan": [
      24,
      356,

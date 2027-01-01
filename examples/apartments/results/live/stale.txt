@@ -1,18 +1,19 @@
-   61.2s  set 116 values
-  242.2s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
-  246.9s  PASS  start: valid, T_Use 23.07, N_Valid 1.0
-  263.0s  set {'Apts/A11/Sim/Test/Drop': 1}
-  612.7s  PASS  stale after the stop: after 27.2 min (allowed 26.0 min .. 38.0 min)
-  612.7s  PASS  stale seen at age 46.2 min (limit 45.0 min)
- 1168.4s  PASS  missing after the stop: after 39.6 min (allowed 38.5 min .. 50.5 min)
- 1168.4s  PASS  missing seen at age 2.02 h (limit 2.00 h)
- 1168.4s  PASS  Stale exactly while age > Stale_Time (every sample away from the edge)
- 1168.4s  PASS  Missing exactly while age > Missing_Time
- 1168.4s  PASS  while stale: T_Valid 0, T_Use -99 (excluded); building N_Valid 0 (one binding cycle later)
- 1168.4s  PASS  no alarm while only stale (32 samples)
- 1168.4s  PASS  value held for display while stale: {23.224}
- 1217.3s  PASS  missing -> Any_Alarm (sensor silent)
- 1231.5s  set {'Apts/A11/Sim/Test/Drop': 0}
- 1247.3s  PASS  reports back -> valid again: after 10.0 min (allowed 0.0 min .. 26.0 min)
- 1305.3s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
-stale: PASSED
+   73.4s  set 116 values
+  259.8s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+  262.5s  PASS  start: valid, T_Use 21.94, N_Valid 1.0
+  271.7s  set {'Apts/A11/Sim/Test/Drop': 1}
+  569.0s  PASS  stale after the stop: after 37.1 min (allowed 27.0 min .. 38.8 min)
+  569.0s  PASS  stale seen at age 45.1 min (limit 45.0 min)
+  908.9s  PASS  missing after the stop: after 61.5 min (allowed 51.3 min .. 63.2 min)
+  908.9s  PASS  missing seen at age 2.00 h (limit 2.00 h)
+  908.9s  PASS  Stale exactly while age > Stale_Time (every sample away from the edge)
+  908.9s  PASS  Missing exactly while age > Missing_Time
+  908.9s  PASS  while stale: T_Valid 0, T_Use -99 (excluded); building N_Valid 0 (one binding cycle later)
+  908.9s  PASS  no alarm while only stale (34 samples)
+  908.9s  PASS  value held for display while stale: {22.069}
+  949.3s  PASS  missing -> Any_Alarm (sensor silent)
+  963.1s  set {'Apts/A11/Sim/Test/Drop': 0}
+ 1007.6s  FAIL  reports back -> valid again: after 30.0 min (allowed 0.0 min .. 21.0 min)
+ 1041.7s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+ 1044.4s  trace whole from 08:36:36 to 08:49:03: no group more than 25 s without a complete round (incomplete rounds 1, sent again 8, whole test)
+stale: FAILED

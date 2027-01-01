@@ -1,0 +1,31 @@
+Enterprise Server 7.1.1, 2026-12-30, 14:25 to 19:47, in real time (events.py). N = Sub.aut ec4759292d2a and Fan.aut e1c9cd692a23, O = the published 9f40c273dea7 and eec74b6e5f50 (sha256 of the files with CRLF line ends, as loaded). Other test programs ran on the same server.
+1904 rounds, 2 incomplete and dropped
+plant time 32 to 19202 s, longest gap 100 s
+N = this program, O = the older one, P = the plain law. Differences to P from 3 s after a wrong reading of up to 10 s (events, sensor lost: from the start) to 30 s before the next one of the same loop (fan off: from 3 s after it runs again), lowest .. highest.
+event                                          N valve/fan %           N plant        O valve/fan %           O plant   high limit latched N / O at the end
+settled, supply, 80 to 120 min                +0.0 ..   +0.0    +0.0 ..   +0.0       +0.0 ..   +0.0    +0.0 ..   +0.0   0 / 0
+settled, hot water, 80 to 120 min             +0.0 ..   +0.0    -0.0 ..   -0.0       +0.0 ..   +0.0    -0.0 ..   -0.0   
+settled, fan, 80 to 120 min                   +0.0 ..   +0.0    +0.0 ..   +0.0       +0.0 ..   +0.0    +0.0 ..   +0.0   
+supply reading 70 for 1 s                     -0.0 ..   +0.0    -0.0 ..   +0.0       -0.0 ..   +0.0    -0.0 ..   +0.0   0 / 0
+supply reading 0 for 2 s                      -0.1 ..   +0.1    -0.0 ..   +0.0       -0.1 ..   +0.0    -0.0 ..   +0.0   0 / 0
+supply reading 20 for 10 s                    -0.1 ..   +1.9    -0.3 ..   +0.1       -0.1 ..   +1.3    -0.3 ..   +0.1   0 / 0
+hot water reading 90 for 1 s                  -0.0 ..   +0.5    -0.1 ..   +0.0       -0.0 ..   +0.3    -0.1 ..   +0.0   
+hot water reading 0 for 2 s                   -0.4 ..   +0.0    -0.0 ..   +0.0       -0.3 ..   +0.0    -0.0 ..   +0.0   
+hot water reading 90 for 10 s                 -0.1 ..   +3.2    -0.2 ..   +0.2       -0.1 ..   +2.1    -0.2 ..   +0.2   
+fan pressure reading 0 for 1 s                -0.1 ..   +0.0    -0.0 ..   +0.2       -0.1 ..   -0.0    -0.0 ..   +0.2   
+fan pressure reading 400 for 2 s              -0.0 ..   +0.5    -0.2 ..   +0.2       -0.0 ..   +0.3    -0.2 ..   +0.2   
+fan pressure reading 0 for 10 s               -1.1 ..   +0.3    -0.9 ..   +2.4       -0.7 ..   +0.3    -0.9 ..   +0.7   
+set value +5 K for 30 min                     -0.2 ..   +0.2    -0.1 ..   +0.1       -0.2 ..   +0.2    -0.1 ..   +0.1   
+supply sensor lost for 10 min                 -7.5 ..   +7.2    -0.9 ..   +5.3       -7.5 ..   +7.2    -0.9 ..   +5.3   0 / 0
+fan pressure sensor lost for 10 min           -9.3 ..   +0.0   -30.0 ..   +0.0       -9.3 ..   +0.0   -30.0 ..   +0.0   
+hot water sensor lost for 10 min             -68.6 ..  +31.4   -48.0 ..   +0.0      -68.6 ..  +31.4   -48.0 ..   +0.0   
+supply reading 90 for 2 s                     -0.0 ..   +0.0    -0.0 ..   +0.0       -0.0 ..   +0.0    -0.0 ..   +0.0   0 / 0
+supply reading 90 for 3 s                     -0.0 ..   +0.0    -0.0 ..   +0.0       -0.0 ..   +0.0    -0.0 ..   +0.0   0 / 0
+supply reading 90 for 4 s                     -0.0 ..   +0.0    -0.0 ..   +0.0       -0.0 ..   +0.0    -0.0 ..   +0.0   0 / 0
+90 for 3 s, 1 s good, 90 for 3 s             -25.0 ..  -23.1   -20.6 ..   +0.1       -0.6 ..   +0.0    -0.0 ..   +0.1   1 / 0
+supply reading 90 for 6 s                    -25.1 ..  -23.1   -23.9 ..  -20.8      -25.1 ..  -23.1   -22.2 ..   -0.0   1 / 1
+fan off for 5 s, 160 Pa                       -1.1 ..   +1.7    -5.6 ..   +5.9       -4.9 ..   +0.0    -5.5 ..  +10.3   
+fan off for 5 s, 70 Pa                        +0.0 ..   +0.9    -0.0 ..   +2.1      -11.6 ..   +0.0   -14.8 ..   +5.4   
+fan off for 5 min, 70 Pa                      -0.0 ..   +0.3    +0.0 ..   +2.0       -5.1 ..   +0.3    -6.1 ..   +0.7   
+N: high limit first latched at 18312 s
+O: high limit first latched at 18712 s

@@ -103,9 +103,9 @@ program's own hold times and a plant model that stays inside the sensor ranges.
 Build a test trace from whole publish rounds: one Data Group of at most 60 points per MQTT client, not event driven,
 interval 10 s (shorter published nothing), `PublishAllOnCOV`, the simulated clock in the group, a time stamp in the
 value; all signals of one check in the same group (findings, "Heat pump plant on the bench").
-`objects.py` `mqtt_group()` is event driven by default: for a trace pass
-`event_driven=False, publish_all=True`. Event driven together with `publish_all` puts the whole group
-in the queue at every change of any point, and the server drops what one client cannot send.
+For a trace pass `publish_all=True` to `mqtt_group()` in `objects.py`, which publishes by interval unless
+`event_driven=True` is given. Both together put the whole group in the queue at every change of any point, and
+the server drops what one client cannot send: refused for more than 10 points.
 
 ## Many graphics: no editor
 

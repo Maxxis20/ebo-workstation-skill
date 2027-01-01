@@ -1,0 +1,22 @@
+    0.0s  NOT A LIVE PASS OF ITS OWN: the live run of humid on the server that began at 09:26:57 (server time, 2026-02-01), read afterwards from its kept raw trace, whole, by the test's own code with unchanged limits; nothing was written to the server. Why: the live reader lost four stretches of the trace, so the live record is NOT JUDGED.
+    0.0s  set 116 values
+    0.0s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+    0.0s  set {'Apts/A11/Apt/Set/History_Reset': 1}
+    0.0s  set {'Apts/A11/Apt/Set/History_Reset': 0}
+    0.0s  set {'Apts/A11/Sim/Test/RH_Force': 85}
+    0.1s  PASS  100.0 min at 85 %RH: no humidity or moisture alarm
+    0.1s  set {'Apts/A11/Sim/Test/RH_Force': 65}
+    0.1s  the shower lasted 103.3 min in the program
+    0.1s  PASS  none until its end and in the 20 min after it
+    0.1s  PASS  7-day mean above 60 %RH (at the 7th midnight): after 164.33 h (allowed 163.44 h .. 165.27 h)
+    0.1s  PASS  no mean alarm before 7 full days
+    0.1s  PASS  65 % is below the 75 % peak limit: no peak alarm
+    0.1s  PASS  moisture excess with the 7-day mean: 8.6 g/m3 (limit 4)
+    0.1s  set {'Apts/A11/Sim/Test/RH_Force': 80}
+    0.1s  PASS  80 %RH -> peak alarm after 2.00 h: after 2.00 h (allowed 106.7 min .. 2.26 h)
+    0.2s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+    0.2s  set {'Apts/A11/Apt/Set/History_Reset': 1}
+    0.2s  set {'Apts/A11/Apt/Set/History_Reset': 0}
+    0.2s  the times at the left are of this reading, not of the run
+    0.2s  trace whole from 09:29:36 to 10:24:32: no group more than 25 s without a complete round (incomplete rounds 0, sent again 0, whole test)
+humid: PASSED

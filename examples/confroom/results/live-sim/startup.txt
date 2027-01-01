@@ -1,0 +1,11 @@
+2026-12-31 05:33 Room.aut 2ce000ea7b21, Floor.aut 7c807cc317ee, RoomSim.aut 743ccdc4f4c6 (sha256)
+      1s  PASS  CR101: first minute heating max 41.574579270497495, cooling max 0.0, largest error 1.9257184370970997 K -> limit 45.6 % (up 1810.0 s)
+      1s  PASS  CR102: first minute heating max 41.42472018464245, cooling max 0.0, largest error 1.9187552173520643 K -> limit 45.5 % (up 1810.0 s)
+      1s  PASS  CR103: first minute heating max 41.574579270497495, cooling max 0.0, largest error 1.9257184370970997 K -> limit 45.6 % (up 1803.0 s)
+      1s  PASS  CR104: first minute heating max 41.574579270497495, cooling max 0.0, largest error 1.9257184370970997 K -> limit 45.6 % (up 1803.0 s)
+      1s  PASS  CR105: first minute heating max 41.574579270497495, cooling max 0.0, largest error 1.9257184370970997 K -> limit 45.6 % (up 1806.0 s)
+      1s  PASS  CR106: first minute heating max 41.574579270497495, cooling max 0.0, largest error 1.9257184370970997 K -> limit 45.6 % (up 1806.0 s)
+      1s  PASS  CR107: first minute heating max 41.574579270497495, cooling max 0.0, largest error 1.9257184370970997 K -> limit 45.6 % (up 1809.0 s)
+      1s  PASS  CR108: first minute heating max 41.574579270497495, cooling max 0.0, largest error 1.9257184370970997 K -> limit 45.6 % (up 1809.0 s)
+      1s  trace whole from 00:13:30 to 00:13:32: no group more than 25 s without a complete round (incomplete rounds 0, sent again 0, whole test)
+startup: PASSED

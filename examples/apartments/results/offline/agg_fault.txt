@@ -5,8 +5,8 @@
     2.8s  PASS  building 21.10
     2.8s  PASS  sensor fault shown on the apartment
     2.8s  set 30 values
-    2.8s  PASS  no valid apartment: coldest -99 (no value), not 0
-    2.8s  PASS  below 60 % valid: no compensation, alarm
+    2.9s  PASS  no valid apartment: coldest -99 (no value), not 0
+    2.9s  PASS  below 60 % valid: no compensation, alarm
     2.9s  PASS  restore read back (1363 operator values and test inputs at the task's / generator defaults)
 cycles 269 (= 4 min real time on the server)
 agg_fault: PASSED

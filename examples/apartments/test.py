@@ -3,6 +3,7 @@
 
 Default bench: OFFLINE (autsim.py runs the generated .aut files, bound by make_binds.py; a fresh bench per test).
 --live: the programs on the EBO server through the MQTT harness (benchlib.Live; deploy.sh first).
+--live-sim: the live bench's own code on a made-up server (no EBO): stalls and losses by STALL=<s>/<every s>, LOSE=<from s>/<s>.
 --live-like: offline, but observed only every APT_LIVE_RES (15) cycles like the live bench: proves that the tests'
              timing (fine warp near every judged delay, stimulus read back before the clock starts) holds there.
 --short: the long hold delays shortened through their operator values (SHORT_DELAYS; default with --live, --full
@@ -24,12 +25,13 @@ Tests (the task in PROMPT.md, its pass limits table):
 import json, math, os, random, sys, time
 from benchlib import Offline, CFG, SIM_S
 
-LIVE = "--live" in sys.argv
+SIM = "--live-sim" in sys.argv                 # the live code on a made-up server (benchlib.LiveSim): proves the test logic, not the server
+LIVE = "--live" in sys.argv or SIM
 LIVE_LIKE = "--live-like" in sys.argv
 SHORT = "--short" in sys.argv or (LIVE and "--full" not in sys.argv)
 APT = sys.argv[sys.argv.index("--apt") + 1] if "--apt" in sys.argv else CFG["apartments"][0]["id"]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results",
-                   "live" if LIVE else ("offline-livelike" if LIVE_LIKE else "offline") + ("-short" if SHORT and not LIVE else ""))
+                   "live-sim" if SIM else "live" if LIVE else ("offline-livelike" if LIVE_LIKE else "offline") + ("-short" if SHORT and not LIVE else ""))
 os.makedirs(OUT, exist_ok=True)
 APTS = CFG["apartments"]
 H, D = 3600.0, 86400.0
@@ -45,11 +47,14 @@ class T:
     def __init__(self, name, apts=None, fans=False):
         self.name, self.lines, self.ok, self.t0 = name, [], True, time.time()
         if LIVE:
-            from benchlib import Live
-            self.b = Live(log=self.log)
+            from benchlib import Live, LiveSim
+            self.b = LiveSim(apts or [a for a in APTS if a["id"] == APT], log=self.log) if SIM else Live(log=self.log)
         else:
             self.b = Offline(apts or [a for a in APTS if a["id"] == APT], fans=fans, log=self.log, live_like=LIVE_LIKE)
         self.w0 = None
+        self.hit = self.t_stim = 0.0                       # Sim_S of the last event awaited; of the last write, as the program had it
+        self.void = []                                     # why this run cannot be judged (a stimulus a stall made too long)
+        self.j0, self.j1 = (self.b.stamp() if LIVE else None), None      # the time this test judges: base() and restore() narrow it
 
     def log(self, s):
         line = f"{time.time() - self.t0:7.1f}s  {s}"
@@ -62,6 +67,11 @@ class T:
 
     def save(self):
         res = "PASSED" if self.ok else "FAILED"
+        if LIVE:
+            whole, line = self.b.verdict(self.j0, self.j1 or self.b.stamp())
+            self.log(line)
+            res = res if whole and not self.void else "NOT JUDGED"     # a hole can hide a fault as well as make one
+            self.ok &= whole and not self.void
         if not LIVE:                                                   # one cycle = one real second on EBO
             self.lines.append(f"cycles {self.b.b.t} (= {self.b.b.t / 60:.0f} min real time on the server)")
         self.lines.append(f"{self.name}: {res}")
@@ -71,10 +81,11 @@ class T:
 
     # --- helpers --------------------------------------------------------------------------------------------
     def set(self, v):
-        """Write and wait until every value reads back: a stimulus is timed from the moment it is there (or, with
-        near(from_write=True), from the simulated time just before the write: t_sent)."""
-        self.t_sent = self.b.sim_s()
+        """Write and wait until every value reads back. t_stim: the simulated time at which the program had it, live from the first round of the
+        trace that shows it (the write reached the program at most one round before), never from when this test meant to send it: a stalled
+        server lets a test read late and write late."""
         bad = self.b.set_confirm(v)
+        self.t_stim = self.b.seen                          # it can have had it up to b.seen_span earlier: near() allows that at its lower limit
         self.log((f"set {v}" if len(v) < 6 else f"set {len(v)} values") + (f"  NOT READ BACK {bad}" if bad else ""))
         if bad:
             self.check(False, f"written values did not arrive: {list(bad)[:5]}")
@@ -82,10 +93,19 @@ class T:
     def run(self, s):
         self.b.run(s)
 
+    def lasted(self, since, most, what):
+        """The stimulus given at `since` ends with the write just made: longer than `most` (a stall held the test up) and the run cannot be judged."""
+        n = self.t_stim - since
+        self.log(f"{what} lasted {fmt(n)} in the program")
+        if n > most:
+            self.void.append(what); self.log(f"NOT JUDGED  {what} lasted {fmt(n)}, more than {fmt(most)}: the test wrote late")
+
     def until(self, cond, max_s, keys, every=None):
-        """Run until cond(snap) (or max_s simulated seconds). Returns (elapsed sim s or None, rows)."""
+        """Run until cond(snap) (or max_s simulated seconds). Returns (elapsed sim s or None, rows); hit: Sim_S of the row that met cond."""
         rows = self.b.run(max_s, every=every, keys=keys, stop=cond)
         hit = next(((t, s) for t, s in rows if cond(s)), None)
+        if hit:
+            self.hit = self.b.run_t0 + hit[0]
         return (hit[0] if hit else None), rows
 
     def window(self, el, lo, hi, what):
@@ -110,38 +130,51 @@ class T:
             self.b.set_warp(self.w0)
         self.w0 = None
 
-    def near(self, cond, lo, hi, keys, what, res_max=None, fast=None, from_write=False):
-        """Wait for cond, expected lo..hi simulated seconds from now, judged at a resolution that fits the window:
+    def near(self, cond, lo, hi, keys, what, res_max=None, fast=None, from_write=False, since=None):
+        """Wait for cond, expected lo..hi simulated seconds after an event, judged at a resolution that fits the window:
         at the present warp (or `fast`) up to lo minus three observations (cond must stay false there), then at a
         lower warp (one observation <= res_max, default a third of the window) until cond or hi plus two
         observations. The window check allows one observation late. Warp put back. Returns (elapsed, rows).
-        from_write: elapsed counts from just before the last write, not from its read-back (live the read-back
-        comes 10..20 s real later, minutes of simulated time in which the effect already runs: an alarm of a 60 min
-        delay was seen 56.7 min after the read-back)."""
-        w_in, s0 = self.b.warp, (self.t_sent if from_write else self.b.sim_s())
-        rows = []
+        The event: from_write: the last write, from when the program had it (t_stim); since: a Sim_S, e.g. self.hit, the event awaited
+        before; neither: now, for a window worked out from a value just read."""
+        self.b.mark()
+        s0 = since if since is not None else self.t_stim if from_write else self.b.sim_s()
+        w_in, rows = self.b.warp, []
+
+        def go(up_to, every_keys=keys):
+            """Rows until cond or up_to after the event; (elapsed or None). First the rounds a held-up change of the warp passed over."""
+            for at, x in self.b.missed(every_keys):
+                rows.append((at - s0, x))
+                if cond(x):
+                    self.hit = at
+                    return at - s0
+            here = max(self.b.sim_s() - s0, 0) if not rows else rows[-1][0]
+            el, new = self.until(cond, max(up_to - here, 0), every_keys)
+            off = self.b.run_t0 - s0
+            rows.extend((off + tt, x) for tt, x in new)
+            return None if el is None else off + el
+
         if fast and fast > w_in:
             self.b.set_warp(fast)
         pre = lo - 3 * self.b.res
-        if pre > 0:
-            el, r = self.until(cond, pre, keys)
-            rows += r
-            if el is not None:
-                if self.b.warp != w_in:
-                    self.b.set_warp(w_in)
-                self.window(el, lo, hi, what)
-                return el, rows
-        wf = self.pick(res_max or max(1.0, (hi - lo) / 3))
-        if wf != self.b.warp:
-            self.b.set_warp(wf)
-        slack = self.b.res
-        s1 = self.b.sim_s() - s0
-        el, r = self.until(cond, max(hi - s1, 0) + 2 * slack, keys)
-        rows += [(s1 + tt, x) for tt, x in r]
-        el = None if el is None else s1 + el
+        el = go(pre) if pre > (rows[-1][0] if rows else self.b.sim_s() - s0) else None
+        if el is None:
+            wf = self.pick(res_max or max(1.0, (hi - lo) / 3))
+            if wf != self.b.warp:
+                self.b.set_warp(wf)
+            slack = self.b.res
+            el = go(hi + 2 * slack)
+        else:
+            slack = 0
         if self.b.warp != w_in:
             self.b.set_warp(w_in)
-        self.window(el, lo, hi + slack, what)
+        # true somewhere between the row before and this one: when a stall held the lower warp up and that span reaches back into the window, the run
+        # says neither yes nor no. Too early is too early at any span
+        span = rows[-1][0] - rows[-2][0] if el is not None and len(rows) > 1 else 0
+        if el is not None and el > hi + slack and el - span <= hi:
+            self.void.append(what); self.log(f"NOT JUDGED  {what}: between {fmt(el - span)} and {fmt(el)}: the test looked too coarsely (its lower warp came late)")
+        else:
+            self.window(el, lo - (self.b.seen_span if from_write else 0), hi + slack, what)
         return el, rows
 
 
@@ -215,9 +248,13 @@ def base(t, apts, warp=60, hour=12.0, wday=1, mday=1, month=1, settle=2 * H, ext
     t.run(settle)
     if SHORT:
         t.log(f"short delays in force: {SHORT_DELAYS}")
+    if LIVE:
+        t.j0 = t.b.stamp()
 
 
 def restore(t, apts):
+    if LIVE:
+        t.j1 = t.b.stamp()
     v = defaults(apts)
     t.b.set_confirm(v); t.run(2 * t.b.warp)
     keys = t.b.traced(list(v)) if LIVE else list(v)
@@ -342,6 +379,7 @@ def t_stale(t, a=APT):
     st_age = rows[-1][1][k[0]] if el is not None else None
     t.check(st_age is not None and stale_t - SKEW * t.b.res <= st_age <= stale_t + 60 + t.b.res,
             f"stale seen at age {fmt(st_age)} (limit {fmt(stale_t)})")
+    rows += t.b.missed(k)                                              # made while the change of the warp was on its way
     a1 = t.b.get(k[0])
     el, r2 = t.near(lambda s: s[k[2]] == 1, miss_t - a1 - 600, miss_t - a1 + 60, k, "missing after the stop",
                     res_max=60)
@@ -375,10 +413,11 @@ def t_window(t, a=APT):
     t0 = t.b.get(A(a, "Sim/Model/T"))
     t.fine(60)
     t.set({A(a, "Sim/Test/T_Force"): round(t0 - 2.0, 2)})          # the next report reads 2 K lower
-    t.near(lambda s: s[k[0]] == 1, 0, 20 * 60, k, "window flag after a 2 K drop", res_max=60)
+    t.near(lambda s: s[k[0]] == 1, 0, 20 * 60, k, "window flag after a 2 K drop", res_max=60, from_write=True)
+    flag = t.hit
     seen = SKEW * t.b.res          # the flag came on up to one observation before it was seen (live 58.7 min)
     t.check(t.b.get(k[2]) == -99, "window open: T_Use -99 (left out of the building temperature)")
-    t.near(lambda s: s[k[0]] == 0, 59 * 60 - seen, 61 * 60, k, "window flag off (held 60 min)", res_max=60)
+    t.near(lambda s: s[k[0]] == 0, 59 * 60 - seen, 61 * 60, k, "window flag off (held 60 min)", res_max=60, since=flag)
     t.coarse()
     t.set({A(a, "Sim/Test/T_Force"): -99})
     t.run(30 * 60)
@@ -398,7 +437,7 @@ def t_cold(t, a=APT):
         t.until(lambda s: abs(s[k[2]] - val) < 0.2, 11 * 60, k)            # the first report at the value
         t.check(abs(t.b.get(k[2]) - val) < 0.2, f"sensor reads {t.b.get(k[2]):.2f}")
         el, rows = t.near(lambda s: s[k[0]] == 1, dl - 10 * 60, dl + 2 * 60, k,
-                          f"{what} alarm ({fmt(dl)} delay; none at {fmt(dl - 600)})", res_max=120)
+                          f"{what} alarm ({fmt(dl)} delay; none at {fmt(dl - 600)})", res_max=120, since=t.hit)
         t.coarse()
         t.check(rows and rows[-1][1][k[1]] == 1, "Any_Alarm follows")
         t.set({A(a, "Sim/Test/T_Force"): -99}); t.run(30 * 60)
@@ -423,11 +462,14 @@ def t_humid(t, a=APT):
     # the shower peak first: 2 h, but 20 min under the peak delay in force (short mode: the delay IS 2 h, and live a
     # write lands before it is seen, so a 2 h peak tripped the 2 h alarm)
     shower = min(2 * H, dly("Apt/Set/RH_Peak_Delay", a) - 20 * 60)
-    t.fine(300)         # the shower ends with a write: at warp 60 it landed 27 min late and the 2 h peak delay ran out
-    t.set({A(a, "Sim/Test/RH_Force"): 85})
+    t.fine(100)         # the shower ends with a write: at warp 60 it landed 27 min late and the 2 h peak delay ran out
+    t.set({A(a, "Sim/Test/RH_Force"): 85}); wet = t.t_stim
     rows = t.b.run(shower, keys=k)
     t.check(all(s[k[2]] == 0 and s[k[5]] == 0 for _, s in rows), f"{fmt(shower)} at 85 %RH: no humidity or moisture alarm")
-    t.set({A(a, "Sim/Test/RH_Force"): 65})
+    t.set({A(a, "Sim/Test/RH_Force"): 65}); held = t.b.missed(k)
+    t.lasted(wet, dly("Apt/Set/RH_Peak_Delay", a) - 5 * 60, "the shower")
+    rows = t.b.run(20 * 60, keys=k)                                     # the last report of the shower holds up to 10 min
+    t.check(all(s[k[2]] == 0 for _, s in held + rows), "none until its end and in the 20 min after it")
     t.coarse()
     due = (24 - t.b.get("Site/Clock/Hour")) * H + 6 * D               # the 7th midnight: the 7th daily mean
     el, rows = t.near(lambda s: s[k[0]] == 1, due - 30 * 60, due + H, k, "7-day mean above 60 %RH (at the 7th "
@@ -438,7 +480,7 @@ def t_humid(t, a=APT):
     dl = dly("Apt/Set/RH_Peak_Delay", a)
     t.fine(240)
     t.set({A(a, "Sim/Test/RH_Force"): 80})
-    t.near(lambda s: s[k[1]] == 1, dl - 10 * 60, dl + 12 * 60, k, f"80 %RH -> peak alarm after {fmt(dl)}", res_max=240)
+    t.near(lambda s: s[k[1]] == 1, dl - 10 * 60, dl + 12 * 60, k, f"80 %RH -> peak alarm after {fmt(dl)}", res_max=240, from_write=True)
     t.coarse()
     restore(t, [a])
     t.set({A(a, "Apt/Set/History_Reset"): 1}); t.run(2 * t.b.warp); t.set({A(a, "Apt/Set/History_Reset"): 0})
@@ -457,25 +499,30 @@ def t_leaks(t, a=APT):
             f"normal use 48 h (showers, flushes, taps, dishwasher, laundry; {max(s[k[8]] for _, s in rows):.0f} l on "
             f"the busiest day): no leak alarm (none sampled, Leak_Since unchanged)")
     t.set({A(a, "Sim/Test/Leak"): 2})                                   # running toilet 6 l/h
-    t.near(lambda s: s[k[0]] == 1, 2 * H + 45 * 60, 3 * H + 15 * 60, k, "running toilet 6 l/h detected", res_max=600)
+    t.near(lambda s: s[k[0]] == 1, 2 * H + 45 * 60, 3 * H + 15 * 60, k, "running toilet 6 l/h detected", res_max=600, from_write=True)
     t.set({A(a, "Sim/Test/Leak"): 0}); t.run(H)
     t.check(t.b.get(k[0]) == 0, "running toilet stopped: alarm clears")
     t.fine(60)
+    t.set({A(a, "Sim/Test/Use_Off"): 1})   # nobody else draws water: a 10 min shower in the count gave 32 l/min once, rightly counted
     t.set({A(a, "Sim/Test/Leak"): 3})                                   # burst 25 l/min
-    t.near(lambda s: s[k[1]] == 1, 4 * 60, 6 * 60 + 60, k, "burst 25 l/min detected", res_max=60)
+    t.near(lambda s: s[k[1]] == 1, 4 * 60, 6 * 60 + 60, k, "burst 25 l/min detected", res_max=60, from_write=True)
     # Leak_Lost counts from the detection, which is up to one observation before it is seen, and the 10 min run
     # overshoots by the read time (live 299 l "in 10 min"): judge the counting rate over the measured time
+    # The litres at the start of the count belong to the time since the detection as the program had it (t.hit, one round sooner at most): a stall
+    # can make the 60 s many minutes
     # The cycle of the detection itself still shows the litres since an older start (the stored start value comes one cycle later): start after it
-    t.run(60); s1 = t.b.snap([k[4], SIM_S]); t.run(10 * 60); s2 = t.b.snap([k[4], SIM_S])
+    found = t.hit; t.run(60); s1 = t.b.snap([k[4], SIM_S]); most = 25 * (s1[SIM_S] - found + t.b.res + 60) / 60 + 5; t.run(20 * 60); s2 = t.b.snap([k[4], SIM_S])
     rate = (s2[k[4]] - s1[k[4]]) / max(1.0, s2[SIM_S] - s1[SIM_S]) * 60
-    t.check(24 <= rate <= 26.5 and s1[k[4]] <= 25 * (t.b.res + 120) / 60 + 5,
+    t.check(24 <= rate <= 26.5 and s1[k[4]] <= most,
             f"litres lost since detection counted: {s2[k[4]] - s1[k[4]]:.0f} l in "
-            f"{(s2[SIM_S] - s1[SIM_S]) / 60:.1f} min = {rate:.1f} l/min (25), {s1[k[4]]:.0f} l at the start of the count")
-    t.set({A(a, "Sim/Test/Leak"): 0}); t.run(H)
+            f"{(s2[SIM_S] - s1[SIM_S]) / 60:.1f} min = {rate:.1f} l/min (25), {s1[k[4]]:.0f} l at the start of the count (at most {most:.0f})")
+    t.set({A(a, "Sim/Test/Leak"): 0, A(a, "Sim/Test/Use_Off"): 0}); t.run(H)
     since1 = t.b.get(k[5])
-    t.set({A(a, "Sim/Test/Use_Lpm"): 15}); el, _ = t.until(lambda s: s[k[1]] == 1, 10 * 60, k)
-    t.set({A(a, "Sim/Test/Use_Lpm"): 0}); t.run(H)
-    t.check(el is None and t.b.get(k[5]) == since1, "bath fill 15 l/min for 10 min: no burst alarm")
+    t.set({A(a, "Sim/Test/Use_Lpm"): 15}); fill = t.t_stim; el, _ = t.until(lambda s: s[k[1]] == 1, 10 * 60, k)
+    t.set({A(a, "Sim/Test/Use_Lpm"): 0}); held = t.b.missed(k)          # the rounds while the end of the fill was on its way
+    t.lasted(fill, 25 * 60, "the bath fill")                            # 12 l/min for 30 min is a burst by the rule
+    after = t.b.run(H, keys=k)
+    t.check(el is None and all(s[k[1]] == 0 for _, s in held + after) and t.b.get(k[5]) == since1, "bath fill 15 l/min for 10 min: no burst alarm")
     t.set({A(a, "Sim/Test/Wet"): 1}); el, _ = t.until(lambda s: s[k[6]] == 1, 5 * 60, k)
     t.window(el, 0, 2 * t.b.res, "wet leak sensor: immediate (within two observations of the write)")
     t.set({A(a, "Sim/Test/Wet"): 0}); t.run(10 * 60)
@@ -485,11 +532,11 @@ def t_leaks(t, a=APT):
     t.run(D)                                                           # one clean night: the night count is 0
     t.check(t.b.get(A(a, "Apt/Leak/Nights_Flow")) == 0, "night count 0 after a clean night")
     t.set({A(a, "Sim/Test/Leak"): 1})
-    # due from the clock at the write: the 05:00 that ends the 3rd night (seen live: a write can land hours late)
-    h0 = t.b.get("Site/Clock/Hour")
+    # due from the clock after the write: the 05:00 that ends the 3rd night (seen live: a write can land hours late)
+    now = t.b.snap(["Site/Clock/Hour", SIM_S]); h0 = now["Site/Clock/Hour"]
     due = ((24 - h0) + 5) * H + 2 * D if h0 > 5 else (5 - h0) * H + 2 * D
     el, rows = t.near(lambda s: s[k[2]] == 1, due - H, due + H, k, "drip 3 l/h: night flow on the 3rd night "
-                      "(05:00)", res_max=30 * 60, fast=120, from_write=True)
+                      "(05:00)", res_max=30 * 60, fast=120, since=now[SIM_S])
     t.check(all(s[k[0]] == 0 for _, s in rows), "drip never taken for a running toilet (gaps > 15 min)")
     restore(t, [a])
 
@@ -501,9 +548,10 @@ def t_meter(t, a=APT):
     k = [W_ + x for x in ("Cold_Total", "Hot_Total", "Cold_Day", "Cold_Swap", "Cold_Auto_Offset")]
     s0 = t.b.snap(k)
     t.check(s0[k[0]] > 20, f"cold meter running: {s0[k[0]]:.0f} l")
-    t.set({A(a, "Sim/Test/Meter_Swap"): 1}); t.run(t.b.warp); t.set({A(a, "Sim/Test/Meter_Swap"): 0})
-    rows = t.b.run(3 * H, keys=k)
-    tot = [r[k[0]] for _, r in rows]
+    # from the count before the swap on, every row: without s0 in the list a lost offset (141 -> 12 l) passed, the rows after it only rise
+    t.set({A(a, "Sim/Test/Meter_Swap"): 1}); rows = t.b.run(t.b.warp, keys=k); t.set({A(a, "Sim/Test/Meter_Swap"): 0})
+    rows += t.b.missed(k); rows += t.b.run(3 * H, keys=k)
+    tot = [s0[k[0]]] + [r[k[0]] for _, r in rows]
     t.check(all(tot[i + 1] >= tot[i] for i in range(len(tot) - 1)), f"Cold_Total never falls across the swap "
             f"({s0[k[0]]:.0f} -> {tot[-1]:.0f} l)")
     t.check(rows[-1][1][k[4]] >= s0[k[0]] - 2, f"offset taken: {rows[-1][1][k[4]]:.0f} l")
@@ -511,7 +559,7 @@ def t_meter(t, a=APT):
     kb = [A(a, "Apt/Sensor/Batt_Low")]
     t.fine(120)              # slow down BEFORE the stimulus: a warp change at warp 60 costs ~10 simulated minutes
     t.set({A(a, "Sim/Test/Batt_Force"): 15})
-    t.near(lambda s: s[kb[0]] == 1, 0, 11 * 60, kb, "battery 15 % (< 20): battery low at the next report", res_max=120)
+    t.near(lambda s: s[kb[0]] == 1, 0, 11 * 60, kb, "battery 15 % (< 20): battery low at the next report", res_max=120, from_write=True)
     fl = dly("Apt/Set/Flat_Time", a)
     kf = [A(a, "Apt/Sensor/T_Flat")]
     # a clear step first, so the flat reference is a known report (with noise +-0.1 K and a band of 0.05 K, three or
@@ -519,11 +567,11 @@ def t_meter(t, a=APT):
     kt = [A(a, "Apt/Inputs/T")]
     tf = round(t.b.get(A(a, "Sim/Model/T")) + 0.5, 2)
     t.set({A(a, "Sim/Test/Batt_Force"): -1, A(a, "Sim/Test/T_Force"): tf})
-    t.until(lambda s: abs(s[kt[0]] - tf) < 0.15, 11 * 60, kt)
+    t.until(lambda s: abs(s[kt[0]] - tf) < 0.15, 11 * 60, kt); step = t.hit
     t.set({A(a, "Sim/Test/Stuck"): 1, A(a, "Sim/Test/T_Force"): -99})
     # lower bound 20 min early: the step report can be up to one observation before it was seen
     t.near(lambda s: s[kf[0]] == 1, fl - 20 * 60, fl + 20 * 60, kf, f"stuck value (reports go on): flat-line fault "
-           f"after {fmt(fl)}", res_max=300)
+           f"after {fmt(fl)}", res_max=300, since=step)
     t.check(t.b.get(A(a, "Apt/Sensor/T_Valid")) == 0 and t.b.get(A(a, "Apt/Sensor/Stale")) == 0,
             "flat: value not used, though not stale")
     t.set({A(a, "Sim/Test/Stuck"): 0}); t.run(30 * 60)
@@ -565,6 +613,7 @@ def t_curve(t, a=APT):
     rows = t.b.run(15 * 60 * w, keys=k, every=w)
     sp = rows[-1][1][k[1]]
     settle = next((tt for tt, s in rows if all(abs(x[k[0]] - sp) <= 1 for t2, x in rows if t2 >= tt)), None)
+    settle = None if settle is None else settle + t.b.run_t0 - t.t_stim                      # from when the program had the step
     t.check(settle is not None and settle / w <= 600, f"+5 K step: supply within 1 K of {sp:.1f} after "
             f"{(settle or 0) / w:.0f} s real (limit 600 s); overshoot {max(s[k[0]] for _, s in rows) - sp:.1f} K")
     t.set({S + "Shift_Man": 0}); t.run(6 * 60 * w)                     # 6 real minutes: the loop settled
@@ -614,7 +663,7 @@ def t_retn(t, a=APT):
     t.fine(60)
     t.set({"Substation/SubSim/Test/TRP_Add": 50 - trp})
     t.near(lambda s: s[k[0]] == 1, dl - 2 * 60, dl + 2 * 60, k, f"primary return 50 degC: alarm after {fmt(dl)}",
-           res_max=60)
+           res_max=60, from_write=True)
     t.coarse()
     t.set({"Substation/Sub/TV1/Heat_Enable": 0}); t.run(10 * 60)
     t.check(t.b.get(k[0]) == 0 and t.b.get(k[2]) == 0, "heating off: no primary return alarm")
@@ -703,9 +752,9 @@ def t_dhw(t, a=APT):
     t.run(H)
     t.set({"Substation/SubSim/Test/Stuck_CS": 1})                      # loss doubled on C-S: 65 - 8 = 57
     t.fine(60)
-    t.set({D_ + "Dis_Start": 1}); t.run(2 * t.b.warp); t.set({D_ + "Dis_Start": 0})
+    t.set({D_ + "Dis_Start": 1}); begun = t.t_stim; t.run(2 * t.b.warp); t.set({D_ + "Dis_Start": 0})
     t.near(lambda s: s[k[3]] == 0, 2 * H - 2 * 60 - 2 * t.b.res, 2 * H + 2 * 60, k,
-           "stuck riser: disinfection ends at its 2 h limit", res_max=60)
+           "stuck riser: disinfection ends at its 2 h limit", res_max=60, since=begun)
     t.run(2 * t.b.warp)
     t.coarse()
     t.check(t.b.get(k[4]) == 2, f"result fail (2): {t.b.get(k[4])}")
@@ -953,7 +1002,27 @@ def leave_normal():
     return line
 
 
+def sim_faults():
+    """STALL=45/600: 45 s of silence every 600 s, then everything at once. LOSE=2000/80: the rounds of 80 s never come. FAULT=burst: the
+    program's burst rule made far too fast (its delay 1800 s cut to 300 s)."""
+    from benchlib import LiveSim, SRV, SITE
+    if "STALL" in os.environ:
+        d, ev = (float(x) for x in os.environ["STALL"].split("/")); LiveSim.stall = staticmethod(lambda x: x % ev < d)
+    if "LOSE" in os.environ:
+        a, d = (float(x) for x in os.environ["LOSE"].split("/")); LiveSim.lose = staticmethod(lambda x: a <= x < a + d)
+    if os.environ.get("FAULT") == "burst":
+        key = A(APT, "Apt/Set/Burst_Delay")
+
+        def plant(o):
+            keep, show = o.set, o.get
+            o.set = lambda v: keep({k: (300 if k == key else x) for k, x in v.items()})
+            o.get = lambda k: 1800.0 if k == key else show(k)          # hidden from the read-back: the test must find it by what the program does
+        LiveSim.change = staticmethod(plant)
+
+
 if __name__ == "__main__":
+    if SIM:
+        sim_faults()
     args = [a for a in sys.argv[1:] if not a.startswith("--") and a != APT]
     names = []
     for a in args or ["s1"]:
@@ -969,11 +1038,11 @@ if __name__ == "__main__":
         except Exception as e:                                         # a crash is a failure, with its reason
             import traceback
             t.check(False, f"test stopped: {e!r}\n{traceback.format_exc()}")
-        res[n] = t.save()
-    summary = "\n".join(f"{n:12s} {'PASSED' if ok else 'FAILED'}" for n, ok in res.items())
-    if LIVE:
+        t.save(); res[n] = t.lines[-1].split(": ")[-1]
+    summary = "\n".join(f"{n:12s} {r}" for n, r in res.items())
+    if LIVE and not SIM:
         summary += "\n" + leave_normal()
     print(summary)
-    mode = ("live" if LIVE else "offline" + (" live-like" if LIVE_LIKE else "")) + (" short delays" if SHORT else "")
+    mode = ("live-sim" if SIM else "live" if LIVE else "offline" + (" live-like" if LIVE_LIKE else "")) + (" short delays" if SHORT else "")
     with open(os.path.join(OUT, "summary.txt"), "a") as f:
         f.write(time.strftime("%Y-%m-%d %H:%M ") + mode + "\n" + summary + "\n")

@@ -81,6 +81,6 @@ print(json.dumps([[o.replace(fl + '/', '', 1), p, t] for o, p, t in json.load(sy
   "$E" put "$T/planb.xml" "$W\\plan-bound.xml" >/dev/null
   run "Log (Ws-Delete '$SRV/$FL/Plan'); Log (Ws-Import '$SRV/$FL' '$W\\plan-bound.xml')" 400
 fi
-run "try { Log (Ws-Delete '$SRV/${FL}_IoT') } catch { Log 'no harness' }; Log (Ws-Import '$SRV' '$W\\$FL-iot.xml')" 300
+run "foreach (\$o in '$SRV/${FL}_IoT','$SRV/${FL}_IoT2','$SRV/${FL}_IoT3') { try { Log (Ws-Delete \$o) } catch { Log \"no \$o\" } }; Log (Ws-Import '$SRV' '$W\\$FL-iot.xml')" 300
 rm -rf "$T"
 echo "deploy_add: added $NEW; floor now $(python3 -c "import json;print(' '.join(json.load(open('floor.json'))['rooms']))")"

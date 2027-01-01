@@ -11,7 +11,7 @@ Semantics assumed (each a point to confirm on the server; README "Offline model 
   - every program runs once per cycle of 1 s; blocks in data-flow order; DELR / DELB / DELI give last cycle's
     input; a PIDA's own output wired back to TSg is last cycle's output;
   - expressions: C precedence (?: lowest, then | ^ & , = != , < > <= >= , + - , * / % , unary ! -), true = 1,
-    division by zero = 0; XPI truncates;
+    X/0 = X (measured on a server); XPI truncates;
   - PIDA: velocity form u += G * (de + e * dt / Ti), e = SP - MV, limits UMin..UMax; mode 0 follows TSg,
     2 UMax, 3 UMin;
   - SHR takes D while c is true, holds otherwise; its output shows a sample one cycle later (as EBO); CURVE interpolates and clamps; ALARM passes its input;
@@ -108,12 +108,13 @@ def _and(x, y): return 1.0 if (x != 0 and y != 0) else 0.0
 def _or(x, y): return 1.0 if (x != 0 or y != 0) else 0.0
 def _xor(x, y): return 1.0 if ((x != 0) != (y != 0)) else 0.0
 def _not(x): return 0.0 if x != 0 else 1.0
-def _div(x, y): return x / y if y != 0 else 0.0
+def _div(x, y): return x / y if y != 0 else x      # EBO 7.1.1 gives X for X/0 (measured on a server)
+# assumed, not measured on a server: MOD by zero = 0, LN(0) and LOG of zero or less = -1e9, EXP held at 80, a power without a result = 0
 def _mod(x, y): return math.fmod(x, y) if y != 0 else 0.0
 def _int(x): return float(math.trunc(x))
 def _exp(x): return math.exp(min(x, 80))
 def _sqrt(x): return math.sqrt(x) if x > 0 else 0.0
-def _ln(x): return math.log(x) if x > 0 else -1e9
+def _ln(x): return math.log(x) if x > 0 else (-1e9 if x == 0 else math.nan)      # LN of a negative number is not-a-number on a server (measured); LN(0) is assumed, not measured
 def _log(x): return math.log10(x) if x > 0 else -1e9
 def _pow(x, y):
     try:

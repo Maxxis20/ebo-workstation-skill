@@ -24,7 +24,9 @@ Offline with the example's plant model (`wrong_state.py`, table `wrong-state.txt
 remembers while it is forced to 0 %. The alarm for a pump fault still comes at once, the one for a sensor fault after the 5 s; the server record below does not show that sensor
 alarm (one row in 10 s, no row fell into the few seconds it stood), only the valve that the fault shuts. A wrong value INSIDE the sensor range still reaches the controller.
 
-**Known fault, by reading: a not-a-number reading counts as good.** The range check is written `A<-20|A>120`, which is false for not-a-number, so such a value would be kept as the last good reading. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)`, which gives not-a-number there: a range check in this form lets it pass, `!((A>=lo)&(A<=hi))` catches it, and a memory it enters once stays spoiled. Whether a sensor or a binding ever delivers such a value is not measured. Offline in the interpreter ONE such reading of TE1 or TE2A takes the output of that controller away for good; `DHW_ENABLE` or `HEAT_ENABLE` at 0 for a few seconds and back to 1 clears it. The right form is `!((A>=-20)&(A<=120))`; not changed yet.
+**Repaired (2026-12-30): a not-a-number reading counted as good.** The range check was written `A<-20|A>120`, which is false for not-a-number, so such a value was kept as the last good reading; offline ONE of them from TE1 or TE2A took the output of the controller away
+until `DHW_ENABLE` or `HEAT_ENABLE` went to 0 and back, and ONE from the outdoor sensor TE2B shut the heating valve for the whole 30 min looked at, the supply 20 K too cold (second table of `wrong-state.txt`). Now it is `!((A>=-20)&(A<=120))`, and such a reading is a sensor fault like any other out of range. Checked offline for 1, 2 and 10 cycles (`wrong_state.py`, `wrong-state.txt`), not on a server.
+That comparisons with not-a-number are false on a server was measured with `LN(-1)` (7.1.1); whether a sensor or a binding ever delivers one is not measured.
 
 **Known fault, by reading from the measured rule, not run (2026-12-30): the minimum and maximum columns of the set value table in `DESCRIPTION.md` are not enforced by the program.** The program takes any value. A server gives `X/0` = `X`
 (7.1.1, measured), so a proportional band (`DHW_PID_P`, `HEAT_PID_P`) of 0 gives a gain of 100 % per kelvin: the valve goes practically open and shut. What an integral time (`DHW_PID_I`, `HEAT_PID_I`) of 0 does inside the block PIDA was
@@ -34,15 +36,19 @@ not measured. *What to do today:* set none of the four to 0, and stay inside the
 reading. Offline in the interpreter, heating set value `HEAT_SP`: at -20 °C outside 41 °C at the start instead of 58, 51.7 after 15 min (6 K too low), 55.7 after 30 min, 57.7 after 1 h; at +10 °C it is 41 instead of 30.5,
 34.4 after 15 min. That the filter block starts at 0 on a server too was not measured. *What to do today* (by reading, not tried): after a start set `TOUT_FILT_T` to its minimum of 10 s for a minute, then back to 900.
 
-On an Enterprise Server 7.1, 4 h in real time, this program and the one before, each beside its plant model, against an undisturbed copy (`wrong-state-server.txt`, one row in 10 s; the record carries
-the date but no fingerprint of the program that ran; the program has not been changed since):
+On an Enterprise Server 7.1, 2027-01-01, 4 h in real time, this program and the one of 2026-11-22 (before the repair of the one bad sample; the version between the two did not run beside it), each beside its plant model, against an undisturbed copy
+(`wrong-state-server-20270101.txt`, one row in 10 s, with the sha256 of both programs):
 
-| Wrong for | This program, valve and temperature | The one before |
+| Wrong for | This program, valve and temperature | The program of 2026-11-22 |
 |---|---|---|
-| 1 or 2 cycles, TE1 (-50 or 150 °C) | 0.0 %, 0.0 K | valve shut (39 % too far), more than 1 % off for 90 s, water 22 K too cold |
-| 1 or 2 cycles, TE2A (-50 or 150 °C) or P2 contact | 0.0 %, 0.0 K | valve shut (24 % too far), 140 s, supply 4.9 K too cold |
-| 10 cycles, TE1 | valve shut as meant, 80 s, 27 K too cold | 100 s, 36 K |
-| 10 cycles, TE2A or P2 contact | valve shut as meant, 130 s, 5.2 to 5.7 K too cold | 170 s, 7.6 K |
+| 1 or 2 cycles, TE1 (-50 or 150 °C) | 0.0 %, 0.0 K | valve shut (39.5 % too far), more than 1 % off for 90 s, water 24 K too cold |
+| 1 or 2 cycles, TE2A (-50 or 150 °C) or P2 contact | 0.0 %, 0.0 K | valve shut (24 % too far), 130 to 140 s, supply 5 K too cold |
+| 10 cycles, TE1 | valve shut as meant, 80 s, 26 K too cold | 100 s, 36 K |
+| 10 cycles, TE2A or P2 contact | valve shut as meant, 130 s, 5.3 to 5.7 K too cold | 170 s, 7.5 K |
+
+A first run on 2026-12-28 (`wrong-state-server.txt`), with the program before the change for not-a-number, gives the same picture: 0.0 % in the same ten rows, the other valve figures within 2 %,
+the temperatures within 2.1 K.
+The column F (sensor fault shown) is 0 for this program in the ten-cycle rows of TE1 and TE2A and 1 for the older one: this program shows the fault from the 5th wrong second (offline: in seconds 5 to 10), and the rows of the trace fell 3 and 13 s after the event, in the first run 2 and 12 s. The older one shows it at once.
 
 **Known property: a controller starts from ONE reading.** When the heating is switched on and exactly the reading at
 that moment is 10 K too high, TV2 is up to 25 % off, more than 1 % for up to 173 s, and the supply up to 5.6 K. That holds
@@ -58,7 +64,8 @@ example's plant model, not on a server (`../confroom/wrong_start.py`, table `../
 | `make_sim.py` → `DH-ex2-SIM.aut` | A small plant model (18 blocks) so the loops have something to control |
 | `make_hmi.py` → `DH-ex2-HMI.tgml` | Operator graphic, 113 elements, 27 bound points, buttons to step the outdoor temperature and to trip a pump |
 | `make_fuxa.py` → `DH-ex2.fuxa.json` | FUXA view of the main values over MQTT |
-| `wrong-state-server.txt` | The same on a server, beside the program before the repair |
+| `wrong-state-server-20270101.txt` | The same on a server, beside the program of 2026-11-22 |
+| `wrong-state-server.txt` | The first server run, 2026-12-28, program before the change for not-a-number |
 | `wrong_state.py` → `wrong-state.txt` | Offline check: one input wrong for 1, 2 or 10 cycles, beside a twin (repair above) |
 | `points.py` | Bindings between the three objects and the MQTT point list |
 

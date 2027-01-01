@@ -15,11 +15,14 @@ Semantics assumed (each a point to confirm on the server; README "Offline model 
   - every program runs once per cycle of 1 s; blocks in data-flow order; DELR / DELB / DELI give last cycle's
     input; a PIDA's own output wired back to TSg is last cycle's output;
   - expressions: C precedence (?: lowest, then | ^ & , = != , < > <= >= , + - , * / % , unary ! -), true = 1,
-    division by zero = 0; XPI truncates;
+    X/0 = X (measured on a server); XPI truncates;
   - PIDA: velocity form u += G * (de + e * dt / Ti), e = SP - MV, limits UMin..UMax; mode 0 follows TSg,
     2 UMax, 3 UMin;
   - FILT: first order, y += (x - y) * dt / T, from 0; SR: set / reset, both together stops the run; DELAY: on / off delay;
   - SHR takes D while c is true, holds otherwise; CURVE interpolates and clamps; ALARM passes its input;
+  - a wire loop through an SR latch, a PIDA or a FILT is cut where the search closes it: one block in it reads the cycle before;
+  - a hierarchical function block is laid flat; PIDP is taken as a PIDA, RAMP as a rate limit both ways; HYST, TRIG and ACCUM as the
+    editor help describes them (none of these five compared with the server);
   - a binding delivers the source's value of the cycle before.
 """
 import math, os, re, sys
@@ -113,12 +116,13 @@ def _and(x, y): return 1.0 if (x != 0 and y != 0) else 0.0
 def _or(x, y): return 1.0 if (x != 0 or y != 0) else 0.0
 def _xor(x, y): return 1.0 if ((x != 0) != (y != 0)) else 0.0
 def _not(x): return 0.0 if x != 0 else 1.0
-def _div(x, y): return x / y if y != 0 else 0.0
+def _div(x, y): return x / y if y != 0 else x      # EBO 7.1.1 gives X for X/0 (measured on a server)
+# assumed, not measured on a server: MOD by zero = 0, LN(0) and LOG of zero or less = -1e9, EXP held at 80, a power without a result = 0
 def _mod(x, y): return math.fmod(x, y) if y != 0 else 0.0
 def _int(x): return float(math.trunc(x))
 def _exp(x): return math.exp(min(x, 80))
 def _sqrt(x): return math.sqrt(x) if x > 0 else 0.0
-def _ln(x): return math.log(x) if x > 0 else -1e9
+def _ln(x): return math.log(x) if x > 0 else (-1e9 if x == 0 else math.nan)      # LN of a negative number is not-a-number on a server (measured); LN(0) is assumed, not measured
 def _log(x): return math.log10(x) if x > 0 else -1e9
 def _pow(x, y):
     try:
@@ -131,17 +135,45 @@ ENV = {k: v for k, v in globals().items() if k.startswith("_")}
 ENV["math"] = math
 
 
+def _flat(top):
+    """A program with hierarchical function blocks as one level: the pins become plain connections, blocks inside get new ids."""
+    if not any(b.typ == "HFB" for b in top.blocks.values()):
+        return top
+    out, n = type(top)(), [0]
+
+    def level(sc):
+        ids, pins, res = {}, {}, {}
+        for b in sc.blocks.values():
+            if b.typ == "HFB":
+                pins[b.id], res[b.id] = level(b.sub)
+            else:
+                n[0] += 1; ids[b.id] = n[0]
+        for src, opin, branches in sc.wires:
+            frm = (res[src][opin], 0) if src in res else (ids[src], opin)
+            out.wires.append((*frm, [(p, *((pins[d][pin], 0) if d in pins else (ids[d], pin))) for p, d, pin in branches if d is not None]))
+        ends = {"HFAI": [], "HFDI": [], "HFAO": [], "HFDO": []}
+        for b in sc.blocks.values():
+            if b.typ != "HFB":
+                old, b.id = b.id, ids[b.id]
+                if b.typ in ends:
+                    b.name = ""                                     # a pin may be named as a block outside
+                    ends["HFAI" if b.typ == "HFDI" else "HFAO" if b.typ == "HFDO" else b.typ].append((old, b.id))
+                out.blocks[b.id] = b
+        return [i for _o, i in sorted(ends["HFAI"])], [i for _o, i in sorted(ends["HFAO"])]
+    level(top)
+    return out
+
+
 # ---- one program file -> compiled step function --------------------------------------------------------------------
 class Code:
     """A parsed and compiled .aut: shared by every instance of the same file."""
 
     def __init__(self, path):
         top, consts, _binds, _cyc = parse_aut(open(path, encoding="latin-1").read())
+        top = _flat(top)
         self.path = path
         self.const = {n: float(v) for n, v, _u, _p in consts}
         self.blocks = {b.id: b for b in top.blocks.values() if b.typ not in ("COMENT",)}
-        if any(b.typ == "HFB" for b in self.blocks.values()):
-            raise NotImplementedError("HFB not simulated")
         self.ins = {i: {} for i in self.blocks}                  # id -> {pin: (src id, out pin)}
         for src, opin, branches in top.wires:
             for _pts, dst, pin in branches:
@@ -172,7 +204,7 @@ class Code:
         for i, b in self.blocks.items():
             d = set()
             for pin, (s, _o) in self.ins[i].items():
-                if b.typ == "PIDA" and pin == 3 and s == i:
+                if s == i and (b.typ, pin) in (("PIDA", 3), ("PIDP", 7)):
                     continue                                      # its own output: last cycle's value
                 d.add(s)                                          # a delay first too: it gives its stored value
             if b.typ in DELAY:
@@ -183,6 +215,8 @@ class Code:
         def visit(i, chain):
             if i in done:
                 return
+            if i in temp and any(self.blocks[c].typ in ("SR", "PIDA", "PIDP", "FILT") for c in chain[chain.index(i):]):
+                return                                            # a loop through a latch, a PID or a filter: the value of the cycle before is read
             if i in temp:
                 raise RuntimeError(f"{self.path}: algebraic loop through " + " -> ".join(self.name[c] or self.blocks[c].typ for c in chain))
             temp.add(i)
@@ -212,6 +246,7 @@ class Code:
             elif t in ("XPR", "XPB", "XPI"):
                 ex = P[0]
                 names = {c: src(i, k) for k, c in enumerate(expr_inputs(ex))}
+                names.update({c: f"({v!r})" for c, v in self.const.items() if len(c) > 1})
                 py = to_python(ex, names)
                 if t == "XPB":
                     py = f"(1.0 if _t({py}) else 0.0)"
@@ -226,7 +261,7 @@ class Code:
                 L.append(f"  v[{i}] = s['h'][{i}]")
             elif t in ("MIN", "MAX"):
                 L.append(f"  v[{i}] = {t.lower()}({src(i, 0)}, {src(i, 1)})")
-            elif t in ("RO", "BO", "ALARM"):
+            elif t in ("RO", "BO", "ALARM", "HFAI", "HFDI", "HFAO", "HFDO"):
                 L.append(f"  v[{i}] = {src(i, 0)}")
             elif t == "LIMIT":
                 L.append(f"  v[{i}] = min(max({src(i, 0)}, {self.num(P[0])}), {self.num(P[1])})")
@@ -234,6 +269,21 @@ class Code:
                 pts = [self.num(x) for x in P[1:]]
                 xs, ys = pts[0::2], pts[1::2]
                 L.append(f"  v[{i}] = _curve({src(i, 0)}, {xs!r}, {ys!r})")
+            elif t == "PIDP":                                     # taken as a PIDA; its pins in the order drawn
+                L.append(f"  v[{i}] = _pida(s, {i}, {src(i, 0)}, {src(i, 1)}, {src(i, 2)}, {src(i, 7)}, {src(i, 3)}, "
+                         f"{src(i, 4)}, {self.num(P[1])}, {self.num(P[2])})")
+            elif t == "HYST":
+                L.append(f"  s['h'][{i}] = _hyst({src(i, 0)}, s['h'][{i}], {self.num(P[0])}, {self.num(P[1])})")
+                L.append(f"  v[{i}] = s['h'][{i}]")
+            elif t == "TRIG":                                     # one cycle at the rising edge (mode 0 / 1), falling (2), both (3)
+                L.append(f"  v[{i}] = _trig({src(i, 0)}, s['h'][{i}], {int(self.num(P[0]))})")
+                L.append(f"  s['h'][{i}] = {src(i, 0)}")
+            elif t == "ACCUM":
+                L.append(f"  s['h'][{i}] = {src(i, 2)} if _t({src(i, 1)}) else s['h'][{i}] + {src(i, 0)}")
+                L.append(f"  v[{i}] = s['h'][{i}]")
+            elif t == "RAMP":                                     # at most `rate` per second, both ways, from 0
+                L.append(f"  s['h'][{i}] += min(max({src(i, 0)} - s['h'][{i}], -{self.num(P[0])} * clk['TCYC']), {self.num(P[0])} * clk['TCYC'])")
+                L.append(f"  v[{i}] = s['h'][{i}]")
             elif t == "PIDA":
                 umin, umax = self.num(P[1]), self.num(P[2])
                 L.append(f"  v[{i}] = _pida(s, {i}, {src(i, 0)}, {src(i, 1)}, {src(i, 2)}, {src(i, 3)}, {src(i, 4)}, "
@@ -255,7 +305,7 @@ class Code:
                 raise NotImplementedError(f"{self.path}: block type {t} not simulated")
         L += tail + ["  return v"]
         self.src = "\n".join(L)
-        env = dict(ENV); env["_curve"] = _curve; env["_pida"] = _pida; env["_delay"] = _delay
+        env = dict(ENV); env["_curve"] = _curve; env["_pida"] = _pida; env["_delay"] = _delay; env["_hyst"] = _hyst; env["_trig"] = _trig
         exec(compile(self.src, self.path, "exec"), env)
         self.step = env["step"]
 
@@ -269,8 +319,10 @@ class Code:
                 st["d"][i] = self.num(P[0]) if P else 0.0
             elif b.typ in ("SHR", "SHB", "SHI"):
                 st["h"][i] = self.num(P[0]) if P else 0.0
-            elif b.typ == "FILT":
+            elif b.typ in ("FILT", "HYST", "TRIG", "RAMP"):
                 st["h"][i] = 0.0
+            elif b.typ == "ACCUM":
+                st["h"][i] = self.num(P[0])
             elif b.typ == "SR":
                 st["h"][i] = self.num(P[0]) if P and P[0] else 0.0
         return st
@@ -283,6 +335,18 @@ def _curve(x, xs, ys):
         if x <= xs[k]:
             return ys[k - 1] + (ys[k] - ys[k - 1]) * (x - xs[k - 1]) / (xs[k] - xs[k - 1])
     return ys[-1]
+
+
+def _hyst(x, y, on, off):
+    """On past `on`, off past `off`; on may lie above off or below it"""
+    if on >= off:
+        return 1.0 if x > on else 0.0 if x < off else y
+    return 1.0 if x < on else 0.0 if x > off else y
+
+
+def _trig(x, before, mode):
+    up, down = x != 0 and before == 0, x == 0 and before != 0
+    return _c(down if mode == 2 else up or down if mode == 3 else up)
 
 
 def _delay(s, i, x, on, off, dt):

@@ -257,7 +257,7 @@ def main(argv):
     oset = ObjectSet(parent=client)
     for g, _rows in GROUPS:
         oset.mqtt_group(None, g, ["/" + "/".join([server.strip("/")] + p["path"] + [p["property"]])
-                                  for p in pts if p["group"] == g])
+                                  for p in pts if p["group"] == g], event_driven=True)
     oset.save(os.path.join(HERE, "AHU01-mqtt.xml"))
     root = pts[0]["topic"].rsplit("/", 2)[0]
     print(f"mqtt_points.json, mqtt_points.ps1: {len(pts)} points in {len(GROUPS)} groups "

@@ -1,17 +1,24 @@
-      6s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 1, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': -5, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
-      9s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 1}
-     16s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 0}
-     20s  PASS  start state: room empty, latch reset 0 (within 90 s)
-     25s  PASS  room empty for 40 s (within 90 s)
-     28s    set {'CR103/Room/Set/PIR_Delay': 30}
-     44s  PASS  off-delay raised 1 -> 30 s after 40 s empty: stays empty
-     47s    set {'CR103/Room/Set/PIR_Delay': 1}
-     50s    set {'CR103/Sim/Test/People': 2}
-     64s  PASS  heating in control (within 900 s)
-    490s  PASS  heating settled (less than 0.5 % in 60 s) (within 1800 s)
-    569s    trend before the spike -0.62 %/min
-    654s  PASS  heating within 2 % of its own trend from 61.2 (deviations [-0.03, -0.05, -0.25, -0.26, -0.21]), no fault: [(5, {'CR103/Room/Ctrl/HV_Cmd': 61.034385681152344, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.112777709960938}), (19, {'CR103/Room/Ctrl/HV_Cmd': 60.867637634277344, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.117273330688477}), (33, {'CR103/Room/Ctrl/HV_Cmd': 60.527584075927734, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.126144409179688}), (48, {'CR103/Room/Ctrl/HV_Cmd': 60.35984420776367, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.130258560180664}), (62, {'CR103/Room/Ctrl/HV_Cmd': 60.261390686035156, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 21.132549285888672})]
-    654s  PASS  the loops never saw the spike (T_Good near 21.11)
+2026-12-31 20:11 Room.aut 2ce000ea7b21, Floor.aut 7c807cc317ee, RoomSim.aut 743ccdc4f4c6 (sha256)
+     35s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 1, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': -5, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
+     38s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 1}
+     46s    set {'/Server 1/AHU01/SIM/TEST/Reset_Press': 0}
+     51s  PASS  start state: room empty, latch reset 0 (within 90 s)
+     54s  PASS  room empty for 40 s (within 90 s)
+     57s    set {'CR103/Room/Set/PIR_Delay': 30}
+     85s  PASS  off-delay raised 1 -> 30 s after 40 s empty: stays empty
+     88s    set {'CR103/Room/Set/PIR_Delay': 1}
+     90s    set {'CR103/Sim/Test/People': 2}
+     95s  PASS  heating in control (within 900 s)
+    600s  PASS  heating settled (less than 0.5 % in 60 s, 8 % in 5 min) (within 3600 s)
+    600s    trend before the spike +0.46 %/min
+    653s  PASS  heating within 2 % of its own trend from 74.8 (deviations [-0.17, -0.35, -0.66, -0.97, -1.31, -1.68]), no fault: [(10.0, {'CR103/Room/Ctrl/HV_Cmd': 74.65301513671875, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 20.892852783203125}), (20.0, {'CR103/Room/Ctrl/HV_Cmd': 74.5537109375, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 20.90121078491211}), (30.0, {'CR103/Room/Ctrl/HV_Cmd': 74.31928253173828, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 20.915937423706055}), (40.0, {'CR103/Room/Ctrl/HV_Cmd': 74.09008026123047, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 20.929946899414062}), (50.0, {'CR103/Room/Ctrl/HV_Cmd': 73.82417297363281, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 20.94529914855957}), (60.0, {'CR103/Room/Ctrl/HV_Cmd': 73.52572631835938, 'CR103/Room/Ctrl/T_Bad': 0.0, 'CR103/Room/Ctrl/T_Good': 20.961746215820312})]
+    653s  PASS  the loops never saw the spike (T_Good near 20.88)
     659s    set {'CR103/Room/Set/Mode_Ovr': 0, 'CR103/Room/Set/Offset': 0, 'CR103/Room/Set/HV_Man': -1, 'CR103/Room/Set/CV_Man': -1, 'CR103/Room/Set/PIR_Delay': 900, 'CR103/Room/Set/CO2_Alm_Delay': 600, 'CR103/Room/Set/Flat_Time': 28800, 'CR103/Room/Set/CO2_Lim': 1000, 'CR103/Room/Set/Ovr_Time': 14400, 'CR103/Room/Set/Flow_Alm_Delay': 300, 'CR103/Room/Set/Temp_Alm_Delay': 900, 'CR103/Room/Set/Mode_Hold': 3600, 'CR103/Room/Set/CHW_T': 15, 'CR103/Room/Set/Latch_Reset': 0, 'CR103/Room/Set/Sens_Alm_Delay': 30, 'CR103/Room/Set/Rogue_Time': 1800, 'CR103/Sim/Test/People': 0, 'CR103/Sim/Test/Gain_W': 0, 'CR103/Sim/Test/RH_Add': 0, 'CR103/Sim/Test/T_Broken': 0, 'CR103/Sim/Test/VAV_Fail': 0, 'CR103/Sim/Test/Freeze': 0, 'CR103/Sim/Test/Spike': 0, 'CR103/Sim/Test/T_StBad': 0, 'CR103/Sim/Test/RH_StBad': 0, 'CR103/Sim/Test/CO2_StBad': 0, 'CR103/Sim/Test/Link_Broken': 0, 'Floor/Env/OT': 0, 'Floor/Sched/Sched_Ovr': 1, 'Floor/Sched/Run_On': 900}
-    727s  PASS  restore read back: Mode_Ovr=0.0, Offset=0.0, HV_Man=-1.0, CV_Man=-1.0, PIR_Delay=900.0, CO2_Alm_Delay=600.0, Flat_Time=28800.0, CO2_Lim=1000.0, Ovr_Time=14400.0, Flow_Alm_Delay=300.0, Temp_Alm_Delay=900.0, Mode_Hold=3600.0, CHW_T=15.0, Latch_Reset=0.0, Sens_Alm_Delay=30.0, Rogue_Time=1800.0, People=0.0, Gain_W=0.0, RH_Add=0.0, T_Broken=0.0, VAV_Fail=0.0, Freeze=0.0, Spike=0.0, T_StBad=0.0, RH_StBad=0.0, CO2_StBad=0.0, Link_Broken=0.0, OT=0.0, Sched_Ovr=1.0, Run_On=900.0
+    669s  PASS  restore read back: Mode_Ovr=0.0, Offset=0.0, HV_Man=-1.0, CV_Man=-1.0, PIR_Delay=900.0, CO2_Alm_Delay=600.0, Flat_Time=28800.0, CO2_Lim=1000.0, Ovr_Time=14400.0, Flow_Alm_Delay=300.0, Temp_Alm_Delay=900.0, Mode_Hold=3600.0, CHW_T=15.0, Latch_Reset=0.0, Sens_Alm_Delay=30.0, Rogue_Time=1800.0, People=0.0, Gain_W=0.0, RH_Add=0.0, T_Broken=0.0, VAV_Fail=0.0, Freeze=0.0, Spike=0.0, T_StBad=0.0, RH_StBad=0.0, CO2_StBad=0.0, Link_Broken=0.0, OT=0.0, Sched_Ovr=1.0, Run_On=900.0
+    672s  trace whole from 22:02:47 to 22:12:13: no group more than 25 s without a complete round (incomplete rounds 0, sent again 0, whole test)
+          answer of another call refused at 20:00:39: asked #24968.1550#, got '#24968.1380#' (18 characters)
+          answer of another call refused at 20:01:49: asked #24968.1570#, got '#24968.29#' (2380 characters)
+          answer of another call refused at 20:02:01: asked #24968.1573#, got '#24968.1300#' (2390 characters)
+          answer of another call refused at 20:08:48: asked #24968.1657#, got '#24968.434#' (17 characters)
+          answer of another call refused at 20:10:10: asked #24968.1674#, got '#24968.1452#' (2370 characters)
 spike: PASSED

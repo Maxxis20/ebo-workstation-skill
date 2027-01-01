@@ -2,7 +2,7 @@
 """judge.py - reads the trace of the twin run on the server and judges the valve loops against the plain law beside them.
 
     python3 judge.py trace.txt                    the server run
-    python3 judge.py --offline <older Room.aut>   the same ten hours in ../../heatpump/autsim.py, to compare (NOT EBO)
+    python3 judge.py --offline <older Room.aut>   the same 14 hours in ../../heatpump/autsim.py, to compare (NOT EBO)
 
 Every difference has its sign: + = the program's room is warmer, or its valve further open, than under the plain law. Lowest and highest
 are both shown. A row is one publish round (10 s). A round with a missing point is dropped and counted.
@@ -12,7 +12,15 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 XS = [k + str(t) for t in (300, 1800) for k in "NOP"]
 # window, from s, to s (plant time)
 WIN = (("settled, 2.5 to 3 h", 9000, 10790), ("one reading +10 K at 3 h", 10800, 14390), ("one reading -10 K at 4 h", 14400, 17990),
-       ("100 % by hand for 180 s at 5 h", 18000, 21590), ("outdoor +17 degC, 6 to 8 h", 21600, 28790), ("back to cold, 8 to 10 h", 28800, 35900))
+       ("100 % by hand for 180 s at 5 h", 18000, 21590), ("outdoor +17 degC, 6 to 8 h", 21600, 28790), ("back to cold, 8 to 10 h", 28800, 35900), ("3000 W on, 10 to 12 h", 36010, 43190),
+       ("3000 W off, 12 to 14 h", 43210, 50390))
+
+
+def hole(times, a, b, limit=25):
+    """The first stretch longer than limit s of the program's own clock without a row that touches a..b, or None. A row comes every 10 s: one lost
+    row is allowed, two are not. A hole can hide a fault as well as make one, so such a window is not judged. A late row is no hole here."""
+    t = sorted(times)
+    return next(((x, y) for x, y in zip([a] + t, t + [b]) if y - x > limit and y > a and x < b), None)
 
 
 def server(path):
@@ -49,12 +57,15 @@ def offline(old):
             for k, v in dict(T_Sup=18, P_Duct=80, RH_Base=30, CO2_Out=420).items():
                 m.ext[ps[k]] = float(v)
             ih = ic = 0.0
-            for k in range(36000):
+            if kind == "N":
+                c.set("Set/Change_Wait", {300: 30.0, 1800: 120.0}[tau])
+            for k in range(50400):
                 wrong = 10 if 10800 <= k < 10803 else -10 if 14400 <= k < 14403 else 0
                 hand = 18000 <= k < 18180
                 m.ext[ps["OT"]] = 17.0 if 21600 <= k < 28800 else 0.0
                 for n in ("RH", "CO2", "Flow", "Damper"):
                     c.ext[q[n]] = m.get("Model/" + n)
+                m.set("Test/Gain_W", 3000.0 if 36000 <= k < 43200 else 0.0)
                 t = m.get("Model/T") + wrong; c.ext[q["T"]] = t
                 c.set("Set/HV_Man", 100.0 if hand else -1.0)
                 code.step(c.v, c.st, c.ext, S.CLK)
@@ -84,6 +95,9 @@ if __name__ == "__main__":
             last = [r for t, r in sorted(data.items()) if b - 1800 <= t <= b]
             if not rows or not last:
                 print(f"{tau:6d}  {name:32s}  no rows"); continue
+            h = hole(data, a, b)
+            if h:
+                print(f"{tau:6d}  {name:32s}  NOT JUDGED: hole in the trace from {h[0]} to {h[1]} s"); continue
             cell = []
             for k in "NO":
                 for i in (0, 1):

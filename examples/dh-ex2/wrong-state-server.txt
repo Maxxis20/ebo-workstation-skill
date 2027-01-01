@@ -1,4 +1,4 @@
-Enterprise Server 7.1, 2026-12-28, 4 h in real time: this program (N) and the one before (O) with one input wrong for 1, 2 or 10 cycles of 1 s, an undisturbed copy (U) beside them. One row in 10 s.
+Enterprise Server 7.1, 2026-12-28, 4 h in real time: the program of that day (N) and the one of 2026-11-22 (O) with one input wrong for 1, 2 or 10 cycles of 1 s, an undisturbed copy (U) beside them. One row in 10 s.
 1438 rounds, 0 incomplete and dropped
 Differences to the undisturbed copy over 590 s, lowest .. highest; (s) = seconds with the valve more than 1 % off, in steps of 10 s; F = fault shown
 wrong value, cycles    valve         N valve %    s          N degC F           O valve %    s          O degC F

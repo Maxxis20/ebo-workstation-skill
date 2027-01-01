@@ -110,6 +110,8 @@ class T:
 
     def save(self, table=None, head=None):
         res = "PASSED" if self.ok else "FAILED"
+        if hasattr(self.b, "ask_"):   # not on the offline bench, which T9 uses also with --live
+            self.lines.append(f"calls {self.b.ask_.n}, answers of another call refused {self.b.ask_.refused}")
         self.lines.append(f"{self.name}: {res}")
         open(os.path.join(OUT, f"{self.name}.txt"), "w").write("\n".join(self.lines) + "\n")
         if table is not None:

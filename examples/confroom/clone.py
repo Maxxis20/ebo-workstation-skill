@@ -2,7 +2,8 @@
 """clone.py template.xml rooms.xml - copy the template room (a Special export of one room folder: programs Room
 and Sim, graphic Popup, trend logs) once per room of floor.json, as one import file for the floor folder.
 
-Per copy: the folder name, the room's airflow limits (Room/Set/Q_Max, Q_Occ, Q_Stby, Q_Unocc) and the model's
+Per copy: the folder name, the room's airflow limits (Room/Set/Q_Max, Q_Occ, Q_Stby, Q_Unocc), its wait between
+heating and cooling (Room/Set/Change_Wait, s; "change_wait" in rooms.json, 120 when missing) and the model's
 area and maximum airflow (Sim/Room/Area, Q_Max). Everything inside a room is bound relative to its folder, so the
 copies keep their own wiring; the bindings to the outside (AHU, schedule, floor) are written later
 (make_binds.py, ebox.py bind). Program and graphic types (udt.*) are written once and shared by the copies."""
@@ -37,7 +38,8 @@ def main(src, dst, only=None):
         c.set("NAME", name)
         c.set("DESCR", f"{r['label']}, {r['people']} seats, {r['area']} m2")
         prog = {o.get("NAME"): o for o in c.findall("OI")}
-        for k, v in (("Q_Max", r["q_max"]), ("Q_Occ", r["q_occ"]), ("Q_Stby", r["q_stby"]), ("Q_Unocc", r["q_unocc"])):
+        for k, v in (("Q_Max", r["q_max"]), ("Q_Occ", r["q_occ"]), ("Q_Stby", r["q_stby"]), ("Q_Unocc", r["q_unocc"]),
+                     ("Change_Wait", r.get("change_wait", 120))):
             set_value(prog["Room"], "Set", k, v)
         set_value(prog["Sim"], "Room", "Area", r["area"])
         set_value(prog["Sim"], "Room", "Q_Max", r["q_max"])

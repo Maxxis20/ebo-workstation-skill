@@ -23,7 +23,6 @@ programs on the server, read and driven over MQTT (section "Live results"). Stag
 **Known fault, by reading from the measured rule, not run (2026-12-30): an integral time of 0 gives the FASTEST integral, not none.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moves by gain x error in every cycle, as with 1 s. Here that is `Set/Mix_Ti` of `Ctl`
 (mixing valve, 120 s) and `Set/Ti` of `HP` (pump, 20 s). A `Set/DM_Step` of 0 (150 K min) calls too little peak heat: the degree minutes are held one below `DM_Start`, so the deficit calls one stage, at most two, however large it is
 (stages for a lost unit come on top). The program limits none of the three. *What to do today:* never set them to 0.
-The offline interpreter `autsim.py` gives `X/0` = 0 in this version; on the development state the offline tests and checks were run under both rules, 365 output and result files, none differs, and no test divides a value other than 0 by 0.
 
 ## Deviations (what EBO cannot do, or what this build does differently)
 
@@ -221,9 +220,9 @@ afterwards. [results/offline/sensors.txt](results/offline/sensors.txt): 244 case
 `8573458`: 45 of 214 failed. Then 71 scenes that one bad sensor at -10 degC does not show: mild and summer weather, all four sensors of the tank, both units lost,
 a restart of the controller, power readings that fail in the evening of test 16, the COP sums, the travel of the valve, the stop
 of a unit that loses its brine out or condenser out while its demand stays, and the alarm of every sensor and power reading. 71 pass.
-**One of these rows says more than was tested** (found 2027-01-01): "controller restarted, all sensors good, 12 moments" restarted the programs at 6 moments only, four
-at +5 degC outside and two at 0 degC. At the other 6, among them all four at -5 degC, the second unit was already called, and the test skips those without saying so. In the 6, and in the row
-"supply sensor bad, controller restarted", every signal of the six control programs was 0 after the restart and their memories had changed (checked again offline; the record does not show it). On a server: not tested.
+The row "controller restarted, all sensors good" restarts the programs at 6 moments, four at +5 degC outside and two at 0 degC. At 6 others, among them all four at -5 degC, the
+second unit is already called and nothing is tested; the row names them. (Until 2027-01-01 it said "12 moments" and did not name them.) Every restart in this file now stops the run
+if the memories of all six control programs did not change. On a server: not tested.
 
 - `--record-trace` writes `trace_sets.json`: per test the points it reads and writes (plus the plant clock `Tp` and
   `Warp_Eff`, which the live stage reads); `make_iot.py` builds the live trace from it.

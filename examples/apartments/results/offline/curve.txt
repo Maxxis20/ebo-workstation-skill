@@ -7,14 +7,14 @@
     1.6s  PASS  outdoor 10: set value 30.0, supply 30.0 (want 30 +-1 for 10 min)
     1.6s  set {'Site/Env/OT_Set': 0}
     1.6s  set {'Substation/Sub/TV1/Shift_Man': 5}
-    1.7s  PASS  +5 K step: supply within 1 K of 46.0 after 84 s real (limit 600 s); overshoot 1.0 K
+    1.7s  PASS  +5 K step: supply within 1 K of 46.0 after 85 s real (limit 600 s); overshoot 1.0 K
     1.7s  set {'Substation/Sub/TV1/Shift_Man': 0}
     1.7s  set {'Substation/SubSim/Test/TS_Spike': 3}
-    1.7s  set {'Substation/SubSim/Test/TS_Spike': 0}
-    1.7s  PASS  3 s spike of -40 degC: valve moved 0.32 % (<= 2), no sensor fault, the loop saw only good values (lowest 41.0)
-    1.7s  set {'Substation/Sub/TV1/TV1_Man': 60}
-    1.7s  set {'Substation/Sub/TV1/TV1_Man': -1}
-    1.7s  PASS  manual 60 % -> automatic: starts at 59.2 %, largest rise -0.11 % per sample, closes towards the set value (0.0 % after 2 min)
+    1.8s  set {'Substation/SubSim/Test/TS_Spike': 0}
+    1.8s  PASS  3 s spike of -40 degC: valve moved 0.32 % (<= 2), no sensor fault, the loop saw only good values (lowest 41.0)
+    1.8s  set {'Substation/Sub/TV1/TV1_Man': 60}
+    1.8s  set {'Substation/Sub/TV1/TV1_Man': -1}
+    1.8s  PASS  manual 60 % -> automatic: starts at 59.2 %, largest rise -0.11 % per sample, closes towards the set value (0.0 % after 2 min)
     1.8s  set {'Substation/SubSim/Test/TS_Ofs': 40}
     1.8s  PASS  supply reading above 75: high limit trips
     1.8s  set {'Substation/Sub/TV1/TV1_Man': 60}

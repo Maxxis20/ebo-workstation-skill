@@ -6,7 +6,7 @@
 
 Folder <server>/AT: N, O, P with the programs Sub, SubSim, Fan, FanSim each (N = ../Sub.aut and ../Fan.aut, O = the older ones, P = the plain law
 Plain.aut in place of Sub and Fan, with the set values of N), and the driver Drv, which puts the readings of events.py in place of the measured
-ones, by its own cycles. Every program has its own copy of the plant. Trace: client AT_IoT/Mqtt, one group every 10 s. See judge.py. To load: import the written files
+ones, by its own cycles; run.ps1 stops and starts the fans. Every program has its own copy of the plant. Trace: client AT_IoT/Mqtt, one group every 10 s. See judge.py. To load: import the written files
 with the driver, load the .aut programs, bind an export of the folder with `assemble`, import it again, start run.ps1 on the server machine.
 """
 import copy, io, json, os, re, shutil, sys
@@ -32,8 +32,17 @@ def plain():
         e = r.xr("A-B", {"A": b, "B": good}, f"{out}_E", C)
         ip = r.blk("DELR", "", [0], module=C, public=False)
         i = r.xr(f"((B>0)&({g}*B+A>=100))|((B<0)&({g}*B+A<={lo}))?A:A+{g}*B*F/{ti}", {"A": ip, "B": e, "F": r.tcyc(C)}, "", C)
-        i = r.xr("A<0?0:(A>100?100:A)", {"A": i}, f"{out}_I", C); r.p.wire(i, ip)
-        r.xr(f"A<{lo}?{lo}:(A>100?100:A)", {"A": r.xr(f"{g}*B+A", {"A": i, "B": e}, "", C)}, out, C, "%")
+        if out == "Speed":                                      # its fan stops with N's and starts from the output there is, at least the minimum
+            run = r.bi("Run"); was = r.blk("DELB", "", [0], module=C, public=False); r.p.wire(run, was)
+            up = r.blk("DELR", "", [0], module=C, public=False)
+            i = r.xr(f"w?A:((U<{lo}?{lo}:U)-{g}*B)", {"w": was, "A": i, "U": up, "B": e}, f"{out}_I", C); r.p.wire(i, ip)
+        else:
+            i = r.xr("A<0?0:(A>100?100:A)", {"A": i}, f"{out}_I", C); r.p.wire(i, ip)
+        u = r.xr(f"{g}*B+A", {"A": i, "B": e}, "", C)
+        if out == "Speed":
+            u = r.xr(f"s?(A<{lo}?{lo}:(A>100?100:A)):0", {"s": run, "A": u}, out, C, "%"); r.p.wire(u, up)
+        else:
+            r.xr(f"A<{lo}?{lo}:(A>100?100:A)", {"A": u}, out, C, "%")
     r.xb("A>=0", {"A": r.tcyc(C)}, "On", C)
     return r
 
@@ -69,10 +78,10 @@ def binds():
         out += [["AT/Drv/Inputs", f"{s}_{k}", K + p] for s, p in MEAS.items()]
         if k == "P":
             c = [["TS", D + "TS_Pm"], ["TDHW", D + "TDHW_Pm"], ["P", D + "P_Pm"], ["TS_SP", f"{B}/N/Sub/TV1/TS_SP"],
-                 ["DHW_SP", f"{B}/N/Sub/DHW/DHW_SP_Act"], ["P_SP", f"{B}/N/Fan/Ctrl/SP_Act"]]
+                 ["DHW_SP", f"{B}/N/Sub/DHW/DHW_SP_Act"], ["P_SP", f"{B}/N/Fan/Ctrl/SP_Act"], ["Run", f"{B}/N/Fan/Ctrl/Run_Cmd"]]
             out += [["AT/P/Plain/Inputs", *x] for x in c]
             s, f = K + "Plain/Ctrl/", K + "Plain/Ctrl/"
-            act = [["TV1", s + "TV1"], ["TV2", s + "TV2"], ["P1", s + "On"], ["P2", s + "On"]]; fan = [["Speed", f + "Speed"], ["Run", f + "On"]]
+            act = [["TV1", s + "TV1"], ["TV2", s + "TV2"], ["P1", s + "On"], ["P2", s + "On"]]; fan = [["Speed", f + "Speed"], ["Run", f"{B}/N/Fan/Ctrl/Run_Cmd"]]
         else:
             c = [["TS", D + f"TS_{k}m"], ["TDHW", D + f"TDHW_{k}m"], ["Shift", D + "Shift"]] + [[n, D + n] for n in CONST]
             out += [[f"AT/{k}/Sub/Inputs", *x] for x in c + [[n, f"{K}SubSim/Model/{n}"] for n in REST]]
@@ -128,6 +137,9 @@ if __name__ == "__main__":
     from objects import ObjectSet
     s = ObjectSet(SRV)
     c = s.obj(s.obj(None, "iot.IoTInterface", "AT_IoT"), "iot.StandardMQTT", "Mqtt", {
-        "URL": "127.0.0.1", "EnableTLS": 0, "Enabled": 1, "ValueFormat": "@(Value)", "ScaleToBaseSIUnit": 0})
+        "URL": "127.0.0.1", "EnableTLS": 0, "Enabled": 1, "ValueFormat": "@(Value)", "SubscriptionTopic": "at/cmd",
+        "JsonPtrPointID": "/pointId", "JsonPtrValue": "/value", "ScaleToBaseSIUnit": 0})
+    g = s.mqtt_group(c, "In", [f"{SRV}/AT/{k}/Fan/Set/Mode_Ovr" for k in "NO"], event_driven=False)
+    g.find("PI[@Name='EnableInterval']").set("Value", "0"); ET.SubElement(g, "PI", {"Name": "AllowSubscription", "Value": "1"})
     s.mqtt_group(c, "Tr", trace(), event_driven=False, publish_all=True)
     s.save(f("AT-iot.xml")); print(len(b), "bindings,", len(trace()), "points traced")

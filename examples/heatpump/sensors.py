@@ -160,15 +160,18 @@ def fail(t, *names):
 def restart(t):
     """The control programs start again as after a restart of the server: all but backup values gone, inputs 0 in the first cycle.
     The plant goes on."""
+    done = 0
     for p, i in t.b.b.inst.items():
         if "/Main/" in p and p.endswith(CTRL) and not p.endswith("/Sim"):
-            text = open(os.path.join(T.HERE, AUT[p.split("/")[-1]]), encoding="latin-1").read()
+            before = repr(i.st); text = open(os.path.join(T.HERE, AUT[p.split("/")[-1]]), encoding="latin-1").read()
             kept = {int(b) for b, f in re.findall(r"^#(\d+) .*?\[-?\d+,-?\d+,-?\d+,(\d+)\]", text, re.M) if int(f) & 4}
             old, i.st = i.st, i.code.new_state()
             i.st["p"] = dict(old["p"])
             for k in "dh":
                 i.st[k].update({b: x for b, x in old[k].items() if b in kept})
             i.v = [0.0] * len(i.v)
+            done += repr(i.st) != before
+    assert done == 6, f"restart: the memories of {done} of 6 control programs changed"
 
 
 AUT = {"HP": "HP.aut", "Tank": "Tank.aut", "Ctl": "Ctl.aut", "Energy": "Energy.aut"}
@@ -270,17 +273,18 @@ def summer_dm():
 
 
 def restart_lag():
-    bad = []
+    bad, n_done, skipped = [], 0, []
     for tout in (0, 5, -5):
         for h in (2, 2.5, 3, 3.5):
             t = scene(tout, h)
             if t.b.get(C("Stage/Lag")):
-                continue
-            n = t.b.get(C("Stage/Lag_N")); restart(t)
+                skipped.append(f"{tout} degC after {h} h"); continue
+            n = t.b.get(C("Stage/Lag_N")); restart(t); n_done += 1
             t.trace(60, KEYS)
             if t.b.get(C("Stage/Lag_N")) != n:
                 bad.append(f"{tout} degC after {h} h")
-    return not bad, "lag called in the first minute after a restart: " + (", ".join(bad) or "never")
+    return n_done > 0 and not bad, (f"restarted at {n_done} moments, lag called in the first minute after it: " + (", ".join(bad) or "never")
+                                    + "; not restarted, the second unit was already called: " + (", ".join(skipped) or "none"))
 
 
 def meter(prog_in, value):
@@ -326,7 +330,7 @@ SCENES = [*[(f"{u} loses {n}, demand stays", unit_stop(u, n)) for u in U2 for n 
           *[(f"both units faulted, B1..B4 bad, {t:+d} degC", hot(t, U2, ALL_A, 65)) for t in (-10, 5)],
           *[(f"B1..B4 bad, {t:+d} degC", no_peak(t, ALL_A)) for t in (0, 5, 12)],
           ("B1 bad for 6 h in summer, repaired, then -5 degC", summer_dm),
-          ("controller restarted, all sensors good, 12 moments", restart_lag),
+          ("controller restarted, all sensors good", restart_lag),
           *[(f"evening of test 16, reading {n} {'not a number' if v != v else 'gone (0)'} from 16:30", meter(n, v))
             for n in ("Q_Peak", "HP01_P_El", "HP02_P_El", "P_Imm") for v in (math.nan, 0.0)],
           *[(f"COP sums, {n} of HP01 bad", spf(n)) for n in ("P_El", "M_C", "T_Ci")]]

@@ -1,0 +1,42 @@
+The operator value Change_Wait. Offline interpreter with the plant model, not EBO.
+
+A. This program
+   written s     used s   cooling opens to %   25 s wrong: opens to %   verdict
+          -1        120                100.0                      0.0   pass
+           0        120                100.0                      0.0   pass
+           1        120                100.0                      0.0   pass
+          29        120                100.0                      0.0   pass
+          30         30                100.0                      0.0   pass
+          60         60                100.0                      0.0   pass
+         120        120                100.0                      0.0   pass
+         121        120                100.0                      0.0   pass
+       1e+09        120                100.0                      0.0   pass
+         inf        120                100.0                      0.0   pass
+        -inf        120                100.0                      0.0   pass
+         nan        120                100.0                      0.0   pass
+   0 of 12 cases fail
+
+A. The same without its check: cases that fail here are what the check is for
+   written s     used s   cooling opens to %   25 s wrong: opens to %   verdict
+          -1         -1                100.0                     48.0   FAIL
+           0          0                100.0                     48.0   FAIL
+           1          1                100.0                     48.0   FAIL
+          29         29                100.0                      0.0   FAIL
+          30         30                100.0                      0.0   pass
+          60         60                100.0                      0.0   pass
+         120        120                100.0                      0.0   pass
+         121        121                100.0                      0.0   FAIL
+       1e+09      1e+09                  0.0                      0.0   FAIL
+         inf        inf                  0.0                      0.0   FAIL
+        -inf       -inf                100.0                     48.0   FAIL
+         nan        nan                100.0                     48.0   FAIL
+   9 of 12 cases fail
+
+B. Each wait in use
+room s  wait s  wrong for wait - 5 s: opens to %  for wait + 60 s: opens to %  3000 W on/off, off the plain law K   allowed K       verdict
+   300      30                               0.0                       100.0                          +1.32 / -0.89   +1.40 / -0.95   pass
+   600      60                               0.0                       100.0                          +0.57 / -0.45   +0.60 / -0.50   pass
+   900      90                               0.0                       100.0                          +0.50 / -0.35   +0.55 / -0.40   pass
+  1800     120                               0.0                       100.0                          +0.13 / -0.09   +0.15 / -0.10   pass
+
+0 cases fail (the version without the check is meant to fail)

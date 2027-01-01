@@ -9,7 +9,7 @@ a heating valve open more than 0.5 % shuts the cooling valve, as in the program.
 Events: `sun` 4 h of 1000 W on a heated room (outdoor 0 degC); `change` 4 h of 3000 W, heating to cooling and back;
 `fault` 30 min of a dead temperature sensor (the twin sees the true value); `restart` all memories of the program lost (the twin keeps its own).
 Checked in every case: never both valves open; a valve never opens faster than 2 % per s (a fault position excepted); a shut valve opens only
-when the other one has been shut for 120 s; in the last hour of 24 h the valve swings no more than 2 % further than the twin's.
+when the other one has been shut for the whole wait (120 s here, the default of Room/Set/Change_Wait); in the last hour of 24 h the valve swings no more than 2 % further than the twin's.
 "Warm" and "cold" are the largest differences program - twin of the room temperature, each with its sign.
 Program and model run in ../heatpump/autsim.py, an offline interpreter: NOT EBO, nothing here ran on a server.
 """
@@ -21,7 +21,8 @@ EVENTS = {"sun": (0, 1000.0, 14400), "change": (0, 3000.0, 14400), "fault": (0, 
 AFTER = 86400
 
 
-def run(code, sim, event, plain, load):
+def run(code, sim, event, plain, load, wait=None):
+    """`wait`: written to Room/Set/Change_Wait (s); None leaves the program's own"""
     outdoor, watt, dur = EVENTS[event]
     pc, ps = pins(code), pins(sim)
     c, m = Instance(code, "Room"), Instance(sim, "Sim")
@@ -29,6 +30,8 @@ def run(code, sim, event, plain, load):
         c.ext[pc[k]] = float(v)
     for k, v in dict(T_Sup=18, P_Duct=80, RH_Base=30, CO2_Out=420, OT=outdoor).items():
         m.ext[ps[k]] = float(v)
+    if wait is not None:
+        c.set("Set/Change_Wait", wait)
     hv, cv, ih, ic, out = 0.0, 0.0, load, 0.0, []
     for k in range(-14400, dur + AFTER):
         now = 0 <= k < dur
@@ -39,6 +42,8 @@ def run(code, sim, event, plain, load):
         m.set("Test/Gain_W", watt if now else 0.0)
         if event == "restart" and k == 0 and not plain:
             old, c = c, Instance(code, "Room"); c.ext.update(old.ext)
+            if wait is not None:
+                c.set("Set/Change_Wait", wait)                 # an operator value: kept over a restart
         by_hand = k < -10800
         if plain and not by_hand:                              # the airflow the program asks for follows the twin's valves
             c.set("Set/HV_Man", hv); c.set("Set/CV_Man", cv)
@@ -62,7 +67,7 @@ def run(code, sim, event, plain, load):
     return out
 
 
-def judge(p, q, event):
+def judge(p, q, event, wait=120):
     bad, dur = [], EVENTS[event][2]
     if any(a[0] > 0.5 and a[1] > 0.5 for a in p):
         bad.append("both open")
@@ -72,7 +77,7 @@ def judge(p, q, event):
             step, faulty = p[i][s] - p[i - 1][s], event == "fault" and i <= dur + 1
             if step > 2.01 and not (faulty and s == 0):
                 bad.append(f"opens by {step:.1f} %")
-            if p[i - 1][s] <= 0.5 < p[i][s] and i - last[1 - s] < 120 and not faulty:
+            if p[i - 1][s] <= 0.5 < p[i][s] and i - last[1 - s] < wait and not faulty:
                 bad.append(f"changeover after {i - last[1 - s]} s")
             if p[i][s] > 0.5:
                 last[s] = i

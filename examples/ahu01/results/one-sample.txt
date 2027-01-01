@@ -1,0 +1,17 @@
+AHU01, one wrong reading of 1 s. Offline interpreter with the plant model, not EBO.
+supply air: lowest .. highest difference to the run without the wrong reading, and the time after which it stays within 0.5 K; heating valve the same with 2 %
+
+this program: undisturbed supply air 19.14 .. 19.14 degC, heating valve 10.0 .. 10.1 %
+  TE2 = 5    supply air K   -0.1 ..   +0.1  never outside      valve %   -0.3 ..  +21.7  0 min
+  TE2 = 60   supply air K   -3.7 ..   +6.2  47 min             valve %  -10.1 ..  +51.2  49 min
+  TE2 = 25   supply air K   -0.0 ..   +0.0  never outside      valve %   -9.0 ..   +0.1  0 min
+  TE2 = 15   supply air K   -0.0 ..   +0.0  never outside      valve %   -0.1 ..   +6.3  0 min
+  TE1 = 5    supply air K   -0.0 ..   +0.0  never outside      valve %   -0.0 ..  +55.9  0 min
+  TE7 = 60   supply air K   -0.0 ..   +0.0  never outside      valve %   -4.8 ..   +0.1  0 min
+older one: undisturbed supply air 19.14 .. 19.14 degC, heating valve 10.0 .. 10.1 %
+  TE2 = 5    supply air K   -0.1 ..   +0.1  never outside      valve %   -0.3 ..  +21.7  0 min
+  TE2 = 60   supply air K   -3.7 ..   +6.2  47 min             valve %  -10.1 ..  +51.2  49 min
+  TE2 = 25   supply air K   -0.0 ..   +0.0  never outside      valve %   -9.0 ..   +0.1  0 min
+  TE2 = 15   supply air K   -0.0 ..   +0.0  never outside      valve %   -0.1 ..   +6.3  0 min
+  TE1 = 5    supply air K   -0.0 ..   +0.0  never outside      valve %   -0.0 ..  +55.9  0 min
+  TE7 = 60   supply air K   -0.0 ..   +0.0  never outside      valve %   -4.8 ..   +0.1  0 min

@@ -132,6 +132,29 @@ class Offline:
         return hit, rows
 
 
+class NoAnswer(RuntimeError):
+    """No answer with the number of the call came: nothing was read, so nothing can be judged."""
+
+
+class Ask:
+    """Calls into the EBO machine, every one with a number of its own that the answer must begin with. An answer without it belongs to an earlier call and is
+    refused: an old reading would count as the present one. The refused call did run: only questions are asked again."""
+
+    def __init__(self, call):
+        self.call, self.n, self.refused = call, 0, 0
+
+    def __call__(self, ps, tries=1):
+        """The text of the answer (may be empty); None when no answer with the right number came."""
+        for _ in range(tries):
+            self.n += 1
+            tag = f"#{os.getpid()}.{self.n}#"
+            out = (self.call(f"'{tag}'; {ps}") or "").lstrip()
+            if out.startswith(tag):
+                return out[len(tag):].lstrip("\r\n")
+            self.refused += bool(out)
+        return None
+
+
 class Live:
     """The programs on the EBO server (deploy first; README "Deploy"). Mirrors ../apartments/benchlib.Live:
     commands go as {"pointId": "<server>/<path>", "value": v} on topic fire/cmd through the harness client; values
@@ -142,18 +165,29 @@ class Live:
 
     def __init__(self):
         self.E = os.path.join(SCRIPTS, "ebo.sh")
+        self.ask_ = Ask(lambda x: subprocess.run([self.E, "sys", x], capture_output=True, text=True, timeout=240).stdout)
         self.root = SRV.lstrip("/") + "/"
         self.t0 = time.time()
         self.events, self.watch = [], []
         self.start_trace()
 
-    def sh(self, ps, timeout=180):
-        return subprocess.run([self.E, "sys", ps], capture_output=True, text=True, timeout=timeout + 60).stdout
+    def sh(self, ps, tries=1):
+        """A command: "" when its answer was lost (it ran)."""
+        return self.ask_(ps, tries) or ""
+
+    def ask(self, ps):
+        """A question, asked up to 4 times; never "" for a lost answer: an empty text would read as "not seen", a missing line count as line 0."""
+        out = self.ask_(ps, 4)
+        if out is None:
+            raise NoAnswer("4 calls without an answer of their own")
+        return out
 
     def start_trace(self):
         # a fresh trace per test; it holds every point only after the first snapshot round (snap/, every 60 s)
         self.sh(f"Get-Process mosquitto_sub -ea 0 | Stop-Process -Force; Start-Sleep 1; "
-                f"New-Item -ItemType Directory -Force '{self.W}' | Out-Null; Remove-Item '{self.W}\\trace.txt' -ea 0; "
+                f"New-Item -ItemType Directory -Force '{self.W}' | Out-Null; "
+                f"if (Test-Path '{self.W}\\trace.txt') {{ New-Item -ItemType Directory -Force '{self.W}\\raw' | Out-Null; "      # the raw trace is the evidence: kept
+                f"Move-Item '{self.W}\\trace.txt' ('{self.W}\\raw\\' + (Get-Date -Format yyyyMMdd-HHmmss) + '.txt') }}; "
                 f"Start-Process '{self.MQ}\\mosquitto_sub.exe' -ArgumentList '-h 127.0.0.1 -t \"{self.root}#\" "
                 f"-t \"snap/{self.root}#\" -F \"%t\t%p\"' -RedirectStandardOutput '{self.W}\\trace.txt' "
                 f"-WindowStyle Hidden; Start-Sleep 75")
@@ -185,13 +219,13 @@ class Live:
 
     def mark(self):
         """Lines in the trace so far: seen() looks only after this."""
-        out = self.sh(f"(Get-Content '{self.W}\\trace.txt' | Measure-Object -Line).Lines")
-        return int(out.strip().splitlines()[-1]) if out.strip() else 0
+        out = self.ask(f"(Get-Content '{self.W}\\trace.txt' | Measure-Object -Line).Lines")
+        return int(out.strip().splitlines()[-1])
 
     def history(self, path, since):
         """The values `path` took in the trace after line `since`, in order, repeats dropped (events and
         snapshots both: a short state is caught even between polls)."""
-        out = self.sh(f"Get-Content '{self.W}\\trace.txt' | Select-Object -Skip {since} | "
+        out = self.ask(f"Get-Content '{self.W}\\trace.txt' | Select-Object -Skip {since} | "
                       f"Select-String -SimpleMatch '{self.root}{path}' | % {{ $_.Line }}")
         vals = []
         for line in out.splitlines():
@@ -208,7 +242,7 @@ class Live:
     def seen(self, path, value, since):
         """Did `path` (event or snapshot) take `value` in the trace after line `since`? For pulses shorter than a
         poll (Reset_Refused holds 10 s)."""
-        out = self.sh(f"Get-Content '{self.W}\\trace.txt' | Select-Object -Skip {since} | "
+        out = self.ask(f"Get-Content '{self.W}\\trace.txt' | Select-Object -Skip {since} | "
                       f"Select-String -SimpleMatch '{self.root}{path}' | % {{ $_.Line }}")
         for line in out.splitlines():
             if "\t" in line:
@@ -223,7 +257,7 @@ class Live:
         return False
 
     def _ps_last(self, tail=40000):
-        return self.sh(f"$h=@{{}}; $i=0; Get-Content '{self.W}\\trace.txt' -Tail {tail} | % {{ $p = $_.Split(\"`t\",2); "
+        return self.ask(f"$h=@{{}}; $i=0; Get-Content '{self.W}\\trace.txt' -Tail {tail} | % {{ $p = $_.Split(\"`t\",2); "
                        f"if ($p.Count -eq 2) {{ $h[$p[0]] = '' + $i + '|' + $p[1] }}; $i++ }}; "
                        f"$h.GetEnumerator() | % {{ $_.Key + \"`t\" + $_.Value }}")
 

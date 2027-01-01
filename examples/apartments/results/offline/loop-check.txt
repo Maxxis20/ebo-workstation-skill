@@ -73,6 +73,6 @@ extract fan  boost               +0.0 ..   +0.0       0        +0.0 ..   +0.0 Pa
 extract fan  low                 +0.0 ..   +0.0       0        +0.0 ..   +0.0 Pa    +0.00 .. +0.00    0.00 /  0.00   pass
 extract fan  stopped            -73.9 ..   +0.0     172      -106.8 ..   +0.0 Pa    -0.00 .. -0.00    0.00 /  0.00   pass
 extract fan  sensor lost         -9.3 ..   +0.0    1888       -30.0 ..   +0.0 Pa    +0.00 .. +0.00    0.00 /  0.00   pass
-extract fan  restart            -49.3 ..   +0.0     175       -92.3 ..   +0.0 Pa    +0.00 .. +0.00    0.00 /  0.00   pass
+extract fan  restart            -49.3 ..   +0.0     154       -71.7 ..   +0.0 Pa    +0.00 .. +0.00    0.00 /  0.00   pass
 
 0 of 69 cases fail

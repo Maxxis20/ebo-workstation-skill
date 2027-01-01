@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code 78f8f4b6
 good sensors: supply at the lowest -0.05 K, 0 min below -2 K (a, both units); -2.71 K, 7 min (b, lead faulted); -3.66 K, 196 min (both faulted)
 
 PASS  Ctl.HP01_TCi                 gone  a  
@@ -306,7 +306,7 @@ PASS  B1..B4 bad, +0 degC: both units healthy: 0 peak stages (0 wanted), top at 
 PASS  B1..B4 bad, +5 degC: both units healthy: 0 peak stages (0 wanted), top at most 39.8 degC, T_in 21.01
 PASS  B1..B4 bad, +12 degC: both units healthy: 0 peak stages (0 wanted), top at most 37.7 degC, T_in 21.05
 PASS  B1 bad for 6 h in summer, repaired, then -5 degC: degree-minutes at the lowest 0 (above -60), then at -5 degC 0 peak stages (0 wanted)
-PASS  controller restarted, all sensors good, 12 moments: lag called in the first minute after a restart: never
+PASS  controller restarted, all sensors good: restarted at 6 moments, lag called in the first minute after it: never; not restarted, the second unit was already called: 0 degC after 2.5 h, 0 degC after 3 h, -5 degC after 2 h, -5 degC after 2.5 h, -5 degC after 3 h, -5 degC after 3.5 h
 PASS  evening of test 16, reading Q_Peak not a number from 16:30: 0 hours over 50 kWh without an exception; highest hour 49.9 kWh
 PASS  evening of test 16, reading Q_Peak gone (0) from 16:30: 0 hours over 50 kWh without an exception; highest hour 49.9 kWh
 PASS  evening of test 16, reading HP01_P_El not a number from 16:30: 0 hours over 50 kWh without an exception; highest hour 50.2 kWh

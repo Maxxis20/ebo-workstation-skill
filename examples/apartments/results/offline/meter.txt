@@ -6,10 +6,10 @@
     1.3s  PASS  offset taken: 141 l
     1.3s  PASS  day litres keep counting: 141 -> 141 l
     1.3s  set {'Apts/A11/Sim/Test/Batt_Force': 15}
-    1.3s  PASS  battery 15 % (< 20): battery low at the next report: after 11.0 min (allowed 0.0 min .. 12.0 min)
+    1.3s  PASS  battery 15 % (< 20): battery low at the next report: after 12.0 min (allowed 0.0 min .. 12.0 min)
     1.3s  set {'Apts/A11/Sim/Test/Batt_Force': -1, 'Apts/A11/Sim/Test/T_Force': 22.07}
     1.3s  set {'Apts/A11/Sim/Test/Stuck': 1, 'Apts/A11/Sim/Test/T_Force': -99}
-    1.4s  PASS  stuck value (reports go on): flat-line fault after 6.00 h: after 6.00 h (allowed 5.67 h .. 6.35 h)
+    1.4s  PASS  stuck value (reports go on): flat-line fault after 6.00 h: after 6.02 h (allowed 5.67 h .. 6.35 h)
     1.4s  PASS  flat: value not used, though not stale
     1.4s  set {'Apts/A11/Sim/Test/Stuck': 0}
     1.4s  PASS  value moves again: flat-line fault clears by itself

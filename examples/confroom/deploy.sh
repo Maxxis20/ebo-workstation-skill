@@ -29,7 +29,7 @@ done
 run "Log ('Room: ' + (Fb-Check '$W\\Room.aut')); Log ('Sim: ' + (Fb-Check '$W\\RoomSim.aut')); Log ('Floor: ' + (Fb-Check '$W\\Floor.aut'))" 300
 "$E" logon | tail -1
 if [ -z "${RESUME_ROOM:-}" ]; then        # RESUME_ROOM=1: the floor folder and program are there, start at the room
-run "foreach (\$o in '$SRV/$FL','$SRV/${FL}_IoT','$SRV/${FL}_IoT2') { try { Log (Ws-Delete \$o) } catch { Log \"no \$o\" } }; Log (Ws-New '$SRV' 'Folder' '$FL'); Log (Ws-Import '$SRV/$FL' '$W\\Floor-objs.xml')" 300
+run "foreach (\$o in '$SRV/$FL','$SRV/${FL}_IoT','$SRV/${FL}_IoT2','$SRV/${FL}_IoT3') { try { Log (Ws-Delete \$o) } catch { Log \"no \$o\" } }; Log (Ws-New '$SRV' 'Folder' '$FL'); Log (Ws-Import '$SRV/$FL' '$W\\Floor-objs.xml')" 300
 run "Fb-Load '$SRV/$FL' 'Floor' '$W\\Floor.aut'" 400
 else
 run "Get-Process tam32 -ea 0 | Stop-Process -Force; try { Log (Ws-Delete '$SRV/$FL/$FIRST') } catch { Log 'no room yet' }" 120

@@ -1,0 +1,14 @@
+The extract fan after a restart, a stop and a sensor fault, every second of the 30 min after it. Offline interpreter with the fan model, not EBO.
+
+set value  event               fan off %            > 1 % s   pressure off Pa      lowest Pa, program / plain   verdict
+    70 Pa  restart              +0.0 ..  +0.0          0     +0.0 ..  +0.0        29.2 /   29.2              pass
+    70 Pa  stopped 5 min        +0.0 ..  +0.0          0     +0.0 ..  +0.0         3.7 /    3.7              pass
+    70 Pa  sensor lost 5 min    +0.0 ..  +0.0          0     +0.0 ..  +0.0        70.0 /   70.0              pass
+   120 Pa  restart              +0.0 ..  +0.0          0     +0.0 ..  +0.0        48.3 /   48.3              pass
+   120 Pa  stopped 5 min        +0.0 ..  +0.0          0     +0.0 ..  +0.0         3.7 /    3.7              pass
+   120 Pa  sensor lost 5 min    +0.0 ..  +0.0          0     +0.0 ..  +0.0        90.0 /   90.0              pass
+   160 Pa  restart              +0.0 ..  +0.0          0     +0.0 ..  +0.0        65.0 /   65.0              pass
+   160 Pa  stopped 5 min        +0.0 ..  +0.0          0     +0.0 ..  +0.0         3.7 /    3.7              pass
+   160 Pa  sensor lost 5 min    +0.0 ..  +0.0          0     +0.0 ..  +0.0        90.0 /   90.0              pass
+
+0 of 9 cases fail

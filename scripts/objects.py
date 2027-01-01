@@ -138,15 +138,17 @@ class ObjectSet:
         self.path[id(sc)] = self.path[id(self.top if where is None else where)] + "/" + name
         return sc
 
-    def mqtt_group(self, where, name, targets, seconds=10, event_driven=True, publish_all=False):
+    def mqtt_group(self, where, name, targets, seconds=10, event_driven=False, publish_all=False):
         """Data group of an MQTT client (iot.DataGroup): the points it publishes. targets: absolute paths
         '/Server 1/Program/MODULE/Signal'. Import below the MQTT client: ObjectSet(parent='/Server 1/IoT/Broker'),
-        where=None. Each point goes out under the topic of its own path, on change and every `seconds`.
+        where=None. Each point goes out under the topic of its own path, every `seconds` (event_driven=True: on every change as well).
         publish_all: every point of the group on any change (PublishAllOnCOV); without it a point that never
         changes is never published, also with the interval on.
-        For a test trace: event_driven=False TOGETHER WITH publish_all=True, one group of at most 60 points per client.
-        The default (event driven) with publish_all sends the whole group at every change of any point; on values that
-        move every cycle that is far more than one client can send, and the server drops the rest."""
+        For a test trace: publish_all=True, NOT event driven, one group of at most 60 points per client.
+        event_driven with publish_all sends the whole group at every change of any point; on values that move every cycle that is
+        far more than one client can send, and the server drops the rest: refused here for more than 10 points."""
+        if event_driven and publish_all and len(targets) > 10:
+            raise ValueError(f"group {name}: event driven and publish_all with {len(targets)} points floods the client; leave event_driven off")
         e = self.obj(where, "iot.DataGroup", name)
         me = self.path[id(e)]
         dp = ET.SubElement(e, "PI", {"Name": "DataPoints"})

@@ -44,7 +44,7 @@ gi = b.mqtt_group(c, "In", [f"{base}/Cmd/{n}/Value" for n in CMD], event_driven=
 gi.find("PI[@Name='EnableInterval']").set("Value", "0")
 ET.SubElement(gi, "PI", {"Name": "AllowSubscription", "Value": "1"})
 for name, pts in (("Out1", OUT1), ("Out2", OUT2)):
-    b.mqtt_group(c, name, [f"{base}/SEQ/{s}" for s in pts], seconds=10)
+    b.mqtt_group(c, name, [f"{base}/SEQ/{s}" for s in pts], seconds=10, event_driven=True)
 b.save(os.path.join(HERE, "FanSeq-iot.xml"))
 
 out = [[f"{folder}/SEQ/Inputs", n, f"{base}/Cmd/{n}/Value"] for n in CMD]

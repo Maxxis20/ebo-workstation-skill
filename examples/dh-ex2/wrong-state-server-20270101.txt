@@ -1,0 +1,19 @@
+Enterprise Server 7.1, 2027-01-01, 4 h in real time: this program (N, DH-ex2.aut sha256 fabd3a2b5c0f) and the one of 2026-11-22, before the repair of the one bad sample (O, sha256 dcd1235738ae) with one input wrong for 1, 2 or 10 cycles of 1 s, an undisturbed copy (U, same program as N) beside them. One row in 10 s. The files on the server were compared with these by sha256 before they were loaded.
+1438 rounds, 0 incomplete and dropped
+Differences to the undisturbed copy over 590 s, lowest .. highest; (s) = seconds with the valve more than 1 % off, in steps of 10 s; F = fault shown
+wrong value, cycles    valve         N valve %    s          N degC F           O valve %    s          O degC F
+TE1 = -50 for 1        TV1      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -39.5 ..   -0.1   90  -24.1 ..  -0.0 0   
+TE2A = -50 for 1       TV2      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -23.7 ..   +0.2  140   -5.1 ..  +0.1 0   
+TE1 = 150 for 1        TV1      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -39.5 ..   -0.1   90  -24.1 ..  -0.0 0   
+TE2A = 150 for 1       TV2      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -23.7 ..   +0.2  140   -5.0 ..  +0.1 0   
+P2_FLT = 1 for 1       TV2      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -23.7 ..   +0.2  140   -5.0 ..  +0.1 0   
+TE1 = -50 for 2        TV1      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -39.5 ..   -0.1   90  -24.1 ..  -0.0 0   
+TE2A = -50 for 2       TV2      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -23.7 ..   +0.2  130   -4.9 ..  +0.1 0   
+TE1 = 150 for 2        TV1      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -39.5 ..   -0.1   90  -24.1 ..  -0.0 0   
+TE2A = 150 for 2       TV2      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -23.7 ..   +0.2  140   -5.0 ..  +0.1 0   
+P2_FLT = 1 for 2       TV2      +0.0 ..   +0.0    0   +0.0 ..  +0.0 0     -23.7 ..   +0.2  140   -5.0 ..  +0.1 0   
+TE1 = -50 for 10       TV1     -36.1 ..   +0.0   80  -26.1 ..  +0.0 0     -39.5 ..   -0.1  100  -35.5 ..  -0.0 1   
+TE2A = -50 for 10      TV2     -20.4 ..   +0.2  130   -5.7 ..  +0.1 0     -23.7 ..   +0.2  170   -7.4 ..  +0.1 1   
+TE1 = 150 for 10       TV1     -36.1 ..   -0.0   80  -26.1 ..  -0.0 0     -39.5 ..   -0.1  100  -35.6 ..  -0.0 1   
+TE2A = 150 for 10      TV2     -20.4 ..   +0.2  130   -5.6 ..  +0.1 0     -23.7 ..   +0.2  170   -7.5 ..  +0.1 1   
+P2_FLT = 1 for 10      TV2     -18.8 ..   +0.2  130   -5.3 ..  +0.1 0     -23.7 ..   +0.2  170   -7.4 ..  +0.1 0   
