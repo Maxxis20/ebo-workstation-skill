@@ -1,0 +1,32 @@
+5037 rounds, 0 incomplete and dropped, plant time 32 to 50392 s
+longest gap between two rows 10 s
+N = this program, O = the older one: N - O in the same round of 10 s. Largest difference of each window, and every round in which a valve differs by more than 0.3 %.
+room s  window                            rounds   room K   heating valve %   cooling valve %   rounds over 0.2 %
+   300  settled, 2.5 to 3 h                 179   +0.000            +0.00             +0.00        0
+   300  one reading +10 K at 3 h            359   +0.000            +0.00             +0.00        0
+   300  one reading -10 K at 4 h            359   +0.000            +0.00             +0.00        0
+   300  100 % by hand for 180 s at 5 h      359   +0.011            -0.25             +0.00       10
+   300  outdoor +17 degC, 6 to 8 h          719   +0.005            -2.00             +0.00        2
+   300  back to cold, 8 to 10 h             710   +0.000            +0.00             +0.00        0
+   300  3000 W on, 10 to 12 h               718   +0.000            +0.00             +0.00        0
+   300  3000 W off, 12 to 14 h              718   +0.000            +0.00             +0.00        0
+  1800  settled, 2.5 to 3 h                 179   +0.000            +0.00             +0.00        0
+  1800  one reading +10 K at 3 h            359   +0.000            +0.00             +0.00        0
+  1800  one reading -10 K at 4 h            359   +0.000            +0.00             +0.00        0
+  1800  100 % by hand for 180 s at 5 h      359   -0.012            +2.00             +0.00       58
+  1800  outdoor +17 degC, 6 to 8 h          719   -0.001           +14.04             +0.00        2
+  1800  back to cold, 8 to 10 h             710   +0.000            -0.00             +0.00        0
+  1800  3000 W on, 10 to 12 h               718   -0.005            +0.00             +0.21        5
+  1800  3000 W off, 12 to 14 h              718   +0.000            +0.00             +0.00        0
+
+room s  time s   heating valve % N / O / P    cooling valve % N / O / P    room degC N / O / P
+   300   22252     0.00 /   2.00 /  20.76      0.00 /   0.00 /   0.00    21.207 / 21.201 / 21.346
+   300   22262    20.00 /  22.00 /  20.79      0.00 /   0.00 /   0.00    21.134 / 21.129 / 21.326
+  1800   18852     2.00 /   0.00 /  74.60      0.00 /   0.00 /   0.00    21.296 / 21.306 / 20.950
+  1800   18862    22.00 /  20.00 /  74.95      0.00 /   0.00 /   0.00    21.255 / 21.266 / 20.944
+  1800   18872    42.00 /  40.00 /  75.30      0.00 /   0.00 /   0.00    21.212 / 21.224 / 20.940
+  1800   18882    62.00 /  60.00 /  75.66      0.00 /   0.00 /   0.00    21.171 / 21.184 / 20.935
+  1800   22242    14.04 /   0.00 /  14.04      0.00 /   0.00 /   0.00    22.211 / 22.211 / 22.204
+  1800   22622     0.00 /   2.00 /   6.66      0.00 /   0.00 /   0.00    21.395 / 21.394 / 21.590
+
+largest difference of the room over all 5037 rounds: +0.011 K in the 300 s room, -0.012 K in the 1800 s room

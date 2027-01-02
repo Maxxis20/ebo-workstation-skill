@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 4), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
     60.2 min  T_out stepped to -18 degC
    420.2 min  PASS  peak stage 1 after both units ran below the bivalence point: 0.1667 min (allowed up to 10 min)

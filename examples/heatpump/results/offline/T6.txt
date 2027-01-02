@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
    131.2 min  PASS  fault pulse 1: no lock-out yet, unit running
    252.2 min  PASS  fault pulse 2: no lock-out yet, unit running

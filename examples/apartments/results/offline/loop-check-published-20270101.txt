@@ -1,0 +1,78 @@
+The three PI loops of the apartment block beside a plain PI law. Offline interpreter with the plant models, not EBO.
+
+1. One wrong reading, off after it by (lowest .. highest)
+loop          reads  cycles   program %         > 1 % s    plain law %         > 1 % s    plant off, program   verdict
+supply            0       1      -1.0 ..   +0.1       4        -1.0 ..   +0.1       4        -0.1 ..   +0.4 K    pass
+supply            0       2      -2.0 ..   +0.2      71        -2.0 ..   +0.2      71        -0.3 ..   +0.9 K    pass
+supply            0      10      -9.8 ..   +0.9     129        -9.8 ..   +0.9     129        -1.3 ..   +4.2 K    pass
+supply           20       1      -0.3 ..   +0.8       0        -0.3 ..   +0.8       0        -0.0 ..   +0.4 K    pass
+supply           20       2      -0.7 ..   +1.7      15        -0.7 ..   +1.7      15        -0.1 ..   +0.8 K    pass
+supply           20      10      -3.2 ..   +8.5     170        -3.2 ..   +8.5     170        -0.3 ..   +3.9 K    pass
+supply           70       1      -0.0 ..   +0.6       0        -0.0 ..   +0.6       0        -0.2 ..   +0.1 K    pass
+supply           70       2      -0.1 ..   +1.1      33        -0.1 ..   +1.1      33        -0.5 ..   +0.1 K    pass
+supply           70      10      -0.5 ..   +5.7     116        -0.5 ..   +5.7     116        -2.4 ..   +0.7 K    pass
+supply           74       1      -0.0 ..   +0.6       0        -0.0 ..   +0.6       0        -0.2 ..   +0.1 K    pass
+supply           74       2      -0.1 ..   +1.1      33        -0.1 ..   +1.1      33        -0.5 ..   +0.1 K    pass
+supply           74      10      -0.5 ..   +5.7     116        -0.5 ..   +5.7     116        -2.4 ..   +0.7 K    pass
+supply           90       1      -0.0 ..   +0.6       0        -0.0 ..   +0.6       0        -0.2 ..   +0.1 K    pass
+supply           90       2      -0.1 ..   +1.1      33        -0.1 ..   +1.1      33        -0.5 ..   +0.1 K    pass
+supply           90      10     -36.1 ..  -36.1    3589        -0.5 ..   +5.7     116       -44.8 ..   +0.0 K    limit latched, as meant
+supply          119       1      -0.0 ..   +0.6       0        -0.0 ..   +0.6       0        -0.2 ..   +0.1 K    pass
+supply          119       2      -0.1 ..   +1.1      33        -0.1 ..   +1.1      33        -0.5 ..   +0.1 K    pass
+supply          119      10     -36.1 ..  -36.1    3589        -0.5 ..   +5.7     116       -44.8 ..   +0.0 K    limit latched, as meant
+hot water         0       1      -1.7 ..   +0.0      12        -1.7 ..   +0.0      12        -0.1 ..   +0.5 K    pass
+hot water         0       2      -3.4 ..   +0.0      25        -3.4 ..   +0.0      25        -0.2 ..   +1.1 K    pass
+hot water         0      10     -15.7 ..   +0.1      47       -15.7 ..   +0.1      47        -0.8 ..   +4.9 K    pass
+hot water        20       1      -1.7 ..   +0.0      12        -1.7 ..   +0.0      12        -0.1 ..   +0.5 K    pass
+hot water        20       2      -3.4 ..   +0.0      25        -3.4 ..   +0.0      25        -0.2 ..   +1.1 K    pass
+hot water        20      10     -15.7 ..   +0.1      47       -15.7 ..   +0.1      47        -0.8 ..   +4.9 K    pass
+hot water        50       1      -0.6 ..   +0.8       0        -0.6 ..   +0.8       0        -0.0 ..   +0.4 K    pass
+hot water        50       2      -1.2 ..   +0.3       6        -1.2 ..   +0.3       6        -0.0 ..   +0.9 K    pass
+hot water        50      10      -6.2 ..   +0.0      42        -6.2 ..   +0.0      42        -0.0 ..   +4.5 K    pass
+hot water        70       1      -1.2 ..   +0.9       1        -1.2 ..   +0.9       1        -0.7 ..   +0.0 K    pass
+hot water        70       2      -0.4 ..   +1.8      15        -0.4 ..   +1.8      15        -1.3 ..   +0.0 K    pass
+hot water        70      10      -0.0 ..   +9.4      50        -0.0 ..   +9.4      50        -6.7 ..   +0.1 K    pass
+hot water        90       1      -0.0 ..   +3.7      25        -0.0 ..   +3.7      25        -1.2 ..   +0.2 K    pass
+hot water        90       2      -0.1 ..   +7.5      37        -0.1 ..   +7.5      37        -2.4 ..   +0.4 K    pass
+hot water        90      10      -0.2 ..  +31.4      56        -0.2 ..  +31.4      56       -10.7 ..   +1.6 K    pass
+hot water       119       1      -0.0 ..   +3.7      25        -0.0 ..   +3.7      25        -1.2 ..   +0.2 K    pass
+hot water       119       2      -0.1 ..   +7.5      37        -0.1 ..   +7.5      37        -2.4 ..   +0.4 K    pass
+hot water       119      10      -0.2 ..  +31.4      56        -0.2 ..  +31.4      56       -10.7 ..   +1.6 K    pass
+extract fan     -40       1      -2.7 ..   +0.0       9        -2.7 ..   +0.0       9        -1.1 ..  +13.0 Pa   pass
+extract fan     -40       2      -5.3 ..   +0.0      18        -5.3 ..   +0.0      18        -2.3 ..  +24.7 Pa   pass
+extract fan     -40      10     -18.6 ..   +0.0      59       -18.6 ..   +0.0      59        -8.3 ..  +84.7 Pa   pass
+extract fan       0       1      -1.0 ..   +1.2       1        -1.0 ..   +1.2       1        +0.0 ..  +10.3 Pa   pass
+extract fan       0       2      -1.9 ..   +0.3       4        -1.9 ..   +0.3       4        +0.0 ..  +20.2 Pa   pass
+extract fan       0      10     -10.6 ..   +0.3      13       -10.6 ..   +0.3      13        +0.0 ..  +81.3 Pa   pass
+extract fan      60       1      -0.4 ..   +0.6       0        -0.4 ..   +0.6       0        +0.0 ..   +4.8 Pa   pass
+extract fan      60       2      -0.8 ..   +0.2       0        -0.8 ..   +0.2       0        +0.0 ..   +9.3 Pa   pass
+extract fan      60      10      -2.7 ..   +1.0       8        -2.7 ..   +1.0       8        +0.0 ..  +39.8 Pa   pass
+extract fan     200       1      -0.8 ..   +0.3       0        -0.8 ..   +0.3       0        -5.1 ..   +0.0 Pa   pass
+extract fan     200       2      -0.5 ..   +0.5       0        -0.5 ..   +0.5       0        -9.9 ..   +0.0 Pa   pass
+extract fan     200      10      -1.8 ..   +0.8      42        -1.8 ..   +0.8      42       -40.2 ..   +0.0 Pa   pass
+extract fan     400       1      +0.0 ..   +2.3       7        +0.0 ..   +2.3       7       -11.0 ..   +1.0 Pa   pass
+extract fan     400       2      +0.0 ..   +4.5      15        +0.0 ..   +4.5      15       -20.9 ..   +1.9 Pa   pass
+extract fan     400      10      +0.0 ..  +15.7      47        +0.0 ..  +15.7      47       -71.6 ..   +6.7 Pa   pass
+extract fan    1000       1      +0.0 ..   +2.3       7        +0.0 ..   +2.3       7       -11.0 ..   +1.0 Pa   pass
+extract fan    1000       2      +0.0 ..   +4.5      15        +0.0 ..   +4.5      15       -20.9 ..   +1.9 Pa   pass
+extract fan    1000      10      +0.0 ..  +15.7      47        +0.0 ..  +15.7      47       -71.6 ..   +6.7 Pa   pass
+
+2. Real events (30 min; restart: all memories lost), program - plain law
+loop         event            valve or fan %    > 1 % s    plant                last 10 min %      swing prog / plain   verdict
+supply       set value +5 K      +0.0 ..   +0.0       0        +0.0 ..   +0.0 K     +0.00 .. +0.00    0.00 /  0.00   pass
+supply       set value -15 K     +0.0 ..   +0.0       0        +0.0 ..   +0.0 K     +0.00 .. +0.00    0.00 /  0.00   pass
+supply       sensor lost         -6.1 ..   +8.9    1946        -5.8 ..   +1.0 K     -0.00 .. +0.00    0.00 /  0.00   pass
+supply       hand 50 %           -7.5 ..  +13.9    2034        -0.8 ..  +11.5 K     -0.00 .. +0.00    0.00 /  0.00   pass
+supply       hand 0 %           -36.1 ..  +28.3    2164       -44.7 ..   +2.6 K     -0.00 .. +0.00    0.00 /  0.00   pass
+supply       restart            -27.1 ..   +5.8     277        -8.3 ..   +0.6 K     -0.00 .. +0.00    0.24 /  0.24   pass
+hot water    set value +7 K      +0.0 ..   +0.0       0        +0.0 ..   +0.0 K     +0.00 .. +0.00    0.00 /  0.00   pass
+hot water    set value -18 K     +0.0 ..   +0.0       0        +0.0 ..   +0.0 K     +0.00 .. +0.00    0.00 /  0.00   pass
+hot water    sensor lost        -68.6 ..  +31.4    1891       -48.0 ..   +0.0 K     -0.00 .. -0.00    0.00 /  0.00   pass
+hot water    restart            -68.6 ..   +1.7      92       -11.5 ..   +0.0 K     +0.00 .. +0.00    0.00 /  0.00   pass
+extract fan  boost               +0.0 ..   +0.0       0        +0.0 ..   +0.0 Pa    +0.00 .. +0.00    0.00 /  0.00   pass
+extract fan  low                 +0.0 ..   +0.0       0        +0.0 ..   +0.0 Pa    +0.00 .. +0.00    0.00 /  0.00   pass
+extract fan  stopped            -73.9 ..   +0.0     170      -109.8 ..   +0.0 Pa    -0.00 .. -0.00    0.00 /  0.00   pass
+extract fan  sensor lost         -9.3 ..   +0.0    1860       -30.0 ..   +0.0 Pa    +0.00 .. +0.00    0.00 /  0.00   pass
+extract fan  restart            -49.3 ..   +0.0     153       -72.9 ..   +0.0 Pa    +0.00 .. +0.00    0.00 /  0.00   pass
+
+0 of 69 cases fail

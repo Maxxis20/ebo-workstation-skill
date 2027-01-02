@@ -3,6 +3,7 @@
 
     python3 judge.py trace.txt                    the server run
     python3 judge.py --offline <older Room.aut>   the same 14 hours in ../../heatpump/autsim.py, to compare (NOT EBO)
+    python3 judge.py --rounds trace.txt           N and O of the server run against each other, round by round
 
 Every difference has its sign: + = the program's room is warmer, or its valve further open, than under the plain law. Lowest and highest
 are both shown. A row is one publish round (10 s). A round with a missing point is dropped and counted.
@@ -57,7 +58,7 @@ def offline(old):
             for k, v in dict(T_Sup=18, P_Duct=80, RH_Base=30, CO2_Out=420).items():
                 m.ext[ps[k]] = float(v)
             ih = ic = 0.0
-            if kind == "N":
+            if kind == "N" or kind == "O" and "Set/Change_Wait" in old.by_name:
                 c.set("Set/Change_Wait", {300: 30.0, 1800: 120.0}[tau])
             for k in range(50400):
                 wrong = 10 if 10800 <= k < 10803 else -10 if 14400 <= k < 14403 else 0
@@ -84,7 +85,28 @@ def offline(old):
     return out
 
 
+def rounds(path):
+    data = sorted(server(path).items())
+    print("N = this program, O = the older one: N - O in the same round of 10 s. Largest difference of each window, and every round in which a valve differs by more than 0.3 %.")
+    print("room s  window                            rounds   room K   heating valve %   cooling valve %   rounds over 0.2 %")
+    for tau in (300, 1800):
+        for name, a, b in WIN:
+            d = [[x - y for x, y in zip(r[f"N{tau}"], r[f"O{tau}"])] for t, r in data if a <= t <= b]
+            m = [max((x[i] for x in d), key=abs) for i in range(3)]
+            print(f"{tau:6d}  {name:32s}  {len(d):5d}   {m[0]:+.3f}          {m[1]:+7.2f}           {m[2]:+7.2f}   {sum(max(abs(x[1]), abs(x[2])) > 0.2 for x in d):6d}")
+    print("\nroom s  time s   heating valve % N / O / P    cooling valve % N / O / P    room degC N / O / P")
+    for tau in (300, 1800):
+        for t, r in data:
+            n, o, p = (r[f"{k}{tau}"] for k in "NOP")
+            if max(abs(n[1] - o[1]), abs(n[2] - o[2])) > 0.3:
+                print(f"{tau:6d}  {t:6d}   {n[1]:6.2f} / {o[1]:6.2f} / {p[1]:6.2f}    {n[2]:6.2f} / {o[2]:6.2f} / {p[2]:6.2f}    {n[0]:.3f} / {o[0]:.3f} / {p[0]:.3f}")
+    print(f"\nlargest difference of the room over all {len(data)} rounds: " + ", ".join(
+        f"{max((r[f'N{tau}'][0] - r[f'O{tau}'][0] for _, r in data), key=abs):+.3f} K in the {tau} s room" for tau in (300, 1800)))
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--rounds":
+        sys.exit(rounds(sys.argv[2]))
     data = offline(sys.argv[2]) if sys.argv[1] == "--offline" else server(sys.argv[1])
     print("N = this program, O = the older one, P = the plain law. K and % are differences to P, lowest .. highest.")
     print("room s  window                            N room K          N heating valve %   O room K          O heating valve %   "

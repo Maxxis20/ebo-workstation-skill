@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 12.00 h (day 0), T_out -20, units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
    360.2 min  draw 0.5 l/s for 20 min at 18:00
    725.0 min  PASS  all twelve clock hours 12..24 complete (12)

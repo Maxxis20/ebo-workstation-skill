@@ -38,7 +38,7 @@ def server(path):
     return [dict(ROWS(r.get), t=r["Drv/Out/Time"]) for r in good]
 
 
-def offline(d):
+def offline(d, phase=0):
     from autsim import Code, Instance
     clk = dict.fromkeys(("HOUR", "MINUTE", "SECOND", "WDAY", "DATE", "MONTH"), 1.0); clk["TCYC"] = 1.0
     code = {n: Code(os.path.join(d, n + ".aut")) for n in ("Drv", "SubN", "SubO", "FanN", "FanO", "Plain", "SubSim", "FanSim")}
@@ -64,7 +64,7 @@ def offline(d):
             i.ext[pin] = v
         for c, i in step.values():
             c.step(i.v, i.st, i.ext, clk)
-        if t % 10 == 0:
+        if t % 10 == phase:
             get = lambda n: next(prog[p].get(n[len(p) + 1:]) for p in prog if n.startswith(p + "/"))
             out.append(dict(ROWS(get), t=float(t)))
     return out

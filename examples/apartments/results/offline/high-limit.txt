@@ -1,14 +1,14 @@
 Heating valve TV1 after a wrong supply temperature, supply held at the set value. Offline interpreter, not EBO.
 TS reads  cycles  before %  1800 s later %  > 1 % off for s  high limit latched
-     -50       1      40.1            40.1                0  no
-     -50       2      40.1            40.1                0  no
-     -50      10      40.1            30.0             1806  no
-      90       1      40.1            40.1                1  no
-      90       2      40.1            40.1                2  no
-      90      10      40.1             0.0             1810  yes
-     150       1      40.1            40.1                0  no
-     150       2      40.1            40.1                0  no
-     150      10      40.1            30.0             1806  no
+     -50       1      40.3            40.3                0  no
+     -50       2      40.3            40.3                0  no
+     -50      10      40.3            30.0             1806  no
+      90       1      40.3            40.3                1  no
+      90       2      40.3            40.3                2  no
+      90      10      40.3             0.0             1809  yes
+     150       1      40.3            40.3                0  no
+     150       2      40.3            40.3                0  no
+     150      10      40.3            30.0             1806  no
 
 2. Readings of 90 degC (1) and 50 degC (0), one per cycle: the high limit trips in cycle
                                       this program                     older one      

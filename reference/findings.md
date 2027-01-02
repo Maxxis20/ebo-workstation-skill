@@ -552,10 +552,15 @@ Sources: 256 files of the shipped macro library
 - **A loop that starts without a bump starts from ONE reading** (2026-12-27, offline in the interpreter, not on a server).
   Where the P step of the release cycle is skipped it is the first reading after the release, else the last one before it.
   That one reading 10 K wrong: conference room heating (form before 2026-12-28) 69 % off, more than 1 % for 89 to 115 s; apartments supply 20 %, 248 to
-  255 s. Repair chosen, not built yet: the median of the last three GOOD readings; a held, replaced or out-of-range value sets
-  the count back, and the loop stays in hold until three good ones have come in a row. The same for what is HELD through a
+  255 s. Built 2027-01-01 (conference room, apartments, AHU01, stair fan; offline 0 % after one wrong reading): the median of three good readings IN A ROW; a held, replaced or out-of-range value sets
+  the count back, and the loop stays in hold until three good ones have come. Nothing read before the fault may be one of the three: it is the OLD value when the plant has moved meanwhile. Same for a filter: it begins at the first such median, and is their running mean until its own time is over. The same for what is HELD through a
   fault: the last value before a sensor leaves its range is often wild, so hold the median of the last three values or
   outputs, not the last one (stair fan: 15 to 18 % off for as long as a door is open). `examples/confroom/wrong_start.py`.
+- **Guard what divides, and begin every memory at a value that was measured** (2027-01-01, offline in the interpreter; the rule `X/0` = `X` was measured on a server).
+  An integral time of 0 in `dt/Ti` gives the fastest integral, not none: write `T>0?D/T:0`, which also stops it for a negative time and for no number (six loops in `examples/`, `examples/confroom/ti_zero.py`).
+  A filter memory that starts at 0 drives the heating curve for hours (2 h filter, -20 degC outside: 18 K too low): begin at the first middle value once the inputs are live and take the running mean until the filter time is over (`examples/apartments/outdoor_start.py`).
+  A timer for "the value does not move" must stand still while no report comes, or a sensor that returns with the same value counts as stuck (`examples/apartments/silence.py`).
+  The price of waiting for three good readings is two cycles at every start: 6 % on a fast fan loop for 43 s, nothing on a slow one (`examples/apartments/fan_start.py`).
 - **PIDA with TSg = the FINAL valve command of the cycle before** (through a DELR, so an interlock / manual /
   release that zeroes the valve is tracked) did not work (2026-12-10, conference room floor): in a no-demand state
   the output flickered between 0 and ~78 % from one published value to the next, and a 3 s sensor spike (the
@@ -823,6 +828,8 @@ Read from the 846 components and 31 snippets shipped with the Graphics Editor
 - **A public constant may be written in one place only** ("Public constant used more than once: X"). The same
   constant as parameter of two blocks, or twice in one block, fails. `aut.py` writes such a constant as
   private (value kept, no longer a property of the program) and says so at `save()`.
+- **A public constant is refused in `OpR` too** ("Public constant not supported in constant operator: X", 2027-01-01), as in an expression. To use its value
+  in an expression and keep it a property of the program: `LIMIT (0,X)` with a big number at its input (the DH-ex2 example, `TOUT_FILT_T`). `check()` reports both.
 - **The real compiler message comes from the editor started alone**: `Fb-Check 'C:\...\X.aut'` (driver) opens the
   file there, runs `Options > Simulate` and returns the message, or `compiles`. A save to the server only says
   "Compilation of program failed". Run it before every `Fb-Load` of a new program.
@@ -1297,7 +1304,10 @@ Worked example: `examples/apartments` (site clock with a time warp, substation, 
   `counter != DELR(SHR(counter, pulse))` stayed true for 2..3 cycles, so a period mean was taken again just after
   its reset and stored -1 (a 24 h and a 7-day mean never filled; offline, with an immediate SHR, all was well).
   Compare a period counter with a DELR (backup flag for restarts), never with an SHR; read an SHR log value at least
-  one cycle after its take. `examples/apartments/autsim.py` models this now.
+  one cycle after its take. `examples/apartments/autsim.py` models this since then, the interpreters
+  of `heatpump` (used by confroom, ahu01, dh-ex2 and the loop scripts of apartments) and `firematrix` only since 2027-01-01. In between they hid that a loop
+  behind a hold block starts on the value held from BEFORE a sensor fault and gets the true one a cycle later as a step (found on a server). `EBO_SHR_DELAY=0` gives the old behaviour.
+  A test that compares "after the wrong reading" must count from one cycle later too, or the reading's own effect hides the fault.
 - **The PIDA rule above holds**: a DHW supply PIDA with TSg = the final command through a DELR swung between 0 and
   100 % every cycle (the supply crept to 45 degC for a 58 set value). `aut.py` `check()` now refuses a PIDA / PIDP
   whose TSg does not come from its own output.

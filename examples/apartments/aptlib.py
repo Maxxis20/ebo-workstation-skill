@@ -192,29 +192,73 @@ class P:
         self.p.wire(y, prev)
         return y
 
-    def vpi(self, sp, mv, gain, ti, final_prev, idle, name, module, lo=0, hi=100):
+    def three_good(self, now, name, module):
+        """True once the last three readings in a row were good; `now` (binary): this reading is bad. Nothing read before a bad one counts."""
+        prev = self.blk("DELR", "", [0], module=module, public=False)
+        n = self.xr("s?0:(A<3?A+1:3)", {"s": now, "A": prev}, name, module)
+        self.p.wire(n, prev)
+        return self.xb("A>=3", {"A": n}, "", module, public=False)
+
+    def sensor_fault(self, now, seconds, name, module):
+        """(fault, three_good): a fault after `seconds` (real) of bad readings in a row, over with the third good reading in a row."""
+        three = self.three_good(now, f"{name}_Good_N", module)
+        late = self.on_delay(now, seconds, f"{name}_Late", module, warped=False)
+        p = self.blk("DELB", "", [0], module=module, public=False)
+        y = self.xb("s|(p&!t)", {"s": late, "p": p, "t": three}, name, module)
+        self.p.wire(y, p)
+        return y, three
+
+    def middle(self, sig, module):
+        """The middle one of the last three readings."""
+        b = self.prev(sig, 0, module); c = self.prev(b, 0, module)
+        return self.xr("A>B?(B>C?B:(A>C?C:A)):(A>C?A:(B>C?C:B))", {"A": sig, "B": b, "C": c}, "", module, public=False)
+
+    def vpi(self, sp, mv, gain, ti, final_prev, idle, name, module, raw, three, lo=0, hi=100):
         """PI written as expressions (real time): u = G*e + I, clamped lo..hi, with an integral `<name>_I` of its own.
         final_prev: DELR of the FINAL command (after manual, limits, fault position).
         idle (binary) is a NAMED cause for which the loop does not control (manual, high limit, fault, off). Only then the integral
         follows the final command (I = final_prev - G*e), also once more in the cycle in which it ends, so the loop starts from what
         the output really got. A limit alone never touches it: an earlier form that started each cycle from the final command lost its
         integral to one wrong reading that drove the output to a limit for one cycle (loop_check.py).
+        The start does not hang on one reading (../confroom/loop_starts.py): its error is that of the middle one of the last three readings
+        of `raw`, the input itself, and the loop waits with its output where it stands until `three` of them in a row were good. No reading
+        from before a bad one takes part. In the cycle of the start the output stays where it stands.
         Range of the integral: lo..100. It is not moved further into a limit: upwards it stops while u is at `hi`, downwards at `lo`.
         Only a start with a positive error takes it below `lo`: a start offset, so that the P part is no step. It is never lower than
         what puts u at `lo` (else the output stands at `lo` until the integral has climbed there: the fan after a restart, fan_start.py).
+        An integral time of 0 or less, or not a number, stops the integral (X/0 = X on a server: 0 gave the fastest one).
         NOT a PIDA: on EBO a PIDA whose TSg is the final command through a DELR swings between its limits every cycle
         (seen: confroom spike test; apartments DHW 0 <-> 100 %)."""
         dt = self.tcyc(module)
         e = self.xr("A-B", {"A": sp, "B": mv}, "", module, public=False)
-        was = self.prev(idle, 1, module, binary=True)
+        em = self.xr("A-B", {"A": sp, "B": self.middle(raw, module)}, "", module, public=False)
+        was = self.blk("DELB", "", [1], module=module, public=False)
+        off = self.xb("s|(p&!t)", {"s": idle, "p": was, "t": three}, "", module, public=False)
+        self.p.wire(off, was)
         ip = self.blk("DELR", "", [0], module=module, public=False)
-        i1 = self.xr(f"((B>0)&(D*B+A>={num(hi)}))|((B<0)&(D*B+A<={num(lo)}))?A:A+D*B*F/E", {"A": ip, "B": e, "D": gain, "E": ti, "F": dt}, "", module, public=False)
-        i2 = self.xr("s|t?C-D*B:A", {"s": idle, "t": was, "C": final_prev, "D": gain, "B": e, "A": i1}, "", module, public=False)
-        low = self.xr(f"D*B>0?{num(lo)}-D*B:{num(lo)}", {"B": e, "D": gain}, "", module, public=False)
-        i_ = self.xr("A<B?B:(A>100?100:A)", {"A": i2, "B": low}, f"{name}_I", module, "%")
+        part = self.xr("B>0?A/B:0", {"A": dt, "B": ti}, "", module, public=False)
+        i1 = self.xr(f"((B>0)&(D*B+A>={num(hi)}))|((B<0)&(D*B+A<={num(lo)}))?A:A+D*B*F", {"A": ip, "B": e, "D": gain, "F": part}, "", module, public=False)
+        i2 = self.xr("s|t?C-D*B:A", {"s": off, "t": was, "C": final_prev, "D": gain, "B": em, "A": i1}, "", module, public=False)
+        low = self.xr(f"D*B>0?{num(lo)}-D*B:{num(lo)}", {"B": em, "D": gain}, "", module, public=False)
+        i_ = self.xr("t&(A<B)?B:(A>100?100:A)", {"A": i2, "B": low, "t": three}, f"{name}_I", module, "%")
         self.p.wire(i_, ip)
-        u = self.xr("D*B+A", {"A": i_, "B": e, "D": gain}, "", module, public=False)
+        u = self.xr("s|t?C:D*B+A", {"A": i_, "B": e, "C": final_prev, "D": gain, "s": off, "t": was}, "", module, public=False)
         return self.xr(f"A<{num(lo)}?{num(lo)}:(A>{num(hi)}?{num(hi)}:A)", {"A": u}, name, module, "%")
+
+    def outdoor(self, x, lo, hi, tau, name, module, start, unit="degC"):
+        """Outdoor temperature for a heating curve: a first order lag (`tau` s, warped time) that does not begin at a made-up value. Fed with the middle
+        one of the last three readings. Until `tau` is over it is the plain mean of everything since `start` (binary: the inputs are live), so a wrong
+        or dead value at the beginning fades as 1 / time and not with `tau`; then the lag. While the sensor is out of lo..hi the value stands, and its
+        age (`<name>_Age`) runs back: after a short loss it goes on, after one of `tau` it begins anew with the first middle of three good readings."""
+        bad = self.xb(f"!((A>=({lo}))&(A<={hi}))", {"A": x}, "", module, public=False)
+        three = self.three_good(bad, "", module)
+        m, dt = self.middle(x, module), self._dt(True, module)
+        ap, yp = (self.blk("DELR", "", [0], module=module, public=False) for _ in range(2))
+        age = self.xr(f"!s?0:(t?(A+C<{num(tau)}?A+C:{num(tau)}):(A>C?A-C:0))", {"A": ap, "C": dt, "s": start, "t": three}, f"{name}_Age", module, "s")
+        self.p.wire(age, ap)
+        y = self.xr("!t?B:(s&(D>C)?B+(A-B)*C/D:A)", {"A": m, "B": yp, "C": dt, "D": age, "s": start, "t": three}, name, module, unit)
+        self.p.wire(y, yp)
+        return y
 
     def rate_limit(self, target, per_hour, init, name, module, unit="", hold_down=None):
         """Output follows `target` at most `per_hour` units per (warped) hour. hold_down: binary that forbids any

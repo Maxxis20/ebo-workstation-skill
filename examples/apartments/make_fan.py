@@ -38,14 +38,14 @@ def fan():
     sp = f.xr("A*(t?C:(s?B:1))", {"A": base, "B": k1, "C": k2, "s": f1, "t": f2}, "SP_Act", C, "Pa")
     run = f.xb("s&(ABS(A-4)>0.5)", {"s": en, "A": mode}, "Run_Cmd", C)
     # pressure sensor out of -50..1000 Pa (or not a number): the PI gets the last good value, after 5 s the speed
-    # goes to Fault_Speed; the PI tracks the speed that really goes out (TSg = last cycle's Speed_Cmd)
+    # goes to Fault_Speed, until three readings in a row are good; the PI tracks the speed that really goes out (TSg = last cycle's Speed_Cmd)
     p_bad_now = f.xb("!((A>=-50)&(A<=1000))", {"A": Pr}, "P_Bad_Now", C)
-    p_bad = f.on_delay(p_bad_now, 5, "P_Bad", C, warped=False)
+    p_bad, p_three = f.sensor_fault(p_bad_now, 5, "P_Bad", C)
     p_good = f.hold(Pr, f.xb("!s", {"s": p_bad_now}), "P_Good", C, unit="Pa")
     fspd = pv("Fault_Speed", 60, "%")
     trk = f.blk("DELR", "", [0], module=C, public=False)     # the speed of the cycle before
     pid = f.vpi(sp, p_good, G, Ti, trk, f.xb("!s|t", {"s": run, "t": p_bad}, "", C, public=False), "Fan_PI", C,
-                lo=20, hi=100)
+                Pr, p_three, lo=20, hi=100)
     speed = f.xr("s?(t?B:A):0", {"s": run, "t": p_bad, "A": pid, "B": fspd}, "Speed_Cmd", C, "%")
     f.p.wire(speed, trk)
     low_p = f.on_delay(f.xb("s&!t&(A<B)", {"s": run, "t": p_bad_now, "A": Pr, "B": f_lim}), f_d, "Low_Pressure", A, warped=False)

@@ -158,10 +158,10 @@
   }
  },
  "stats": {
-  "blocks": 731,
-  "wires": 263,
+  "blocks": 794,
+  "wires": 265,
   "constants": 77,
-  "public": 300,
+  "public": 307,
   "modules": [
    "Alarms",
    "FAN",

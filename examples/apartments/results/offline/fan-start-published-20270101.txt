@@ -1,0 +1,28 @@
+The extract fan after a restart, a stop and a sensor fault, every second of the 30 min after it. Offline interpreter with the fan model, not EBO.
+
+The plain law begins at once
+set value  event               fan off %            > 1 % s   pressure off Pa      lowest Pa, program / plain   verdict
+    70 Pa  restart              -1.3 ..  +0.1          3     -0.6 ..  +0.1        28.6 /   29.2              pass
+    70 Pa  stopped 5 min        +0.0 ..  +0.2          0     +0.0 ..  +0.4         3.7 /    3.7              pass
+    70 Pa  sensor lost 5 min    -4.0 ..  +0.0         52     -6.3 ..  +0.0        70.0 /   70.0              FAIL
+   120 Pa  restart              -2.3 ..  +0.1          8     -1.3 ..  +0.3        47.1 /   48.3              FAIL
+   120 Pa  stopped 5 min        -0.0 ..  +0.4          0     +0.0 ..  +1.0         3.7 /    3.7              pass
+   120 Pa  sensor lost 5 min    -0.0 ..  +6.0         61     +0.0 .. +10.2        90.0 /   90.0              FAIL
+   160 Pa  restart              -3.1 ..  +0.1         10     -2.0 ..  +0.4        63.2 /   65.0              FAIL
+   160 Pa  stopped 5 min        -0.0 ..  +0.5          0     +0.0 ..  +1.5         3.7 /    3.7              pass
+   160 Pa  sensor lost 5 min    -0.0 .. +14.0         88     +0.0 .. +24.9        90.0 /   90.0              FAIL
+5 of 9 cases fail
+
+The plain law begins on the third reading, as the program does
+set value  event               fan off %            > 1 % s   pressure off Pa      lowest Pa, program / plain   verdict
+    70 Pa  restart              +0.0 ..  +1.5         46     +0.0 ..  +2.3        28.6 /   26.8              FAIL
+    70 Pa  stopped 5 min        +0.0 ..  +0.2          0     +0.0 ..  +0.4         3.7 /    3.7              pass
+    70 Pa  sensor lost 5 min    -0.2 ..  +0.0          0     -0.2 ..  +0.0        70.0 /   70.0              pass
+   120 Pa  restart              -0.0 ..  +2.8         66     +0.0 ..  +5.1        47.1 /   43.1              FAIL
+   120 Pa  stopped 5 min        -0.0 ..  +0.4          0     +0.0 ..  +1.0         3.7 /    3.7              pass
+   120 Pa  sensor lost 5 min    -0.0 ..  +0.3          0     +0.0 ..  +0.3        90.0 /   90.0              pass
+   160 Pa  restart              -0.0 ..  +3.7         71     +0.0 ..  +7.7        63.2 /   57.2              FAIL
+   160 Pa  stopped 5 min        -0.0 ..  +0.5          0     +0.0 ..  +1.5         3.7 /    3.7              pass
+   160 Pa  sensor lost 5 min    -0.0 ..  +0.7          0     +0.0 ..  +0.8        90.0 /   90.0              pass
+3 of 9 cases fail
+

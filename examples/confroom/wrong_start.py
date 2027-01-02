@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """wrong_start.py - one wrong sample in the moment a PI loop is released, offline, beside an undisturbed twin.
 
-    python3 wrong_start.py        table on the screen (kept in results/wrong-start.txt), about 3 minutes
+    python3 wrong_start.py [examples folder of an older version]        table on the screen (kept in results/wrong-start.txt), about 3 minutes
 
 A loop that starts without a bump takes its start from ONE reading of the measured value. Here that reading is wrong
 (inside the sensor range) for 1, 2 or 10 cycles of 1 s: from the first cycle after the release, or up to the last cycle
@@ -15,8 +15,8 @@ so both answers are run ("memory yes / no").
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-EX = os.path.join(HERE, "..")
-sys.path.insert(0, os.path.join(EX, "heatpump"))
+EX = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(HERE, "..")      # the programs and plant models
+sys.path.insert(0, os.path.join(HERE, "..", "heatpump"))
 import autsim                                                 # noqa: E402
 from autsim import Code, Instance                             # noqa: E402
 
@@ -65,7 +65,8 @@ def case(title, ctl, sim, to_sim, to_ctl, ctl_in, sim_in, sig, plant, pin, unit,
                 a = run(side, wrong, n)
                 d = [x[0] - y[0] for x, y in zip(a, twin)]
                 t = [x[1] - y[1] for x, y in zip(a, twin)]
-                late = d[n:] if side == "after" else d        # not the P part of the wrong reading itself
+                lag = int(autsim.SHR_DELAY and "= SHR" in open(os.path.join(EX, ctl + ".aut"), encoding="utf-8").read())      # seen one cycle later
+                late = d[n + lag:] if side == "after" else d[lag:]        # not the P part of the wrong reading itself
                 print(f"{title:36s} {side:6s} {wrong:+4d} {n:6d}  {max(late, key=abs):+12.1f}  {sum(abs(x) > 1 for x in d):9d}"
                       f"  {max(t, key=abs):+9.1f} {unit}", flush=True)
 
@@ -135,7 +136,7 @@ if __name__ == "__main__":
     K, both, first = (3, 10, -3, -10), ("after", "before"), ("after",)
     print("One wrong reading at the release of a loop, beside an undisturbed twin. Offline interpreter, not EBO.")
     print("loop, release                        when   wrong  cycles  output off %  > 1 % for s  plant off")
-    room = ("confroom/Room", "confroom/RoomSim", {"VAV_SP": find(Code(os.path.join(HERE, "Room.aut")), "VAV_Cmd"),
+    room = ("confroom/Room", "confroom/RoomSim", {"VAV_SP": find(Code(os.path.join(EX, "confroom", "Room.aut")), "VAV_Cmd"),
             "HV": "Ctrl/HV_Cmd", "CV": "Ctrl/CV_Cmd"}, {k: "Model/" + k for k in ("T", "RH", "CO2", "Flow", "Damper")},
             dict(PIR=1, Sched=1, AHU_Run=1, T_Sup=18, P_Duct=80), dict(T_Sup=18, P_Duct=80, OT=-15, RH_Base=30, CO2_Out=420),
             "Ctrl/HV_Cmd", "Model/T_Room", "T")

@@ -39,8 +39,8 @@
   }
  },
  "stats": {
-  "blocks": 69,
-  "wires": 85,
+  "blocks": 78,
+  "wires": 100,
   "constants": 10,
   "public": 36,
   "modules": [

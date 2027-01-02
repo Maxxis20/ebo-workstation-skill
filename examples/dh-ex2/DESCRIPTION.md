@@ -46,7 +46,8 @@ Every signal between applications is read by a later application, so it is from 
 
 - TE2B is a fault when it reads below −45 °C or above +50 °C (`TE2B_FAULT`, at once).
 - During a fault the set value `TOUT_FALLBACK` replaces the reading.
-- The value goes through a first-order low-pass filter (`TOUT_FILT_T`); the result `TE2B_F` drives the heating curve and
+- The value goes through a first-order low-pass filter (`TOUT_FILT_T`). After a start it passes the reading itself for
+  20 s, then begins at the middle one of three readings and is their running mean until `TOUT_FILT_T` is over. The result `TE2B_F` drives the heating curve and
   the summer stop.
 
 ### 3.2 Domestic hot water (TC1_DHW)

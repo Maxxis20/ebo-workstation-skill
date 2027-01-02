@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
    120.2 min  PASS  HP01: 3 complete runs, each >= 20 min (shortest 24.3 min)
    120.2 min  PASS  HP01: 2 complete off times, each >= 15 min (shortest 15.7 min)

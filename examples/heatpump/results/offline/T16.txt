@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 16.00 h (day 0), T_out sine (-4, 0), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
     30.2 min  cold front: -4 -> -16 degC in 2 h, from 16:30 (expensive hours 17-20)
    479.5 min  PASS  expensive mode was active (206 samples)

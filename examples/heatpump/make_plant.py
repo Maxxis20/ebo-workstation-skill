@@ -248,6 +248,7 @@ def ctl():
     # --- peak release -------------------------------------------------------------------------------------------
     Pk = "Peak"
     dmp = c.blk("DELR", "", [0], module=Pk, public=False)
+    dms = c.xr("A>0?A:150", {"A": dms}, "", Pk, public=False)     # a step of 0 or less, or not a number, acts as the default (X/0 = X: 0 gave one stage)
     # held at 0 when positive (the task) and at the value that asks for the last stage: below it the integral only wound up
     # (live: -1838 K min after a day at -20 degC) and kept asking for all stages long after the deficit was gone
     dmi = c.xr("A+(B-C)*D/60", {"A": dmp, "B": b1v, "C": tc, "D": c.dt}, "", Pk, public=False)

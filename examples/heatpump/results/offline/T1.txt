@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 6.00 h (day 0), T_out 10, units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
    360.2 min  PASS  at least two complete charge cycles in 6 h (4 runs)
    360.2 min  PASS  start at 50.0 min: 50 s after B2 < T_cs - 2 (allowed 0..60 s)

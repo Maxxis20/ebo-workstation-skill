@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 6.00 h (day 0), T_out sine (-8, 0), units ('HP01',), hot water False, peak False, disinfection False, stage-3 functions False
     10.7 min  PASS  warp 1 around the event
     11.7 min  PASS  stop after brine out < -5 degC: 61 s (allowed 60..80 s)

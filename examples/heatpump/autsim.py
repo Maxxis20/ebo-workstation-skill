@@ -19,19 +19,23 @@ Semantics assumed (each a point to confirm on the server; README "Offline model 
   - PIDA: velocity form u += G * (de + e * dt / Ti), e = SP - MV, limits UMin..UMax; mode 0 follows TSg,
     2 UMax, 3 UMin;
   - FILT: first order, y += (x - y) * dt / T, from 0; SR: set / reset, both together stops the run; DELAY: on / off delay;
-  - SHR takes D while c is true, holds otherwise; CURVE interpolates and clamps; ALARM passes its input;
+  - SHR takes D while c is true, holds otherwise, and shows a new sample one cycle later (measured on a server). Until 2027-01-01
+    it showed it in the same cycle here; EBO_SHR_DELAY=0 in the environment gives that back; CURVE interpolates and clamps; ALARM passes its input;
   - a wire loop through an SR latch, a PIDA or a FILT is cut where the search closes it: one block in it reads the cycle before;
   - a hierarchical function block is laid flat; PIDP is taken as a PIDA, RAMP as a rate limit both ways; HYST, TRIG and ACCUM as the
     editor help describes them (none of these five compared with the server);
   - a binding delivers the source's value of the cycle before.
 """
-import math, os, re, sys
+import math, multiprocessing, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts"))
 from ebox import parse_aut                                    # noqa: E402
 from aut import expr_inputs                                   # noqa: E402
 
 DELAY = {"DELR", "DELB", "DELI"}
+SHR_DELAY = os.environ.get("EBO_SHR_DELAY") != "0"
+if not SHR_DELAY and multiprocessing.parent_process() is None:
+    print("WITHOUT THE DELAY OF THE HOLD BLOCK (EBO_SHR_DELAY=0): an SHR shows a new sample in the same cycle; a server shows it one cycle later\n")
 
 
 # ---- expressions ---------------------------------------------------------------------------------------------------
@@ -257,8 +261,11 @@ class Code:
                 L.append(f"  v[{i}] = s['d'][{i}]")
                 tail.append(f"  s['d'][{i}] = {src(i, 0)}")
             elif t in ("SHR", "SHB", "SHI"):
-                L.append(f"  if _t({src(i, 1)}): s['h'][{i}] = {src(i, 0)}")
-                L.append(f"  v[{i}] = s['h'][{i}]")
+                take = f"  if _t({src(i, 1)}): s['h'][{i}] = {src(i, 0)}"
+                if SHR_DELAY:                                     # as on a server: the output shows what was held before this cycle's take
+                    L.append(f"  v[{i}] = s['h'][{i}]"); tail.append(take)
+                else:
+                    L.append(take); L.append(f"  v[{i}] = s['h'][{i}]")
             elif t in ("MIN", "MAX"):
                 L.append(f"  v[{i}] = {t.lower()}({src(i, 0)}, {src(i, 1)})")
             elif t in ("RO", "BO", "ALARM", "HFAI", "HFDI", "HFAO", "HFDO"):

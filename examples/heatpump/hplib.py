@@ -196,12 +196,13 @@ class P:
     def pi(self, sp, mv, kp, ti, umin, umax, run, track, name, module, reverse=False, unit="%"):
         """Velocity-form PI on plant time that tracks its FINAL command: u = clamp(u_prev + Kp (de + e dt / Ti)),
         e = SP - MV (reverse: MV - SP). Not running: the output is `track` (a signal), and the next start
-        continues from it without a bump. kp, ti, umin, umax are signals."""
+        continues from it without a bump. kp, ti, umin, umax are signals. A ti of 0 or less, or not a number, stops the
+        integral part (X/0 = X on a server: 0 gave the fastest one)."""
         M = module
         e = self.xr("B-A" if reverse else "A-B", {"A": sp, "B": mv}, f"{name}_E", M, "K", public=False)
         ep = self.prev(e, 0, M)
         up = self.blk("DELR", "", [0], module=M, public=False)
-        du = self.xr("A*(B-C+B*D/E)", {"A": kp, "B": e, "C": ep, "D": self.dt, "E": ti}, "", M, public=False)
+        du = self.xr("A*(B-C+(E>0?B*D/E:0))", {"A": kp, "B": e, "C": ep, "D": self.dt, "E": ti}, "", M, public=False)
         raw = self.xr("A+B", {"A": up, "B": du}, "", M, public=False)
         # written so that a raw value that is not a number gives umin: it would stay in the memory
         y = self.xr("s?(A>B?(A<C?A:C):B):D", {"A": raw, "B": umin, "C": umax, "D": track, "s": run}, name, M, unit)

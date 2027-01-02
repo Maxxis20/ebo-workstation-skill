@@ -1,0 +1,40 @@
+An integral time of 0, -5 or not-a-number written into a settled loop. Offline interpreter with the plant models, not EBO.
+off = largest distance of the output from the P part alone; swing = highest - lowest in the last 10 min before the old value is back; step = when it is written back; all in %
+
+loop                    written      this program:  off    swing   step         older one:  off    swing   step   verdict
+room heating                  0                     0.0      3.6    0.0                    54.3    100.0    0.0   pass / FAIL
+room heating                 -5                     0.0      3.6    0.0                    45.5      3.6    0.1   pass / FAIL
+room heating                nan                     0.0      3.6    0.0                      no number any more   pass / FAIL
+room cooling                  0                     0.0      3.2    0.0                    64.3    100.0    0.0   pass / FAIL
+room cooling                 -5                     0.0      3.2    0.0                   100.0    100.0    0.6   pass / FAIL
+room cooling                nan                     0.0      3.2    0.0                      no number any more   pass / FAIL
+apartments supply             0                     0.0      0.0    0.0                    64.6    100.0    0.0   pass / FAIL
+apartments supply            -5                     0.0      0.0    0.0                   100.0      0.0    1.6   pass / FAIL
+apartments supply           nan                     0.0      0.0    0.0                      no number any more   pass / FAIL
+apartments hot water          0                     0.0      0.0    0.1                     2.9      0.0    0.0   pass / FAIL
+apartments hot water         -5                     0.0      0.0    0.1                    32.2      0.0    0.6   pass / FAIL
+apartments hot water        nan                     0.0      0.0    0.1                      no number any more   pass / FAIL
+apartments fan                0                     0.0      0.0    0.1                     2.8      0.0    0.0   pass / FAIL
+apartments fan               -5                     0.0      0.0    0.1                    73.3      0.0    1.2   pass / FAIL
+apartments fan              nan                     0.0      0.0    0.1                      no number any more   pass / FAIL
+stair fan                     0                     0.0      0.0    0.2                     2.5      0.0    0.0   pass / FAIL
+stair fan                    -5                     0.0      0.0    0.2                     2.5      0.0    0.0   pass / FAIL
+stair fan                   nan                     0.0      0.0    0.2                     2.5      0.0    0.0   pass / FAIL
+
+Heat pump plant, inputs held still with an error: output 1 min and 10 min after the value was written
+heat pump, mixing valve     default   this program:  18.04  38.29   older one:  18.04  38.29
+heat pump, mixing valve           0   this program:  15.75  15.75   older one: 100.00 100.00
+heat pump, mixing valve          -5   this program:  15.75  15.75   older one:   0.00   0.00
+heat pump, mixing valve         nan   this program:  15.75  15.75   older one:   0.00   0.00
+heat pump, pump speed       default   this program:   0.80   0.80   older one:   0.80   0.80
+heat pump, pump speed             0   this program:   0.80   0.80   older one:   0.80   0.80
+heat pump, pump speed            -5   this program:   0.80   0.80   older one:   2.40   2.40
+heat pump, pump speed           nan   this program:   0.80   0.80   older one:   0.80   0.80
+
+Heat pump plant: peak heat stages called by a growing deficit, by `DM_Step`
+  default   this program: 3 stages (deficit held at -601 K min, units running 1)   older one: 3 stages (deficit held at -601 K min, units running 1)
+        0   this program: 3 stages (deficit held at -601 K min, units running 1)   older one: 2 stages (deficit held at -301 K min, units running 1)
+       -5   this program: 3 stages (deficit held at -601 K min, units running 1)   older one: 0 stages (deficit held at -291 K min, units running 1)
+      nan   this program: 3 stages (deficit held at -601 K min, units running 1)   older one: nan stages (deficit held at nan K min, units running nan)
+this program: 0 of 24 fail
+older one: 18 of 24 fail

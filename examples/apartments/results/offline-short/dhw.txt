@@ -1,25 +1,25 @@
-    1.3s  set 116 values
-    1.3s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
-    1.3s  PASS  start: lowest return 55.4, no alarm
-    1.3s  set {'Substation/SubSim/Test/Loss_AN': 6}
-    1.3s  PASS  riser A-N at 52: legionella alarm (1 h, return lag 5 min): after 61.0 min (allowed 60.0 min .. 91.0 min)
-    1.3s  PASS  52 degC is above 50: no high-priority alarm
-    1.3s  set {'Substation/SubSim/Test/Loss_AN': 2.4}
-    1.3s  PASS  riser back: alarm clears
-    1.3s  set {'Substation/SubSim/Test/Loss_AN': 10}
-    1.3s  PASS  riser A-N at 48: high-priority legionella alarm (30 min): after 36.0 min (allowed 30.0 min .. 46.0 min)
-    1.3s  set {'Substation/SubSim/Test/Loss_AN': 2.4}
-    1.3s  set {'Substation/Sub/DHW/Dis_Start': 1}
-    1.3s  set {'Substation/Sub/DHW/Dis_Start': 0}
-    1.4s  PASS  disinfection passes in 31.0 min (log row): result 1 (1 pass), count 1.0
-    1.4s  PASS  every return above 60 (lowest return peak 61.3)
-    1.4s  PASS  log row: start 45.68 h, end 46.20 h, lowest return 61.3
-    1.4s  PASS  state shown as running while active (scald warning)
-    1.4s  set {'Substation/SubSim/Test/Stuck_CS': 1}
-    1.4s  set {'Substation/Sub/DHW/Dis_Start': 1}
-    1.4s  set {'Substation/Sub/DHW/Dis_Start': 0}
-    1.4s  PASS  stuck riser: disinfection ends at its 2 h limit: after 2.02 h (allowed 116.0 min .. 2.05 h)
-    1.4s  PASS  result fail (2): 2
-    1.4s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+    2.9s  set 116 values
+    3.0s  short delays in force: {'Apt/Set/Missing_Time': 7200, 'Apt/Set/Cold_Delay': 3600, 'Apt/Set/Warm_Delay': 3600, 'Apt/Set/RH_Peak_Delay': 7200, 'Apt/Set/Flat_Time': 3600, 'Substation/Sub/TV1/TRP_Delay': 1800}
+    3.0s  PASS  start: lowest return 55.4, no alarm
+    3.0s  set {'Substation/SubSim/Test/Loss_AN': 6}
+    3.0s  PASS  riser A-N at 52: legionella alarm (1 h, return lag 5 min): after 61.0 min (allowed 60.0 min .. 91.0 min)
+    3.0s  PASS  52 degC is above 50: no high-priority alarm
+    3.0s  set {'Substation/SubSim/Test/Loss_AN': 2.4}
+    3.0s  PASS  riser back: alarm clears
+    3.0s  set {'Substation/SubSim/Test/Loss_AN': 10}
+    3.0s  PASS  riser A-N at 48: high-priority legionella alarm (30 min): after 36.0 min (allowed 30.0 min .. 46.0 min)
+    3.0s  set {'Substation/SubSim/Test/Loss_AN': 2.4}
+    3.0s  set {'Substation/Sub/DHW/Dis_Start': 1}
+    3.0s  set {'Substation/Sub/DHW/Dis_Start': 0}
+    3.0s  PASS  disinfection passes in 31.0 min (log row): result 1 (1 pass), count 1.0
+    3.0s  PASS  every return above 60 (lowest return peak 61.3)
+    3.0s  PASS  log row: start 45.68 h, end 46.20 h, lowest return 61.3
+    3.0s  PASS  state shown as running while active (scald warning)
+    3.0s  set {'Substation/SubSim/Test/Stuck_CS': 1}
+    3.0s  set {'Substation/Sub/DHW/Dis_Start': 1}
+    3.0s  set {'Substation/Sub/DHW/Dis_Start': 0}
+    3.1s  PASS  stuck riser: disinfection ends at its 2 h limit: after 2.02 h (allowed 116.0 min .. 2.05 h)
+    3.1s  PASS  result fail (2): 2
+    3.1s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
 cycles 809 (= 13 min real time on the server)
 dhw: PASSED

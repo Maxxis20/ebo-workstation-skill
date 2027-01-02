@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code 78f8f4b6
+bench: Offline (autsim.py, not EBO), code 26060aa5+
 good sensors: supply at the lowest -0.05 K, 0 min below -2 K (a, both units); -2.71 K, 7 min (b, lead faulted); -3.66 K, 196 min (both faulted)
 
 PASS  Ctl.HP01_TCi                 gone  a  

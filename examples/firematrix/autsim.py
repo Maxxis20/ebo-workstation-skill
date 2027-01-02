@@ -18,16 +18,20 @@ Semantics assumed (each a point to confirm on the server; README "Offline model 
     X/0 = X (measured on a server); XPI truncates;
   - PIDA: velocity form u += G * (de + e * dt / Ti), e = SP - MV, limits UMin..UMax; mode 0 follows TSg,
     2 UMax, 3 UMin;
-  - SHR takes D while c is true, holds otherwise; CURVE interpolates and clamps; ALARM passes its input;
+  - SHR takes D while c is true, holds otherwise, and shows a new sample one cycle later (measured on a server). Until 2027-01-01
+    it showed it in the same cycle here; EBO_SHR_DELAY=0 in the environment gives that back; CURVE interpolates and clamps; ALARM passes its input;
   - a binding delivers the source's value of the cycle before.
 """
-import math, os, re, sys
+import math, multiprocessing, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts"))
 from ebox import parse_aut                                    # noqa: E402
 from aut import expr_inputs                                   # noqa: E402
 
 DELAY = {"DELR", "DELB", "DELI"}
+SHR_DELAY = os.environ.get("EBO_SHR_DELAY") != "0"
+if not SHR_DELAY and multiprocessing.parent_process() is None:
+    print("WITHOUT THE DELAY OF THE HOLD BLOCK (EBO_SHR_DELAY=0): an SHR shows a new sample in the same cycle; a server shows it one cycle later\n")
 
 
 # ---- expressions ---------------------------------------------------------------------------------------------------
@@ -222,8 +226,11 @@ class Code:
                 L.append(f"  v[{i}] = s['d'][{i}]")
                 tail.append(f"  s['d'][{i}] = {src(i, 0)}")
             elif t in ("SHR", "SHB", "SHI"):
-                L.append(f"  if _t({src(i, 1)}): s['h'][{i}] = {src(i, 0)}")
-                L.append(f"  v[{i}] = s['h'][{i}]")
+                take = f"  if _t({src(i, 1)}): s['h'][{i}] = {src(i, 0)}"
+                if SHR_DELAY:                                     # as on a server: the output shows what was held before this cycle's take
+                    L.append(f"  v[{i}] = s['h'][{i}]"); tail.append(take)
+                else:
+                    L.append(take); L.append(f"  v[{i}] = s['h'][{i}]")
             elif t in ("MIN", "MAX"):
                 L.append(f"  v[{i}] = {t.lower()}({src(i, 0)}, {src(i, 1)})")
             elif t in ("RO", "BO", "ALARM"):

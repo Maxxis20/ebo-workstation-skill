@@ -11,6 +11,7 @@ summary.txt (local only, not in the public copy).
 
 Tests:  stage 1 (one damper):  D1 D2 D3 D4 D5 D6 D7          `d` runs them all
         whole plant:           T1 .. T11, T7S (schedule)        `t` runs them all
+        `D1 --no-wait` (offline): D1 as it was until 2027-01-01, without the wait for the hold block; kept in D1-no-wait.txt, it FAILS
         stretch (stair pressurisation): ST1 ST2                  `s` runs them; `all` runs everything
 Timing: a delay is judged with a lower AND an upper bound; a stimulus is timed from the moment it is read back
 (the damper's own command change for travel times, as the brief defines them).
@@ -19,6 +20,7 @@ import csv, hashlib, json, os, shutil, subprocess, sys, time
 from benchlib import Offline, HERE, EFF
 
 LIVE = "--live" in sys.argv
+NO_WAIT = "--no-wait" in sys.argv
 LIVE_EARLY, LIVE_LATE = 10, 75          # live windows: the trace lag plus one snapshot round (60 s), not the program timing
 OUT = os.path.join(HERE, "results", "live" if LIVE else "offline")
 os.makedirs(OUT, exist_ok=True)
@@ -259,10 +261,12 @@ def cmd_change(t, values, cmd_to, max_s=5):
 
 
 def D1():
-    t = T("D1", "damper"); d_stage(t, closed=True)
+    t = T("D1-no-wait" if NO_WAIT else "D1", "damper"); d_stage(t, closed=True)
     t0 = cmd_change(t, {SD("Mx"): 2}, 1)
     el, _ = t.b.until(lambda s: s[DM(DD, "State/State")] == 2, 70, [DM(DD, "State/State")])
     t.window(None if el is None else el - t0, 43, 47, "D1 OPEN after the open command (45 +- 2 s)")
+    if not LIVE and not NO_WAIT:
+        t.b.run(2)                                                # a hold block shows a new sample one cycle later
     lo = t.b.get(DM(DD, "Travel/Last_Open_T"))
     t.check(43 <= lo <= 47, f"D1 last open time recorded: {lo:.1f} s")
     t.check(t.b.get(DM(DD, "Arb/Source")) == 3, "D1 source = fire matrix (3)")
@@ -863,6 +867,10 @@ if __name__ == "__main__":
                  ([n for n in TESTS if n.startswith("T")] if a in ("t", "all") else []) + \
                  ([n for n in TESTS if n.startswith("ST")] if a in ("s", "all") else []) + \
                  ([a.upper()] if a.upper() in TESTS else [])
+    if NO_WAIT:                        # shows that D1 bites; no result of the set, so no line in the summary
+        if LIVE or names != ["D1"]:
+            sys.exit("--no-wait is for D1 offline")
+        sys.exit(not D1())
     res, record = {}, "--record-trace" in sys.argv
     sets = {}
     for n in names:

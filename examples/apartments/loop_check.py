@@ -14,7 +14,7 @@ In table 2 the two may differ while the start, a hand value or a fault position 
 """
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "heatpump"))
-from autsim import Code, Instance                             # noqa: E402
+from autsim import SHR_DELAY, Code, Instance                             # noqa: E402
 CLK = dict.fromkeys(("HOUR", "MINUTE", "SECOND", "WDAY", "DATE", "MONTH"), 1.0); CLK["TCYC"] = 1.0
 DIR = sys.argv[1] if len(sys.argv) > 1 else HERE
 K = "TS TR TRP TDHW Main_M DHW_M R_AN R_AS R_BN R_BS R_CN R_CS".split()
@@ -47,7 +47,7 @@ def code(d, n):
 def run(L, plain, wrong=None, n=0, event=None, dur=0, after=3600):
     C, S = code(DIR, L["ctl"]), code(HERE, L["sim"])
     pc, ps = ({x.name[i].split("/")[-1]: i for i in x.inputs} for x in (C, S))
-    c, s, out, I, good = Instance(C, "ctl"), Instance(S, "sim"), [], None, None
+    c, s, out, I, good, seen = Instance(C, "ctl"), Instance(S, "sim"), [], None, None, None
 
     def new():
         x = Instance(C, "ctl")
@@ -78,7 +78,8 @@ def run(L, plain, wrong=None, n=0, event=None, dur=0, after=3600):
         C.step(c.v, c.st, c.ext, CLK)
         cmd = {a: c.get(b) for a, b in L["to_sim"].items()}
         if plain:
-            mv = c.ext[pc[L["pin"]]]
+            mv = seen if SHR_DELAY and seen is not None else c.ext[pc[L["pin"]]]      # the program reads it from its hold block, one cycle later
+            seen = c.ext[pc[L["pin"]]]
             good = mv if L["good"][0] <= mv <= L["good"][1] or good is None else good
             e = c.get(L["sp"]) - good
             if "Run" in cmd and not cmd["Run"]:
@@ -105,7 +106,7 @@ def one(job):
     name, kind, x, n = job
     L, bad, meant = LOOPS[name], [], False
     if kind == "wrong":
-        p, q = (off(run(L, z, x, n), run(L, z), 0, n) for z in (0, 1))
+        p, q = (off(run(L, z, x, n), run(L, z), 0, n + SHR_DELAY) for z in (0, 1))
         t = off(run(L, 0, x, n), run(L, 0), 1)
         if name == "supply" and 75 < x <= 120 and n >= 5:       # it stood long enough: the high limit latches, as meant
             meant = run(L, 0, x, n)[-1][0] == 0

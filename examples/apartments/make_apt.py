@@ -62,6 +62,8 @@ def apt():
     # flat line: the value has not moved by Flat_T_Band / Flat_RH_Band for Flat_Time although reports arrive
     # (a stuck sensor that keeps sending). The reference is taken only when the value moves out of the band, so
     # it is never refreshed while the fault is on; the fault clears by itself when the value moves.
+    # Only the time in which reports come counts: while the sensor is silent the timer stands still. It neither calls a sensor stuck that was
+    # only silent, nor forgets a stuck one that drops out now and then (silence.py).
     flat_t, fb_t, fb_rh = pv("Flat_Time", 21600, "s"), pv("Flat_T_Band", 0.05, "K"), pv("Flat_RH_Band", 0.2, "%Rh")
     flats = []
     for q, sig, band in (("T", T, fb_t), ("RH", RHv, fb_rh)):
@@ -69,7 +71,10 @@ def apt():
         moved = r.xb("ABS(A-B)>C", {"A": sig, "B": refp, "C": band}, "", SE, public=False)
         ref = r.hold(sig, moved, "", SE, public=False)
         r.p.wire(ref, refp)
-        flats.append(r.on_delay(r.xb("s&!t", {"s": ready, "t": moved}), flat_t, f"{q}_Flat", SE))
+        tp = r.blk("DELR", "", [0], module=SE, public=False)
+        t = r.xr("s&!t?(u|(B>D)?B:B+C):0", {"s": ready, "t": moved, "u": stale, "B": tp, "C": dt, "D": flat_t}, f"{q}_Flat_T", SE, "s", public=True)
+        r.p.wire(t, tp)
+        flats.append(r.xb("s&!t&(A>=B)", {"s": ready, "t": moved, "A": t, "B": flat_t}, f"{q}_Flat", SE))
     t_bad = r.xb("s|t", {"s": t_rng, "t": flats[0]}, "T_Bad", SE)
     rh_bad = r.xb("s|t", {"s": rh_rng, "t": flats[1]}, "RH_Bad", SE)
     t_ok = r.xb("s&!t&!u", {"s": ready, "t": stale, "u": t_bad}, "T_Valid", SE)

@@ -31,7 +31,7 @@ pressurisation fans `PFA` / `PFB`, door magnets `D1` .. `D4`, lifts `L1`, `L2`, 
 | `make_damper.py` -> `Damper.aut` (85 blocks), `DamperSim.aut` (16), `DStim.aut` (7) | the DAMPER type, its plant model, the stage-1 stand-in for the engine |
 | `make_engine.py` -> `Cause.aut` (267), `Effect.aut` (163), `DTest.aut` (89) | the generic engine (rows, columns), its HMI views (`Cells/D<k>`, `Zones/V<k>`) and the damper test sequencer |
 | `make_plant.py` -> `Plant.aut` (158) | AHUs, fans, doors, lifts, access, duct pressure, the fire panel's test inputs |
-| `stairs.json`, `make_stair.py` -> `Stair.aut` (31), `StairSim.aut` (11) | stretch: stair pressurisation PI per stair and its model |
+| `stairs.json`, `make_stair.py` -> `Stair.aut` (51), `StairSim.aut` (11) | stretch: stair pressurisation PI per stair and its model |
 | `make_binds.py` -> `instances.json`, `binds.json` | 68 program instances with their operator values (the matrix lands here), 633 bindings |
 | `make_hmi.py` -> `Matrix.tgml`, `Overview.tgml`, `Popup.tgml`, `Tests.tgml`, `Firefighter.tgml`, `hmi_binds.json`, `*_preview*.png` | the operator pages (section "HMI"); 1046 graphic bindings |
 | `clone.py` | copies the template effect / damper / stair folders of a Special export with the values of `instances.json`; `--check` compares a read-back |
@@ -40,7 +40,7 @@ pressurisation fans `PFA` / `PFB`, door magnets `D1` .. `D4`, lifts `L1`, `L2`, 
 | `tgml_live_preview.py` | page previews with values (copied from `../confroom`, dashed strokes added) |
 | `make_iot.py` -> `Fire-iot.xml`, `Fire-logs.xml`, `iot.json` | MQTT test harness (commands in, a small trace per test: `TRACE=`) and the event log (205 change-of-value trend logs); imported by `deploy.sh` steps 10 and 11 |
 | `autsim.py` | offline interpreter, copied from `../apartments` and extended: several cycle times on one 0.1 s tick, simulated clock |
-| `stair_one_cycle.py` | offline check: the stair fan second by second after one wrong cycle (known fault below) |
+| `stair_events.py`, `stair_one_cycle.py` | offline checks of the stair fan's loop: 128 cases with wrong cycles beside a plain law; second by second after one wrong cycle, the version before |
 | `benchlib.py`, `test.py` | the benches (offline on `autsim.py`, live over the MQTT harness) and the scripted tests D1..D7, T1..T11, T7S, ST1, ST2; results in `results/offline/` and `results/live/` |
 
 Largest program: `Cause` with 267 blocks (programs of up to about 490 blocks run on a production EBO site: skill
@@ -124,31 +124,22 @@ Log/...                       change-of-value trend logs: the sequence of events
 ## Stretch: stair pressurisation (as built)
 
 Per stair (`stairs.json`; copies `Stairs/<id>/Stair`, `/Sim`): while its stair fan is commanded (`Effects/PFx/Effect
-Out/Cmd`), a PI (PIDA, gain 0.5 %/Pa, Ti 5 s) on the fan speed holds 45 Pa across the closed doors. A door contact
+Out/Cmd`), a PI (expressions, gain 0.5 %/Pa, Ti 5 s) on the fan speed holds 45 Pa across the closed doors. A door contact
 adds +40 % at once, ahead of the PI, and freezes the PI while the door is open (it goes on from its value when the
 door closes: no wind-up to 100 %, which would give 80 Pa). Above 60 Pa (door force) the speed is cut by 2 % per Pa
 over. Alarms: overpressure (> 60 Pa for 5 s), pressure low (< 30 Pa for 60 s, doors closed). Model: p = 80 Pa x
 (speed / 100)^2, / 8 with a door open, first order 3 s, while the fan's run feedback is on (about 75 % for 45 Pa).
-Known limit (by reading, not measured): the PI starts each cycle from its own clamped output, so a limit of 0 or 100 % that acts for one cycle overwrites its integral. At
-75 % speed that takes one wrong pressure reading roughly 125 Pa too high or 42 Pa too low (1 s cycle); smaller errors do not reach a limit.
 
-**Known fault, found 2026-12-30, offline, not repaired: ONE not-a-number pressure reading takes the stair fan's control away for good.** The PI starts each cycle from its own output of the cycle before and the reading has no
-range check, so one such reading leaves not-a-number in its memory, and the speed command stays not-a-number although the readings are right again. Seen offline in the interpreter. The mechanism was measured on a server (7.1.1, 2026-12-30) with `LN(-1)`, which gives not-a-number there and spoils a memory it enters once for good. Whether a sensor or a binding ever delivers such a value is not measured, nor what the fan makes of the command. Two shorter wrong values, beside an undisturbed twin at 75 % and 45 Pa: one cycle (1 s) without the fan command sets the PI back to its start value, up to 16.0 % too slow afterwards, more than 1 % for 32 s, up to
-15.7 Pa too low; one reading of 300 Pa makes the fan up to 25.0 % too fast afterwards (100 %), more than 1 % for 29 s, after 1 s at 0 % (`stair_one_cycle.py`, [results/offline/stair-one-cycle.txt](results/offline/stair-one-cycle.txt)).
-Corrected 2027-01-01: this note said 12.6 and 12.3 %, which was too mild, because the first two seconds after the wrong cycle were left out. *What to do today:* taking the fan command away for one cycle clears it (offline: 74.5 % again after 40 s), but
-nobody will do that in a fire: before the program is used in a building give `DP` a range check, `!((A>=lo)&(A<=hi))`, that holds the last good reading.
+**Repaired (2027-01-01), offline: the stair fan's PI lost its place in one cycle.** It started each cycle from its own output of the cycle before, without a range check. ONE not-a-number reading took the control away for good; settled, one cycle without the run command left the fan
+up to 16.0 % too slow for 32 s, one reading of 300 Pa up to 25.0 % too fast for 29 s (`stair_one_cycle.py`, [results/offline/stair-one-cycle.txt](results/offline/stair-one-cycle.txt)). Now the PI has an integral of its own (`Ctrl/PI_I`). A reading outside -100..1000 Pa, or no number, counts as bad: the speed stays at the integral, without a cut, until a good one comes.
+The fan command has to be away for 5 s before the PI goes back to `Start`, and a start begins from the middle one of three good readings in a row, and waits for them. While a door is open output and integral are held, the output at the middle one of the last three.
+Offline (`stair_events.py`, [results/offline/stair-events.txt](results/offline/stair-events.txt)), 128 cases: the command away or a reading wrong by any amount or no number, for 1 and 3 cycles, settled, around a start, with a door open, as it opens and after it closed, beside a plain PI law: no case is more than
+0.7 % further off than the plain law; in the version before 66 were more than 2 % further off or lost for good (12 of them), at worst by 62 %. A plain law follows a wrong reading too, so settled one reading of 300 Pa still moves the fan by 9 % for 8 s, 15 Pa at most.
+*What it does to a door that closes:* within 2 Pa after 2 s, highest 46 Pa; before, 24 s. In test ST2, with the whole plant, within 3 Pa after 5.6 s (before 23.6 s) and 50.5 Pa at most (before 48.9; the limit is 60). *The price:* a start takes 37 s to come within 2 Pa instead of 35 (23.5 s within 3 Pa after the fan's run feedback instead of 20.5 in test ST1). None of this has run on a server; the program compiles there. The live results below are those of the version before.
+Three wrong readings in a row still count as real.
 
 Make-up air (a damper per side that opens before extract and closes after it) is NOT built: it needs two more
 columns in the matrix and a prerequisite on the extract fans.
-
-Known property: when the last door closes or the fan starts, the PI goes on from the ONE pressure reading before that moment. Offline in the interpreter with the stair
-model, beside an undisturbed twin, that reading 30 Pa wrong as a door closes: fan 15 % off, more than 1 % for 27 to 29 s, pressure up to 9 Pa off. Not measured on a server
-(`wrong_start.py` in the example `confroom`, table in its `results/wrong-start.txt`).
-While a door is open the PI holds its last output, and that rests on the ONE pressure reading before the door opened: 30 Pa wrong there and the PI part is 15 to 18 % off for as long as the
-door is open. The door step hides most of it (the speed is at its limit of 100 %, 3 % lower after a reading 30 Pa too high); in the 30 s after the door closes it shows.
-The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
-waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
-Three wrong readings in a row will still count as real.
 
 ## DAMPER type
 
@@ -273,8 +264,11 @@ The live limits that are wider than a row reads are listed in footnote ².
 | T9 | Z3A / AH2 `-` -> `S`, regenerate -> `.aut` sha256 unchanged, Z3A stops AHU02; restored | PASS | PASS (files; row run offline ⁶) |
 | T10 | during Z1A firefighter extract on Z2A -> X2A opens, X1A closes, EFA runs on; auto -> matrix returns | PASS | PASS |
 | T11 | Z1B during a damper test -> the damper's test aborted within 2 s of the cause, the row runs | PASS (0.2 s) | PASS (no time ²) |
-| ST1 | stretch: Z1A, both stair fans run -> each stair 45 +- 3 Pa within 60 s of its fan's feedback, never > 60 Pa | PASS (20.5 s, max 45 Pa) | PASS (21.8 s; 0.0 s ² ⁸, max 45 Pa) |
-| ST2 | stretch: stair A door opens -> speed +40 % within 2 s, PI held; door closes -> 45 +- 3 Pa within 60 s, <= 60 Pa | PASS (1.1 s; 23.6 s, max 48.9 Pa) | PASS (5.9 s; 12.7 s, max 45 Pa ² ³) |
+| ST1 | stretch: Z1A, both stair fans run -> each stair 45 +- 3 Pa within 60 s of its fan's feedback, never > 60 Pa | PASS (23.5 s, max 45 Pa) | PASS (21.8 s; 0.0 s ² ⁸, max 45 Pa) |
+| ST2 | stretch: stair A door opens -> speed +40 % within 2 s, PI held; door closes -> 45 +- 3 Pa within 60 s, <= 60 Pa | PASS (1.1 s; 5.6 s, max 50.5 Pa) | PASS (5.9 s; 12.7 s, max 45 Pa ² ³) |
+
+D1 offline: since 2027-01-01 the test waits 2 s after OPEN before it reads the recorded time (20 cycles of the damper program, which runs every 0.1 s here; one is needed), because the time passes a hold block (`SHR`), which shows a new sample one cycle later; `autsim.py` does that now, as the server does. Without the wait the test fails: recorded time 0.0 s
+(`python3 test.py D1 --no-wait`, [results/offline/D1-no-wait.txt](results/offline/D1-no-wait.txt)). The limits of the test are unchanged.
 
 ¹ D1..D7 ran live at stage 1 (`deploy.sh --stage1`, one damper driven by `Fire/Stim`) on 2026-12-16, on the Damper
 program before a later change of two signal types of its test path (`Test/Phase` and one internal code XPI -> XPR);

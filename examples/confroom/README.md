@@ -45,8 +45,9 @@ the floor program and the pages do not use it.
 - *Known fault: `deploy_add.sh` deletes only the first interface.* Before you add a room with it, delete `Floor1_IoT2` in WorkStation by hand (and `Floor1_IoT3`, if there is one); what the import
   does with the old one still there was not tried. `deploy.sh` and `set_trace.sh` delete the first two; a third one comes only with more than seven trace clients (420 points) and must always be deleted by hand.
 
-**Known fault, by reading from the measured rule, not run (2026-12-30): an integral time of 0 gives the FASTEST integral, not none.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moves by gain x error in every cycle, as with 1 s. Here that is `Set/Ti` of
-every room (300 s): at the gain of 20 the valve goes from shut to fully open in about 5 s at 1 K, and will very likely hunt. The program does not limit the value. *What to do today:* never set it to 0; for a loop almost without an integral set a large value.
+**Repaired (2027-01-01), offline: an integral time of 0 gave the FASTEST integral.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moved by gain x error in every cycle, as with 1 s. Now a time of 0, a negative one and one that is no number
+stop the integral, and the P part works on. Offline (`ti_zero.py`, [results/ti-zero.txt](results/ti-zero.txt), all loops of this kind in the examples): with `Set/Ti` at 0 the version before swung between 0 and 100 %, heating and cooling; now the
+valve is the P part of the error to 0.1 % and swings with the sensor only, 3.6 % and 3.2 %. Written back, it goes on without a jump. Not run on a server; the program compiles there.
 
 ### The valve loops: repaired, and measured on the server beside a plain law (2026-12-28)
 
@@ -80,11 +81,16 @@ How long this program's valve is off, from the trace (one row in 10 s):
 In the 300 s room this program stays within -0.29 .. +0.70 K; the one before was up to 2.68 K too cold after 3 s of wrong reading.
 Both valves were never open together. The record carries the date but no fingerprint of the program that ran; `Room.aut` was changed once since, on 2026-12-30 (the changeover wait became an operator value).
 
-**The present program on the server**, 14 h on 2026-12-30 and 31 ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), with the sha256 of `Room.aut`; all fingerprints in `results/` are of the file with CRLF line ends, as it was loaded, the file here has LF), the same three loops in rooms of 300 s (wait 30 s) and 30 min (wait 120 s). The rows above come out
+**The version of 2026-12-30 on the server**, 14 h on 2026-12-30 and 31 ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), with the sha256 of `Room.aut`; the fingerprints in `results/` are of the files as they were loaded: with CRLF line ends, unless the record says LF; the file here has LF), the same three loops in rooms of 300 s (wait 30 s) and 30 min (wait 120 s). The rows above come out
 the same within 0.01 K in the 30 min room. New is the change to cooling and back, 3000 W switched on for 2 h and off again: after the switch-off the room is at most 0.91 K colder than with the plain law in the 300 s room and 0.10 K in the 30 min room.
-The server comparison of the wait is against the plain law only: the older program in that run is the one before 27 December, and the version before this one, with its fixed 120 s, was compared offline only.
-**4 of its 16 rows are not judged**, because the trace has a hole there: "one reading 10 K too low" and "3000 W on", in both rooms. Those two are known offline only ([results/twin-offline-20261230.txt](results/twin-offline-20261230.txt)): 0.01 K and 0.85 K too warm at most in the 300 s room, 0.00 K and 0.11 K in the 30 min room.
-The same ten hours in the offline interpreter (`results/twin-offline.txt`) give the same room temperatures within 0.02 K. Cooling (but for the 3000 W of the 14 h run), sensor fault and restart were run offline only:
+The server comparison of the wait is against the plain law only: the older program in that run is the one before 27 December, and the version before that one, with its fixed 120 s, was compared offline only.
+**4 of its 16 rows are not judged**, because the trace has a hole there: "one reading 10 K too low" and "3000 W on", in both rooms. Offline they gave ([results/twin-offline-20261230.txt](results/twin-offline-20261230.txt)): 0.01 K and 0.85 K too warm at most in the 300 s room, 0.00 K and 0.11 K in the 30 min room.
+
+**The present program on the server**, 14 h on 2027-01-01 beside the version before and a plain law, both programs with the same wait ([results/twin-server-20270101.txt](results/twin-server-20270101.txt)): the same three loops, no hole, all 16 rows judged.
+The two programs do the same: the room never differs by more than 0.012 K, the valve by at most 0.3 %, except in 8 rounds of 10 s: 2 % in 7 of them and 14 % in one, where a release or a shut-off came earlier in one program than in the other ([results/twin-server-20270101-rounds.txt](results/twin-server-20270101-rounds.txt) lists them; `twin/judge.py --rounds trace.txt` made it, the trace itself is not shipped).
+The two rows missing above, against the plain law: one reading 10 K too low, 0.01 K and 0.00 K; 3000 W on, 1.07 K and 0.12 K too warm at most (offline 0.85 and 0.11 K). The wrong readings at a take-over, which the new start was made for, are not in this run.
+
+The ten hours of the first run above in the offline interpreter (`results/twin-offline.txt`) give the same room temperatures within 0.02 K. Cooling (but for the 3000 W of the 14 h run), sensor fault and restart were run offline only:
 
 - `loop_events.py`: sun, heating to cooling and back, sensor fault and restart in rooms of 300 s to 24 h: 0 of 20 cases fail. With the program before 10 fail: 8 swing between shut and open for good
   (30 min and 1 h rooms), and 2 (300 s and 15 min rooms) only break the NEW rule that a changeover waits 120 s; they are no fault of that program.
@@ -99,10 +105,10 @@ The same ten hours in the offline interpreter (`results/twin-offline.txt`) give 
 
   | Room | Program before 27 December | No wait | 15 s | 30 s | 60 s | 90 s | 120 s = the version before this one |
   |---|---|---|---|---|---|---|---|
-  | 300 s | 0.56 / 0.44 | 0.09 / 0.12 | 0.52 / 0.40 | **1.32 / 0.89** | 2.89 / 1.89 | 4.37 / 2.87 | 5.74 / 3.82 |
+  | 300 s | 0.56 / 0.44 | 0.11 / 0.12 | 0.52 / 0.40 | **1.32 / 0.89** | 2.89 / 1.89 | 4.37 / 2.87 | 5.74 / 3.82 |
   | 10 min | 0.62 / 0.48 | 0.02 / 0.04 | 0.09 / 0.10 | 0.23 / 0.19 | **0.57 / 0.45** | 1.09 / 0.81 | 1.82 / 1.27 |
   | 15 min | 0.67 / 0.47 | 0.01 / 0.02 | 0.04 / 0.04 | 0.09 / 0.08 | 0.26 / 0.19 | **0.50 / 0.35** | 0.76 / 0.55 |
-  | 30 min | 2.10 / 1.70 (swung) | 0.00 / 0.02 | 0.00 / 0.02 | 0.00 / 0.02 | 0.03 / 0.03 | 0.07 / 0.05 | **0.13 / 0.09** |
+  | 30 min | 2.10 / 1.70 (swung) | 0.00 / 0.03 | 0.00 / 0.03 | 0.00 / 0.03 | 0.02 / 0.03 | 0.07 / 0.05 | **0.12 / 0.09** |
 
   The version before this one (public from 30 December 2026) had a fixed wait of 120 s; run beside this one it gives the 120 s column in every row (column "fixed 120 s" of the record).
   *The price that stays:* a 300 s room with 30 s is still worse at a real change than with the program before 27 December, 1.32 K against 0.56 K.
@@ -130,19 +136,18 @@ The same ten hours in the offline interpreter (`results/twin-offline.txt`) give 
 **The other tests.** The single-room tests have been run on the rebuilt program (`results/`, table under "Tests"). In the first minute after a start the heating valve reached 40 %,
 the opening rate allows 44 % (`results/startup-rebuilt.txt`, one room). The floor tests ran on it as well, with all eight rooms (table under "Floor").
 
-**Known property: a valve loop starts from ONE temperature reading.** After a sensor fault the first good reading is taken as the start, after manual the last reading
-before the change to automatic. If exactly that reading is wrong, the loop starts from a wrong place.
+**Repaired (2027-01-01), offline: a valve loop started from ONE temperature reading.** If exactly that reading was wrong, the loop started from a wrong place. Now a sensor fault ends with the third good reading in a row (`Ctrl/T_Good_N`), the loop waits for that with its valve
+where it stands, and its start error is that of the middle one of these three (`Ctrl/T_Mid`). Nothing read before the fault takes part. The release rule judges the middle one too: before, one wrong reading began its 10 min anew. What is held through a fault is the middle one of the last three, not the last one.
 
-- *Size.* Offline in the interpreter, with the example's room model, beside an undisturbed twin, heating, outdoor -15 degC, valve released at 30 %: one reading 10 K too high
-  after the release shuts the valve, which opens again at its 2 % per s: 26 to 44 % off, more than 1 % for 47 to 56 s, the room up to 0.7 K off. 10 K too low, or 3 K either way, moves nothing (0.3 % at most).
-  Not measured on a server (`python3 wrong_start.py`, table in `results/wrong-start.txt`; the script also covers the loops of the examples beside this one).
-  For those loops some rows do not show what a server does: `../apartments` "sensor back", its supply "manual to auto" and its rows in the table of the last wild reading, and all rows of `../dh-ex2`: the interpreter did not delay their hold block (`SHR`) by the one cycle a server has (found 2027-01-01, see `../apartments/README.md`). This example has no such block; its own rows came out the same with the delay built in (run not shipped).
-- *The last reading before a sensor fault.* A failing sensor often gives a wild value just before it leaves its range. The loop holds that reading for the 5 s until the fault
-  position takes over. Offline as above, outdoor -15 degC, valve at 100 %, last reading 10 K too high: the valve goes to 0 %. With a long outage that lasts 4 s, then `HV_FaultPos` ends
-  it; when the sensor is back after 3 s the valve is more than 1 % off for 52 s and the room up to 1.0 K too cold.
-- The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
-  waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
-  Three wrong readings in a row will still count as real.
+- *Measured offline* (`loop_starts.py`, [results/loop-starts.txt](results/loop-starts.txt)): all loops of this example and of `../apartments`, one wrong reading before, at or after the take-over, both signs, after a short and a long sensor loss, from hand, at a start, each beside a plain PI
+  law and the version before. 480 cases: in 12 the valve is more than 2 % further off than with the plain law or than the same reading costs at any other time, all 12 in this
+  example from hand to automatic; with the version before in 81, by up to 61 %, 12 min and 2.5 K.
+- *What is left.* From hand to automatic one reading that shuts the valve still costs the opening rate of 2 % per s, as it does at any other time: the valve up to 56 % off for up to 2.5 min in heating, 37 % and up to 9 min in cooling, the room up to 0.2 and 0.7 K. **Here this program is slower than the version before:** the valve is off by as much, but longer. Worst case, cooling, the 2nd reading 10 K too low: 522 s against 480 s; the largest difference, the 4th reading 10 K too low: 513 s against 464 s; heating, the 2nd reading 3 K too high: 141 s against 126 s.
+- **Still a known property: the last reading before a sensor fault.** A failing sensor often gives a wild value just before it leaves its range. The loop acts on it in that one second. Offline, outdoor -15 degC, valve at 100 %, last reading 10 K too high: the valve shuts and
+  opens again at 2 % per s. With a long outage that lasts 4 s, then `HV_FaultPos` ends it; when the sensor is back after 3 s the valve is more than 1 % off for 49 s and the room up to 0.9 K too cold (the version before: 52 s, 1.0 K).
+- *Two wrong readings* out of the first three still count as real (`python3 wrong_start.py`, table in `results/wrong-start.txt`): from hand, two readings 10 K too high, 32 % off for 50 s (the version before: 28 %, 48 s).
+- *The price:* after a fault the loop begins two seconds later.
+- These cases have not run on a server. What has, is the program beside the version before in 14 h of other events: the same to 0.012 K in the room ("The present program on the server", above). The single-room and floor results below are those of the version before.
 
 **Known properties, by reading, not measured: what manual heating and a valve fault do not do.**
 
@@ -166,7 +171,8 @@ before the change to automatic. If exactly that reading is wrong, the loop start
 | `slow_room.py` | offline check of the two valve loops in rooms slower than the model, after manual, standby and a restart |
 | `loop_events.py` | offline check of both valve loops through real events beside a plain law |
 | `twin/` | the server run beside a plain law and an older program: `make_twin.py` (its head says how to load it), `run.ps1` (trace), `judge.py` |
-| `wrong_start.py` | offline check of the PI loops of this and the neighbouring examples with one wrong reading at the release (known property above) |
+| `wrong_start.py` | offline check of the PI loops of this and the neighbouring examples with one and more wrong readings at the release |
+| `loop_starts.py`, `ti_zero.py` | offline checks beside the version before: one wrong reading around every take-over, beside a plain law too; an integral time of 0, negative or no number |
 | `trace_rows.py`, `trace_rows_test.py` | the trace as rounds with their own time, holes, late samples; the check of it on made-up traces |
 | `open_inputs.py` | which program inputs no binding feeds, and what a value written there does (offline) |
 | `trace_holes.py`, `trace_holes_test.py` | the search for holes in a trace without time stamps (the results of run 9) |
@@ -227,15 +233,15 @@ Sched, AHU_Run, HV_Fault, CV_Fault), `Meas` (public copies of the measurements f
   an input reads 0 before its binding is live), for 5 s (`<q>_Raw_Bad` -> on-delay). The range checks are written
   `!((A>=lo)&(A<=hi))`, so a not-a-number reading (every comparison false) counts as out of range. `T_OK`,
   `CO2_OK`, `RH_OK` say whether the room counts in the floor aggregates (not faulted and not raw-bad). The loops
-  see `T_Good`, the last good temperature, from the first cycle a reading is bad (before the 5 s debounce ends).
+  see `T_Good` from the first cycle a reading is bad (before the 5 s debounce ends): the middle one of the last three good temperatures.
 - **Flat-line warning** (not a fault): `<q>_Flat` when the value has stayed within one sensor
   resolution (`Flat_Band_T` 0.1 K, `Flat_Band_RH` 0.1 %RH, `Flat_Band_CO2` 1 ppm) for `Flat_Time` (8 h) of
   **occupied** time; the timer counts only in mode 1, the reference is held while the value stays in the band, a
   move takes a new reference and clears it. `Flat_Warn` = any of the three. No safe position, no fallback, still
   counted, not a rogue zone.
 - **Two valve loops as expressions**, not PIDA blocks: `u = G*e + I` with an integral of their own each (section "The valve loops" above). **Bumpless
-  after a temperature fault**: while the reading is held `T_Good` is held and the integral follows the fault position; on the first live cycle it is set once
-  more with the real reading, so the valve goes on from where it stands. (A PIDA version flickered and jumped on a spike on the bench; see
+  after a temperature fault**: while the reading is held `T_Good` is held and the integral follows the fault position; when three
+  good readings in a row have come it is set once more with the middle one of them, so the valve goes on from where it stands. (A PIDA version flickered and jumped on a spike on the bench; see
   `results/*-run3-pida.txt`.)
 - **Start hold**: for the first 20 s after a deploy or a restart (`Up_T`, counted by the program) both automatic
   valves are shut: no fault position and no step while the inputs come alive. The program records its own first
@@ -578,7 +584,7 @@ Room program (`Room/Inputs`, the same in every room):
 
 | Input | Bound to | Check | Over a dead link |
 |---|---|---|---|
-| `T` | room model `Sim/Model/T` (or a sensor) | 5..50 degC, or `T_St` bad | from the first bad cycle the loops see `T_Good` (last good value); after 5 s `T_Bad`: heating at `HV_FaultPos` 30 %, cooling 0, condensation guard on, `T_OK` 0 (out of the floor aggregates), rogue zone, sensor alarm after `Sens_Alm_Delay`, no temperature-deviation alarm. 0 degC is caught |
+| `T` | room model `Sim/Model/T` (or a sensor) | 5..50 degC, or `T_St` bad | from the first bad cycle the loops see `T_Good` (middle one of the last three good values); after 5 s `T_Bad`: heating at `HV_FaultPos` 30 %, cooling 0, condensation guard on, `T_OK` 0 (out of the floor aggregates), rogue zone, sensor alarm after `Sens_Alm_Delay`, no temperature-deviation alarm. 0 degC is caught |
 | `RH` | `Sim/Model/RH` | 1..100 %RH, or `RH_St` bad | after 5 s `RH_Bad`: guard on (cooling 0), RH demand fixed at half the span while occupied (0 otherwise), `RH_OK` 0, rogue zone, sensor alarm. 0 %RH is caught |
 | `CO2` | `Sim/Model/CO2` | 200..5000 ppm, or `CO2_St` bad | after 5 s `CO2_Bad`: CO2 demand fixed at half the span while occupied (0 otherwise), no CO2-high alarm, `CO2_OK` 0, rogue zone, sensor alarm. 0 ppm is caught |
 | `T_St`, `RH_St`, `CO2_St` | `Sim/Model/<q>_St` | none (binary, 1 = bad) | no check: reads 0 = "good"; the value's own range check is then the only guard |

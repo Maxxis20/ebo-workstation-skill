@@ -432,19 +432,21 @@ Extract air compensation: with extract air at 18 °C or below the supply setpoin
 
 ### 4.10 Supply temperature control sequence (module `ST`, HFB `TempSeq`)
 
-One PIDA controller per stage on TE2, so each loop has its own tuning, and one of them in control at a time.
+One PI controller per stage on TE2, written in expressions with an integral of its own, so each loop has its own tuning, and one of them in control at a time.
 
 | Controller | Acts on | Direction | Gain / Ti | In control when |
 |---|---|---|---|---|
-| `ST\HRU_PIDA` | Heat exchanger `SC3_Seq` | heats (cools while `Rotor_Cools`) | `HRU_Gain` 1.5, `HRU_Ti` 45 s | `HRU_Act` |
-| `ST\CCH_PIDA` | Cooling coil used for heating `TV2_Heat_Seq` | heats | `CCH_Gain` 2, `CCH_Ti` 45 s | `CCH_Act` |
-| `ST\HC_PIDA` | Heating valve `TV1_Seq` | heats | `HC_Gain` 1.5, `HC_Ti` 45 s | `HC_Act` |
-| `ST\Cool_PIDA` | Cooling valve `TV2_Cool_Seq` | cools | `Cool_Gain` 2.5, `Cool_Ti` 45 s | `Cool_Act` |
+| `ST\HRU_PI` | Heat exchanger `SC3_Seq` | heats (cools while `Rotor_Cools`) | `HRU_Gain` 1.5, `HRU_Ti` 45 s | `HRU_Act` |
+| `ST\CCH_PI` | Cooling coil used for heating `TV2_Heat_Seq` | heats | `CCH_Gain` 2, `CCH_Ti` 45 s | `CCH_Act` |
+| `ST\HC_PI` | Heating valve `TV1_Seq` | heats | `HC_Gain` 1.5, `HC_Ti` 45 s | `HC_Act` |
+| `ST\Cool_PI` | Cooling valve `TV2_Cool_Seq` | cools | `Cool_Gain` 2.5, `Cool_Ti` 45 s | `Cool_Act` |
 
-All four: ControlInt 1 s, output 0 ... 100 %, `Temp_Derivative_Time` 0 s, `Temp_Dead_Zone` 0.1 K, SP = `Active_SP`,
-mode 1 when in control and 0 otherwise, TSg = the stage output below. A heating controller has MV = TE2 and SP =
-setpoint; a cooling one has the two exchanged, so its output rises when the supply air is too warm. A controller
-that is not in control follows its stage output (0 or 100 %) and takes over from there without a bump.
+All four: every cycle (1 s), output 0 ... 100 %, `u = gain x error + integral` (`ST\<n>_I`). Error = `Active_SP` - TE2 for a
+heating controller, the other way round for a cooling one. `Temp_Dead_Zone` 0.1 K acts on the integral only,
+`Temp_Derivative_Time` 0 s on the output only. The integral is not moved further into a limit, and stands still with an
+integral time of 0 or less. A controller that is not in control follows its stage output (0 or 100 %) and takes over from
+there without a bump, with the error of the middle one of the last three TE2 readings (`Inputs\TE2_Mid`); while three good
+readings in a row are not there (`Inputs\TE2_Three`) the stage output stays where it stands.
 
 ```
 Heat_Active = NOT Season_Mode AND (Operation OR Night_Heating)
@@ -481,10 +483,10 @@ CCH_Act  = Heat_Side AND Stage_CCH AND NOT Stage_HC
 HC_Act   = Heat_Side AND Stage_HC
 Cool_Act = Cool_Side AND Stage_Cool
 
-SC3_Seq      = HRU_Act ? HRU_PIDA : (rotor stage passed ? 100 : 0)
-TV2_Heat_Seq = CCH_Act ? CCH_PIDA : (Stage_CCH AND Stage_HC ? 100 : 0)
-TV1_Seq      = PreHeat_Pulse ? (Heating_Mode ? PreHeat_Valve_HM : PreHeat_Valve) : (HC_Act ? HC_PIDA : 0)     50 / 75 %
-TV2_Cool_Seq = Cool_Act ? Cool_PIDA : 0
+SC3_Seq      = HRU_Act ? HRU_PI : (rotor stage passed ? 100 : 0)
+TV2_Heat_Seq = CCH_Act ? CCH_PI : (Stage_CCH AND Stage_HC ? 100 : 0)
+TV1_Seq      = PreHeat_Pulse ? (Heating_Mode ? PreHeat_Valve_HM : PreHeat_Valve) : (HC_Act ? HC_PI : 0)     50 / 75 %
+TV2_Cool_Seq = Cool_Act ? Cool_PI : 0
 TV2_Seq      = TV2_Heat_Seq + TV2_Cool_Seq        (never both: one valve, warm or chilled water)
 ```
 

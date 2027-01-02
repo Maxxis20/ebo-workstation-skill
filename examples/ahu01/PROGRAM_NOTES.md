@@ -84,8 +84,8 @@ Blocks inside an HFB keep the module of the specification (e.g. `Inputs\Supply_F
 ## 4. Most likely to fail compilation
 
 1. Constant names as parameters of PIDA / PIDP / PRCNT / HYST (proven only for DELAY, FILT, LIMIT, CURVE).
-   Bisect: `--only CoilProtect` (HYST, PIDA), `--only Fan` (PIDP), `--only TempSeq` (PIDA).
-2. Feedback loops through more than one block (stage output -> PIDA TSg and stage latches; Run -> ... -> Critical_Alarm -> Run;
+   Bisect: `--only CoilProtect` (HYST, PIDA), `--only Fan` (PIDP), `--only TempSeq` (expressions only).
+2. Feedback loops through more than one block (stage output -> integral and stage latches; Run -> ... -> Critical_Alarm -> Run;
    SC3_Ctrl -> Eff_En; P1_Fault -> Freeze_Group -> P1). Each group alone has at most the PIDA loops.
 3. ACCUM / SHR / DELI / MINUTE / HOUR / WDAY (`--only DayMean`, `--only PumpCtrl`).
 4. Big HFBs (SensorCheck 16 outputs, FanCtrl 14 inputs) and pin names equal to inner block names (`OT` pin vs

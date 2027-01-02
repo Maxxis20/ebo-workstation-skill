@@ -54,7 +54,15 @@ def build():
     te2b = x(m, "XPR", "TE2B", "A", {"A": te2b_in}, True)
     f2b = x(m, "XPB", "TE2B_FAULT", "!((A>=(-45))&(A<=50))", {"A": te2b}, True)
     sel = x(m, "XPR", "TE2B_SEL", "f?B:A", {"A": te2b, "B": sv(m, "TOUT_FALLBACK", 0), "f": f2b})
-    te2b_f = p.block("FILT", "TE2B_F", ["TOUT_FILT_T"], public=True, module=m); p.wire(sel, te2b_f)
+    # Slow filter, not the block FILT: that one begins at 0 degC (outdoor_start.py). For 20 s after a start, while the inputs come alive, the reading itself; then it
+    # begins at the middle one of the last three readings, is their plain mean until TOUT_FILT_T is over (a wrong or dead value at the start fades as 1 / time), then the first order filter.
+    # A public constant is refused in an expression and in OpR, but not as a limit: LIMIT (0, TOUT_FILT_T) of a big number gives its value.
+    tc, tf = p.block("TCYC", module=m), p.block("LIMIT", "", [0, "TOUT_FILT_T"], module=m); p.wire(p.block("OpR", "", [1e6], module=m), tf)
+    s1, s2, age0, f0 = (p.block("DELR", "", [0], module=m) for _ in range(4)); p.wire(sel, s1); p.wire(s1, s2)
+    mid = x(m, "XPR", "TE2B_MID", "A>B?(B>C?B:(A>C?C:A)):(A>C?A:(B>C?C:B))", {"A": sel, "B": s1, "C": s2})
+    age = x(m, "XPR", "TE2B_AGE", "A+C<T+20?A+C:T+20", {"A": age0, "C": tc, "T": tf}); p.wire(age, age0)
+    te2b_f = x(m, "XPR", "TE2B_F", "D>20+C?B+(M-B)*C/(D-20):(D>20?M:X)", {"B": f0, "C": tc, "D": age, "M": mid, "X": sel}, True)
+    p.wire(te2b_f, f0)
 
     # 2 TC1_DHW
     m = "TC1_DHW"

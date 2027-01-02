@@ -8,7 +8,7 @@ Writes the programs and import files of a folder <server>/VL: for a room of 300 
     N  the room program (../Room.aut)     O  the older one     P  the plain law (Plain.aut)
 every one with its own copy of the room model, all under the same driver `Drv`: outdoor 0 degC; at 3 h ONE wrong reading of +10 K
 (3 s), at 4 h one of -10 K; from 6 h to 8 h outdoor +17 degC (a real warm spell). At 5 h run.ps1 puts every heating valve on 100 % by hand for 180 s.
-From 10 h to 12 h it gives every room 3000 W: heating, cooling and heating again. N waits 30 s between the two in the 300 s room and 120 s in the slow one
+From 10 h to 12 h it gives every room 3000 W: heating, cooling and heating again. N (and O, if it has the value) waits 30 s between the two in the 300 s room and 120 s in the slow one
 (Room/Set/Change_Wait, the time constant / 10 within 30 .. 120 s); the plain law does not wait.
 Trace: MQTT client VL_IoT/Mqtt, one group every 10 s, topics "Server 1/VL/<x><tau>/...". See judge.py. To load: import the written files
 with the driver, load the .aut programs, bind an export of the folder with `assemble`, import it again, start run.ps1 on the server machine.
@@ -70,7 +70,7 @@ def assemble(src, dst):
             d = ET.SubElement(vl, "OI", {"NAME": f"{k}{tau}", "TYPE": "system.base.Folder"})
             for name, o in (("Room", prog[k]), ("Sim", prog[f"Sim{tau}"])):
                 o = copy.deepcopy(o); o.set("NAME", name); d.append(o)
-                if k == "N" and name == "Room":
+                if k in "NO" and name == "Room" and (k == "N" or b"Change_Wait" in ET.tostring(o)):      # older programs without the value: fixed wait
                     set_value(o, "Set", "Change_Wait", WAIT[tau])
     buf = io.BytesIO(); tree.write(buf, encoding="UTF-8", xml_declaration=True)
     text = re.sub(r"(<FileContents\b[^>]*>)([^<]+)(</FileContents>)", r"\1<![CDATA[\2]]>\3", buf.getvalue().decode("utf-8"))

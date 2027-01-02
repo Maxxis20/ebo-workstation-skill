@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 0.00 h (day 0), T_out sine (2, 2), units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
   1439.5 min  PASS  both copies start with the same tank (B1 37.8 and 37.8 degC)
   1439.5 min  PASS  over-charge (cheap) hours [0, 1, 2, 3, 4, 5, 11, 12, 13, 14, 22, 23] (more than 1 min in the hour): every one in the cheapest quarter of the known hours

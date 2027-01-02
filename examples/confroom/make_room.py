@@ -73,14 +73,14 @@ def room():
     # --- sensor checks: a FAULT only from a bad status, out of range or not-a-number (debounced
     #     5 s); a flat line is a maintenance WARNING (no safe position, still counted), judged while occupied
     occd = r.xb("M<1.5", {"M": Mode}, "", C)
-    def flat(x, thr, name):
+    def flat(x, thr, name, raw):
         """Reference held while the value stays within thr of it; the timer counts while it does and the room is
-        occupied; warning when it reaches Flat_Time. A move of thr or more takes a new reference and clears it."""
+        occupied and the sensor delivers good values (a silent one is a fault, no flat line); warning at Flat_Time. A move of thr or more takes a new reference and clears it."""
         ref = r.blk("DELR", "", [-999], module=C, public=False)
         moved = r.xb("ABS(A-B)>=C", {"A": x, "B": ref, "C": thr})
         nref = r.xr("s?A:B", {"s": moved, "A": x, "B": ref}); r.p.wire(nref, ref)
         tp = r.blk("DELR", "", [0], module=C, public=False)
-        t = r.xr("s?0:(u?(B<=D?B+C:B):B)", {"s": moved, "u": occd, "B": tp, "C": r.tcyc(C), "D": Flat_T},
+        t = r.xr("s?0:(u&!v?(B<=D?B+C:B):B)", {"s": moved, "u": occd, "v": raw, "B": tp, "C": r.tcyc(C), "D": Flat_T},
                  f"{name}_Flat_T", C, "s")
         r.p.wire(t, tp)
         return r.xb("A>=B", {"A": t, "B": Flat_T}, f"{name}_Flat", C)
@@ -91,9 +91,18 @@ def room():
     raw, bad, warn = {}, {}, []
     for n, x in (("T", T), ("RH", RHv), ("CO2", CO2)):
         raw[n] = r.xb("s|t", {"s": rng[n], "t": St[n]}, f"{n}_Raw_Bad", C)    # NaN fails every comparison
-        bad[n] = r.on_delay(raw[n], five, f"{n}_Bad", C)
+        if n == "T":
+            # Faulty until three readings in a row are good: the valve loops start from the middle one of them (below), and nothing from before
+            # the fault may take part in it.
+            np_ = r.blk("DELR", "", [0], module=C, public=False)
+            tn = r.xr("s?0:(A<3?A+1:3)", {"s": raw[n], "A": np_}, "T_Good_N", C); r.p.wire(tn, np_)
+            T_Three = r.xb("A>=3", {"A": tn}, "", C)
+            late, bp = r.on_delay(raw[n], five, "T_Bad_Late", C), r.blk("DELB", "", [0], module=C, public=False)
+            bad[n] = r.xb("s|(p&!t)", {"s": late, "p": bp, "t": T_Three}, "T_Bad", C); r.p.wire(bad[n], bp)
+        else:
+            bad[n] = r.on_delay(raw[n], five, f"{n}_Bad", C)
         r.xb("!(s|t)", {"s": bad[n], "t": raw[n]}, f"{n}_OK", C)            # counts in the floor aggregates
-        warn.append(flat(x, Flat_Band[n], n))
+        warn.append(flat(x, Flat_Band[n], n, raw[n]))
     r.xb("a|b|c", {"a": warn[0], "b": warn[1], "c": warn[2]}, "Flat_Warn", C)
     T_Bad, RH_Bad, CO2_Bad = bad["T"], bad["RH"], bad["CO2"]
     # --- inputs over a link that are not room sensors: out of range or not-a-number for 5 s
@@ -106,10 +115,9 @@ def room():
         lk[n] = r.on_delay(r.xb(f"!((A>={lo})&(A<={hi}))", {"A": x}, f"{n}_Range", C), five, f"{n}_Bad", C)
     Link_Bad = r.xb("a|b|c|d", {"a": lk["Flow"], "b": lk["Damper"], "c": lk["T_Sup"], "d": lk["P_Duct"]}, "Link_Bad", C)
     Sens_Bad = r.xb("s|t|u", {"s": T_Bad, "t": RH_Bad, "u": CO2_Bad}, "Sensor_Bad", C)
-    # the loops see the last good temperature from the first moment a reading is out of range
+    # the loops see the last good temperature (the middle one of the last three, below) from the first moment a reading is out of range
     tg_prev = r.blk("DELR", "", [20], module=C, public=False)
     T_Good = r.xr("s|t?B:A", {"s": raw["T"], "t": T_Bad, "A": T, "B": tg_prev}, "T_Good", C, "degC")
-    r.p.wire(T_Good, tg_prev)
     # --- set values -----------------------------------------------------------------------------------------
     Off = r.blk("LIMIT", "", [-3, 3], [(0, Offset)], module=C, public=False)
     Hb = r.xr("M<1.5?A:(M<2.5?B:C)", {"M": Mode, "A": sp["H_Occ"], "B": sp["H_Stby"], "C": sp["H_Unocc"]}, "", C)
@@ -137,6 +145,9 @@ def room():
     # manual, sensor fault, for cooling also the condensation guard and a heating valve open for longer than the changeover wait. A limit,
     # the release rule, the opening rate and the changeover wait act on the valve and leave the integral alone: an earlier form that
     # started each cycle from the final valve command lost it to every one of them (README, "The valve loops").
+    # The start does not hang on one reading (loop_starts.py): its error is that of the middle one of the last three temperatures, and the loop
+    # waits, with its valve where it stands, until three in a row were good. In the cycle of the start the valve stays where it stands.
+    # An integral time of 0 or less, or not a number, stops the integral (X/0 = X on a server: 0 gave the fastest one).
     # Integral: upwards by G*e*dt/Ti while the output is below 100 %, downwards to 0, also while the valve is shut, so a long
     # warm spell empties it. While it is shut more than 1 K too much counts as 1 K: a short wrong reading takes little away. Not a PIDA: on the bench a PIDA whose TSg carried the final command
     # of the cycle before flickered between 0 and ~78 % in a no-demand state (results/spike.txt, run 3).
@@ -158,24 +169,35 @@ def room():
     c_wait = r.xb("s&(A<=0.5)", {"s": h_rec, "A": cvp}, "Cool_Wait", C)
     blocked = r.on_delay(r.xb("A>0.5", {"A": hvp}), wait_t, "Cool_Blocked", C)
     pis, pis_e = [], []
+    t1, t2 = (r.blk("DELR", "", [20], module=C, public=False) for _ in range(2)); r.p.wire(T, t1); r.p.wire(t1, t2)
+    T_Mid = r.xr("A>B?(B>C?B:(A>C?C:A)):(A>C?A:(B>C?C:B))", {"A": T, "B": t1, "C": t2}, "T_Mid", C, "degC")
+    # held for a loss: the middle one too, or a wrong reading right before the loss would stay for its whole length
+    r.p.wire(r.xr("t?M:A", {"A": T_Good, "M": T_Mid, "t": T_Three}, "", C), tg_prev)
+    part = r.xr("B>0?A/B:0", {"A": r.tcyc(C), "B": Ti}, "", C)
     for name, sp_, mv_, vp, cause, wait in (
             ("Heat", Hsp, T_Good, hvp, r.xb("m|t", {"m": hman, "t": T_Bad}), h_wait),
             ("Cool", T_Good, Csp, cvp, r.xb("m|g|b", {"m": cman, "g": cond, "b": blocked}), c_wait)):   # cooling: e = T - C_SP
         e = r.xr("A-B", {"A": sp_, "B": mv_}, f"{name}_E", C, "K"); pis_e.append(e)
         # the cause of the cycle before: in the cycle in which it ends the integral is set once more, with the live reading
-        kp = r.blk("DELB", "", [0], module=C, public=False); r.p.wire(cause, kp)
+        kp = r.blk("DELB", "", [0], module=C, public=False)
+        cause = r.xb("s|(p&!t)", {"s": cause, "p": kp, "t": T_Three}, "", C); r.p.wire(cause, kp)
+        em = r.xr("A-B", {"A": sp_, "B": T_Mid} if name == "Heat" else {"A": T_Mid, "B": mv_}, "", C)
         ip = r.blk("DELR", "", [0], module=C, public=False)
         ei = r.xr("(V<=0)&(B<0-1)?0-1:B", {"V": vp, "B": e}, "", C)      # shut valve: more than 1 K too much counts as 1 K
-        i1 = r.xr("(B>0)&(D*B+A>=100)?A:A+D*B*F/E", {"A": ip, "B": ei, "D": G, "E": Ti, "F": r.tcyc(C)}, "", C)
-        i2 = r.xr("U<20?0:(k?V-D*B:A)", {"U": up, "k": kp, "V": vp, "D": G, "B": e, "A": i1}, "", C)
+        i1 = r.xr("(B>0)&(D*B+A>=100)?A:A+D*B*F", {"A": ip, "B": ei, "D": G, "F": part}, "", C)
+        i2 = r.xr("U<20?0:(k|s?V-D*B:A)", {"U": up, "k": kp, "s": cause, "V": vp, "D": G, "B": em, "A": i1}, "", C)
         i_ = r.xr("A<0?0:(A>100?100:A)", {"A": i2}, f"{name}_I", C, "%")
         r.p.wire(i_, ip)
-        u = r.xr("D*B+A", {"A": i_, "B": e, "D": G}, "", C)
+        u = r.xr("(U>=20)&(k|s)?V:D*B+A", {"U": up, "k": kp, "s": cause, "V": vp, "A": i_, "B": e, "D": G}, "", C)
         u = r.xr("A<0?0:(A>100?100:A)", {"A": u}, f"{name}_PI", C, "%")
         # Release rule: an automatic valve whose loop has no demand (room 0.3 K past its set value for RELEASE_T) closes. Without the
         # time a fast room swings for good: every overshoot shuts the valve (300 s and 150 s room, 0 and 120 s: swings; 300 s: settles).
         # It opens again, after this or anything else, by at most OPEN_RATE % per second: a valve may step closed, never open.
-        rel = r.on_delay(r.xb("A<0-0.3", {"A": e}, "", C), r.blk("OpR", "", [RELEASE_T], module=C, public=False), f"{name}_Release", C)
+        # Judged on the middle one of three readings: one wrong reading began the 10 min anew, and a heating valve that was to close stayed open.
+        # While there are not yet three good ones it stays as judged before.
+        esp = r.blk("DELR", "", [0], module=C, public=False)
+        es = r.xr("t?A:B", {"A": em, "B": esp, "t": T_Three}, "", C); r.p.wire(es, esp)
+        rel = r.on_delay(r.xb("A<0-0.3", {"A": es}, "", C), r.blk("OpR", "", [RELEASE_T], module=C, public=False), f"{name}_Release", C)
         w = r.xr("s|w?0:A", {"A": u, "s": rel, "w": wait}, "", C)
         pis.append(r.xr(f"A>(V+{OPEN_RATE}*F)?V+{OPEN_RATE}*F:A", {"A": w, "V": vp, "F": r.tcyc(C)}, f"{name}_Auto", C, "%"))
     hpid, cpid = pis

@@ -69,7 +69,7 @@ time_s,signal,from,to
 48.2,Fire/DTest/Seq/Test_Abort,0,1
 48.3,Fire/Dampers/S1A/Damper/State/State,3,1
 48.3,Fire/Dampers/S1A/Damper/Test/Phase,1,5
-48.3,Fire/Dampers/S1A/Damper/Test/Verdict,0,3
+48.4,Fire/Dampers/S1A/Damper/Test/Verdict,0,3
 49.1,Fire/Effects/AH2/Effect/Out/Cmd,1,0
 49.1,Fire/Effects/AH2/Effect/Out/State,0,2
 49.1,Fire/Effects/AH2/Effect/Out/Source,0,2

@@ -1,7 +1,7 @@
-    1.3s  set 116 values
-    1.3s  PASS  started at 3.017 h on Sunday
-    1.3s  PASS  log row: start 51.00 = 51.00, result 1
-    1.3s  PASS  Saturday 03:00: no run
-    1.3s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
-cycles 231 (= 4 min real time on the server)
+    9.1s  set 116 values
+    9.1s  PASS  started at 3.017 h on Sunday
+    9.2s  PASS  log row: start 51.00 = 51.00, result 1
+    9.2s  PASS  Saturday 03:00: no run
+    9.2s  PASS  restore read back (116 operator values and test inputs at the task's / generator defaults)
+cycles 232 (= 4 min real time on the server)
 disinf: PASSED

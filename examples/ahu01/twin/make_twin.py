@@ -104,10 +104,8 @@ def assemble(src, dst):
     open(dst, "w", encoding="utf-8", newline="").write(text)
 
 
-if __name__ == "__main__":
-    if sys.argv[1] == "assemble":
-        assemble(*sys.argv[2:]); sys.exit()
-    old, out = sys.argv[1:3]; os.makedirs(out, exist_ok=True)
+def write(old, out):
+    os.makedirs(out, exist_ok=True)
     f = lambda n: os.path.join(out, n)
     shutil.copy(os.path.join(AH, "AHU01.aut"), f("AHUN.aut")); shutil.copy(old, f("AHUO.aut")); shutil.copy(os.path.join(AH, "AHU01-SIM.aut"), f("SIM.aut"))
     driver().save(f("Drv.aut"))
@@ -117,6 +115,11 @@ if __name__ == "__main__":
     c = s.obj(s.obj(None, "iot.IoTInterface", "HT_IoT"), "iot.StandardMQTT", "Mqtt", {
         "URL": "127.0.0.1", "EnableTLS": 0, "Enabled": 1, "ValueFormat": "@(Value)", "ScaleToBaseSIUnit": 0})
     s.mqtt_group(c, "Tr", trace(), event_driven=False, publish_all=True); s.save(f("HT-iot.xml"))
-    import re as _r
     pub = {p["path"] for p in json.load(open(os.path.join(AH, "io.json")))["states"]}
     print(len(binds()), "bindings,", len(trace()), "points traced; not in io.json's states:", [x for x in trace() if "/AHU/" in x and x.split("/AHU/")[1] not in pub][:6])
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "assemble":
+        assemble(*sys.argv[2:]); sys.exit()
+    write(*sys.argv[1:3])

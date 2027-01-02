@@ -265,7 +265,15 @@ def g_sensorcheck(B):
     for t in use:
         B.need(t + "_raw", k, t)
         off = B.xp(k, "XPB", "!((A>=MinTemp)&(A<=MaxTemp))", {"A": pin[t]})
-        B.produce(t, k.out(t + "_Good", held(B, k, pin[t], off, t + "_Good")), "a")
+        good = held(B, k, pin[t], off, t + "_Good")
+        B.produce(t, k.out(t + "_Good", good), "a")
+        if t == "TE2":
+            # for the start of a stage controller: the middle one of the last three readings, and whether all three were good ones
+            n1 = B.blk(k, "DELR", "", [0]); n = B.xp(k, "XPR", "b?0:(N<3?N+1:3)", {"b": off, "N": n1}); k.wire(n, n1, 0)
+            p1 = B.blk(k, "DELR", "", [0], [(0, good)]); p2 = B.blk(k, "DELR", "", [0], [(0, p1)])
+            mid = B.xp(k, "XPR", "A>B?(B>C?B:(A>C?C:A)):(A>C?A:(B>C?C:B))", {"A": good, "B": p1, "C": p2}, "TE2_Mid", "Inputs", unit=C)
+            three = B.xp(k, "XPB", "N>=3", {"N": n}, "TE2_Three", "Inputs")
+            B.produce("TE2_Mid", k.out("TE2_Mid", mid), "a"); B.produce("TE2_Three", k.out("TE2_Three", three, binary=True), "b")
 
 
 def g_daymean(B):
@@ -529,7 +537,8 @@ def g_tempseq(B):
     h = p.hfb("TempSeq", module="ST")
     P = {}
     for nm, b in (("TE2", 0), ("TE7", 0), ("OT", 0), ("OT_OK", 1), ("bad_TE7", 1), ("Run", 1), ("Season_Mode", 1),
-                  ("Operation", 1), ("Night_Cooling", 1), ("Night_Heating", 1), ("Heating_Mode", 1)):
+                  ("Operation", 1), ("Night_Cooling", 1), ("Night_Heating", 1), ("Heating_Mode", 1),
+                  ("TE2_Mid", 0), ("TE2_Three", 1)):
         P[nm] = h.inp(nm, binary=bool(b))
     p.wire(hm, h, "Heating_Mode")
     for nm in P:
@@ -587,7 +596,11 @@ def g_tempseq(B):
     Lc = B.blk(h, "SR", "Cool_Side", [0], module=S)          # cooling side in control
     Lv = B.blk(h, "SR", "Stage_Cool", [0], module=S)         # cooling valve released
     hsd = B.xp(h, "XPB", "(a|p)&!k", {"a": act, "p": ph, "k": Lc}, "Heat_Side", S)
-    pid = {n: B.blk(h, "PIDA", f"{n}_PIDA", [1, 0, 100, 0], module=S, unit="%") for n in ("HRU", "CCH", "HC", "Cool")}
+    # Each is a PI of its own, u = G*e + I, written as expressions: not a PIDA fed back with the command. That one kept its memory in the
+    # command, so ONE wrong reading of the supply air stayed in the valve (results/one-sample.txt: 60 degC for 1 s opened it from 10 to 61 %).
+    # The integral follows the stage output only while the stage is not in control, and until three readings in a row were good. It starts at the
+    # middle one of these three, with the output where it stands. It never holds more than what puts the output at 0 or 100 %.
+    # Dead zone: on the integral only. Derivative: on the output only. An integral time of 0 or less, or not a number, stops the integral.
     tune = {n: (B.sp(h, "PVR", f"{n}_Gain", g, "", S, "0.1 ... 20"), B.sp(h, "PVR", f"{n}_Ti", t, "s", S, "10 ... 600"))
             for n, g, t in (("HRU", 1.5, 45), ("CCH", 2, 45), ("HC", 1.5, 45), ("Cool", 2.5, 45))}
     # which controller is in control (act) and which outputs are held at 100 % (full)
@@ -599,21 +612,39 @@ def g_tempseq(B):
     v_act = B.xp(h, "XPB", "k&d", {"k": Lc, "d": Lv}, "Cool_Act", S)
     phv = B.xp(h, "XPR", "m?B:A", {"m": hmp, "A": B.ksig(h, "PreHeat_Valve", 75, "%"),
                                    "B": B.ksig(h, "PreHeat_Valve_HM", 50, "%")})
-    sc3 = B.xp(h, "XPR", "e?A:(f?100:0)", {"e": r_act, "A": pid["HRU"], "f": r_full}, "SC3_Seq", S, unit="%")
-    u_cch = B.xp(h, "XPR", "e?A:(f?100:0)", {"e": c_act, "A": pid["CCH"], "f": c_full}, "TV2_Heat_Seq", S, unit="%")
-    tv1 = B.xp(h, "XPR", "p?V:(e?A:0)", {"p": ph, "V": phv, "e": h_act, "A": pid["HC"]}, "TV1_Seq", S, unit="%")
-    u_cv = B.xp(h, "XPR", "e?A:0", {"e": v_act, "A": pid["Cool"]}, "TV2_Cool_Seq", S, unit="%")
+    tc = B.blk(h, "TCYC")
+    err = {"heat": B.xp(h, "XPR", "A-B", {"A": act_sp, "B": te2}, "Sup_E", S, unit="K"), "heat_m": B.xp(h, "XPR", "A-B", {"A": act_sp, "B": P["TE2_Mid"]})}
+    # the rotor and the cooling valve cool: the error changes its sign, so the output rises when the supply air is too warm
+    for a_, b_ in (("", ""), ("_m", "_m")):
+        err["cool" + a_] = B.xp(h, "XPR", "0-A", {"A": err["heat" + b_]})
+        err["rotor" + a_] = B.xp(h, "XPR", "r?B:A", {"r": rc, "A": err["heat" + a_], "B": err["cool" + a_]})
+
+    def stage_pi(n, side, a_, other, name, pre=None):
+        """One stage: its PI while `a_`, else other(u). Returns the stage output. pre = (signal, value): an output forced at the start."""
+        e, em, (g, ti) = err[side], err[side + "_m"], tune[n]
+        vp, ip, ep = (B.blk(h, "DELR", "", [0]) for _ in range(3)); kp = B.blk(h, "DELB", "", [0]); h.wire(e, ep, 0)
+        # not in control; waiting for three good readings; or a memory that is no number
+        ins = {"r": a_, "s": kp, "t": P["TE2_Three"], "A": ip}
+        if pre:
+            ins["u"] = pre[0]
+        cause = B.xp(h, "XPB", "!r|(s&!t)|!(ABS(A)<99999)" + ("|u" if pre else ""), ins); h.wire(cause, kp, 0)
+        begin = B.xp(h, "XPB", "s|k", {"s": cause, "k": kp})
+        part = B.xp(h, "XPR", "B>0?A/B:0", {"A": tc, "B": ti})
+        z = B.xp(h, "XPR", "ABS(E)<D?0:E", {"E": e, "D": dz})
+        i1 = B.xp(h, "XPR", "(E>0)&(G*E+A>=100)|(E<0)&(G*E+A<=0)?A:A+G*F*Z", {"A": ip, "E": e, "F": part, "G": g, "Z": z})
+        i2 = B.xp(h, "XPR", "E>0?(A<0-G*E?0-G*E:A):(A>100-G*E?100-G*E:A)", {"A": i1, "E": e, "G": g})
+        i_ = B.xp(h, "XPR", "v?P-G*M:A", {"v": begin, "A": i2, "G": g, "M": em, "P": vp}, f"{n}_I", S, unit="%"); h.wire(i_, ip, 0)
+        d = B.xp(h, "XPR", "D>0?G*D*(E-P)/T:0", {"D": td, "E": e, "G": g, "P": ep, "T": tc})
+        u = B.xp(h, "XPR", "v?P:G*E+A+D", {"v": begin, "A": i_, "D": d, "E": e, "G": g, "P": vp})
+        u = B.xp(h, "XPR", "A>0?(A<100?A:100):0", {"A": u}, f"{n}_PI", S, unit="%")
+        out = other(u, name); h.wire(out, vp, 0)
+        return out
+    held_at = lambda a_, full: lambda u, name: B.xp(h, "XPR", "e?A:(f?100:0)", {"e": a_, "A": u, "f": full}, name, S, unit="%")
+    sc3 = stage_pi("HRU", "rotor", r_act, held_at(r_act, r_full), "SC3_Seq")
+    u_cch = stage_pi("CCH", "heat", c_act, held_at(c_act, c_full), "TV2_Heat_Seq")
+    tv1 = stage_pi("HC", "heat", h_act, lambda u, name: B.xp(h, "XPR", "p?V:(e?A:0)", {"p": ph, "V": phv, "e": h_act, "A": u}, name, S, unit="%"), "TV1_Seq", (ph, phv))
+    u_cv = stage_pi("Cool", "cool", v_act, lambda u, name: B.xp(h, "XPR", "e?A:0", {"e": v_act, "A": u}, name, S, unit="%"), "TV2_Cool_Seq")
     tv2 = B.xp(h, "XPR", "A+B", {"A": u_cch, "B": u_cv}, "TV2_Seq", S, unit="%")
-    # the rotor and the cooling valve cool: measured value and setpoint change places, so the output rises when the
-    # supply air is too warm
-    r_mv = B.xp(h, "XPR", "r?B:A", {"r": rc, "A": te2, "B": act_sp})
-    r_sp = B.xp(h, "XPR", "r?A:B", {"r": rc, "A": te2, "B": act_sp})
-    for n, mv, spv, a_, out in (("HRU", r_mv, r_sp, r_act, sc3), ("CCH", te2, act_sp, c_act, u_cch),
-                                ("HC", te2, act_sp, h_act, tv1), ("Cool", act_sp, te2, v_act, u_cv)):
-        mode = B.xp(h, "XPI", "a?1:0", {"a": a_})
-        for pin, src in (("MV", mv), ("SP", spv), ("Mode", mode), ("TSg", out), ("G", tune[n][0]), ("Ti", tune[n][1]),
-                         ("Td", td), ("DZ", dz)):
-            h.wire(src, pid[n], pin)
     # stage latches (reset dominant)
     def stage(L, set_raw, set_now, low, res_other):
         sd = B.delay(h, set_raw, up, 0); ld = B.delay(h, low, dn, 0)
@@ -889,12 +920,7 @@ def main():
             print(f"unknown group(s) {bad}; groups: {' '.join(GROUPS)}", file=sys.stderr); return 2
     B = build(only)
     p = B.p
-    # The four stage controllers track the final command of the SAME cycle (no delay block between). The swings that
-    # aut.py's TSg rule comes from were seen with the command of the cycle before, through a DELR. That this is enough is
-    # not proven: README, the swing of the supply air. Exactly these four are let through, any other finding stops the load.
-    known = [f"TempSeq / PIDA ST\\{n}_PIDA: TSg from XPR ST\\{o}," for n, o in
-             (("HRU", "SC3_Seq"), ("CCH", "TV2_Heat_Seq"), ("HC", "TV1_Seq"), ("Cool", "TV2_Cool_Seq"))]
-    chk = [c for c in p.check() if not any(c.startswith(k) for k in known)]
+    chk = p.check()
     fn = os.path.join(a.out, "AHU01_part.aut" if only else "AHU01.aut")
     p.save(fn)
     ov = p.all_overlaps()

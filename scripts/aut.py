@@ -333,10 +333,10 @@ class Program:
             self._demote_shared()
             pub = {n for n, _v, _u, p in self.consts if p}
             for b in self.all_blocks():
-                if b.typ in EXPR:
+                if (b.typ in EXPR or b.typ.startswith("Op")) and b.params:
                     for n in pub:
                         if re.search(r"(?<![A-Za-z0-9_\\])" + re.escape(n) + r"(?![A-Za-z0-9_])", str(b.params[0])):
-                            bad.append(f"{b.typ} {b.full_name}: public constant {n} inside an expression")
+                            bad.append(f"{b.typ} {b.full_name}: public constant {n} inside an expression or a constant block")
         for b in self.blocks:
             if b.typ == "COMENT":
                 continue

@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.0 min  stage: warp 1, start 6.00 h (day 0), T_out 0, units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions False
      3.0 min  PASS  B2 fault 2 s after the open circuit (<= 10 s)
    123.0 min  PASS  charging decided on the substitute B1 - 3 K (largest difference 0.22 K, < 0.3 K: one cycle of binding latency)

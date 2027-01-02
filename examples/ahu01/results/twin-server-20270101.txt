@@ -1,0 +1,32 @@
+AHU01 stage controllers on the server (EBO 7.1.1), run of 2027-01-01, 4.5 h, programs and bindings by `twin/make_stage.py`, judged by `twin/judge_stage.py`.
+N, X = this program; O, Y, W = the version before. N and O get the wrong readings, U and V are their undisturbed copies; every copy has its own plant model. -5 degC outside.
+sha256 of the files as they were loaded. This program, plant models and driver with CRLF line ends (the files here have LF; LF gives AHU01.aut d3caa4cefe40); the version before with LF, as it was published:
+  this program        7634523af8683215cab9f2fed4da8d9fb8d7c8aed44e32261465c4940861c6f3
+  the version before  f9f0e4d9a73c636e58ebc79afb0c221175dfa495bc53028f8dde8368fc1f5644
+  plant model         eee090f606d6d02c37b4dd19c91b21f479f1982b57991d859d6c7faca0f2ba7f
+  driver              74f67755f40591d0551a4c2c4631404af40256c319b1a24c1fee93e21a372592
+trace               648c3e823aaead7e0407fd9b996a773f080aec1c7a46b69c17bb0a266ca8f16c (1619 rounds, longest gap 11 s)
+
+What this run does NOT show:
+- "TE2 = 5" separates nothing: the version before passes too. In the run of 2026-12-30 its valve did move, there only 240 s after the event before, so what was seen then may have been the rest of that one.
+- "a start" separates nothing: the wrong reading fell into the pre-heat pulse, which holds the valve at 75 % in both programs until 210 s after the start.
+- The swing did not come in either program, so this run says nothing about a repair of it.
+- Softer settings (version before, gain 1.0, 200 s) do not swing, but after the start the supply air went up to about 26 and down to about 13.4 degC and was still creeping back 4 h later (15.7 degC at the end, where the other copies stood at 16.3 to 16.4).
+
+1619 rounds, 0 incomplete and dropped
+server - driver time 31 to 16209 s of 16200
+
+wrong reading                                         copy               TV1 %  more than 2 %        supply air K  more than 0.5 K   verdict
+TE2 = 60 for 1, settled                                  N    -0.06 ..   +0.11          0 min    -0.00 ..   +0.04            0 min   pass
+TE2 = 60 for 1, settled                                  O   -14.85 ..  +14.67         52 min    -3.63 ..   +2.51           50 min   FAIL
+TE2 = 5 for 1, settled                                   N    -0.66 ..   +0.48          0 min    -0.16 ..   +0.09            0 min   pass
+TE2 = 5 for 1, settled                                   O    -1.46 ..   +1.34          0 min    -0.36 ..   +0.40            0 min   pass
+a start, TE2 = 60 for 1 after the coil took over         N    -0.83 ..   +1.28          0 min    -0.18 ..   +0.29            0 min   pass
+a start, TE2 = 60 for 1 after the coil took over         O    -1.25 ..   +0.58          0 min    -0.15 ..   +0.15            0 min   pass
+
+Swing, last two hours, set value curve 17.5 / 12 degC
+this program, 1.5 / 45 s       supply air 16.38 .. 16.38 degC   TV1   8.9 ..   8.9 %   no swing           pass
+older program, 1.5 / 45 s      supply air 16.32 .. 16.32 degC   TV1   8.8 ..   8.8 %   no swing           pass
+older program, 1.0 / 200 s     supply air 14.91 .. 15.73 degC   TV1   5.3 ..   7.2 %   no swing           pass
+
+this program: 0 of 3 events fail or are not judged; older program: 1

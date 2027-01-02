@@ -123,7 +123,7 @@ def substation():
     dt = s.warp(Warp, I)
     ready = s.ready(I)
     # --- outdoor: filtered (tau 2 h), 24 h mean from 24 hourly means -------------------------------------------
-    ot_f = s.lag(OT, 7200, 0, "OT_F", O, "degC")
+    ot_f = s.outdoor(OT, -60, 60, 7200, "OT_F", O, ready)
     new_h = s.period_change(Hour_Num, ready, "New_Hour", O)
     one = s.xb("A>-100", {"A": OT}, "", O, public=False)
     hm = s.period_mean(OT, one, new_h, "OT_Hour_Mean", O)
@@ -158,18 +158,19 @@ def substation():
     s.p.wire(hl, hlp)
     # --- supply PI on the primary valve: Kp 2 %/K, Ti 60 s (real time) ---------------------------------------------
     # Supply sensor: out of 0..120 degC (or not a number) = bad. The loop never sees a bad value: its measurement
-    # is the last good one (taken while good); after 5 s (real) of bad the valve goes to TV1_FaultPos. The PI
+    # is the last good one (taken while good); after 5 s (real) of bad the valve goes to TV1_FaultPos,
+    # until three readings in a row are good. The PI
     # tracks the command that really goes to the valve (TSg = last cycle's TV1_Cmd, mode 0 whenever it does not
     # control), so manual, high limit, exercise and fault positions hand back without a jump.
     ts_bad_now = s.xb("!((A>=0)&(A<=120))", {"A": TS}, "TS_Bad_Now", H)
-    ts_bad = s.on_delay(ts_bad_now, 5, "TS_Bad", H, warped=False)
+    ts_bad, ts_three = s.sensor_fault(ts_bad_now, 5, "TS_Bad", H)
     ts_good = s.hold(TS, s.xb("!s", {"s": ts_bad_now}), "TS_Good", H, init=40, unit="degC")
     G, Ti = s.pvr("TV1_Gain", 2, "", H), s.pvr("TV1_Ti", 60, "s", H)
     man, fpos = s.pvr("TV1_Man", -1, "%", H), s.pvr("TV1_FaultPos", 30, "%", H)
     ctl = s.xb("s&!t&!u&(A<0)", {"s": heat, "t": hl, "u": ts_bad, "A": man}, "", H, public=False)
     s.xi("s?1:0", {"s": ctl}, "TV1_Mode", H)
     trk = s.blk("DELR", "", [0], module=H, public=False)     # the final command of the cycle before
-    pid = s.vpi(ts_sp, ts_good, G, Ti, trk, s.xb("!s", {"s": ctl}, "", H, public=False), "TV1_PI", H)
+    pid = s.vpi(ts_sp, ts_good, G, Ti, trk, s.xb("!s", {"s": ctl}, "", H, public=False), "TV1_PI", H, TS, ts_three)
     raw = s.xr("A>=0?A:(s?(u?C:B):(t?D:0))", {"A": man, "B": pid, "C": fpos, "D": ex_v, "s": heat, "t": ex, "u": ts_bad},
                "TV1_Req", H, "%")
     # the high limit acts last, on the value that leaves the program: it beats manual too
@@ -219,11 +220,11 @@ def substation():
     sp_dhw = s.xr("s?A:B", {"s": act, "A": dis_sp, "B": dhw_sp}, "DHW_SP_Act", D, "degC")
     # DHW supply sensor bad -> the primary DHW valve shuts (scald side), PI tracks the shut valve
     tdhw_bad_now = s.xb("!((A>=0)&(A<=120))", {"A": TDHW}, "TDHW_Bad_Now", D)
-    tdhw_bad = s.on_delay(tdhw_bad_now, 5, "TDHW_Bad", D, warped=False)
+    tdhw_bad, tdhw_three = s.sensor_fault(tdhw_bad_now, 5, "TDHW_Bad", D)
     tdhw_good = s.hold(TDHW, s.xb("!s", {"s": tdhw_bad_now}), "TDHW_Good", D, init=55, unit="degC")
     G2, Ti2 = s.pvr("TV2_Gain", 3, "", D), s.pvr("TV2_Ti", 30, "s", D)
     trk2 = s.blk("DELR", "", [0], module=D, public=False)    # the final command of the cycle before
-    pid2 = s.vpi(sp_dhw, tdhw_good, G2, Ti2, trk2, tdhw_bad, "TV2_PI", D)
+    pid2 = s.vpi(sp_dhw, tdhw_good, G2, Ti2, trk2, tdhw_bad, "TV2_PI", D, TDHW, tdhw_three)
     tv2 = s.xr("s?0:A", {"A": pid2, "s": tdhw_bad}, "TV2_Cmd", D, "%")
     s.p.wire(tv2, trk2)
     p2 = s.xb("s", {"s": p2_en}, "P2_Cmd", D)

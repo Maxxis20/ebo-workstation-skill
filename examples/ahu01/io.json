@@ -1245,6 +1245,18 @@
    "meaning": "XPR"
   },
   {
+   "path": "Inputs/TE2_Mid",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "Inputs/TE2_Three",
+   "kind": "binary",
+   "block": "XPB",
+   "meaning": "XPB"
+  },
+  {
    "path": "Inputs/TE3_Good",
    "kind": "analog",
    "block": "XPR",
@@ -1773,30 +1785,6 @@
    "meaning": "XPB"
   },
   {
-   "path": "ST/HRU_PIDA",
-   "kind": "analog",
-   "block": "PIDA",
-   "meaning": "PIDA"
-  },
-  {
-   "path": "ST/CCH_PIDA",
-   "kind": "analog",
-   "block": "PIDA",
-   "meaning": "PIDA"
-  },
-  {
-   "path": "ST/HC_PIDA",
-   "kind": "analog",
-   "block": "PIDA",
-   "meaning": "PIDA"
-  },
-  {
-   "path": "ST/Cool_PIDA",
-   "kind": "analog",
-   "block": "PIDA",
-   "meaning": "PIDA"
-  },
-  {
    "path": "ST/HRU_Act",
    "kind": "binary",
    "block": "XPB",
@@ -1821,7 +1809,37 @@
    "meaning": "XPB"
   },
   {
+   "path": "ST/Sup_E",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "ST/HRU_I",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "ST/HRU_PI",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
    "path": "ST/SC3_Seq",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "ST/CCH_I",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "ST/CCH_PI",
    "kind": "analog",
    "block": "XPR",
    "meaning": "XPR"
@@ -1833,7 +1851,31 @@
    "meaning": "XPR"
   },
   {
+   "path": "ST/HC_I",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "ST/HC_PI",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
    "path": "ST/TV1_Seq",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "ST/Cool_I",
+   "kind": "analog",
+   "block": "XPR",
+   "meaning": "XPR"
+  },
+  {
+   "path": "ST/Cool_PI",
    "kind": "analog",
    "block": "XPR",
    "meaning": "XPR"

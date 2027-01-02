@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 145.50 h (day 6), T_out sine (-8, 4), units ('HP01', 'HP02'), hot water True, peak True, disinfection True, stage-3 functions False
    240.2 min  PASS  window open in every row from 02:00 to 05:00 and in no other (1073 of 1426 rows open, weekday 7 = Sunday, wrong at [])
    240.2 min  PASS  D2 >= 62 degC held 112 min inside the window (>= 60)

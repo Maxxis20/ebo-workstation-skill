@@ -1,4 +1,4 @@
-bench: Offline (autsim.py, not EBO), code ce32bbc
+bench: Offline (autsim.py, not EBO), code ?
      0.2 min  stage: warp 10, start 0.00 h (day 0), T_out 5, units ('HP01', 'HP02'), hot water True, peak True, disinfection False, stage-3 functions True
   1439.5 min  PASS  both copies start with the same tank (B1 35.8 and 35.8 degC)
   1439.5 min  PASS  07-09 (two hours before the expected surplus): no charging above the curve's need (T_cs = T_curve + 3 K; coast mode in 719 of 720 samples, 0 samples over-charging)

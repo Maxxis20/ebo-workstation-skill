@@ -6,7 +6,7 @@ with the requirements and the pass limits this README, the tests and the results
 
 **State**: only stage **S1 ran on the server** (EBO 7.1 Enterprise Server: the site, the substation and its model,
 the building aggregate and one apartment, A11, with its model, the four pages and the pop-up): all six S1 programs
-compile and load. Of the 11 S1 tests, run on the server on 2026-12-31 with the present program, 8 passed, `stale` failed on a known fault of the program (below), and `humid` and `cold` were NOT JUDGED live because the test's reader
+compile and load. Of the 11 S1 tests, run on the server on 2026-12-31 with the present program, 8 passed, `stale` failed on a fault of the program (repaired since, not repeated on the server, below), and `humid` and `cold` were NOT JUDGED live because the test's reader
 lost samples; read afterwards from the kept trace of the same runs, every check of the two passes (EBO column of the test table). Stages **S2..S4**
 (30 apartments, fans) ran **only in the offline simulator** `autsim.py` (NOT EBO, see "Offline model check"); of them
 only the fan program and its model have been loaded on a server, for the comparison of the loops below. Offline, run on
@@ -60,50 +60,52 @@ the valve by at most 0.6 % once the reading is right again; 5 s and more trip th
 minutes.** The supply valve, the hot water valve and the extract fan share one PI (`vpi` in `aptlib.py`). It started each cycle from the
 final command, so a reading that drove the output to a limit for one cycle overwrote what the loop had found. Now it has an integral of its
 own (`TV1_PI_I`, `TV2_PI_I`, `Fan_PI_I`), which follows the final command only for a named cause: manual, high limit, sensor fault, switched
-off. (How it starts after a sensor fault on a server: see "Each PI loop starts from ONE reading" below.) A limit alone leaves it alone. Beside a plain PI law on the same plant models (`loop_check.py`,
+off. A limit alone leaves it alone. Beside a plain PI law on the same plant models (`loop_check.py`,
 [results/offline/loop-check.txt](results/offline/loop-check.txt)), one wrong cycle of 1 s, largest difference afterwards to the same run without it:
 
 | Loop, wrong reading | Before | Now | Plain PI law |
 |---|---|---|---|
 | supply 74 °C | 21.5 % too far open, 262 s | 0.6 % | 0.6 % |
-| supply 0 °C | 27.9 % too far shut, 272 s | 1.0 % too far shut, 2 s | the same |
-| hot water 0 or 20 °C | 68.6 % too far shut (shut), 90 s, water 10.9 K too cold | 1.7 % too far shut, 11 s, 0.1 K | the same |
-| hot water 90 °C | 31.1 % too far open, 46 s, 4.5 K too hot | 3.7 % too far open, 26 s, 0.2 K | the same |
-| fan 1000 Pa | 30.7 % too fast, 119 s | 2.3 % too fast, 7 s | the same |
+| supply 0 °C | 27.9 % too far shut, 273 s | 1.0 % too far shut, 4 s | the same |
+| hot water 0 or 20 °C | 68.6 % too far shut (shut), 93 s, water 11.2 K too cold | 1.7 % too far shut, 12 s, 0.1 K | the same |
+| hot water 90 °C | 31.1 % too far open, 44 s, 4.6 K too hot | 3.7 % too far open, 25 s, 0.2 K | the same |
+| fan 1000 Pa | 30.7 % too fast, 117 s | 2.3 % too fast, 7 s | the same |
 
-The seconds are the time more than 1 % off. Of 69 cases (wrong readings for 1, 2 and 10 cycles; set value steps, sensor lost, hand operation, stop, restart) 0 are more than
+The seconds are the time more than 1 % off. The plain law reads its sensor one cycle late here, as the program does, so what that cycle costs is not in the table. Of 69 cases (wrong readings for 1, 2 and 10 cycles; set value steps, sensor lost, hand operation, stop, restart) 0 are more than
 2 % further off than the plain law, on either side; before the repair it was 29. A start is still no step: with a large error the integral begins
 below 0. The restart is judged on its last 10 minutes only, which hides the fault that follows here.
-A wrong reading that lasts moves a plain PI too: 10 cycles at 90 °C leave the hot water valve up to 31 % too far open for 58 s.
+**A restart costs more than in the version before (since 2027-01-01).** Largest distance to a plain law that keeps its integral, same table for both ([results/offline/loop-check.txt](results/offline/loop-check.txt), version before: [loop-check-published-20270101.txt](results/offline/loop-check-published-20270101.txt)):
 
-**Known fault, found 2026-12-30, offline, not repaired: after a start the heating curve begins at 0 °C outside.** The outdoor temperature goes through a filter of 2 h (`Outdoor/OT_F`), and its memory starts at 0 °C, not at
-the reading. Until it has caught up the supply set value `TV1/TS_SP` is that of a warmer day in the cold (house too cold) and of a colder day in warm weather. It happens whenever the program starts without its memories, for
-instance after it was loaded again. Offline in the interpreter, `Warp` 1, no shift, supply set value in °C:
+| Restart | This program | Version before |
+|---|---|---|
+| supply | valve 35.9 % too far shut, 282 s, 9.2 K too cold | 27.1 %, 277 s, 8.3 K |
+| hot water | 68.6 % too far shut, 97 s, 12.1 K too cold | 68.6 %, 92 s, 11.5 K |
+| fan | 49.3 % too slow, 155 s, 75.6 Pa too low | 49.3 %, 153 s, 72.9 Pa |
 
-| Outdoor | Right | At the start | After 15 min | 2 h | 4 h | 8 h |
-|---|---|---|---|---|---|---|
-| -20 °C | 59 | 41 | 43.1 (16 K too low) | 52.4 (6.6 K) | 56.6 | 58.7 |
-| -10 °C | 50 | 41 | 42.1 | 46.7 | 48.8 | 49.8 |
-| +10 °C | 30 | 41 | 39.7 (10 K too high) | 34.0 | 31.5 | 30.2 |
+Hot water and fan: the loop waits for three good readings, two seconds more, before it begins. Supply: that too, but mainly the curve asks for the right, higher set value at once, and the distance is to a plain law that follows each program's own set value. Beside ONE plain law with the right set value the order turns round
+(a start in `../confroom/results/loop-starts.txt`, second table): this program up to 11.4 K too cold and right at the end, the version before up to 14.8 K, its valve still 2.3 to 2.5 % too far shut in the last 10 of 90 min.
+A wrong reading that lasts moves a plain PI too: 10 cycles at 90 °C leave the hot water valve up to 31 % too far open for 56 s.
 
-*What to do today* (by reading, not tried): `OT_F` is a computed value and cannot be written. Do not load the program again in a cold spell; if it must be, add the missing kelvins by hand with `TV1/Shift_Man`,
-less as the filter catches up, and set it back to 0 after some hours.
+**Repaired (2027-01-01), offline and on the server: after a start the heating curve began at 0 °C outside.** The memory of the outdoor filter (`Outdoor/OT_F`, 2 h) started at 0 °C: at -20 °C the supply set value was 18 K too low at the start, 15.9 K after 15 min, 6.6 K after 2 h, and at +15 °C 16 K too high at the start.
+Now the filter begins at the middle one of the last three readings when the 20 s of the start hold are over, is their running mean until 2 h have passed, and a filter of 2 h after that. After a loss of the outdoor sensor longer than that it begins again the same way; for a shorter one it goes on in part.
+Offline (`outdoor_start.py`, [results/offline/outdoor-start.txt](results/offline/outdoor-start.txt); "right" is the range between a filter that always saw the true temperature and one that begins at it when the readings come alive): from the 5th reading on within 0.6 K in every case but one, also with one wrong
+reading of 40 K among the first ten and with the sensor lost for 12 h (before: 9.5 K, for hours). After a whole minute of zeros at the start it is 1.2 K off after 15 min.
+On the server (7.1.1, 2027-01-01, -5 °C outside, after a fresh load, [results/twin-server-20270101.txt](results/twin-server-20270101.txt)): the curve asks for 45.5 °C, and the supply was at 45.5 °C after 10 min; with the version before at 41.3 °C after 10 min and 43.8 °C after 2 h, just what a filter that starts at 0 °C gives. Other outdoor temperatures, a lost outdoor sensor and wrong first readings ran offline only.
 
-**Known fault, by reading from the measured rule, not run (2026-12-30): an integral time of 0 gives the FASTEST integral, not none.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moves by gain x error in every cycle, as with 1 s. Here that is `TV1/TV1_Ti`
-(60 s), `DHW/TV2_Ti` (30 s) and `Set/Ti` of the fan (20 s). The program does not limit them. *What to do today:* never set them to 0; for a loop almost without an integral set a large value.
+**Repaired (2027-01-01), offline: an integral time of 0 gave the FASTEST integral.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moved by gain x error in every cycle, as with 1 s. Now a time of 0, a negative one and one that is no number
+stop the integral, and the P part works on. Here that is `TV1/TV1_Ti`, `DHW/TV2_Ti` and `Set/Ti` of the fan. Offline with 0 the supply valve swung between 0 and 100 %,
+hot water valve and fan were up to 3 % off the P part; now all three are the P part to 0.1 % (`../confroom/ti_zero.py`, `../confroom/results/ti-zero.txt`). Not run on a server; the programs compile there.
 
-**Known fault: a room sensor that comes back after a long silence counts as stuck.** The check for a value that does not move (`Sensor/T_Flat`) also runs its timer while no report comes, and in that time the held value cannot move.
-*Measured on the server (7.1.1, 2026-12-31, test `stale` with its short times: `Set/Flat_Time` 1 h, test clock 60 times faster):* after about 3 h without a report the reports came back; `Age`, `Stale` and `Missing` were right at once, but `Sensor_Fault` came on and `T_Valid`
-stayed 0 for 30 min of simulated time, until the value had moved more than 0.05 K from the one before the silence (22.07, then 22.05, 22.04, 22.01 °C). Earlier runs of the same test passed: there the first report happened to differ enough.
-*By reading, not run:* with the times as delivered (`Flat_Time` 6 h) it needs a silence longer than 6 h, and the false fault lasts for one or more reports, for as long as the value stays within 0.05 K. The humidity has the same check (0.2 %RH) and the same fault.
-*What the operator sees (by reading, except `Any_Alarm`, measured):* the alarm "Apartment sensor fault: out of range or flat" and its lamp in the pop-up, `Any_Alarm` stays on, while the temperature shown is right.
-*What it does to the room (by reading):* the apartment has no output of its own, so nothing moves there. Its temperature stays out of the building mean (`T_Use` -99, `N_Valid` one less) for that much longer than the silence itself, so the room compensation of the heating curve works without it. If many
-sensors were silent together, for example after a failed radio gateway, and fewer than 60 % are valid (`Comp/Valid_Min`), the compensation stays off (target 0, alarm `Few_Valid`) until enough values have moved.
-*What to do today:* after a long silence, look at the value and its age before you change a sensor. Not repaired in this version.
+**Repaired (2027-01-01), offline: a room sensor that came back after a long silence counted as stuck.** The check for a value that does not move (`Sensor/T_Flat`, `RH_Flat`) ran its timer while no report came.
+*Measured on the server with the version before (7.1.1, 2026-12-31, test `stale`, short times):* after about 3 h without a report the alarm "Apartment sensor fault" came with the first reports and `T_Valid` stayed 0 for 30 min of simulated time, until the value had moved by more than 0.05 K.
+Now the timer stands still while the sensor is silent for more than `Stale_Time` (45 min); it neither counts nor clears. Offline with the times as delivered (`silence.py`, [results/offline/silence.txt](results/offline/silence.txt)), silences of 0.5 h to 60 h, the first value as before, 0.02 K from it or 1 K from it: valid with the
+first report in all 30 cases, before 12 of them showed the fault, 9 for 30 min and 3 (silent for 5.5 h) at the first report only, where the value was valid at once. *The price:* a sensor that really is stuck AND drops out is found later: silent for 8 h after every 2 h of reports, after 21 h instead of 6. The live test `stale` was not repeated with the repaired program.
 
-**Repaired (2026-12-30): after a restart or a stop the extract fan came up too slowly.** The integral of `vpi` had 0 as its lower bound and not what is missing to the fan's minimum of 20 %, so after a restart the fan stood at 20 % for 10 s and was up to 17.5 % too slow.
-Now the bound follows the P part. Offline, at 70, 120 and 160 Pa, after a restart, a stop of 5 min and a lost sensor: no difference to the plain PI law ([results/offline/fan-start.txt](results/offline/fan-start.txt); the program before:
-`fan-start-before.txt`). (Corrected 2027-01-01: for the lost sensor this does not hold on a server, there the fan jumps, see "Each PI loop starts from ONE reading". The run for the restart was made without the one cycle of delay that the hold block has on a server too, so it does not show what a server does. Corrected numbers come with the next version.) On the server ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), with the sha256 of the programs, of the files with CRLF line ends as they were loaded; the files here have LF), difference of the fan command to the plain law:
+**Repaired (2026-12-30): after a restart or a stop the extract fan came up too slowly.** The integral of `vpi` had 0 as its lower bound and not what is missing to the fan's minimum of 20 %, so after a restart the fan stood at 20 % for 10 s and was up to 19.8 % too slow.
+Now the bound follows the P part. Offline, at 70, 120 and 160 Pa, the version of 2026-12-30 beside a plain PI law on the true pressure ([results/offline/fan-start-published-20270101.txt](results/offline/fan-start-published-20270101.txt); the program before it: `fan-start-before.txt`): after a restart up to 3.1 % slower, more than 1 % for up to 10 s;
+after a stop of 5 min within 0.5 %; after a lost sensor it jumped from the pressure held from before the fault: -4, +6 and +14 % off, up to 88 s.
+Since 2027-01-01 the loop waits for three good readings, which takes 2 s, and one cycle more for the hold block: after a restart the fan is up to 6.1 % behind a plain law that starts at once (160 Pa, more than 1 % for 38 s, 5.8 Pa), and up to 1.5 % ahead of one that starts on the third reading ([results/offline/fan-start.txt](results/offline/fan-start.txt)).
+After a stop it is within 0.5 %, after a lost sensor up to 1.4 % off for 4 s. On the server, the version of 2026-12-30 ([results/twin-server-20261230.txt](results/twin-server-20261230.txt), with the sha256 of the programs, of the files with CRLF line ends as they were loaded; the files here have LF), difference of the fan command to the plain law:
 
 | Event | Now | Before |
 |---|---|---|
@@ -114,7 +116,7 @@ Now the bound follows the P part. Offline, at 70, 120 and 160 Pa, after a restar
 In the other events of that run (wrong readings of the three loops, set value step, lost sensors) both versions are within 1.1 % of each other. *The price:* after a wrong pressure reading of 0 Pa for 10 s the fan is up to 1.1 % too slow, before it was 0.7 %.
 
 *The three loops on the server*, the repair of 2026-12-27 beside the program before it and the plain law on three copies of the plant models (run of 2026-12-28, [results/twin-server.txt](results/twin-server.txt), without a fingerprint of the programs;
-the present program is in `twin-server-20261230.txt`).
+the version of 2026-12-30 is in `twin-server-20261230.txt`, the present program in `twin-server-20270101.txt`: after wrong readings of 1 to 10 s hot water valve and fan are within 0.1 % of the version before; the supply is not comparable there, because that one still carried its filter start).
 Difference to the plain law, lowest .. highest, from 3 s after the wrong reading:
 
 | Event | Now, output | plant | Before, output | plant |
@@ -166,7 +168,7 @@ and a false new month, which latched the monthly figures; test `clock`).
 - Sensor age: seconds since the report counter (`Seq`, the LoRaWAN frame counter on a real sensor) last changed.
   `Stale` age > 45 min (`Stale_Time`), `Missing` > 6 h; out of range `!((T>=5)&(T<=40))`, RH 5..100 (a NaN fails
   both comparisons, so it counts as bad); **flat line**: not moved by 0.05 K / 0.2 %RH for 6 h while reports
-  arrive (**after a silence longer than that it trips falsely, see the known fault above**; reference taken only when the value leaves the band, so it is not refreshed while the fault is on; clears
+  arrive (the timer stands still while the value is stale; reference taken only when the value leaves the band, so it is not refreshed while the fault is on; clears
   when the value moves). Battery low < 20 %. `T_Valid = ready & !stale & !bad`. A stale value stays on the input
   (display) but `T_Use = -99` and no statistics or control use it.
 - Window: the highest of four 5-min samples (20 min) minus the present value > 1.5 K -> `Window` for 60 min from
@@ -207,7 +209,7 @@ and a false new month, which latched the monthly figures; test `clock`).
 - `Shift = comp + solar + night` -> `Sub/Inputs/Shift`.
 
 **Substation (`Sub`)**
-- `OT_F` = outdoor through a lag tau 2 h; `OT_24h` = mean of 24 hourly means (shift register, backup); summer when
+- `OT_F` = outdoor through a lag tau 2 h (running mean for the first 2 h); `OT_24h` = mean of 24 hourly means (shift register, backup); summer when
   the full 24 h mean > 17, back < 15.
 - `TS_SP = CURVE(OT_F) + Shift + Shift_Man`, limits 20..70. Curve -26/64, -20/59, -10/50, 0/41, +10/30, +20/20.
 - Supply PIDA (Kp 2 %/K, Ti 60 s). The measurement is the last good TS (held while TS is out of 0..120); after 5 s
@@ -302,7 +304,7 @@ id pointer `/deviceInfo/devEui`), four clients per IoT Interface. The age comes 
 Regenerate for the stage first (`python3 make_substation.py --stage S1; python3 make_building.py --stage S1`:
 `Bldg.aut` and `SubSim.aut` in this folder are the 30-apartment ones), or let `deploy.sh --check-only --stage S1`
 do generation, upload and checks. Order: `Site.aut`, `Sub.aut`, `SubSim.aut`, `Bldg.aut`, `Apt.aut`, `Sim.aut`,
-then (S4) `Fan.aut`, `FanSim.aut`. `Bldg.aut` (696 blocks, 83 kB) and `Apt.aut` (389 blocks) are the big ones.
+then (S4) `Fan.aut`, `FanSim.aut`. `Bldg.aut` (696 blocks, 83 kB) and `Apt.aut` (387 blocks) are the big ones.
 First things to look at in the compiler's answer: `INT(...)` on an expression (only `INT(X)` on a signal was
 compiled before, ahu01), `%` on reals (Site weekday), the size of `Bldg` (696 blocks, 154 RI / BI; the largest
 program compiled so far had 490). Negative literals: after `?`, `:`, `<`, `(` they are in programs that compiled
@@ -344,7 +346,7 @@ The server's own clock was not set to the real date: where a record carries its 
 | # | Test | Pass condition (short) | Offline (autsim) | EBO (live, S1) |
 |---|---|---|---|---|
 | A6 | `clock` | DST on / off (last Sundays of March, October), Monday 1 March, 31 Dec -> Fri 1 Jan, leap day: hour, weekday, date right, new days / months only on a date change; sim clock set to the same date: no new day. Live: the Site clock = the server machine's local time, WDay_Ofs found | passed | passed (hour, date, weekday = the server's local time) |
-| 1 | `stale` | stale seen at age 45..46 min, missing at 6 h (2 h short); consistent at every sample; while stale: value held, T_Use -99, N_Valid 0, no alarm; missing -> alarm; back within 11 min (**this last check passes or fails by the chance of the first value after the silence, see the known fault above**) | passed | **failed**: back after 30.0 min (allowed 21), the known fault above; every other check passed (stale seen at 45.1 min, missing at 2.00 h) |
+| 1 | `stale` | stale seen at age 45..46 min, missing at 6 h (2 h short); consistent at every sample; while stale: value held, T_Use -99, N_Valid 0, no alarm; missing -> alarm; back within 11 min (with the version before the last check passed or failed by the chance of the first value after the silence, repaired above) | passed | **failed**: back after 30.0 min (allowed 21), the fault repaired above, not repeated since; every other check passed (stale seen at 45.1 min, missing at 2.00 h) |
 | 2 | `window` | 2 K drop -> flag within 20 min, off 59..61 min later (1 min resolution), T_Use -99 | passed | passed (flag after 4.2 min, off after 60.0 min) |
 | 3 | `cold` | 19.5 degC: alarm between delay - 10 min and delay + 2 min (6 h; 1 h short); too warm 25.5 the same; none with the heating off | passed | **not judged** live (a hole of 30 s, made by the reader); read afterwards from the kept trace of the same run, by the test's own code with unchanged limits: every check passes (60.0 / 60.0 min of 60; `cold-read-again.txt`) |
 | 4 | `humid` | 2 h at 85 %: none; 65 % -> 7-day alarm at the 7th midnight (-30 min .. +1 h), none before; moisture excess with it (8.6 g/m3); 80 % -> peak alarm after the delay (-10 .. +12 min) | passed | **not judged** live (four holes of 30 s, made by the reader); read afterwards from the kept trace of the same run, by the test's own code with unchanged limits: every check passes (100 min at 85 %: none; 7-day alarm at 164.33 h; moisture 8.6 g/m3; peak after 2.00 h; `humid-read-again.txt`) |
@@ -381,6 +383,22 @@ their input. It cannot show compiler rules, the real PIDA, the editor's executio
 32-bit rounding. It found two real faults while this example was built: the 1 s dead-time chain plus a PI that read
 a two-cycle-old tracking value oscillated (an ordering fault in the first `autsim.py`: delays ran after their
 readers; fixed), and the task's numbers (riser losses, top / end radiators) gave a plant in permanent alarm.
+
+**The hold block (`SHR`) in the offline scripts.** A server shows a new sample one cycle later. This folder's `autsim.py` always did that; `../heatpump/autsim.py`, which the loop scripts here and in `confroom`, `ahu01` and `dh-ex2` use, and `../firematrix/autsim.py` do it since 2027-01-01. `EBO_SHR_DELAY=0` in front of a command gives the old way
+in every script that runs on one of these two, which is every script in the table below and `test.py` of `firematrix`; the output then says so in its first line. It does nothing for this folder's `test.py`, which runs on the `autsim.py` here. The records were made again with the delay, each with one command. `OLD` is the `examples` folder of the version of 2026-12-30, for instance from this repository's history: `mkdir old && git archive b3db446 examples | tar x -C old` (only `make_twin.py` also needs the block catalogue, see `reference/README.md`):
+
+| Record | Folder, command |
+|---|---|
+| `results/offline/fan-start.txt`, `fan-start-published-20270101.txt` | here: `python3 fan_start.py`, `python3 fan_start.py OLD/apartments` |
+| `results/offline/loop-check.txt`, `loop-check-published-20270101.txt`, `wrong-supply.txt` | here: `python3 loop_check.py`, `python3 loop_check.py OLD/apartments`, `python3 wrong_supply.py` |
+| `results/offline/outdoor-start.txt`, `silence.txt` | here: `python3 outdoor_start.py OLD`, `python3 silence.py OLD/apartments/Apt.aut` |
+| `results/sensor-back-offline.txt` | `twin`: `python3 make_twin.py OLD/apartments /tmp/twin`, `python3 sensor_back_offline.py /tmp/twin` |
+| `loop-starts.txt`, `ti-zero.txt` | `../confroom`: `python3 loop_starts.py OLD`, `python3 ti_zero.py OLD` |
+| `wrong-start.txt`, `wrong-start-published-20270101.txt` | `../confroom`: `python3 wrong_start.py`, `python3 wrong_start.py OLD` |
+| `stage-loops.txt`, `one-sample.txt`, `swing-offline.txt` | `../ahu01`: `python3 stage_loops.py OLD/ahu01/AHU01.aut`, `python3 one_sample.py OLD/ahu01/AHU01.aut`, `python3 swing_check.py OLD/ahu01/AHU01.aut` |
+| `stair-events.txt`, `D1-no-wait.txt` | `../firematrix`: `python3 stair_events.py OLD/firematrix/Stair.aut`, `python3 test.py D1 --no-wait` |
+
+`fan-start-before.txt`, `high-limit.txt`, `protect-offline.txt` of `ahu01` and the second table of `wrong-state.txt` of `dh-ex2` compare with the version before 2026-12-30, which is not shipped; `wrong_state.py` without an argument gives the first table.
 
 ## HMI
 
@@ -442,21 +460,18 @@ tiles say "not built", and the fans (S4) show no values.
   their losses (with the task's literal UA_rad the block spread 18.7..25.7 degC and the guard was always on);
   burst limit 24 l/min (the task's "> 25" would never see its own 25 l/min test leak); the building main meter is
   a 0.1 l bus value (1 l pulses cannot show a 3 l/h drip in 15-min buckets).
-- **Each PI loop starts from ONE reading**: the first one after manual, a sensor fault or a switch-on. Offline in the interpreter with the example's own
-  models, beside an undisturbed twin, that one reading wrong: supply valve, 10 K: 20 % off, more than 1 % for 248 to 255 s, supply 5.1 K off;
-  hot water valve, 10 K: up to 30 %, 25 to 51 s, 4.9 K; extract fan, 50 Pa: 10 %, 64 to 83 s, 16 Pa. Not measured on a server
-  (`wrong_start.py` in the example `confroom`, table in its `results/wrong-start.txt`).
-  **Corrected 2027-01-01: after a SENSOR FAULT a server starts these loops differently.** Measured (7.1.1, one run, sensors lost for 10 min, [results/sensor-back-server.txt](results/sensor-back-server.txt)): in the first row of the trace, 4 s after the sensor is back (one row every 10 s), the output has jumped, where the offline
-  runs named here show a start without a jump: hot water valve from 0 to 100 % (the water had cooled to 10 °C), supply valve from 30.0 to 40.7 %, fan from 60.0 to 66.5 %. That is about gain x error, with the first 4 s of control on top: 10.7 % against 2 x 5.1 = 10.2 %, 6.5 % against 0.2 x 30 = 6.0 %, the hot water cut at 100 %.
-  *Why:* the loop reads its temperature or pressure from a sample and hold block (`SHR`), and on a server that block shows a new sample one cycle later (`reference/findings.md`, "An SHR shows its sample one cycle later"). So the start is made on the value held from BEFORE the fault, and the true one comes a cycle later as a step.
-  The interpreter of the scripts named here (`../heatpump/autsim.py`) has no such delay. With it built in, the output follows the server within 1.0 % in all three loops; what the loop controls is up to 1.6 K and 1.6 Pa off in the first row ([results/sensor-back-offline.txt](results/sensor-back-offline.txt)).
-  So the offline numbers named here do not hold on a server for a start after a sensor fault. There a wild LAST reading before the fault counts at the return, instead of a wrong first one after it (by reading, and by offline runs that are not shipped; it did not run on a server). Corrected numbers come with the next version.
-  The start after manual, and a switch-on of the two valve loops, did not run on a server.
-  A wild last reading before the sensor leaves its range is held for 5 s, until the fault position takes over (same script): 10 K wrong, supply valve 22 %, hot water
-  valve 35 % off, 50 Pa wrong, fan 13 % off, for 4 s; when the sensor is back after 3 s, more than 1 % off for up to 16 s, 36 s and 4 s.
-  The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
-  waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
-  Three wrong readings in a row will still count as real.
+- **Repaired (2027-01-01), offline: each PI loop started from ONE reading.** After manual it was the last reading in hand; after a sensor fault, on a server, the last one BEFORE the fault, because the hold block (`SHR`) shows a new sample one cycle later. One reading wrong there (the version before, offline, [../confroom/results/wrong-start-published-20270101.txt](../confroom/results/wrong-start-published-20270101.txt)):
+  supply valve 20 % off for 10 K, up to 260 s, supply up to 5.1 K off; after a loss of 10 min hot water 37 s, 2.2 K; fan, for 50 Pa, 84 s, 17 Pa.
+  Now a sensor fault ends with the third good reading in a row, the loop waits for that with its output where it stands, and starts from the middle one of these three: one wrong reading moves nothing (0.0 % after a sensor loss; `loop_starts.py` and `wrong_start.py` in the example `confroom`).
+  *The price:* it begins later and without a step. Offline, beside a plain law that starts at once, the hot water, which cools fast while its valve is shut, is up to 2.0 K colder on the way back after a loss of 60 s or 30 min (`loop-starts.txt`, second table); supply 0.1 K, fan 1.3 Pa.
+  **On the server the price is higher** (7.1.1, 2027-01-01, sensors lost for 10 min, both programs side by side, [results/twin-server-20270101.txt](results/twin-server-20270101.txt)): the hot water is within 2 K of its old value 104 s after the sensor is back, with the version before after 64 s, and up to 18 K colder than there on the way;
+  the supply 114 s against 64 s, up to 2.4 K colder; the fan within 5 Pa after 84 s against 54 s, up to 10.9 Pa lower (14 s after the sensor is back). The version before opened its valves at once by a step of gain x error (hot water from 0 to 100 %): by the size of the steps it started from the temperature held from before the fault. That step goes the right way and is quick, but it rests
+  on the held temperature: if that one was wrong, the start is wrong by gain x its error. The new program starts on the temperature there is, without a step. Offline the same, output within 1.0 % of the server ([results/sensor-back-offline.txt](results/sensor-back-offline.txt), version before; `twin/make_twin.py`, then `twin/sensor_back_offline.py`); without the delay of the hold block the interpreter did not show it.
+  Two wrong readings out of the first three still count as real, and that moves as much as ONE did in the version before, hot water more (offline, 10 K or 50 Pa wrong, [../confroom/results/wrong-start.txt](../confroom/results/wrong-start.txt)): supply valve 20.0 % off, up to 256 s, 5.1 K; hot water valve 30.0 %, 42 s, 5.0 K; fan 10.0 %, up to 82 s, 16.8 Pa.
+  Where the two come right after a sensor loss this is worse than the version before, which started from the reading before the loss and was off by 0.7 %, 3.6 % and 0.6 % there; it had the same 20.0 % on the supply valve when the wrong ones were the last in hand.
+  **Still a known property:** a wild last reading before the sensor leaves its range is held for 5 s, until the fault position takes over (`wrong_start.py`, as in the version before): 10 K wrong, supply valve 21 %, hot water
+  valve 34 % off, 50 Pa wrong, fan 12 % off, for 4 s; when the sensor is back after 3 s, more than 1 % off for up to 18 s, 36 s and 5 s.
+  The wrong FIRST reading itself has not run on a server. The tables above are those of the versions before; the run of the present program is `results/twin-server-20270101.txt`.
 - **Window test** uses the sensor force (a 2 K step); the heavy room model cools only ~0.9 K/h with a window open.
 - **Monthly report page, per-riser valves, exhaust air heat pump**: not built.
 - **Trends on the water page** (24 h flow, 30 nights of night minimum): no trend element in TGML; buttons open

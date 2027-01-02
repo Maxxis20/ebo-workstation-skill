@@ -1,0 +1,190 @@
+AHU01, one wrong reading of the supply air (1 s) in each stage controller. Offline interpreter with the plant model, not EBO.
+largest difference to the run without it after the wrong reading: valve / rotor %, seconds with more than 1 %, supply air K
+
+in control                 reading    wrong K                      this program                     older program                         plain law   moves   verdict this / older
+rotor heats                settled        -40          +1.3 %   144 s  +0.08 K           +1.3 %   255 s  +0.11 K           +1.3 %   254 s  +0.11 K      0.0   pass / pass
+rotor heats                settled        -10          +0.3 %     0 s  -0.03 K           +0.3 %     0 s  +0.03 K           +0.3 %     0 s  +0.03 K      0.0   pass / pass
+rotor heats                settled        +10          -0.3 %     0 s  -0.03 K           -0.3 %     0 s  -0.03 K           -0.3 %     0 s  -0.03 K      0.0   pass / pass
+rotor heats                settled        +40          +0.5 %     0 s  +0.03 K          +39.0 %  1799 s  +1.12 K           +0.0 %     0 s  -0.00 K      0.0   pass / FAIL
+rotor heats                before         -40          -0.0 %     0 s  -0.00 K          -60.0 %  3598 s  -0.53 K           +0.0 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                before         -10          -0.0 %     0 s  -0.00 K          -15.0 %  3598 s  -0.25 K           +0.0 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                before         +10          +0.0 %     0 s  +0.00 K           +0.1 %     0 s  +0.00 K           +0.0 %     0 s  +0.00 K      0.0   pass / pass
+rotor heats                before         +40          +0.0 %     0 s  +0.00 K           +0.1 %     0 s  +0.00 K           +0.0 %     0 s  +0.00 K      0.0   pass / pass
+rotor heats                1st            -40          -0.0 %     0 s  -0.00 K          -59.9 %  3597 s  -0.53 K           +0.0 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                1st            -10          -0.0 %     0 s  -0.00 K          -14.9 %  3597 s  -0.25 K           +0.0 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                1st            +10          +0.0 %     0 s  +0.00 K           -0.3 %     0 s  -0.00 K           +0.0 %     0 s  +0.00 K      0.0   pass / pass
+rotor heats                1st            +40          +0.0 %     0 s  +0.00 K           -1.3 %  3570 s  -0.02 K           +0.0 %     0 s  +0.00 K      0.0   pass / pass
+rotor heats                2nd            -40          +0.1 %     0 s  +0.00 K          -59.9 %  3596 s  -0.52 K           +0.1 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                2nd            -10          +0.1 %     0 s  +0.00 K          -14.9 %  3596 s  -0.25 K           +0.1 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                2nd            +10          -8.6 %  1046 s  +0.64 K           -8.6 %  1045 s  +0.64 K           -8.4 %  1045 s  +0.64 K      0.0   pass / pass
+rotor heats                2nd            +40          -3.4 %  3596 s  +0.21 K           -3.4 %  3596 s  +0.22 K           -3.4 %  3596 s  +0.21 K      0.0   pass / pass
+rotor heats                3rd            -40          +0.1 %     0 s  +0.00 K          -59.8 %  3595 s  -0.52 K           +0.1 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                3rd            -10          +0.1 %     0 s  +0.00 K          -14.8 %  3595 s  -0.25 K           +0.1 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                3rd            +10          -0.3 %     0 s  -0.00 K           -0.3 %     0 s  -0.00 K           -0.3 %     0 s  -0.01 K      0.0   pass / pass
+rotor heats                3rd            +40          -1.3 %  3578 s  -0.02 K           -1.3 %  3568 s  -0.02 K           -1.3 %  3398 s  -0.02 K      0.0   pass / pass
+rotor heats                4th            -40          +0.1 %     0 s  +0.00 K          -59.7 %  3594 s  -0.52 K           +0.1 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                4th            -10          +0.1 %     0 s  +0.00 K          -14.7 %  3594 s  -0.24 K           +0.1 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                4th            +10          -0.3 %     0 s  -0.00 K           -0.3 %     0 s  -0.00 K           -0.3 %     0 s  -0.01 K      0.0   pass / pass
+rotor heats                4th            +40          -1.3 %  3577 s  -0.02 K           -1.3 %  3567 s  -0.02 K           -1.3 %  3397 s  -0.02 K      0.0   pass / pass
+rotor heats                lost again     -40          +0.0 %     0 s  +0.00 K          -59.9 %  3596 s  -0.52 K           +0.1 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                lost again     -10          +0.0 %     0 s  +0.00 K          -14.9 %  3596 s  -0.25 K           +0.1 %     0 s  +0.00 K      0.0   pass / FAIL
+rotor heats                lost again     +10          +0.0 %     0 s  +0.00 K           -0.7 %     0 s  -0.01 K           -0.3 %     0 s  -0.01 K      0.0   pass / pass
+rotor heats                lost again     +40          +0.0 %     0 s  +0.00 K           -2.7 %  3596 s  -0.03 K           -1.3 %  3399 s  -0.02 K      0.0   pass / pass
+coil with warm water       settled        -40          +1.8 %    44 s  +0.49 K           +1.8 %    46 s  +0.52 K           +1.8 %    46 s  +0.52 K      0.3   pass / pass
+coil with warm water       settled        -10          +0.4 %     0 s  +0.12 K           +0.4 %     0 s  +0.14 K           +0.4 %     0 s  +0.14 K      0.3   pass / pass
+coil with warm water       settled        +10          +0.0 %     0 s  -0.01 K          +18.4 %   393 s  +3.52 K           +0.0 %     0 s  -0.01 K      0.3   pass / FAIL
+coil with warm water       settled        +40          +0.0 %     0 s  -0.01 K          +78.4 %   725 s  +6.14 K           +0.0 %     0 s  -0.01 K      0.3   pass / FAIL
+coil with warm water       before         -40          -0.1 %     0 s  -0.02 K           -0.1 %     0 s  -0.02 K           +0.0 %     0 s  +0.00 K      0.3   pass / pass
+coil with warm water       before         -10          -0.1 %     0 s  -0.02 K           -0.1 %     0 s  -0.02 K           +0.0 %     0 s  +0.00 K      0.3   pass / pass
+coil with warm water       before         +10          +0.1 %     0 s  +0.02 K          +20.0 %   362 s  +2.85 K           +0.0 %     0 s  +0.00 K      0.3   pass / FAIL
+coil with warm water       before         +40          +0.1 %     0 s  +0.02 K          +80.0 %   752 s  +6.01 K           +0.0 %     0 s  +0.00 K      0.3   pass / FAIL
+coil with warm water       1st            -40          +0.0 %     0 s  +0.00 K           +1.8 %    44 s  +0.47 K           +0.0 %     0 s  -0.00 K      0.3   pass / pass
+coil with warm water       1st            -10          +0.0 %     0 s  +0.00 K           +0.4 %     0 s  +0.13 K           +0.0 %     0 s  +0.00 K      0.3   pass / pass
+coil with warm water       1st            +10          +0.1 %     0 s  +0.02 K          +19.9 %   364 s  +2.85 K           +0.0 %     0 s  +0.00 K      0.3   pass / FAIL
+coil with warm water       1st            +40          +0.1 %     0 s  +0.02 K          +79.9 %   755 s  +6.00 K           +0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+coil with warm water       2nd            -40          +1.8 %    44 s  +0.47 K           +1.8 %    44 s  +0.47 K           +1.8 %    43 s  +0.48 K      0.3   pass / pass
+coil with warm water       2nd            -10          +0.4 %     0 s  +0.13 K           +0.4 %     0 s  +0.13 K           +0.4 %     0 s  +0.13 K      0.3   pass / pass
+coil with warm water       2nd            +10          -0.0 %     0 s  -0.01 K          +19.8 %   365 s  +2.85 K           -0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+coil with warm water       2nd            +40          -0.0 %     0 s  -0.01 K          +79.8 %   755 s  +6.00 K           -0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+coil with warm water       3rd            -40          +1.8 %    45 s  +0.47 K           +1.8 %    45 s  +0.46 K           +1.8 %    43 s  +0.48 K      0.3   pass / pass
+coil with warm water       3rd            -10          +0.4 %     0 s  +0.13 K           +0.4 %     0 s  +0.12 K           +0.4 %     0 s  +0.13 K      0.3   pass / pass
+coil with warm water       3rd            +10          -0.0 %     0 s  -0.01 K          +19.7 %   366 s  +2.86 K           -0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+coil with warm water       3rd            +40          -0.0 %     0 s  -0.01 K          +79.7 %   754 s  +5.99 K           -0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+coil with warm water       4th            -40          +1.8 %    45 s  +0.46 K           +1.8 %    45 s  +0.46 K           +1.8 %    44 s  +0.48 K      0.3   pass / pass
+coil with warm water       4th            -10          +0.4 %     0 s  +0.12 K           +0.4 %     0 s  +0.12 K           +0.4 %     0 s  +0.13 K      0.3   pass / pass
+coil with warm water       4th            +10          -0.0 %     0 s  -0.01 K          +19.7 %   367 s  +2.86 K           -0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+coil with warm water       4th            +40          -0.0 %     0 s  -0.01 K          +79.7 %   756 s  +5.99 K           -0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+coil with warm water       lost again     -40          -0.1 %     0 s  -0.01 K           +3.6 %   131 s  +0.86 K           +1.8 %    43 s  +0.48 K      0.3   pass / FAIL
+coil with warm water       lost again     -10          -0.1 %     0 s  -0.01 K           +0.9 %     0 s  +0.25 K           +0.4 %     0 s  +0.13 K      0.3   pass / pass
+coil with warm water       lost again     +10          +0.0 %     0 s  +0.00 K          +19.9 %   363 s  +2.86 K           -0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+coil with warm water       lost again     +40          +0.0 %     0 s  +0.00 K          +79.9 %   756 s  +6.00 K           -0.0 %     0 s  -0.00 K      0.3   pass / FAIL
+heating coil, 0 degC       settled        -40          +1.3 %   229 s  -0.33 K           +1.3 %   115 s  +0.28 K           +1.3 %   115 s  +0.28 K      0.1   pass / pass
+heating coil, 0 degC       settled        -10          -0.6 %     0 s  -0.16 K           +0.3 %     0 s  +0.07 K           +0.3 %     0 s  +0.07 K      0.1   pass / pass
+heating coil, 0 degC       settled        +10          +0.0 %     0 s  -0.00 K           +5.0 %  1243 s  +1.01 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, 0 degC       settled        +40          +0.0 %     0 s  -0.00 K          +50.0 %  3074 s  +6.14 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, 0 degC       before         -40          -0.0 %     0 s  -0.01 K          -59.9 %     1 s  -0.02 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, 0 degC       before         -10          -0.0 %     0 s  -0.01 K          -14.9 %     1 s  -0.02 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, 0 degC       before         +10          -3.8 %  1062 s  -0.80 K           -3.8 %  1070 s  -0.80 K           -2.1 %   551 s  -0.49 K      0.1   FAIL / FAIL
+heating coil, 0 degC       before         +40          -3.8 %  1062 s  -0.80 K           -4.6 %  1264 s  -0.97 K           -2.3 %   661 s  -0.54 K      0.1   FAIL / FAIL
+heating coil, 0 degC       1st            -40          +0.0 %     0 s  +0.00 K           +1.3 %   101 s  +0.28 K           -0.0 %     0 s  +0.00 K      0.1   pass / pass
+heating coil, 0 degC       1st            -10          +0.0 %     0 s  +0.00 K           +0.3 %     0 s  +0.07 K           +0.0 %     0 s  +0.00 K      0.1   pass / pass
+heating coil, 0 degC       1st            +10          +0.0 %     0 s  +0.01 K          +14.9 %  2158 s  +2.35 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, 0 degC       1st            +40          +0.0 %     0 s  +0.01 K          +59.9 %  2939 s  +4.58 K           -0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, 0 degC       2nd            -40          +1.3 %   101 s  +0.28 K           +1.3 %   101 s  +0.28 K           +1.3 %   221 s  +0.31 K      0.1   pass / pass
+heating coil, 0 degC       2nd            -10          +0.3 %     0 s  +0.07 K           +0.3 %     0 s  +0.07 K           +0.3 %     0 s  +0.08 K      0.1   pass / pass
+heating coil, 0 degC       2nd            +10          -0.1 %     0 s  -0.01 K          +14.8 %  2144 s  +2.32 K           -0.0 %     0 s  -0.01 K      0.1   pass / FAIL
+heating coil, 0 degC       2nd            +40          -0.1 %     0 s  -0.01 K          +59.8 %  2949 s  +4.56 K           -0.0 %     0 s  -0.01 K      0.1   pass / FAIL
+heating coil, 0 degC       3rd            -40          +1.3 %   101 s  +0.28 K           +1.3 %   101 s  +0.27 K           +1.3 %   220 s  +0.31 K      0.1   pass / pass
+heating coil, 0 degC       3rd            -10          +0.3 %     0 s  +0.07 K           +0.3 %     0 s  +0.07 K           +0.3 %     0 s  +0.08 K      0.1   pass / pass
+heating coil, 0 degC       3rd            +10          -0.1 %     0 s  -0.02 K          +14.7 %  2131 s  +2.30 K           -0.0 %     0 s  -0.01 K      0.1   pass / FAIL
+heating coil, 0 degC       3rd            +40          -0.1 %     0 s  -0.02 K          +59.7 %  2955 s  +4.54 K           -0.0 %     0 s  -0.01 K      0.1   pass / FAIL
+heating coil, 0 degC       4th            -40          +1.3 %   101 s  +0.28 K           +1.3 %   102 s  +0.27 K           +1.3 %   217 s  +0.31 K      0.1   pass / pass
+heating coil, 0 degC       4th            -10          +0.3 %     0 s  +0.07 K           +0.3 %     0 s  +0.07 K           +0.3 %     0 s  +0.08 K      0.1   pass / pass
+heating coil, 0 degC       4th            +10          -0.1 %     0 s  -0.02 K          +14.5 %  2117 s  +2.27 K           -0.0 %     0 s  -0.01 K      0.1   pass / FAIL
+heating coil, 0 degC       4th            +40          -0.1 %     0 s  -0.02 K          +59.5 %  2961 s  +4.51 K           -0.0 %     0 s  -0.01 K      0.1   pass / FAIL
+heating coil, 0 degC       lost again     -40          -0.0 %     0 s  -0.01 K           +2.7 %   650 s  +0.54 K           +1.3 %   222 s  +0.31 K      0.1   pass / FAIL
+heating coil, 0 degC       lost again     -10          -0.0 %     0 s  -0.01 K           +0.7 %     0 s  +0.14 K           +0.3 %     0 s  +0.08 K      0.1   pass / pass
+heating coil, 0 degC       lost again     +10          +0.0 %     0 s  +0.00 K          +14.8 %  2147 s  +2.33 K           -0.0 %     0 s  -0.01 K      0.1   pass / FAIL
+heating coil, 0 degC       lost again     +40          +0.0 %     0 s  +0.00 K          +59.8 %  2948 s  +4.56 K           -0.0 %     0 s  -0.01 K      0.1   pass / FAIL
+heating coil, nearly shut  settled        -40          +1.3 %   156 s  +0.36 K           +1.3 %   155 s  +0.32 K           +1.3 %   153 s  +0.31 K      0.1   pass / pass
+heating coil, nearly shut  settled        -10          +0.3 %     0 s  +0.11 K           +0.3 %     0 s  +0.08 K           +0.3 %     0 s  +0.08 K      0.1   pass / pass
+heating coil, nearly shut  settled        +10          +0.0 %     0 s  -0.00 K           +6.8 %  2607 s  +1.51 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  settled        +40          +0.0 %     0 s  -0.00 K          +51.8 %  3237 s  +7.14 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  before         -40          +0.0 %     0 s  +0.01 K          -60.0 %     1 s  -0.01 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  before         -10          +0.0 %     0 s  +0.01 K          -15.0 %     1 s  -0.01 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  before         +10          +1.9 %  1254 s  -0.51 K           +1.9 %  1260 s  -0.53 K           +1.8 %  1242 s  -0.51 K      0.1   pass / pass
+heating coil, nearly shut  before         +40          -2.4 %  1739 s  -0.64 K           -2.4 %  1738 s  -0.63 K           -2.4 %  1746 s  -0.63 K      0.1   pass / pass
+heating coil, nearly shut  1st            -40          +0.0 %     0 s  +0.00 K           +1.3 %   357 s  +0.36 K           +0.0 %     0 s  -0.00 K      0.1   pass / pass
+heating coil, nearly shut  1st            -10          +0.0 %     0 s  +0.00 K           +0.3 %     0 s  +0.09 K           +0.0 %     0 s  +0.00 K      0.1   pass / pass
+heating coil, nearly shut  1st            +10          +0.0 %     0 s  +0.01 K          +15.0 %  3175 s  +3.23 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  1st            +40          +0.0 %     0 s  +0.01 K          +60.0 %  3359 s  +7.16 K           +0.0 %     0 s  +0.01 K      0.1   pass / FAIL
+heating coil, nearly shut  2nd            -40          +1.3 %   347 s  +0.35 K           +1.3 %   353 s  +0.35 K           +1.3 %   354 s  +0.35 K      0.1   pass / pass
+heating coil, nearly shut  2nd            -10          +0.3 %     0 s  +0.09 K           +0.3 %     0 s  +0.09 K           +0.3 %     0 s  +0.09 K      0.1   pass / pass
+heating coil, nearly shut  2nd            +10          +0.0 %     0 s  +0.00 K          +14.9 %  3167 s  +3.21 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  2nd            +40          +0.0 %     0 s  +0.00 K          +59.9 %  3359 s  +7.14 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  3rd            -40          +1.3 %   346 s  +0.35 K           +1.3 %   350 s  +0.35 K           +1.3 %   351 s  +0.35 K      0.1   pass / pass
+heating coil, nearly shut  3rd            -10          +0.3 %     0 s  +0.09 K           +0.3 %     0 s  +0.09 K           +0.3 %     0 s  +0.09 K      0.1   pass / pass
+heating coil, nearly shut  3rd            +10          +0.0 %     0 s  +0.00 K          +14.9 %  3162 s  +3.20 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  3rd            +40          +0.0 %     0 s  +0.00 K          +59.9 %  3360 s  +7.13 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  4th            -40          +1.3 %   343 s  +0.35 K           +1.3 %   349 s  +0.35 K           +1.3 %   346 s  +0.35 K      0.1   pass / pass
+heating coil, nearly shut  4th            -10          +0.3 %     0 s  +0.09 K           +0.3 %     0 s  +0.09 K           +0.3 %     0 s  +0.09 K      0.1   pass / pass
+heating coil, nearly shut  4th            +10          +0.0 %     0 s  +0.00 K          +14.9 %  3156 s  +3.19 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  4th            +40          +0.0 %     0 s  +0.00 K          +59.9 %  3361 s  +7.11 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  lost again     -40          +0.0 %     0 s  -0.01 K           +2.7 %  1775 s  +0.70 K           +1.3 %   354 s  +0.35 K      0.1   pass / FAIL
+heating coil, nearly shut  lost again     -10          +0.0 %     0 s  -0.01 K           +0.7 %     0 s  +0.18 K           +0.3 %     0 s  +0.09 K      0.1   pass / pass
+heating coil, nearly shut  lost again     +10          +0.0 %     0 s  +0.00 K          +15.0 %  3168 s  +3.22 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+heating coil, nearly shut  lost again     +40          +0.0 %     0 s  +0.01 K          +60.0 %  3360 s  +7.14 K           +0.0 %     0 s  +0.01 K      0.1   pass / FAIL
+rotor cools                settled        -40          +0.4 %     0 s  -0.01 K          +26.2 %  3166 s  -0.41 K           +0.1 %     0 s  +0.01 K      0.1   pass / FAIL
+rotor cools                settled        -10          +0.6 %     0 s  -0.02 K           -0.3 %     0 s  +0.01 K           -0.3 %     0 s  +0.01 K      0.1   pass / pass
+rotor cools                settled        +10          -0.8 %     0 s  +0.02 K           +0.3 %     0 s  -0.01 K           +0.3 %     0 s  -0.01 K      0.1   pass / pass
+rotor cools                settled        +40          +1.3 %   525 s  -0.06 K           +1.3 %   388 s  -0.05 K           +1.3 %   391 s  -0.05 K      0.1   pass / pass
+rotor cools                before         -40          -5.6 %   960 s  +0.63 K           -5.6 %   965 s  +0.63 K           -5.6 %   967 s  +0.63 K      0.1   pass / pass
+rotor cools                before         -10          -5.1 %   931 s  +0.58 K           -5.1 %   937 s  +0.58 K           -5.1 %   938 s  +0.57 K      0.1   pass / pass
+rotor cools                before         +10          -0.0 %     0 s  +0.00 K           -0.2 %     0 s  +0.02 K           +0.0 %     0 s  +0.00 K      0.1   pass / pass
+rotor cools                before         +40          -0.0 %     0 s  +0.00 K           -0.2 %     0 s  +0.02 K           +0.0 %     0 s  +0.00 K      0.1   pass / pass
+rotor cools                1st            -40          +0.0 %     0 s  +0.00 K          +59.8 %  2206 s  -1.69 K           -0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+rotor cools                1st            -10          +0.0 %     0 s  +0.00 K          +14.8 %   983 s  -1.08 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+rotor cools                1st            +10          -0.0 %     0 s  +0.00 K           +0.3 %     0 s  -0.03 K           -0.0 %     0 s  +0.00 K      0.1   pass / pass
+rotor cools                1st            +40          -0.0 %     0 s  +0.00 K           +1.3 %   330 s  -0.12 K           -0.0 %     0 s  +0.00 K      0.1   pass / pass
+rotor cools                2nd            -40          -0.2 %     0 s  +0.02 K          +59.7 %  2204 s  -1.69 K           -0.2 %     0 s  +0.02 K      0.1   pass / FAIL
+rotor cools                2nd            -10          -0.2 %     0 s  +0.02 K          +14.7 %   980 s  -1.07 K           -0.2 %     0 s  +0.02 K      0.1   pass / FAIL
+rotor cools                2nd            +10          +6.3 %   864 s  +0.55 K           +6.1 %   848 s  +0.55 K           +6.1 %   854 s  +0.55 K      0.1   pass / pass
+rotor cools                2nd            +40          +1.7 %   816 s  -0.13 K           +1.7 %   817 s  -0.13 K           +1.7 %   820 s  -0.13 K      0.1   pass / pass
+rotor cools                3rd            -40          -0.2 %     0 s  +0.02 K          +59.5 %  2201 s  -1.68 K           -0.2 %     0 s  +0.02 K      0.1   pass / FAIL
+rotor cools                3rd            -10          -0.2 %     0 s  +0.02 K          +14.5 %   977 s  -1.06 K           -0.2 %     0 s  +0.02 K      0.1   pass / FAIL
+rotor cools                3rd            +10          +0.3 %     0 s  -0.03 K           +0.3 %     0 s  -0.03 K           +0.3 %     0 s  -0.03 K      0.1   pass / pass
+rotor cools                3rd            +40          +1.3 %   329 s  -0.12 K           +1.3 %   328 s  -0.12 K           +1.3 %   330 s  -0.12 K      0.1   pass / pass
+rotor cools                4th            -40          -0.2 %     0 s  +0.02 K          +59.3 %  2202 s  -1.68 K           -0.2 %     0 s  +0.02 K      0.1   pass / FAIL
+rotor cools                4th            -10          -0.2 %     0 s  +0.02 K          +14.3 %   975 s  -1.05 K           -0.2 %     0 s  +0.02 K      0.1   pass / FAIL
+rotor cools                4th            +10          +0.3 %     0 s  -0.03 K           +0.3 %     0 s  -0.03 K           +0.3 %     0 s  -0.03 K      0.1   pass / pass
+rotor cools                4th            +40          +1.3 %   328 s  -0.12 K           +1.3 %   327 s  -0.12 K           +1.3 %   329 s  -0.12 K      0.1   pass / pass
+rotor cools                lost again     -40          +0.0 %     0 s  -0.00 K          +59.6 %  2205 s  -1.69 K           -0.2 %     0 s  +0.02 K      0.1   pass / FAIL
+rotor cools                lost again     -10          +0.0 %     0 s  -0.00 K          +14.6 %   980 s  -1.07 K           -0.2 %     0 s  +0.02 K      0.1   pass / FAIL
+rotor cools                lost again     +10          +0.0 %     0 s  +0.00 K           +0.7 %     0 s  -0.06 K           +0.3 %     0 s  -0.03 K      0.1   pass / pass
+rotor cools                lost again     +40          +0.0 %     0 s  +0.00 K           +2.7 %   446 s  -0.24 K           +1.3 %   331 s  -0.12 K      0.1   pass / pass
+cooling valve              settled        -40          +0.0 %     0 s  +0.00 K          +91.0 %  1407 s  -1.42 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+cooling valve              settled        -10          +0.0 %     0 s  +0.00 K          +16.0 %   438 s  -1.07 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+cooling valve              settled        +10          +0.6 %     0 s  -0.10 K           +0.6 %     0 s  -0.07 K           +0.6 %     0 s  -0.07 K      0.1   pass / pass
+cooling valve              settled        +40          +0.0 %     0 s  -0.00 K           -9.0 %   357 s  +1.67 K           -0.0 %     0 s  -0.00 K      0.1   pass / FAIL
+cooling valve              before         -40          +0.0 %     0 s  -0.00 K          +99.7 %  1063 s  -3.07 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+cooling valve              before         -10          +0.0 %     0 s  -0.00 K          +25.0 %   689 s  -2.43 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+cooling valve              before         +10          -0.0 %     0 s  +0.00 K           -0.3 %     0 s  +0.04 K           +0.0 %     0 s  +0.00 K      0.1   pass / pass
+cooling valve              before         +40          -0.0 %     0 s  +0.00 K           -0.3 %     0 s  +0.04 K           +0.0 %     0 s  +0.00 K      0.1   pass / pass
+cooling valve              1st            -40          +0.0 %     0 s  +0.00 K          +99.3 %  1063 s  -3.07 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+cooling valve              1st            -10          +0.0 %     0 s  +0.00 K          +24.7 %   689 s  -2.44 K           +0.0 %     0 s  +0.00 K      0.1   pass / FAIL
+cooling valve              1st            +10          -0.0 %     0 s  +0.00 K           +0.6 %     0 s  -0.07 K           +0.0 %     0 s  +0.00 K      0.1   pass / pass
+cooling valve              1st            +40          -0.0 %     0 s  +0.00 K           -0.3 %     0 s  +0.04 K           +0.0 %     0 s  +0.00 K      0.1   pass / pass
+cooling valve              2nd            -40          -0.4 %     0 s  +0.05 K          +99.0 %  1063 s  -3.07 K           -0.4 %     0 s  +0.05 K      0.1   pass / FAIL
+cooling valve              2nd            -10          -0.4 %     0 s  +0.05 K          +24.3 %   689 s  -2.45 K           -0.4 %     0 s  +0.05 K      0.1   pass / FAIL
+cooling valve              2nd            +10          +1.5 %   286 s  -0.20 K           +1.3 %   238 s  -0.13 K           +1.3 %   242 s  -0.13 K      0.1   pass / pass
+cooling valve              2nd            +40          +2.2 %   385 s  -0.33 K           +2.4 %   215 s  -0.37 K           +2.3 %   391 s  -0.34 K      0.1   pass / pass
+cooling valve              3rd            -40          -0.3 %     0 s  +0.05 K          +98.7 %  1063 s  -3.07 K           -0.4 %     0 s  +0.05 K      0.1   pass / FAIL
+cooling valve              3rd            -10          -0.3 %     0 s  +0.05 K          +24.0 %   688 s  -2.45 K           -0.4 %     0 s  +0.05 K      0.1   pass / FAIL
+cooling valve              3rd            +10          +0.6 %     0 s  -0.07 K           +0.6 %     0 s  -0.06 K           +0.6 %     0 s  -0.06 K      0.1   pass / pass
+cooling valve              3rd            +40          -0.4 %     0 s  +0.04 K           -1.0 %     0 s  +0.12 K           -0.4 %     0 s  +0.04 K      0.1   pass / pass
+cooling valve              4th            -40          -0.3 %     0 s  +0.05 K          +98.3 %  1063 s  -3.07 K           -0.4 %     0 s  +0.05 K      0.1   pass / FAIL
+cooling valve              4th            -10          -0.3 %     0 s  +0.05 K          +23.7 %   688 s  -2.44 K           -0.4 %     0 s  +0.05 K      0.1   pass / FAIL
+cooling valve              4th            +10          +0.6 %     0 s  -0.06 K           +0.6 %     0 s  -0.06 K           +0.6 %     0 s  -0.06 K      0.1   pass / pass
+cooling valve              4th            +40          -0.4 %     0 s  +0.04 K           -1.3 %    39 s  +0.15 K           -0.4 %     0 s  +0.04 K      0.1   pass / pass
+cooling valve              lost again     -40          +0.0 %     0 s  -0.00 K          +99.0 %  1063 s  -3.07 K           -0.4 %     0 s  +0.05 K      0.1   pass / FAIL
+cooling valve              lost again     -10          +0.0 %     0 s  -0.00 K          +24.3 %   690 s  -2.45 K           -0.4 %     0 s  +0.05 K      0.1   pass / FAIL
+cooling valve              lost again     +10          +0.0 %     0 s  +0.00 K           +1.1 %    20 s  -0.13 K           +0.6 %     0 s  -0.07 K      0.1   pass / pass
+cooling valve              lost again     +40          +0.0 %     0 s  +0.00 K           -0.7 %     0 s  +0.07 K           -0.4 %     0 s  +0.04 K      0.1   pass / pass
+
+this program: 2 of 168 cases fail; furthest supply air -0.8 K (heating coil, 0 degC, before reading +10 K: valve -3.8 %, 1062 s)
+
+older program: 86 of 168 cases fail; furthest supply air +7.2 K (heating coil, nearly shut, 1st reading +40 K: valve +60.0 %, 3359 s)
+
+No wrong reading: program - plain law over 1 h from the take-over on, and settled; valve %, supply air K
+rotor heats                this program      take-over   +3.8 %  +0.10 K   settled   +0.9 %  +0.10 K   took over 951 s after the start (plain law 951 s)
+rotor heats                older program     take-over   +3.6 %  +0.11 K   settled   +0.1 %  +0.01 K   took over 950 s after the start (plain law 951 s)
+coil with warm water       this program      take-over   -0.3 %  -0.51 K   settled   +0.0 %  +0.06 K   took over 810 s after the start (plain law 704 s)
+coil with warm water       older program     take-over   +0.3 %  -0.62 K   settled   -0.0 %  -0.01 K   took over 813 s after the start (plain law 704 s)
+heating coil, 0 degC       this program      take-over   +4.6 %  -1.54 K   settled   +0.1 %  +0.06 K   took over 754 s after the start (plain law 132 s)
+heating coil, 0 degC       older program     take-over   +4.7 %  -1.61 K   settled   -0.0 %  -0.01 K   took over 757 s after the start (plain law 132 s)
+heating coil, nearly shut  this program      take-over   +0.1 %  +0.02 K   settled   -0.4 %  -0.14 K   took over 1991 s after the start (plain law 1646 s)
+heating coil, nearly shut  older program     take-over   +0.1 %  +0.06 K   settled   -0.5 %  -0.14 K   took over 1991 s after the start (plain law 1646 s)
+rotor cools                this program      take-over   -0.7 %  +0.05 K   settled   -2.0 %  +0.07 K   took over 800 s after the start (plain law 800 s)
+rotor cools                older program     take-over   +0.2 %  -0.02 K   settled   -0.1 %  -0.00 K   took over 800 s after the start (plain law 800 s)
+cooling valve              this program      take-over   -0.4 %  +0.12 K   settled   -0.3 %  +0.09 K   took over 1009 s after the start (plain law 1007 s)
+cooling valve              older program     take-over   -0.5 %  +0.12 K   settled   -0.0 %  +0.01 K   took over 1008 s after the start (plain law 1007 s)

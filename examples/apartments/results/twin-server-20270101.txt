@@ -1,0 +1,54 @@
+Enterprise Server 7.1.1, run of 2027-01-01, 5.3 h in real time (events.py). N = this program, O = the version before, P = the plain law. -5 degC outside. Other test programs ran on the same server.
+sha256 of the files as they were loaded. This program, plant models and driver with CRLF line ends (the files here have LF; LF gives Sub.aut eae14186a67c, Fan.aut bd279fe2122b); the version before with LF, as it was published:
+  N  Sub.aut 266fd33d655c86179e1650d7690dac6bf9aded4f40ba664f58642db664987c89  Fan.aut 083bde7e5799269fe4309158e222152f1e86a3d564b63849d5a4f373c30eb0e3
+  O  Sub.aut b9cda0ccf9d5677ffdda6b0d93846926a8d9b44140399391525ef62531ea5fc2  Fan.aut c9bb6cdd261a903007203ebf94145ab3e822d17be770bf42f937f958fcb46e56
+trace 80d64a9557a9b48b7696e5532d6e3a206b6b8c24042d951faa715a6ad3d4ebaa
+
+1918 rounds, 0 incomplete and dropped
+plant time 34 to 19204 s, longest gap 10 s
+N = this program, O = the older one, P = the plain law. Differences to P from 3 s after a wrong reading of up to 10 s (events, sensor lost: from the start) to 30 s before the next one of the same loop (fan off: from 3 s after it runs again), lowest .. highest.
+event                                          N valve/fan %           N plant        O valve/fan %           O plant   high limit latched N / O at the end
+settled, supply, 80 to 120 min                +0.0 ..   +0.0    +0.0 ..   +0.0       -2.5 ..   -1.8    -2.3 ..   -1.7   0 / 0
+settled, hot water, 80 to 120 min             +0.0 ..   +0.0    +0.0 ..   +0.0       +0.0 ..   +0.0    -0.0 ..   -0.0   
+settled, fan, 80 to 120 min                   +0.0 ..   +0.0    +0.0 ..   +0.0       +0.0 ..   +0.0    +0.0 ..   +0.0   
+supply reading 70 for 1 s                     -0.0 ..   +0.0    -0.0 ..   +0.0       -1.8 ..   -1.6    -1.7 ..   -1.5   0 / 0
+supply reading 0 for 2 s                      -0.1 ..   +0.0    -0.0 ..   +0.0       -1.8 ..   -1.5    -1.5 ..   -1.4   0 / 0
+supply reading 20 for 10 s                    -0.2 ..   +2.5    -0.4 ..   +0.1       -2.0 ..   +0.8    -1.9 ..   -1.2   0 / 0
+hot water reading 90 for 1 s                  -0.0 ..   +0.5    -0.1 ..   +0.0       -0.0 ..   +0.5    -0.1 ..   +0.0   
+hot water reading 0 for 2 s                   -0.4 ..   +0.0    -0.0 ..   +0.0       -0.4 ..   +0.0    -0.0 ..   +0.0   
+hot water reading 90 for 10 s                 -0.1 ..   +4.8    -0.7 ..   +0.2       -0.1 ..   +4.8    -0.7 ..   +0.2   
+fan pressure reading 0 for 1 s                -0.5 ..   +0.0    -0.0 ..   +1.6       -0.5 ..   +0.0    -0.0 ..   +1.6   
+fan pressure reading 400 for 2 s              -0.0 ..   +0.4    -0.0 ..   +0.2       -0.0 ..   +0.4    -0.0 ..   +0.2   
+fan pressure reading 0 for 10 s               -4.3 ..   +0.2    -0.9 ..   +6.1       -4.3 ..   +0.2    -0.9 ..   +6.1   
+set value +5 K for 30 min                     -0.2 ..   +0.2    -0.1 ..   +0.1       -1.5 ..   -0.8    -1.2 ..   -0.7   
+supply sensor lost for 10 min                 -6.2 ..   +3.8    -5.8 ..   +0.4       -6.2 ..   +7.0    -5.8 ..   +0.2   0 / 0
+fan pressure sensor lost for 10 min           -9.3 ..   +0.0   -30.0 ..   +0.0       -9.3 ..   +0.0   -30.0 ..   +0.0   
+hot water sensor lost for 10 min             -68.6 ..   +7.0   -48.0 ..   +0.0      -68.6 ..  +31.4   -48.0 ..   +0.0   
+supply reading 90 for 2 s                     -0.0 ..   +0.1    -0.0 ..   +0.0       -0.5 ..   -0.4    -0.4 ..   -0.4   0 / 0
+supply reading 90 for 3 s                     -0.0 ..   +0.1    -0.0 ..   +0.0       -0.5 ..   -0.3    -0.4 ..   -0.4   0 / 0
+supply reading 90 for 4 s                     -0.1 ..   +0.1    -0.0 ..   +0.0       -0.5 ..   -0.3    -0.4 ..   -0.4   0 / 0
+90 for 3 s, 1 s good, 90 for 3 s             -39.5 ..  -35.9   -38.3 ..   -0.0      -39.5 ..  -35.9   -38.3 ..   -0.4   1 / 1
+supply reading 90 for 6 s                    -39.6 ..  -35.9   -44.4 ..  -38.7      -39.6 ..  -35.9   -44.4 ..  -38.7   1 / 1
+fan off for 5 s, 160 Pa                       -1.1 ..   +1.9    -5.6 ..   +6.3       -1.1 ..   +1.9    -5.6 ..   +6.3   
+fan off for 5 s, 70 Pa                        +0.0 ..   +0.9    -0.0 ..   +2.0       +0.0 ..   +0.9    -0.0 ..   +2.0   
+fan off for 5 min, 70 Pa                      -0.0 ..   +0.3    +0.0 ..   +2.0       -0.0 ..   +0.3    +0.0 ..   +2.0   
+N: high limit first latched at 18314 s
+O: high limit first latched at 18314 s
+
+The plain law takes its set values from N, so the row "settled, supply" cannot show by itself which program has the right set value. By the heating curve it is 45.5 degC at -5 degC outside. Supply temperature:
+  time s    N       O       a filter of 2 h that starts at 0 degC outside gives
+     600   45.47   41.32   41.36
+    1800   45.50   41.98   42.00
+    3600   45.50   42.76   42.77
+    7100   45.50   43.82   43.82
+
+After the sensor losses, from the moment the sensor is back (sensor_back.py, written after the run; one row every 10 s):
+hot water valve N-O -95.2 at 4 s; plant N-O -18.0 at 24 s; >1 until 114
+   N within 2 K (5 Pa) of undisturbed after 104 s, highest over it 0.0
+   O within 2 K (5 Pa) of undisturbed after 64 s, highest over it 0.0
+supply valve N-O -10.5 at 4 s; plant N-O -2.4 at 74 s; >1 until 144
+   N within 2 K (5 Pa) of undisturbed after 114 s, highest over it 0.4
+   O within 2 K (5 Pa) of undisturbed after 64 s, highest over it 0.2
+fan valve N-O -6.2 at 4 s; plant N-O -10.9 at 14 s; >1 until 124
+   N within 2 K (5 Pa) of undisturbed after 84 s, highest over it 0.0
+   O within 2 K (5 Pa) of undisturbed after 54 s, highest over it 0.0

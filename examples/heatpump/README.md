@@ -20,9 +20,9 @@ programs on the server, read and driven over MQTT (section "Live results"). Stag
 | Test 7 judged lag calls through a 0.3 K allowance, because the condition is gone before the next trace row | 4 of 7 live calls passed only by it | the program keeps the values it called on; the test judges those |
 | "A lost row at the judged moment makes a test invalid" was applied by hand | test 4 | in `test.py`, for a pass as much as for a fail |
 
-**Known fault, by reading from the measured rule, not run (2026-12-30): an integral time of 0 gives the FASTEST integral, not none.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moves by gain x error in every cycle, as with 1 s. Here that is `Set/Mix_Ti` of `Ctl`
-(mixing valve, 120 s) and `Set/Ti` of `HP` (pump, 20 s). A `Set/DM_Step` of 0 (150 K min) calls too little peak heat: the degree minutes are held one below `DM_Start`, so the deficit calls one stage, at most two, however large it is
-(stages for a lost unit come on top). The program limits none of the three. *What to do today:* never set them to 0.
+**Repaired (2027-01-01), offline: an integral time of 0 gave the FASTEST integral.** A server gives `X/0` = `X` (7.1.1, measured), so with `Ti` at 0 the integral moved by gain x error in every cycle, as with 1 s. Now a time of 0, a negative one and one that is no number
+stop the integral, and the P part works on. Here that is `Set/Mix_Ti` of `Ctl` and `Set/Ti` of `HP`. Offline with the inputs held still and `Mix_Ti` at 0 the mixing valve
+went to 100 % within a minute, at -5 to 0 %; now it stays. A `Set/DM_Step` of 0 or less counts as the default 150 K min: before, 0 called two peak heat stages where three were due, and -5 none (`../confroom/ti_zero.py`, `../confroom/results/ti-zero.txt`). Not run on a server; the programs compile there.
 
 ## Deviations (what EBO cannot do, or what this build does differently)
 
@@ -136,7 +136,7 @@ Choices and changes against the task (each says why):
 `<copy>` = `Main` (controlled) and `Base` (the parallel baseline: same programs, `Energy/Set/Price_En`, `PV_En`,
 `Guard_En` = 0). Each unit's `HP/Set/Unit_No` (1, 2 ... in `heatpumps.json` order) lets the shared pop-up show its
 id and whether it is the lead. 20 programs, 311 bindings (`make_binds.py` -> `instances.json`, `binds.json`). The largest program
-(Ctl, 325 blocks) is below the largest one seen compiled (about 490 blocks). `hplib.py` is the helper layer over
+(Ctl, 326 blocks) is below the largest one seen compiled (about 490 blocks). `hplib.py` is the helper layer over
 the skill's `aut.py` (expression rules checked before writing); `*_io.json` list the public signals.
 
 ## Control description (as built)
@@ -545,9 +545,7 @@ time (SPF reset on 1 September only by construction); a 23/25 h day; a server re
   the valve by 20 % and of the pump by 0.5 kg/s (offline in the interpreter with the reading held, so how long it lasts is not measured). The outdoor value kept while its sensor is
   lost is the last good one: if that one was 10 K wrong, the heating curve is 7.5 K off for as long as the sensor is gone (offline in the interpreter). The one reading of
   the buffer top at the end of a hot water run decides whether the buffer comes first for the next 30 min (`Buf_T`; by reading). None of this was measured on a server.
-  The repair is chosen, not built and not tested on a server: the start takes the median of the last three good readings, and after a sensor fault it
-  waits until three good ones have come in a row; a value or an output held through a fault is the median of the last three, not the last one.
-  Three wrong readings in a row will still count as real.
+  Not repaired here. The form that is not moved by one reading (start from the middle one of three good readings in a row) is built in `../confroom`, `../apartments`, `../ahu01` and the stair fan of `../firematrix`.
 - **Three protections of a heat pump are judged only while the step chain says "running"** (by reading, not measured): brine out too cold, condenser out too hot, and no flow
   during the run. They look at the program's own step of the cycle before, not at the running feedback `Run_Fb`. A unit that runs without the program (switched on at the unit
   or by a forced output point) has none of the three; `Fb_Missing` looks only for a command without feedback, not for the opposite. The fault contact, the lock-out and

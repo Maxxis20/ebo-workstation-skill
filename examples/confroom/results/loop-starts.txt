@@ -1,0 +1,511 @@
+One wrong reading around the moment a loop takes over its valve. Offline interpreter with the plant models, not EBO.
+off: largest difference of the valve (fan) in % after the wrong reading, and seconds with more than 1 %
+
+loop                  takes over after   reading     wrong         this program     plant        older program     plant          plain law   in the run  moves   verdict this / older
+room heating          lost 60 s          before        -10         -0.0     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.0     0 s       -0.0    0.4     pass / pass
+room heating          lost 60 s          before         -3         -0.0     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.0     0 s       -0.0    0.4     pass / pass
+room heating          lost 60 s          before         +3         +0.2     0 s     -0.1 K        +0.2     0 s     -0.1 K      +0.2     0 s      -45.7    0.4     pass / pass
+room heating          lost 60 s          before        +10         +0.2     0 s     -0.1 K        +0.2     0 s     -0.1 K      +0.2     0 s      -45.7    0.4     pass / pass
+room heating          lost 60 s          1st           -10         -0.1     0 s     -0.0 K       -24.7   345 s     -0.9 K      -0.1     0 s       -0.0    0.4     pass / FAIL
+room heating          lost 60 s          1st            -3         -0.1     0 s     -0.0 K       -24.7   345 s     -0.9 K      -0.1     0 s       -0.0    0.4     pass / FAIL
+room heating          lost 60 s          1st            +3         +0.0     0 s     +0.0 K       +56.3   447 s     +2.1 K      +0.1     0 s      -45.7    0.4     pass / FAIL
+room heating          lost 60 s          1st           +10         +0.0     0 s     +0.0 K       +61.1   739 s     +2.5 K      +0.1     0 s      -45.7    0.4     pass / FAIL
+room heating          lost 60 s          2nd           -10         -0.1     0 s     -0.0 K        -0.0     0 s     -0.0 K      -0.1     0 s       -0.0    0.4     pass / pass
+room heating          lost 60 s          2nd            -3         -0.1     0 s     -0.0 K        +0.1     0 s     +0.0 K      -0.1     0 s       -0.0    0.4     pass / pass
+room heating          lost 60 s          2nd            +3         -0.0     0 s     +0.0 K       -28.0    14 s     -0.1 K      +0.1     0 s      -45.7    0.4     pass / pass
+room heating          lost 60 s          2nd           +10         -0.0     0 s     +0.0 K       -28.0    14 s     -0.1 K      +0.1     0 s      -45.7    0.4     pass / pass
+room heating          lost 60 s          3rd           -10         +0.0     0 s     +0.0 K        -0.0     0 s     -0.0 K      -0.1     0 s       -0.0    0.4     pass / pass
+room heating          lost 60 s          3rd            -3         +0.0     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.1     0 s       -0.0    0.4     pass / pass
+room heating          lost 60 s          3rd            +3         -0.0     0 s     +0.0 K       -28.0    14 s     -0.1 K      +0.1     0 s      -45.7    0.4     pass / pass
+room heating          lost 60 s          3rd           +10         -0.0     0 s     +0.0 K       -28.0    14 s     -0.1 K      +0.1     0 s      -45.7    0.4     pass / pass
+room heating          lost 60 s          4th           -10         -0.0     0 s     -0.0 K        -0.0     0 s     -0.0 K      -0.1     0 s       -0.0    0.4     pass / pass
+room heating          lost 60 s          4th            -3         -0.1     0 s     +0.0 K        +0.1     0 s     +0.0 K      -0.1     0 s       -0.0    0.4     pass / pass
+room heating          lost 60 s          4th            +3        -28.0    14 s     -0.1 K       -28.0    14 s     -0.1 K      +0.1     0 s      -45.7    0.4     pass / pass
+room heating          lost 60 s          4th           +10        -28.0    14 s     -0.1 K       -28.0    14 s     -0.1 K      +0.1     0 s      -45.7    0.4     pass / pass
+room heating          lost 60 s          lost again    -10         +0.0     0 s     +0.0 K       -24.6   346 s     -0.9 K      -0.3     0 s       -0.0    0.4     pass / FAIL
+room heating          lost 60 s          lost again     -3         +0.0     0 s     +0.0 K       -24.4   344 s     -0.9 K      -0.2     0 s       -0.0    0.4     pass / FAIL
+room heating          lost 60 s          lost again     +3         +0.0     0 s     +0.0 K       +56.2   447 s     +2.1 K      +0.2     0 s      -45.7    0.4     pass / FAIL
+room heating          lost 60 s          lost again    +10         +0.0     0 s     +0.0 K       +60.9   740 s     +2.5 K      +0.2     0 s      -45.7    0.4     pass / FAIL
+room heating          lost 30 min        before        -10         -0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      -0.0     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        before         -3         -0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      -0.0     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        before         +3         +0.0     0 s     -0.0 K        +0.0     0 s     -0.0 K      +0.0     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        before        +10         +0.0     0 s     -0.0 K        +0.0     0 s     -0.0 K      +0.0     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        1st           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        1st            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        1st            +3         +0.0     0 s     +0.0 K       +39.5   402 s     +1.4 K      +0.1     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        1st           +10         +0.0     0 s     +0.0 K       +46.7   531 s     +2.7 K      +0.1     0 s      -44.4    0.0     pass / FAIL
+room heating          lost 30 min        2nd           -10         +0.0     0 s     +0.0 K        -0.2     0 s     -0.0 K      -0.1     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        2nd            -3         +0.0     0 s     +0.0 K        -0.2     0 s     -0.0 K      -0.1     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        2nd            +3         +0.0     0 s     +0.0 K       -30.0   192 s     -0.2 K      +0.1     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        2nd           +10         +0.0     0 s     +0.0 K       -30.0   192 s     -0.2 K      +0.1     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        3rd           -10         +0.0     0 s     +0.0 K        -0.2     0 s     -0.0 K      -0.1     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        3rd            -3         +0.0     0 s     +0.0 K        -0.2     0 s     -0.0 K      -0.1     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        3rd            +3         +0.0     0 s     +0.0 K       -30.0   195 s     -0.2 K      +0.1     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        3rd           +10         +0.0     0 s     +0.0 K       -30.0   193 s     -0.2 K      +0.1     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        4th           -10         -0.2     0 s     -0.0 K        -0.2     0 s     -0.0 K      -0.1     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        4th            -3         -0.2     0 s     -0.0 K        -0.2     0 s     -0.0 K      -0.1     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        4th            +3        -28.0   188 s     -0.2 K       -30.0   198 s     -0.2 K      +0.1     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        4th           +10        -28.0   188 s     -0.2 K       -30.0   193 s     -0.2 K      +0.1     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        lost again    -10         +0.0     0 s     +0.0 K        -0.2     0 s     -0.0 K      -0.4     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        lost again     -3         +0.0     0 s     +0.0 K        -0.2     0 s     -0.0 K      -0.3     0 s       -0.0    0.0     pass / pass
+room heating          lost 30 min        lost again     +3         +0.0     0 s     +0.0 K       +39.5   401 s     +1.4 K      +0.2     0 s      -44.4    0.0     pass / pass
+room heating          lost 30 min        lost again    +10         +0.0     0 s     +0.0 K       +46.8   532 s     +2.7 K      +0.2     0 s      -44.4    0.0     pass / FAIL
+room heating          hand 60 % to auto  before        -10         -0.0     0 s     -0.0 K       +48.0   702 s     +1.5 K      +0.0     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  before         -3         -0.0     0 s     -0.0 K       +48.0   702 s     +1.5 K      +0.0     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  before         +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.0     0 s      -44.3    0.1     pass / pass
+room heating          hand 60 % to auto  before        +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.0     0 s      -44.3    0.1     pass / pass
+room heating          hand 60 % to auto  1st           -10         -0.0     0 s     -0.0 K       -58.0   785 s     -2.1 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  1st            -3         -0.0     0 s     -0.0 K       -58.0   814 s     -1.7 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  1st            +3         +0.0     0 s     +0.0 K       -52.0   319 s     -0.2 K      -0.1     0 s      -44.3    0.1     pass / FAIL
+room heating          hand 60 % to auto  1st           +10         +0.0     0 s     +0.0 K       -56.0   333 s     -0.2 K      -0.1     0 s      -44.3    0.1     pass / FAIL
+room heating          hand 60 % to auto  2nd           -10         +0.4     0 s     -0.0 K       +48.1   702 s     +1.5 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  2nd            -3         +0.4     0 s     -0.0 K       +48.1   702 s     +1.5 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  2nd            +3        -55.9   141 s     -0.2 K       -55.9   126 s     -0.2 K      -0.1     0 s      -44.3    0.1     FAIL / FAIL
+room heating          hand 60 % to auto  2nd           +10        -55.9   115 s     -0.2 K       -55.9   114 s     -0.2 K      -0.1     0 s      -44.3    0.1     FAIL / FAIL
+room heating          hand 60 % to auto  3rd           -10         +0.4     0 s     -0.0 K       +48.1   702 s     +1.5 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  3rd            -3         +0.4     0 s     -0.0 K       +48.1   702 s     +1.5 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  3rd            +3        -55.8   140 s     -0.2 K       -55.8   127 s     -0.2 K      -0.1     0 s      -44.3    0.1     FAIL / FAIL
+room heating          hand 60 % to auto  3rd           +10        -55.8   113 s     -0.2 K       -55.8   112 s     -0.2 K      -0.1     0 s      -44.3    0.1     FAIL / FAIL
+room heating          hand 60 % to auto  4th           -10         +0.4     0 s     -0.0 K       +48.1   702 s     +1.5 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  4th            -3         +0.4     0 s     -0.0 K       +48.1   702 s     +1.5 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  4th            +3        -55.6   140 s     -0.2 K       -55.7   127 s     -0.2 K      -0.1     0 s      -44.3    0.1     FAIL / FAIL
+room heating          hand 60 % to auto  4th           +10        -55.6   112 s     -0.2 K       -55.7   111 s     -0.2 K      -0.1     0 s      -44.3    0.1     FAIL / FAIL
+room heating          hand 60 % to auto  lost again    -10         -0.0     0 s     -0.0 K       -57.9   781 s     -2.1 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  lost again     -3         -0.0     0 s     -0.0 K       -57.9   813 s     -1.7 K      +0.1     0 s       +0.0    0.1     pass / FAIL
+room heating          hand 60 % to auto  lost again     +3         +0.0     0 s     +0.0 K       -52.2   311 s     -0.2 K      +0.1     0 s      -44.3    0.1     pass / FAIL
+room heating          hand 60 % to auto  lost again    +10         +0.0     0 s     +0.0 K       -55.9   335 s     -0.2 K      +0.1     0 s      -44.3    0.1     pass / FAIL
+room heating          start              before        -10         -0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      +0.0     0 s       -0.0    0.1     pass / pass
+room heating          start              before         -3         -0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      +0.0     0 s       -0.0    0.1     pass / pass
+room heating          start              before         +3         -0.1     0 s     -0.0 K        -0.1     0 s     -0.0 K     -44.4   413 s      -44.3    0.1     pass / pass
+room heating          start              before        +10         -0.1     0 s     -0.0 K        -0.1     0 s     -0.0 K     -44.4   413 s      -44.3    0.1     pass / pass
+room heating          start              1st           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.0    0.1     pass / pass
+room heating          start              1st            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.0    0.1     pass / pass
+room heating          start              1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -44.3    0.1     pass / pass
+room heating          start              1st           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -44.3    0.1     pass / pass
+room heating          start              2nd           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.0    0.1     pass / pass
+room heating          start              2nd            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.0    0.1     pass / pass
+room heating          start              2nd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -44.3    0.1     pass / pass
+room heating          start              2nd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -44.3    0.1     pass / pass
+room heating          start              3rd           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.0    0.1     pass / pass
+room heating          start              3rd            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.0    0.1     pass / pass
+room heating          start              3rd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.3     0 s      -44.3    0.1     pass / pass
+room heating          start              3rd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.3     0 s      -44.3    0.1     pass / pass
+room heating          start              4th           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.0    0.1     pass / pass
+room heating          start              4th            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.0    0.1     pass / pass
+room heating          start              4th            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.3     0 s      -44.3    0.1     pass / pass
+room heating          start              4th           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.3     0 s      -44.3    0.1     pass / pass
+room heating          start              lost again    -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.5     0 s       -0.0    0.1     pass / pass
+room heating          start              lost again     -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.5     0 s       -0.0    0.1     pass / pass
+room heating          start              lost again     +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.5     0 s      -44.3    0.1     pass / pass
+room heating          start              lost again    +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.5     0 s      -44.3    0.1     pass / pass
+room cooling          lost 60 s          before        -10         +1.8    20 s     +0.1 K       -42.0   432 s     +1.3 K      +0.2     0 s      -31.2    1.8     pass / FAIL
+room cooling          lost 60 s          before         -3         +1.8    20 s     +0.1 K       -42.0   432 s     +1.3 K      +0.2     0 s      -31.2    1.8     pass / FAIL
+room cooling          lost 60 s          before         +3         -0.0     0 s     -0.0 K        -0.4     0 s     -0.0 K      -0.0     0 s       +0.1    1.8     pass / pass
+room cooling          lost 60 s          before        +10         -0.0     0 s     -0.0 K        -0.4     0 s     -0.0 K      -0.0     0 s       +0.0    1.8     pass / pass
+room cooling          lost 60 s          1st           -10         +0.0     0 s     +0.0 K       +42.9   682 s     -2.4 K      -0.0     0 s      -31.2    1.8     pass / FAIL
+room cooling          lost 60 s          1st            -3         +0.0     0 s     +0.0 K       +18.3   296 s     -1.0 K      -0.0     0 s      -31.2    1.8     pass / pass
+room cooling          lost 60 s          1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s       +0.1    1.8     pass / pass
+room cooling          lost 60 s          1st           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s       +0.0    1.8     pass / pass
+room cooling          lost 60 s          2nd           -10         +0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      -0.0     0 s      -31.2    1.8     pass / pass
+room cooling          lost 60 s          2nd            -3         +0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      -0.0     0 s      -31.2    1.8     pass / pass
+room cooling          lost 60 s          2nd            +3         +0.0     0 s     +0.0 K        +0.2     0 s     -0.0 K      +0.2     0 s       +0.1    1.8     pass / pass
+room cooling          lost 60 s          2nd           +10         +0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      +0.2     0 s       +0.0    1.8     pass / pass
+room cooling          lost 60 s          3rd           -10         +0.0     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.0     0 s      -31.2    1.8     pass / pass
+room cooling          lost 60 s          3rd            -3         +0.0     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.0     0 s      -31.2    1.8     pass / pass
+room cooling          lost 60 s          3rd            +3         +0.0     0 s     +0.0 K        +0.2     0 s     -0.0 K      -0.2     0 s       +0.1    1.8     pass / pass
+room cooling          lost 60 s          3rd           +10         +0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      +0.2     0 s       +0.0    1.8     pass / pass
+room cooling          lost 60 s          4th           -10         -0.0     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.0     0 s      -31.2    1.8     pass / pass
+room cooling          lost 60 s          4th            -3         -0.0     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.0     0 s      -31.2    1.8     pass / pass
+room cooling          lost 60 s          4th            +3         +0.2     0 s     -0.0 K        +0.2     0 s     -0.0 K      -0.2     0 s       +0.1    1.8     pass / pass
+room cooling          lost 60 s          4th           +10         -0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      +0.2     0 s       +0.0    1.8     pass / pass
+room cooling          lost 60 s          lost again    -10         +0.0     0 s     +0.0 K       +43.4   683 s     -2.4 K      -0.1     0 s      -31.2    1.8     pass / FAIL
+room cooling          lost 60 s          lost again     -3         +0.0     0 s     +0.0 K       +18.2   297 s     -1.0 K      -0.1     0 s      -31.2    1.8     pass / pass
+room cooling          lost 60 s          lost again     +3         +0.0     0 s     +0.0 K        +0.2     0 s     -0.0 K      -0.2     0 s       +0.1    1.8     pass / pass
+room cooling          lost 60 s          lost again    +10         +0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K      -0.5     0 s       +0.0    1.8     pass / pass
+room cooling          lost 30 min        before        -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.0     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        before         -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.0     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        before         +3         -0.0     0 s     -0.0 K        -0.0     0 s     -0.0 K      +0.0     0 s       +0.0    0.0     pass / pass
+room cooling          lost 30 min        before        +10         -0.0     0 s     -0.0 K        -0.0     0 s     -0.0 K      +0.0     0 s       -0.0    0.0     pass / pass
+room cooling          lost 30 min        1st           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        1st            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s       +0.0    0.0     pass / pass
+room cooling          lost 30 min        1st           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       -0.0    0.0     pass / pass
+room cooling          lost 30 min        2nd           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        2nd            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        2nd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.0    0.0     pass / pass
+room cooling          lost 30 min        2nd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       -0.0    0.0     pass / pass
+room cooling          lost 30 min        3rd           -10         +0.0     0 s     +0.0 K        +0.1     0 s     -0.0 K      -0.1     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        3rd            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        3rd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.0    0.0     pass / pass
+room cooling          lost 30 min        3rd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       -0.0    0.0     pass / pass
+room cooling          lost 30 min        4th           -10         +0.0     0 s     +0.0 K        +0.1     0 s     -0.0 K      -0.1     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        4th            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        4th            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s       +0.0    0.0     pass / pass
+room cooling          lost 30 min        4th           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       -0.0    0.0     pass / pass
+room cooling          lost 30 min        lost again    -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        lost again     -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.4     0 s      -31.8    0.0     pass / pass
+room cooling          lost 30 min        lost again     +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.4     0 s       +0.0    0.0     pass / pass
+room cooling          lost 30 min        lost again    +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -1.1     6 s       -0.0    0.0     pass / pass
+room cooling          hand 60 % to auto  before        -10        -36.9   383 s     +1.2 K       -37.0   504 s     +1.2 K     -36.8   346 s      -31.9    0.1     pass / pass
+room cooling          hand 60 % to auto  before         -3        -36.9   383 s     +1.2 K       -37.0   504 s     +1.2 K     -36.8   346 s      -31.9    0.1     pass / pass
+room cooling          hand 60 % to auto  before         +3         -0.0     0 s     -0.0 K       -52.7   869 s     -1.9 K      -0.0     0 s       +0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  before        +10         -0.0     0 s     -0.0 K       -52.7   869 s     -1.9 K      -0.0     0 s       -0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  1st           -10         +0.0     0 s     +0.0 K       -36.8   489 s     -0.8 K      +0.2     0 s      -31.9    0.1     pass / FAIL
+room cooling          hand 60 % to auto  1st            -3         +0.0     0 s     +0.0 K       -36.8   489 s     -0.8 K      +0.2     0 s      -31.9    0.1     pass / FAIL
+room cooling          hand 60 % to auto  1st            +3         +0.0     0 s     +0.0 K       -44.2   583 s     +1.5 K      -0.4     0 s       +0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  1st           +10         +0.0     0 s     +0.0 K       -57.9   491 s     +3.0 K      -0.4     0 s       -0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  2nd           -10        -36.6   522 s     -0.7 K       -36.6   480 s     -0.7 K      +0.2     0 s      -31.9    0.1     FAIL / FAIL
+room cooling          hand 60 % to auto  2nd            -3        -36.6   520 s     -0.7 K       -36.6   484 s     -0.7 K      +0.2     0 s      -31.9    0.1     FAIL / FAIL
+room cooling          hand 60 % to auto  2nd            +3         +0.4     0 s     +0.0 K       -52.8   869 s     -1.9 K      -0.4     0 s       +0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  2nd           +10         +0.4     0 s     +0.0 K       -52.8   869 s     -1.9 K      -0.4     0 s       -0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  3rd           -10        -36.4   519 s     -0.7 K       -36.5   475 s     -0.7 K      +0.2     0 s      -31.9    0.1     FAIL / FAIL
+room cooling          hand 60 % to auto  3rd            -3        -36.4   520 s     -0.7 K       -36.5   474 s     -0.7 K      +0.2     0 s      -31.9    0.1     FAIL / FAIL
+room cooling          hand 60 % to auto  3rd            +3         +0.6     0 s     +0.0 K       -52.8   871 s     -1.9 K      -0.4     0 s       +0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  3rd           +10         +0.6     0 s     +0.0 K       -52.8   871 s     -1.9 K      -0.4     0 s       -0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  4th           -10        -36.2   513 s     -0.7 K       -36.3   464 s     -0.7 K      +0.2     0 s      -31.9    0.1     FAIL / FAIL
+room cooling          hand 60 % to auto  4th            -3        -36.2   515 s     -0.7 K       -36.3   467 s     -0.7 K      +0.2     0 s      -31.9    0.1     FAIL / FAIL
+room cooling          hand 60 % to auto  4th            +3         +0.6     0 s     +0.0 K       -52.8   870 s     -1.9 K      -0.4     0 s       +0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  4th           +10         +0.6     0 s     +0.0 K       -52.8   870 s     -1.9 K      -0.4     0 s       -0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  lost again    -10         +0.0     0 s     +0.0 K       -36.6   488 s     -0.8 K      +0.6     0 s      -31.9    0.1     pass / FAIL
+room cooling          hand 60 % to auto  lost again     -3         +0.0     0 s     +0.0 K       -36.6   488 s     -0.8 K      +0.6     0 s      -31.9    0.1     pass / FAIL
+room cooling          hand 60 % to auto  lost again     +3         -0.0     0 s     -0.0 K       -44.3   581 s     +1.5 K      -0.7     0 s       +0.0    0.1     pass / FAIL
+room cooling          hand 60 % to auto  lost again    +10         -0.0     0 s     -0.0 K       -58.3   490 s     +3.0 K      -0.7     0 s       -0.0    0.1     pass / FAIL
+room cooling          start              before        -10         -0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K     -32.1   342 s      -31.9    0.1     pass / pass
+room cooling          start              before         -3         -0.0     0 s     +0.0 K        -0.0     0 s     +0.0 K     -32.1   342 s      -31.9    0.1     pass / pass
+room cooling          start              before         +3         -0.0     0 s     -0.0 K        -0.0     0 s     -0.0 K      +0.2     0 s       +0.0    0.1     pass / pass
+room cooling          start              before        +10         -0.0     0 s     -0.0 K        -0.0     0 s     -0.0 K      -0.0     0 s       -0.0    0.1     pass / pass
+room cooling          start              1st           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.9    0.1     pass / pass
+room cooling          start              1st            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.9    0.1     pass / pass
+room cooling          start              1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       +0.0    0.1     pass / pass
+room cooling          start              1st           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.5     0 s       -0.0    0.1     pass / pass
+room cooling          start              2nd           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.9    0.1     pass / pass
+room cooling          start              2nd            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.9    0.1     pass / pass
+room cooling          start              2nd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       +0.0    0.1     pass / pass
+room cooling          start              2nd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.5     0 s       -0.0    0.1     pass / pass
+room cooling          start              3rd           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.9    0.1     pass / pass
+room cooling          start              3rd            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.9    0.1     pass / pass
+room cooling          start              3rd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       +0.0    0.1     pass / pass
+room cooling          start              3rd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.5     0 s       -0.0    0.1     pass / pass
+room cooling          start              4th           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.9    0.1     pass / pass
+room cooling          start              4th            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s      -31.9    0.1     pass / pass
+room cooling          start              4th            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       +0.0    0.1     pass / pass
+room cooling          start              4th           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.5     0 s       -0.0    0.1     pass / pass
+room cooling          start              lost again    -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.5     0 s      -31.9    0.1     pass / pass
+room cooling          start              lost again     -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.5     0 s      -31.9    0.1     pass / pass
+room cooling          start              lost again     +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.7     0 s       +0.0    0.1     pass / pass
+room cooling          start              lost again    +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -1.0     0 s       -0.0    0.1     pass / pass
+apartments supply     lost 60 s          before        -10         -0.1     0 s     +0.4 K       -19.2   252 s     -5.2 K      -0.1     0 s       +0.3    0.2     pass / FAIL
+apartments supply     lost 60 s          before         -3         -0.1     0 s     +0.1 K        -4.5    75 s     -1.5 K      +0.1     0 s       +0.1    0.2     pass / FAIL
+apartments supply     lost 60 s          before         +3         +0.1     0 s     -0.1 K        +5.3    79 s     +1.5 K      +0.1     0 s       -0.1    0.2     pass / FAIL
+apartments supply     lost 60 s          before        +10         +0.2     0 s     -0.4 K       +20.0   256 s     +5.0 K      +0.2     0 s       -0.3    0.2     pass / FAIL
+apartments supply     lost 60 s          1st           -10         +0.1     0 s     -0.0 K        -0.1     0 s     +0.2 K      +0.1     0 s       +0.3    0.2     pass / pass
+apartments supply     lost 60 s          1st            -3         +0.1     0 s     -0.0 K        -0.0     0 s     +0.0 K      -0.0     0 s       +0.1    0.2     pass / pass
+apartments supply     lost 60 s          1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     -0.0 K      -0.0     0 s       -0.1    0.2     pass / pass
+apartments supply     lost 60 s          1st           +10         +0.0     0 s     +0.0 K        -0.2     0 s     -0.2 K      -0.1     0 s       -0.3    0.2     pass / pass
+apartments supply     lost 60 s          2nd           -10         +0.1     0 s     -0.0 K        -0.1     0 s     +0.2 K      +0.1     0 s       +0.3    0.2     pass / pass
+apartments supply     lost 60 s          2nd            -3         +0.1     0 s     -0.0 K        +0.0     0 s     +0.0 K      +0.0     0 s       +0.1    0.2     pass / pass
+apartments supply     lost 60 s          2nd            +3         -0.1     0 s     +0.0 K        +0.0     0 s     -0.0 K      +0.0     0 s       -0.1    0.2     pass / pass
+apartments supply     lost 60 s          2nd           +10         -0.1     0 s     +0.0 K        +0.1     0 s     -0.2 K      +0.1     0 s       -0.3    0.2     pass / pass
+apartments supply     lost 60 s          3rd           -10         +0.1     0 s     +0.2 K        -0.1     0 s     +0.2 K      +0.0     0 s       +0.3    0.2     pass / pass
+apartments supply     lost 60 s          3rd            -3         -0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.0     0 s       +0.1    0.2     pass / pass
+apartments supply     lost 60 s          3rd            +3         +0.1     0 s     -0.0 K        +0.0     0 s     -0.0 K      +0.0     0 s       -0.1    0.2     pass / pass
+apartments supply     lost 60 s          3rd           +10         +0.1     0 s     -0.2 K        +0.1     0 s     -0.2 K      +0.1     0 s       -0.3    0.2     pass / pass
+apartments supply     lost 60 s          4th           -10         +0.1     0 s     +0.2 K        -0.1     0 s     +0.2 K      +0.0     0 s       +0.3    0.2     pass / pass
+apartments supply     lost 60 s          4th            -3         -0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.0     0 s       +0.1    0.2     pass / pass
+apartments supply     lost 60 s          4th            +3         +0.0     0 s     -0.0 K        +0.0     0 s     -0.0 K      +0.0     0 s       -0.1    0.2     pass / pass
+apartments supply     lost 60 s          4th           +10         +0.1     0 s     -0.2 K        +0.1     0 s     -0.2 K      +0.1     0 s       -0.3    0.2     pass / pass
+apartments supply     lost 60 s          lost again    -10         +0.0     0 s     +0.0 K        -0.2     0 s     +0.3 K      -0.1     0 s       +0.3    0.2     pass / pass
+apartments supply     lost 60 s          lost again     -3         +0.0     0 s     +0.0 K        -0.0     0 s     +0.1 K      -0.0     0 s       +0.1    0.2     pass / pass
+apartments supply     lost 60 s          lost again     +3         +0.0     0 s     +0.0 K        -0.1     0 s     -0.1 K      -0.1     0 s       -0.1    0.2     pass / pass
+apartments supply     lost 60 s          lost again    +10         +0.0     0 s     +0.0 K        -0.4     0 s     -0.3 K      -0.3     0 s       -0.3    0.2     pass / pass
+apartments supply     lost 30 min        before        -10         -0.0     0 s     +0.0 K       -17.1   231 s     -5.1 K      -0.0     0 s       +0.3    0.0     pass / FAIL
+apartments supply     lost 30 min        before         -3         -0.0     0 s     +0.0 K        +5.8    59 s     -1.5 K      -0.0     0 s       +0.1    0.0     pass / FAIL
+apartments supply     lost 30 min        before         +3         +0.0     0 s     -0.0 K        +5.9    61 s     +1.5 K      +0.0     0 s       -0.1    0.0     pass / FAIL
+apartments supply     lost 30 min        before        +10         +0.0     0 s     -0.0 K       +19.9   236 s     +4.9 K      +0.0     0 s       -0.3    0.0     pass / FAIL
+apartments supply     lost 30 min        1st           -10         -0.0     0 s     -0.0 K        +0.3     0 s     +0.2 K      -0.1     0 s       +0.3    0.0     pass / pass
+apartments supply     lost 30 min        1st            -3         -0.0     0 s     -0.0 K        -0.1     0 s     +0.0 K      -0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     lost 30 min        1st            +3         +0.0     0 s     +0.0 K        +0.1     0 s     -0.0 K      +0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     lost 30 min        1st           +10         +0.0     0 s     +0.0 K        -0.1     0 s     -0.2 K      +0.1     0 s       -0.3    0.0     pass / pass
+apartments supply     lost 30 min        2nd           -10         -0.0     0 s     -0.0 K        +0.3     0 s     +0.2 K      -0.1     0 s       +0.3    0.0     pass / pass
+apartments supply     lost 30 min        2nd            -3         -0.0     0 s     -0.0 K        -0.1     0 s     +0.0 K      -0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     lost 30 min        2nd            +3         +0.0     0 s     +0.0 K        +0.1     0 s     -0.0 K      +0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     lost 30 min        2nd           +10         +0.0     0 s     +0.0 K        +0.1     0 s     -0.2 K      +0.1     0 s       -0.3    0.0     pass / pass
+apartments supply     lost 30 min        3rd           -10         -0.1     0 s     +0.2 K        +0.3     0 s     +0.2 K      +0.1     0 s       +0.3    0.0     pass / pass
+apartments supply     lost 30 min        3rd            -3         -0.1     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     lost 30 min        3rd            +3         +0.1     0 s     -0.0 K        +0.1     0 s     -0.0 K      +0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     lost 30 min        3rd           +10         +0.1     0 s     -0.2 K        +0.1     0 s     -0.2 K      +0.1     0 s       -0.3    0.0     pass / pass
+apartments supply     lost 30 min        4th           -10         -0.1     0 s     +0.2 K        +0.3     0 s     +0.2 K      +0.1     0 s       +0.3    0.0     pass / pass
+apartments supply     lost 30 min        4th            -3         -0.1     0 s     +0.0 K        -0.1     0 s     +0.0 K      -0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     lost 30 min        4th            +3         +0.1     0 s     -0.0 K        +0.1     0 s     -0.0 K      +0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     lost 30 min        4th           +10         +0.1     0 s     -0.2 K        +0.1     0 s     -0.2 K      +0.1     0 s       -0.3    0.0     pass / pass
+apartments supply     lost 30 min        lost again    -10         +0.0     0 s     +0.0 K        +0.6     0 s     +0.3 K      -0.1     0 s       +0.3    0.0     pass / pass
+apartments supply     lost 30 min        lost again     -3         +0.0     0 s     +0.0 K        +0.1     0 s     +0.1 K      -0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     lost 30 min        lost again     +3         +0.0     0 s     +0.0 K        +0.0     0 s     -0.1 K      +0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     lost 30 min        lost again    +10         +0.0     0 s     +0.0 K        -0.3     0 s     -0.3 K      +0.2     0 s       -0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  before        -10         -0.0     0 s     -0.0 K       -11.7   221 s     -4.7 K      +0.0     0 s       +0.3    0.0     pass / FAIL
+apartments supply     hand 60 % to auto  before         -3         -0.0     0 s     -0.0 K        -0.3     0 s     -1.4 K      +0.0     0 s       +0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  before         +3         +0.0     0 s     +0.0 K        +2.6     3 s     +0.7 K      +0.0     0 s       -0.1    0.0     pass / FAIL
+apartments supply     hand 60 % to auto  before        +10         +0.0     0 s     +0.0 K        +2.6     3 s     +0.8 K      +0.0     0 s       -0.3    0.0     pass / FAIL
+apartments supply     hand 60 % to auto  1st           -10         -0.3     0 s     +0.1 K        -0.3     0 s     +0.1 K      -0.3     0 s       +0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  1st            -3         +0.1     0 s     +0.0 K        +0.1     0 s     +0.0 K      +0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  1st            +3         -0.1     0 s     -0.0 K        -0.1     0 s     -0.0 K      -0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  1st           +10         +0.3     0 s     -0.1 K        +0.3     0 s     -0.1 K      +0.3     0 s       -0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  2nd           -10         -0.3     0 s     +0.1 K        -0.3     0 s     +0.1 K      -0.3     0 s       +0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  2nd            -3         +0.1     0 s     +0.0 K        +0.1     0 s     +0.0 K      +0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  2nd            +3         -0.1     0 s     -0.0 K        -0.1     0 s     -0.0 K      -0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  2nd           +10         +0.3     0 s     -0.1 K        +0.3     0 s     -0.1 K      +0.3     0 s       -0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  3rd           -10         -0.3     0 s     +0.1 K        -0.3     0 s     +0.1 K      -0.3     0 s       +0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  3rd            -3         +0.1     0 s     +0.0 K        +0.1     0 s     +0.0 K      +0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  3rd            +3         -0.1     0 s     -0.0 K        -0.1     0 s     -0.0 K      -0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  3rd           +10         +0.3     0 s     -0.1 K        +0.3     0 s     -0.1 K      +0.3     0 s       -0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  4th           -10         -0.3     0 s     +0.1 K        -0.3     0 s     +0.1 K      -0.3     0 s       +0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  4th            -3         +0.1     0 s     +0.0 K        +0.1     0 s     +0.0 K      +0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  4th            +3         -0.1     0 s     -0.0 K        -0.1     0 s     -0.0 K      -0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  4th           +10         +0.3     0 s     -0.1 K        +0.3     0 s     -0.1 K      +0.3     0 s       -0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  lost again    -10         -0.2     0 s     +0.3 K        -0.2     0 s     +0.3 K      -0.2     0 s       +0.3    0.0     pass / pass
+apartments supply     hand 60 % to auto  lost again     -3         +0.2     0 s     +0.1 K        +0.2     0 s     +0.1 K      +0.2     0 s       +0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  lost again     +3         -0.2     0 s     -0.1 K        -0.2     0 s     -0.1 K      -0.2     0 s       -0.1    0.0     pass / pass
+apartments supply     hand 60 % to auto  lost again    +10         -0.2     0 s     -0.3 K        -0.2     0 s     -0.3 K      -0.2     0 s       -0.3    0.0     pass / pass
+apartments supply     start              before        -10         +0.3     0 s     +0.1 K        +0.2     0 s     +0.1 K     +20.3   237 s       +0.3    0.0     pass / pass
+apartments supply     start              before         -3         -0.1     0 s     +0.0 K        -0.1     0 s     +0.0 K      +6.1    50 s       +0.1    0.0     pass / pass
+apartments supply     start              before         +3         +0.1     0 s     -0.0 K        +0.1     0 s     -0.0 K      -6.1    54 s       -0.1    0.0     pass / pass
+apartments supply     start              before        +10         -0.3     0 s     -0.1 K        -0.2     0 s     -0.1 K     -20.3   234 s       -0.3    0.0     pass / pass
+apartments supply     start              1st           -10         +0.0     0 s     +0.0 K        -0.1     0 s     +0.1 K      +0.3     0 s       +0.3    0.0     pass / pass
+apartments supply     start              1st            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     start              1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     start              1st           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.3     0 s       -0.3    0.0     pass / pass
+apartments supply     start              2nd           -10         +0.0     0 s     +0.0 K        -0.0     0 s     +0.1 K      +0.3     0 s       +0.3    0.0     pass / pass
+apartments supply     start              2nd            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     start              2nd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.0     0 s       -0.1    0.0     pass / pass
+apartments supply     start              2nd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s       -0.3    0.0     pass / pass
+apartments supply     start              3rd           -10         -0.2     0 s     +0.2 K        -0.0     0 s     +0.1 K      +0.3     0 s       +0.3    0.0     pass / pass
+apartments supply     start              3rd            -3         +0.1     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     start              3rd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.0     0 s       -0.1    0.0     pass / pass
+apartments supply     start              3rd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s       -0.3    0.0     pass / pass
+apartments supply     start              4th           -10         -0.2     0 s     +0.2 K        -0.0     0 s     +0.1 K      +0.3     0 s       +0.3    0.0     pass / pass
+apartments supply     start              4th            -3         +0.1     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.1     0 s       +0.1    0.0     pass / pass
+apartments supply     start              4th            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.0     0 s       -0.1    0.0     pass / pass
+apartments supply     start              4th           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s       -0.3    0.0     pass / pass
+apartments supply     start              lost again    -10         +0.0     0 s     +0.0 K        +0.3     0 s     +0.1 K      +0.7     0 s       +0.3    0.0     pass / pass
+apartments supply     start              lost again     -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s       +0.1    0.0     pass / pass
+apartments supply     start              lost again     +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s       -0.1    0.0     pass / pass
+apartments supply     start              lost again    +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.6     0 s       -0.3    0.0     pass / pass
+apartments supply     high limit reset   before        -10         +0.4     0 s     -0.1 K        +0.1     0 s     -0.2 K      +0.0     0 s       +0.3    1.5     pass / pass
+apartments supply     high limit reset   before         -3         +0.4     0 s     -0.1 K        +0.1     0 s     -0.2 K      +0.0     0 s       +0.1    1.5     pass / pass
+apartments supply     high limit reset   before         +3         -0.4     0 s     +0.1 K        -0.4     0 s     +1.6 K      +0.0     0 s       -0.1    1.5     pass / pass
+apartments supply     high limit reset   before        +10         -0.4     0 s     +0.1 K        +9.3   184 s     +5.2 K      +0.0     0 s       -0.3    1.5     pass / FAIL
+apartments supply     high limit reset   1st           -10         +0.3     0 s     +0.2 K        +0.3     0 s     +0.2 K      +0.3     0 s       +0.3    1.5     pass / pass
+apartments supply     high limit reset   1st            -3         +0.1     0 s     +0.1 K        +0.1     0 s     +0.1 K      +0.1     0 s       +0.1    1.5     pass / pass
+apartments supply     high limit reset   1st            +3         +0.3     0 s     +0.1 K        -0.3     0 s     +1.4 K      -0.1     0 s       -0.1    1.5     pass / pass
+apartments supply     high limit reset   1st           +10         +0.1     0 s     +0.0 K        +8.1   175 s     +4.9 K      -0.3     0 s       -0.3    1.5     pass / FAIL
+apartments supply     high limit reset   2nd           -10         +0.3     0 s     +0.2 K        +0.3     0 s     +0.2 K      +0.3     0 s       +0.3    1.5     pass / pass
+apartments supply     high limit reset   2nd            -3         +0.1     0 s     +0.1 K        +0.1     0 s     +0.1 K      +0.1     0 s       +0.1    1.5     pass / pass
+apartments supply     high limit reset   2nd            +3         -0.1     0 s     -0.0 K        -0.2     0 s     +1.2 K      -0.1     0 s       -0.1    1.5     pass / pass
+apartments supply     high limit reset   2nd           +10         -0.3     0 s     -0.1 K        +8.0   173 s     +4.8 K      -0.3     0 s       -0.3    1.5     pass / FAIL
+apartments supply     high limit reset   3rd           -10         +0.3     0 s     +0.2 K        +0.3     0 s     +0.2 K      +0.3     0 s       +0.3    1.5     pass / pass
+apartments supply     high limit reset   3rd            -3         +0.1     0 s     +0.1 K        +0.1     0 s     +0.1 K      +0.1     0 s       +0.1    1.5     pass / pass
+apartments supply     high limit reset   3rd            +3         -0.1     0 s     -0.0 K        -0.2     0 s     +1.0 K      -0.1     0 s       -0.1    1.5     pass / pass
+apartments supply     high limit reset   3rd           +10         -0.3     0 s     -0.1 K        +7.5   170 s     +4.7 K      -0.3     0 s       -0.3    1.5     pass / FAIL
+apartments supply     high limit reset   4th           -10         +0.3     0 s     +0.2 K        +0.3     0 s     +0.2 K      +0.3     0 s       +0.3    1.5     pass / pass
+apartments supply     high limit reset   4th            -3         +0.1     0 s     +0.1 K        +0.1     0 s     +0.1 K      +0.1     0 s       +0.1    1.5     pass / pass
+apartments supply     high limit reset   4th            +3         -0.1     0 s     -0.0 K        +0.2     0 s     +0.8 K      -0.1     0 s       -0.1    1.5     pass / pass
+apartments supply     high limit reset   4th           +10         -0.3     0 s     -0.1 K        +7.0   163 s     +4.5 K      -0.3     0 s       -0.3    1.5     pass / FAIL
+apartments supply     high limit reset   lost again    -10         +0.4     0 s     +0.4 K        +0.4     0 s     +0.4 K      +0.4     0 s       +0.3    1.5     pass / pass
+apartments supply     high limit reset   lost again     -3         +0.2     0 s     +0.1 K        +0.2     0 s     +0.1 K      +0.2     0 s       +0.1    1.5     pass / pass
+apartments supply     high limit reset   lost again     +3         +0.2     0 s     +0.1 K        -0.3     0 s     +1.4 K      -0.2     0 s       -0.1    1.5     pass / pass
+apartments supply     high limit reset   lost again    +10         -0.3     0 s     -0.1 K        +8.0   173 s     +4.8 K      +0.2     0 s       -0.3    1.5     pass / FAIL
+apartments hot water  lost 60 s          before        -10         -0.1     0 s     +0.5 K        -9.1     6 s     -2.7 K      -0.1     0 s       +1.0    2.6     pass / pass
+apartments hot water  lost 60 s          before         -3         -0.0     0 s     +0.2 K        -0.3     0 s     +0.2 K      -0.0     0 s       +0.3    2.6     pass / pass
+apartments hot water  lost 60 s          before         +3         +0.0     0 s     -0.2 K        +0.4     0 s     +0.5 K      +0.0     0 s       -0.3    2.6     pass / pass
+apartments hot water  lost 60 s          before        +10         +0.1     0 s     -0.5 K        +0.4     0 s     +1.3 K      +0.1     0 s       -1.0    2.6     pass / pass
+apartments hot water  lost 60 s          1st           -10         -0.9     0 s     -0.1 K        +0.0     0 s     +0.0 K      -0.7     0 s       +1.0    2.6     pass / pass
+apartments hot water  lost 60 s          1st            -3         -0.9     0 s     -0.1 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.3    2.6     pass / pass
+apartments hot water  lost 60 s          1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.1     0 s       -0.3    2.6     pass / pass
+apartments hot water  lost 60 s          1st           +10         +0.0     0 s     +0.0 K        +0.3     0 s     -0.3 K      -0.8     0 s       -1.0    2.6     pass / pass
+apartments hot water  lost 60 s          2nd           -10         -0.9     0 s     -0.1 K        +0.0     0 s     +0.0 K      -0.7     0 s       +1.0    2.6     pass / pass
+apartments hot water  lost 60 s          2nd            -3         -0.9     0 s     -0.1 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.3    2.6     pass / pass
+apartments hot water  lost 60 s          2nd            +3         +0.9     0 s     +0.1 K        +0.0     0 s     +0.0 K      +0.1     0 s       -0.3    2.6     pass / pass
+apartments hot water  lost 60 s          2nd           +10         +0.9     0 s     +0.1 K        +0.3     0 s     -0.3 K      -0.5     0 s       -1.0    2.6     pass / pass
+apartments hot water  lost 60 s          3rd           -10         +1.0     0 s     +0.5 K        +0.0     0 s     +0.0 K      -0.7     0 s       +1.0    2.6     pass / pass
+apartments hot water  lost 60 s          3rd            -3         +0.3     0 s     +0.2 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.3    2.6     pass / pass
+apartments hot water  lost 60 s          3rd            +3         +0.8     0 s     +0.1 K        -0.0     0 s     -0.0 K      +0.2     0 s       -0.3    2.6     pass / pass
+apartments hot water  lost 60 s          3rd           +10         -0.1     0 s     -0.1 K        +0.4     0 s     -0.4 K      -0.3     0 s       -1.0    2.6     pass / pass
+apartments hot water  lost 60 s          4th           -10         +1.0     0 s     +0.5 K        +0.0     0 s     +0.0 K      -0.7     0 s       +1.0    2.6     pass / pass
+apartments hot water  lost 60 s          4th            -3         +0.3     0 s     +0.2 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.3    2.6     pass / pass
+apartments hot water  lost 60 s          4th            +3         -0.3     0 s     -0.2 K        +0.1     0 s     -0.1 K      +0.2     0 s       -0.3    2.6     pass / pass
+apartments hot water  lost 60 s          4th           +10         -1.0     0 s     -0.2 K        -0.4     0 s     -0.5 K      -0.1     0 s       -1.0    2.6     pass / pass
+apartments hot water  lost 60 s          lost again    -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -1.3     8 s       +1.0    2.6     pass / pass
+apartments hot water  lost 60 s          lost again     -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       +0.3    2.6     pass / pass
+apartments hot water  lost 60 s          lost again     +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.0     0 s       -0.3    2.6     pass / pass
+apartments hot water  lost 60 s          lost again    +10         +0.0     0 s     +0.0 K        -0.5     0 s     -0.6 K      -1.3     5 s       -1.0    2.6     pass / pass
+apartments hot water  lost 30 min        before        -10         +0.0     0 s     +0.0 K        -0.4     0 s     -0.5 K      +0.0     0 s       +1.0    0.7     pass / pass
+apartments hot water  lost 30 min        before         -3         +0.0     0 s     +0.0 K        +0.4     0 s     -0.4 K      +0.0     0 s       +0.3    0.7     pass / pass
+apartments hot water  lost 30 min        before         +3         +0.0     0 s     +0.0 K        +0.5     0 s     +0.4 K      +0.0     0 s       -0.3    0.7     pass / pass
+apartments hot water  lost 30 min        before        +10         +0.0     0 s     +0.0 K        +0.5     0 s     +1.3 K      +0.0     0 s       -1.0    0.7     pass / pass
+apartments hot water  lost 30 min        1st           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.7     0 s       +1.0    0.7     pass / pass
+apartments hot water  lost 30 min        1st            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.3    0.7     pass / pass
+apartments hot water  lost 30 min        1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.0     0 s       -0.3    0.7     pass / pass
+apartments hot water  lost 30 min        1st           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.7     0 s       -1.0    0.7     pass / pass
+apartments hot water  lost 30 min        2nd           -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.7     0 s       +1.0    0.7     pass / pass
+apartments hot water  lost 30 min        2nd            -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.3    0.7     pass / pass
+apartments hot water  lost 30 min        2nd            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s       -0.3    0.7     pass / pass
+apartments hot water  lost 30 min        2nd           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.5     0 s       -1.0    0.7     pass / pass
+apartments hot water  lost 30 min        3rd           -10         +1.0     0 s     +0.5 K        +0.0     0 s     +0.0 K      -0.7     0 s       +1.0    0.7     pass / pass
+apartments hot water  lost 30 min        3rd            -3         +0.3     0 s     +0.2 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.3    0.7     pass / pass
+apartments hot water  lost 30 min        3rd            +3         -0.3     0 s     -0.1 K        +0.0     0 s     +0.0 K      +0.2     0 s       -0.3    0.7     pass / pass
+apartments hot water  lost 30 min        3rd           +10         -1.0     0 s     -0.2 K        +0.0     0 s     +0.0 K      -0.2     0 s       -1.0    0.7     pass / pass
+apartments hot water  lost 30 min        4th           -10         +1.0     0 s     +0.5 K        +0.0     0 s     +0.0 K      -0.7     0 s       +1.0    0.7     pass / pass
+apartments hot water  lost 30 min        4th            -3         +0.3     0 s     +0.2 K        +0.0     0 s     +0.0 K      -0.2     0 s       +0.3    0.7     pass / pass
+apartments hot water  lost 30 min        4th            +3         -0.3     0 s     -0.2 K        +0.0     0 s     +0.0 K      +0.2     0 s       -0.3    0.7     pass / pass
+apartments hot water  lost 30 min        4th           +10         -1.0     0 s     -0.2 K        +0.0     0 s     +0.0 K      +0.1     0 s       -1.0    0.7     pass / pass
+apartments hot water  lost 30 min        lost again    -10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -1.3     8 s       +1.0    0.7     pass / pass
+apartments hot water  lost 30 min        lost again     -3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -0.4     0 s       +0.3    0.7     pass / pass
+apartments hot water  lost 30 min        lost again     +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s       -0.3    0.7     pass / pass
+apartments hot water  lost 30 min        lost again    +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      -1.2     3 s       -1.0    0.7     pass / pass
+apartments hot water  start              before        -10         -0.1     0 s     +0.5 K        -1.7    11 s     +0.5 K     +28.1    43 s       +1.0   12.9     pass / pass
+apartments hot water  start              before         -3         -0.0     0 s     +0.2 K        -0.5     0 s     +0.2 K      +8.8    32 s       +0.3   12.9     pass / pass
+apartments hot water  start              before         +3         +0.0     0 s     -0.2 K        +0.0     0 s     -0.2 K      -8.8    32 s       -0.3   12.9     pass / pass
+apartments hot water  start              before        +10         +0.1     0 s     -0.5 K        +0.1     0 s     -0.5 K     -29.3    43 s       -1.0   12.9     pass / pass
+apartments hot water  start              1st           -10         +0.3     0 s     -0.6 K        -1.2     3 s     -0.6 K      -0.7     0 s       +1.0   12.9     pass / pass
+apartments hot water  start              1st            -3         +0.3     0 s     -0.6 K        +0.3     0 s     -0.6 K      -0.2     0 s       +0.3   12.9     pass / pass
+apartments hot water  start              1st            +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.2     0 s       -0.3   12.9     pass / pass
+apartments hot water  start              1st           +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.7     0 s       -1.0   12.9     pass / pass
+apartments hot water  start              2nd           -10         +0.3     0 s     -0.6 K        +1.0     0 s     +0.5 K      -0.7     0 s       +1.0   12.9     pass / pass
+apartments hot water  start              2nd            -3         +0.3     0 s     -0.6 K        +0.3     0 s     +0.2 K      -0.2     0 s       +0.3   12.9     pass / pass
+apartments hot water  start              2nd            +3         -0.2     0 s     +0.6 K        -0.1     0 s     -0.1 K      +0.2     0 s       -0.3   12.9     pass / pass
+apartments hot water  start              2nd           +10         -0.2     0 s     +0.6 K        -0.1     0 s     -0.1 K      +0.7     0 s       -1.0   12.9     pass / pass
+apartments hot water  start              3rd           -10         +1.0     0 s     +0.5 K        +1.0     0 s     +0.5 K      -0.7     0 s       +1.0   12.9     pass / pass
+apartments hot water  start              3rd            -3         +0.3     0 s     +0.2 K        +0.3     0 s     +0.2 K      -0.2     0 s       +0.3   12.9     pass / pass
+apartments hot water  start              3rd            +3         -0.2     0 s     +0.6 K        -0.2     0 s     -0.1 K      +0.2     0 s       -0.3   12.9     pass / pass
+apartments hot water  start              3rd           +10         -0.2     0 s     +0.6 K        -0.2     0 s     -0.1 K      +0.7     0 s       -1.0   12.9     pass / pass
+apartments hot water  start              4th           -10         +1.0     0 s     +0.5 K        +1.0     0 s     +0.5 K      -0.7     0 s       +1.0   12.9     pass / pass
+apartments hot water  start              4th            -3         +0.3     0 s     +0.2 K        +0.3     0 s     +0.2 K      -0.2     0 s       +0.3   12.9     pass / pass
+apartments hot water  start              4th            +3         -0.3     0 s     -0.1 K        -0.3     0 s     -0.2 K      +0.2     0 s       -0.3   12.9     pass / pass
+apartments hot water  start              4th           +10         -0.4     0 s     -0.1 K        -0.3     0 s     -0.2 K      +0.7     0 s       -1.0   12.9     pass / pass
+apartments hot water  start              lost again    -10         +0.0     0 s     +0.0 K        +2.5     4 s     -1.1 K      -1.3     7 s       +1.0   12.9     pass / pass
+apartments hot water  start              lost again     -3         +0.0     0 s     +0.0 K        -3.6     1 s     -1.2 K      -0.4     0 s       +0.3   12.9     pass / pass
+apartments hot water  start              lost again     +3         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +0.4     0 s       -0.3   12.9     pass / pass
+apartments hot water  start              lost again    +10         +0.0     0 s     +0.0 K        +0.0     0 s     +0.0 K      +1.3     8 s       -1.0   12.9     pass / pass
+apartments fan        lost 60 s          before        -50         +0.0     0 s     +0.0 Pa       -4.7    59 s    -16.4 Pa     +0.0     0 s       +0.5    0.1     pass / FAIL
+apartments fan        lost 60 s          before        -20         +0.0     0 s     +0.0 Pa       +3.0    22 s     -6.7 Pa     +0.0     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 60 s          before        +20         -0.0     0 s     -0.0 Pa       +4.0    17 s     +6.8 Pa     -0.0     0 s       -0.2    0.1     pass / FAIL
+apartments fan        lost 60 s          before        +50         -0.0     0 s     -0.0 Pa      +10.0    67 s    +17.4 Pa     -0.0     0 s       -0.5    0.1     pass / FAIL
+apartments fan        lost 60 s          1st           -50         -0.0     0 s     -0.0 Pa       +0.5     0 s     +3.8 Pa     +0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 60 s          1st           -20         -0.0     0 s     -0.0 Pa       +0.2     0 s     +1.4 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 60 s          1st           +20         +0.0     0 s     +0.0 Pa       -0.0     0 s     -1.3 Pa     -0.0     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 60 s          1st           +50         +0.0     0 s     +0.0 Pa       -0.1     0 s     -3.2 Pa     -0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 60 s          2nd           -50         -0.0     0 s     -0.0 Pa       +0.4     0 s     +3.8 Pa     +0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 60 s          2nd           -20         -0.0     0 s     -0.0 Pa       +0.1     0 s     +1.4 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 60 s          2nd           +20         +0.0     0 s     +0.0 Pa       +0.0     0 s     -1.4 Pa     -0.0     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 60 s          2nd           +50         +0.0     0 s     +0.0 Pa       -0.2     0 s     -3.2 Pa     -0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 60 s          3rd           -50         +0.1     0 s     +3.4 Pa       +0.3     0 s     +3.8 Pa     +0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 60 s          3rd           -20         -0.1     0 s     +1.3 Pa       -0.1     0 s     +1.4 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 60 s          3rd           +20         +0.1     0 s     -1.2 Pa       +0.0     0 s     -1.4 Pa     +0.0     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 60 s          3rd           +50         +0.1     0 s     -2.9 Pa       -0.3     0 s     -3.2 Pa     -0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 60 s          4th           -50         +0.1     0 s     +3.5 Pa       -0.3     0 s     +3.8 Pa     -0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 60 s          4th           -20         -0.1     0 s     +1.3 Pa       -0.1     0 s     +1.4 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 60 s          4th           +20         +0.1     0 s     -1.2 Pa       -0.1     0 s     -1.3 Pa     +0.0     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 60 s          4th           +50         +0.1     0 s     -2.9 Pa       -0.4     0 s     -3.2 Pa     +0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 60 s          lost again    -50         +0.0     0 s     +0.0 Pa       -0.4     0 s     +7.3 Pa     -0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 60 s          lost again    -20         +0.0     0 s     +0.0 Pa       -0.1     0 s     +2.8 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 60 s          lost again    +20         +0.0     0 s     +0.0 Pa       -0.0     0 s     -2.6 Pa     -0.1     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 60 s          lost again    +50         +0.0     0 s     +0.0 Pa       +0.1     0 s     -6.2 Pa     +0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 30 min        before        -50         +0.0     0 s     +0.0 Pa       -4.7    59 s    -16.4 Pa     +0.0     0 s       +0.5    0.1     pass / FAIL
+apartments fan        lost 30 min        before        -20         +0.0     0 s     +0.0 Pa       +3.0    22 s     -6.7 Pa     +0.0     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 30 min        before        +20         +0.0     0 s     +0.0 Pa       +4.0    17 s     +6.8 Pa     +0.0     0 s       -0.2    0.1     pass / FAIL
+apartments fan        lost 30 min        before        +50         +0.0     0 s     +0.0 Pa      +10.0    67 s    +17.4 Pa     +0.0     0 s       -0.5    0.1     pass / FAIL
+apartments fan        lost 30 min        1st           -50         +0.0     0 s     +0.0 Pa       +0.5     0 s     +3.8 Pa     +0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 30 min        1st           -20         +0.0     0 s     +0.0 Pa       +0.2     0 s     +1.4 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 30 min        1st           +20         +0.0     0 s     +0.0 Pa       -0.0     0 s     -1.3 Pa     -0.0     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 30 min        1st           +50         +0.0     0 s     +0.0 Pa       +0.1     0 s     -3.2 Pa     -0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 30 min        2nd           -50         +0.0     0 s     +0.0 Pa       +0.4     0 s     +3.8 Pa     +0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 30 min        2nd           -20         +0.0     0 s     +0.0 Pa       +0.1     0 s     +1.4 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 30 min        2nd           +20         +0.0     0 s     +0.0 Pa       +0.0     0 s     -1.4 Pa     -0.0     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 30 min        2nd           +50         +0.0     0 s     +0.0 Pa       -0.2     0 s     -3.2 Pa     -0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 30 min        3rd           -50         +0.1     0 s     +3.4 Pa       +0.3     0 s     +3.8 Pa     -0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 30 min        3rd           -20         -0.1     0 s     +1.3 Pa       -0.1     0 s     +1.4 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 30 min        3rd           +20         +0.1     0 s     -1.2 Pa       +0.0     0 s     -1.4 Pa     +0.0     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 30 min        3rd           +50         +0.1     0 s     -2.9 Pa       -0.3     0 s     -3.2 Pa     -0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 30 min        4th           -50         +0.1     0 s     +3.5 Pa       -0.3     0 s     +3.8 Pa     -0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 30 min        4th           -20         -0.1     0 s     +1.3 Pa       -0.1     0 s     +1.4 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 30 min        4th           +20         +0.1     0 s     -1.2 Pa       -0.1     0 s     -1.3 Pa     +0.0     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 30 min        4th           +50         +0.1     0 s     -2.9 Pa       -0.4     0 s     -3.2 Pa     +0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        lost 30 min        lost again    -50         +0.0     0 s     +0.0 Pa       -0.4     0 s     +7.3 Pa     -0.1     0 s       +0.5    0.1     pass / pass
+apartments fan        lost 30 min        lost again    -20         +0.0     0 s     +0.0 Pa       -0.1     0 s     +2.8 Pa     -0.1     0 s       +0.2    0.1     pass / pass
+apartments fan        lost 30 min        lost again    +20         +0.0     0 s     +0.0 Pa       +0.0     0 s     -2.6 Pa     -0.1     0 s       -0.2    0.1     pass / pass
+apartments fan        lost 30 min        lost again    +50         +0.0     0 s     +0.0 Pa       +0.1     0 s     -6.2 Pa     +0.1     0 s       -0.5    0.1     pass / pass
+apartments fan        stopped to run     before        -50         +0.0     0 s     +0.0 Pa       -0.1     0 s     -1.4 Pa     +0.0     0 s       +0.5    0.6     pass / pass
+apartments fan        stopped to run     before        -20         +0.0     0 s     +0.0 Pa       -0.1     0 s     -1.4 Pa     +0.0     0 s       +0.2    0.6     pass / pass
+apartments fan        stopped to run     before        +20         +0.0     0 s     +0.0 Pa       -0.2     0 s     +4.7 Pa     +0.0     0 s       -0.2    0.6     pass / pass
+apartments fan        stopped to run     before        +50         +0.0     0 s     +0.0 Pa       -0.4     0 s    +12.1 Pa     +0.0     0 s       -0.5    0.6     pass / pass
+apartments fan        stopped to run     1st           -50         +0.5     0 s     +1.4 Pa       +0.5     0 s     +1.4 Pa     +0.3     0 s       +0.5    0.6     pass / pass
+apartments fan        stopped to run     1st           -20         +0.2     0 s     +0.5 Pa       +0.2     0 s     +0.5 Pa     +0.1     0 s       +0.2    0.6     pass / pass
+apartments fan        stopped to run     1st           +20         -0.2     0 s     -0.2 Pa       -0.2     0 s     +3.4 Pa     -0.2     0 s       -0.2    0.6     pass / pass
+apartments fan        stopped to run     1st           +50         -0.5     0 s     -0.6 Pa       +0.4     0 s    +10.7 Pa     -0.5     0 s       -0.5    0.6     pass / pass
+apartments fan        stopped to run     2nd           -50         -0.5     0 s     +1.4 Pa       -0.5     0 s     +1.4 Pa     +0.2     0 s       +0.5    0.6     pass / pass
+apartments fan        stopped to run     2nd           -20         +0.2     0 s     +0.5 Pa       +0.2     0 s     +0.5 Pa     +0.1     0 s       +0.2    0.6     pass / pass
+apartments fan        stopped to run     2nd           +20         -0.2     0 s     -0.2 Pa       -0.2     0 s     +2.2 Pa     -0.2     0 s       -0.2    0.6     pass / pass
+apartments fan        stopped to run     2nd           +50         -0.5     0 s     -0.6 Pa       +0.4     0 s     +9.5 Pa     -0.4     0 s       -0.5    0.6     pass / pass
+apartments fan        stopped to run     3rd           -50         -0.5     0 s     +1.5 Pa       -0.5     0 s     +1.5 Pa     +0.2     0 s       +0.5    0.6     pass / pass
+apartments fan        stopped to run     3rd           -20         +0.2     0 s     +0.5 Pa       +0.2     0 s     +0.5 Pa     +0.1     0 s       +0.2    0.6     pass / pass
+apartments fan        stopped to run     3rd           +20         -0.2     0 s     -0.3 Pa       -0.2     0 s     +1.0 Pa     -0.1     0 s       -0.2    0.6     pass / pass
+apartments fan        stopped to run     3rd           +50         +0.5     0 s     -0.6 Pa       +0.4     0 s     +8.4 Pa     -0.4     0 s       -0.5    0.6     pass / pass
+apartments fan        stopped to run     4th           -50         -0.5     0 s     +1.5 Pa       -0.5     0 s     +1.5 Pa     +0.2     0 s       +0.5    0.6     pass / pass
+apartments fan        stopped to run     4th           -20         +0.2     0 s     +0.6 Pa       +0.2     0 s     +0.6 Pa     +0.1     0 s       +0.2    0.6     pass / pass
+apartments fan        stopped to run     4th           +20         -0.2     0 s     -0.5 Pa       -0.2     0 s     -0.5 Pa     -0.1     0 s       -0.2    0.6     pass / pass
+apartments fan        stopped to run     4th           +50         +0.5     0 s     -0.6 Pa       +0.4     0 s     +7.2 Pa     -0.4     0 s       -0.5    0.6     pass / pass
+apartments fan        stopped to run     lost again    -50         -0.5     0 s     +2.8 Pa       -0.5     0 s     +2.8 Pa     -0.5     0 s       +0.5    0.6     pass / pass
+apartments fan        stopped to run     lost again    -20         +0.3     0 s     +1.0 Pa       +0.3     0 s     +1.0 Pa     +0.2     0 s       +0.2    0.6     pass / pass
+apartments fan        stopped to run     lost again    +20         -0.4     0 s     -0.4 Pa       -0.3     0 s     +3.2 Pa     -0.3     0 s       -0.2    0.6     pass / pass
+apartments fan        stopped to run     lost again    +50         -0.1     0 s     -1.2 Pa       -0.3     0 s    +10.2 Pa     +0.1     0 s       -0.5    0.6     pass / pass
+apartments fan        start              before        -50         +0.2     0 s     +3.5 Pa       -0.7     0 s     +3.5 Pa     +9.7    79 s       +0.5    6.7     pass / pass
+apartments fan        start              before        -20         +0.1     0 s     +1.3 Pa       -0.3     0 s     +1.3 Pa     +3.9    41 s       +0.2    6.7     pass / pass
+apartments fan        start              before        +20         -0.1     0 s     -1.3 Pa       -0.1     0 s     -1.3 Pa     -3.9    42 s       -0.2    6.7     pass / pass
+apartments fan        start              before        +50         -0.2     0 s     -3.0 Pa       -0.2     0 s     -3.0 Pa     -9.8    82 s       -0.5    6.7     pass / pass
+apartments fan        start              1st           -50         -0.5     0 s     -2.5 Pa       +0.6     0 s     -3.0 Pa     -0.3     0 s       +0.5    6.7     pass / pass
+apartments fan        start              1st           -20         -0.4     0 s     -2.3 Pa       +0.6     0 s     -3.0 Pa     -0.1     0 s       +0.2    6.7     pass / pass
+apartments fan        start              1st           +20         +0.0     0 s     +0.0 Pa       +0.0     0 s     +0.0 Pa     +0.1     0 s       -0.2    6.7     pass / pass
+apartments fan        start              1st           +50         +0.0     0 s     +0.0 Pa       +0.0     0 s     +0.0 Pa     +0.2     0 s       -0.5    6.7     pass / pass
+apartments fan        start              2nd           -50         -0.5     0 s     -2.5 Pa       +0.5     0 s     +1.4 Pa     -0.3     0 s       +0.5    6.7     pass / pass
+apartments fan        start              2nd           -20         -0.5     0 s     -2.5 Pa       +0.2     0 s     +0.5 Pa     -0.1     0 s       +0.2    6.7     pass / pass
+apartments fan        start              2nd           +20         -0.6     0 s     +2.8 Pa       -0.1     0 s     -0.2 Pa     +0.1     0 s       -0.2    6.7     pass / pass
+apartments fan        start              2nd           +50         -0.6     0 s     +2.8 Pa       -0.1     0 s     -0.2 Pa     +0.2     0 s       -0.5    6.7     pass / pass
+apartments fan        start              3rd           -50         +0.5     0 s     +1.4 Pa       +0.5     0 s     +1.6 Pa     -0.3     0 s       +0.5    6.7     pass / pass
+apartments fan        start              3rd           -20         +0.2     0 s     +0.5 Pa       +0.2     0 s     +0.6 Pa     -0.1     0 s       +0.2    6.7     pass / pass
+apartments fan        start              3rd           +20         +0.4     0 s     +2.4 Pa       -0.2     0 s     -0.5 Pa     +0.1     0 s       -0.2    6.7     pass / pass
+apartments fan        start              3rd           +50         +0.5     0 s     +2.6 Pa       -0.2     0 s     -0.5 Pa     +0.2     0 s       -0.5    6.7     pass / pass
+apartments fan        start              4th           -50         +0.5     0 s     +1.5 Pa       +0.5     0 s     +1.7 Pa     -0.3     0 s       +0.5    6.7     pass / pass
+apartments fan        start              4th           -20         +0.2     0 s     +0.6 Pa       +0.2     0 s     +0.6 Pa     -0.1     0 s       +0.2    6.7     pass / pass
+apartments fan        start              4th           +20         -0.2     0 s     -0.5 Pa       -0.2     0 s     -0.5 Pa     +0.1     0 s       -0.2    6.7     pass / pass
+apartments fan        start              4th           +50         -0.3     0 s     -0.5 Pa       -0.3     0 s     -0.8 Pa     +0.2     0 s       -0.5    6.7     pass / pass
+apartments fan        start              lost again    -50         +0.0     0 s     +0.0 Pa       +2.1     1 s     -5.6 Pa     -0.5     0 s       +0.5    6.7     pass / pass
+apartments fan        start              lost again    -20         +0.0     0 s     +0.0 Pa       -1.7     1 s     -4.9 Pa     -0.2     0 s       +0.2    6.7     pass / pass
+apartments fan        start              lost again    +20         +0.0     0 s     +0.0 Pa       +0.0     0 s     +0.0 Pa     +0.1     0 s       -0.2    6.7     pass / pass
+apartments fan        start              lost again    +50         +0.0     0 s     +0.0 Pa       +0.0     0 s     +0.0 Pa     +0.3     0 s       -0.5    6.7     pass / pass
+
+this program: 12 of 480 cases fail; largest: -55.9 % (room heating, hand 60 % to auto, 2nd reading +3, 141 s, plant -0.2 K)
+
+older program: 81 of 480 cases fail; largest: +61.1 % (room heating, lost 60 s, 1st reading +10, 739 s, plant +2.5 K)
+
+No wrong reading: the take-over itself. Valve and plant beside the plain law (program - plain law), whole 90 min; and the last 10 min
+loop                  takes over after              this program: valve %               plant     last 10 min %          older program: valve %               plant     last 10 min %
+room heating          lost 60 s                        -0.3 ..     +0.0      -0.01 ..  -0.00    -0.00 .. -0.00              -0.0 ..     +0.0      -0.00 ..  +0.00    -0.00 .. -0.00
+room heating          lost 30 min                      -1.3 ..    +18.2      -0.00 ..  +0.63    +0.00 .. +0.00              -1.4 ..    +18.5      +0.00 ..  +0.64    +0.00 .. +0.00
+room heating          hand 60 % to auto               -48.6 ..    +39.3      -1.51 ..  +0.68    +0.00 .. +0.00             -48.6 ..    +39.3      -1.51 ..  +0.68    +0.00 .. +0.00
+room heating          start                           -46.8 ..     +3.3      -1.58 ..  -0.00    -0.00 .. -0.00             -46.8 ..     +3.3      -1.58 ..  -0.00    -0.00 .. -0.00
+room cooling          lost 60 s                       -38.8 ..    +43.0      -1.02 ..  +1.26    +0.00 .. +0.00             -38.5 ..    +41.6      -1.00 ..  +1.20    +0.00 .. +0.00
+room cooling          lost 30 min                     -47.3 ..    +74.4      -2.43 ..  +1.78   +14.24 .. +15.75             -47.2 ..    +74.1      -2.44 ..  +1.71   +14.24 .. +15.75
+room cooling          hand 60 % to auto               -32.7 ..    +57.3      -1.25 ..  +1.88    +0.00 .. +0.00             -35.7 ..    +57.1      -1.25 ..  +1.87    +0.00 .. +0.00
+room cooling          start                           -34.4 ..     +4.4      +0.00 ..  +1.38    -0.00 .. -0.00             -34.4 ..     +4.4      +0.00 ..  +1.38    -0.00 .. -0.00
+apartments supply     lost 60 s                        -0.3 ..     +0.1      -0.06 ..  +0.01    +0.00 .. +0.00              -0.5 ..     +2.9      -0.12 ..  +0.69    -0.04 .. -0.04
+apartments supply     lost 30 min                      -0.6 ..     +0.1      -0.13 ..  +0.01    -0.00 .. -0.00              -1.9 ..    +11.4      -0.25 ..  +2.87    -0.03 .. -0.03
+apartments supply     hand 60 % to auto                -0.3 ..     +0.6      -0.08 ..  +0.10    -0.00 .. -0.00              -0.4 ..     +0.6      -0.15 ..  +0.09    -0.04 .. -0.03
+apartments supply     start                           -44.9 ..     +7.4     -11.40 ..  +0.76    -0.00 .. -0.00             -44.9 ..     +2.4     -14.79 ..  -0.07    -2.45 .. -2.26
+apartments supply     high limit reset                 -0.4 ..     +0.4      -0.07 ..  +0.13    +0.00 .. +0.00              -0.4 ..     +0.3      -0.12 ..  +0.07    -0.04 .. -0.04
+apartments hot water  lost 60 s                       -12.1 ..     +0.6      -1.71 ..  +0.00    +0.00 .. +0.00              -3.6 ..    +92.0      -0.06 .. +15.59    +0.00 .. +0.00
+apartments hot water  lost 30 min                     -13.6 ..     +0.6      -1.95 ..  +0.00    +0.00 .. +0.00              -4.8 ..    +90.7      -0.08 .. +16.13    +0.00 .. +0.00
+apartments hot water  start                           -68.6 ..     +1.8     -12.09 ..  +0.00    -0.00 .. -0.00             -68.6 ..     +1.7     -11.47 ..  +0.00    +0.00 .. +0.00
+apartments fan        lost 60 s                        -0.8 ..     +0.0      -1.27 ..  +0.00    +0.00 .. +0.00              -0.3 ..     +5.7      -0.09 ..  +9.66    +0.00 .. +0.00
+apartments fan        lost 30 min                      -0.8 ..     +0.0      -1.27 ..  +0.00    +0.00 .. +0.00              -0.3 ..     +5.8      -0.09 ..  +9.69    +0.00 .. +0.00
+apartments fan        stopped to run                   -1.2 ..     +0.1      -0.85 ..  +0.27    +0.00 .. +0.00              -1.2 ..     +0.1      -0.85 ..  +0.27    +0.00 .. +0.00
+apartments fan        start                           -49.3 ..     +0.0     -75.60 ..  +0.00    +0.00 .. +0.00             -49.3 ..     +0.0     -72.92 ..  +0.00    +0.00 .. +0.00
