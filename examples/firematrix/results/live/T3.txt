@@ -1,13 +1,13 @@
-   148.1s  live reset: 112 fault and test inputs back to their deployed values
-   180.2s  set {'Fire/Plant/Panel/Reset': 1}
-   190.5s  set {'Fire/Plant/Panel/Reset': 0}
-   222.3s  set {'Fire/Cause/Restart/Restart': 0}
-   359.1s  live reset: normal after 359 s
-   404.9s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
-   411.0s  duct pressure AH1 147 Pa, AH2 147 Pa
-   424.7s  stimulus seen in the trace at +5.7 s, effect at +5.7 s
-   424.7s  PASS  T3 panel common fault alarm: 0.0 s (allowed -10.0 .. 77.0 s)
-   490.2s  PASS  T3 no output moved (29 physical outputs compared)
-   492.9s  PASS  T3 no row active
-calls 78, answers of another call refused 4
+   155.8s  live reset: 112 fault and test inputs back to their deployed values
+   188.5s  set {'Fire/Plant/Panel/Reset': 1}
+   198.6s  set {'Fire/Plant/Panel/Reset': 0}
+   229.1s  set {'Fire/Cause/Restart/Restart': 1}
+   358.5s  live reset: normal after 358 s
+   402.6s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   408.0s  duct pressure AH1 147 Pa, AH2 147 Pa
+   420.8s  stimulus seen in the trace at +5.4 s, effect at +5.4 s
+   420.8s  PASS  T3 panel common fault alarm: 0.0 s (allowed -10.0 .. 77.0 s)
+   486.2s  PASS  T3 no output moved (29 physical outputs compared)
+   488.9s  PASS  T3 no row active
+calls 76, answers of another call refused 0
 T3: PASSED

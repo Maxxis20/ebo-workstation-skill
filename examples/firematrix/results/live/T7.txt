@@ -1,19 +1,19 @@
-   153.4s  live reset: 112 fault and test inputs back to their deployed values
-   186.9s  set {'Fire/Plant/Panel/Reset': 1}
-   197.4s  set {'Fire/Plant/Panel/Reset': 0}
-   270.7s  live reset: normal after 271 s
-   315.4s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
-   321.1s  duct pressure AH1 147 Pa, AH2 147 Pa
-   328.7s  set {'Fire/Dampers/S2B/Sim/Set/Slow': 1.8}
-   328.7s  S2B slow x 1.8
-   343.8s  set {'Fire/DTest/Set/Start_All': 1}
-  2189.7s  test took 1846 s
-  2189.7s  PASS  T7 16 report lines (got 16)
-  2189.7s  PASS  T7 15 PASS, S2B FAIL (PASS 15, FAIL ['S2B'])
-  2193.5s  PASS  T7 S2B maintenance alarm (Alarms/Test_Fail, priority 3)
-  2193.5s  PASS  T7 never more than one damper away from normal (max 1)
-  2193.5s  PASS  T7 duct pressure <= 450 Pa throughout (max 147 Pa)
-  2201.2s  PASS  T7 AHUs back at 70 % after the test
-  2210.1s  set {'Fire/Dampers/S2B/Sim/Set/Slow': 1}
-calls 553, answers of another call refused 23
+   156.6s  live reset: 112 fault and test inputs back to their deployed values
+   189.3s  set {'Fire/Plant/Panel/Reset': 1}
+   199.4s  set {'Fire/Plant/Panel/Reset': 0}
+   267.5s  live reset: normal after 268 s
+   311.3s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   318.3s  duct pressure AH1 147 Pa, AH2 147 Pa
+   325.6s  set {'Fire/Dampers/S2B/Sim/Set/Slow': 1.8}
+   325.6s  S2B slow x 1.8
+   338.3s  set {'Fire/DTest/Set/Start_All': 1}
+  2176.2s  test took 1838 s
+  2176.2s  PASS  T7 16 report lines (got 16)
+  2176.2s  PASS  T7 15 PASS, S2B FAIL (PASS 15, FAIL ['S2B'])
+  2179.9s  PASS  T7 S2B maintenance alarm (Alarms/Test_Fail, priority 3)
+  2179.9s  PASS  T7 never more than one damper away from normal (max 1)
+  2179.9s  PASS  T7 duct pressure <= 450 Pa throughout (max 147 Pa)
+  2187.4s  PASS  T7 AHUs back at 70 % after the test
+  2195.8s  set {'Fire/Dampers/S2B/Sim/Set/Slow': 1}
+calls 598, answers of another call refused 10
 T7: PASSED

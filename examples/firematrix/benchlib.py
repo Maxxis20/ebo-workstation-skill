@@ -160,7 +160,7 @@ class Live:
     commands go as {"pointId": "<server>/<path>", "value": v} on topic fire/cmd through the harness client; values
     come from a mosquitto_sub trace on the EBO machine. The trace publishes on change only: a test waits for a value
     to arrive, it never takes one snapshot as the truth. Whole seconds only (mosquitto_sub %U is refused there)."""
-    W = r"C:\agentwork\ebo\fire"
+    W = os.environ.get("FIRE_WORK", r"C:\agentwork\ebo\fire")          # a share works too
     MQ = r"C:\Program Files\mosquitto"
 
     def __init__(self):

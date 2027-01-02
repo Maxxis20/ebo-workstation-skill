@@ -1,23 +1,23 @@
-   151.6s  live reset: 112 fault and test inputs back to their deployed values
-   184.9s  set {'Fire/Plant/Panel/Reset': 1}
-   196.2s  set {'Fire/Plant/Panel/Reset': 0}
-   227.5s  set {'Fire/Cause/Restart/Restart': 0}
-   359.5s  live reset: normal after 359 s
-   404.6s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
-   410.3s  duct pressure AH1 147 Pa, AH2 147 Pa
-   415.2s  alarm Z1A
-   554.2s  set {'Fire/Plant/Panel/Reset': 1}
-   564.8s  set {'Fire/Plant/Panel/Reset': 0}
-   574.2s  PASS  T6 reset with Z1A still in alarm refused, row stays (Reset_Refused seen True, K1 1.0, first-zone time 82999 -> 82999)
-   581.9s  set {'Fire/Plant/Panel/Line_1': 0}
-   598.5s  set {'Fire/Plant/Panel/Reset': 1}
-   605.9s  set {'Fire/Plant/Panel/Reset': 0}
-   614.3s  PASS  T6 reset with Z1A normal: rows cleared, awaiting Restart (step 1) (rows 0.0, step 1.0)
-   713.0s  PASS  T6 nothing moves for 90 s before Restart is confirmed
-   928.6s  steps (polls): 2@6s, 3@15s, 4@57s, 5@119s, 0@128s
-   931.5s  PASS  T6 steps in order: [2.0, 3.0, 4.0, 5.0, 6.0, 0.0] (rising, ends 0; not seen in the trace: [1])
-   931.5s  PASS  T6 AHU02 step 63 s after AHU01's (step 4 held; >= 40 s)
-   931.5s  PASS  T6 order: fans stopped 15 s, every damper proven OPEN 57 s, AHU01 runs 64 s, lifts and access normal 128 s after Restart
-   966.2s  PASS  T6 normal operation after the restart
-calls 173, answers of another call refused 6
+   155.8s  live reset: 112 fault and test inputs back to their deployed values
+   188.6s  set {'Fire/Plant/Panel/Reset': 1}
+   198.7s  set {'Fire/Plant/Panel/Reset': 0}
+   229.2s  set {'Fire/Cause/Restart/Restart': 1}
+   364.2s  live reset: normal after 364 s
+   408.1s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   413.5s  duct pressure AH1 147 Pa, AH2 147 Pa
+   418.2s  alarm Z1A
+   553.7s  set {'Fire/Plant/Panel/Reset': 1}
+   563.9s  set {'Fire/Plant/Panel/Reset': 0}
+   572.0s  PASS  T6 reset with Z1A still in alarm refused, row stays (Reset_Refused seen True, K1 1.0, first-zone time 9467 -> 9467)
+   579.4s  set {'Fire/Plant/Panel/Line_1': 0}
+   595.4s  set {'Fire/Plant/Panel/Reset': 1}
+   605.5s  set {'Fire/Plant/Panel/Reset': 0}
+   614.6s  PASS  T6 reset with Z1A normal: rows cleared, awaiting Restart (step 1) (rows 0.0, step 1.0)
+   712.8s  PASS  T6 nothing moves for 90 s before Restart is confirmed
+   927.4s  steps (polls): 2@5s, 3@13s, 4@59s, 6@122s, 0@129s
+   930.1s  PASS  T6 steps in order: [2.0, 3.0, 4.0, 5.0, 6.0, 0.0] (rising, ends 0; not seen in the trace: [1])
+   930.1s  PASS  T6 AHU02 step 62 s after AHU01's (step 4 held; >= 40 s)
+   930.1s  PASS  T6 order: fans stopped 13 s, every damper proven OPEN 59 s, AHU01 runs 67 s, lifts and access normal 129 s after Restart
+   965.5s  PASS  T6 normal operation after the restart
+calls 181, answers of another call refused 2
 T6: PASSED

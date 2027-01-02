@@ -1,17 +1,17 @@
-    35.3s  live reset: 112 fault and test inputs back to their deployed values
-    68.7s  set {'Fire/Plant/Panel/Reset': 1}
-    84.2s  set {'Fire/Plant/Panel/Reset': 0}
-   115.6s  set {'Fire/Cause/Restart/Restart': 1}
-   234.5s  live reset: normal after 234 s
-   281.1s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
-   286.7s  duct pressure AH1 147 Pa, AH2 147 Pa
-   294.4s  set {'Fire/Dampers/S3A/Sim/Set/Stuck': 1}
-   294.4s  S3A stuck open
-   299.2s  alarm Z3A
-   425.6s  PASS  T5 S3A failed after its close command (22.5 +- 1 s): 25.6 s (allowed 11.5 .. 98.5 s)
-   428.4s  PASS  T5 S3A cell state failed (4)
-   428.4s  PASS  T5 S3A TRAVEL_FAULT in the log
-   439.8s  PASS  T5 the rest of row Z3A confirmed
-   447.4s  set {'Fire/Dampers/S3A/Sim/Set/Stuck': 0}
-calls 89, answers of another call refused 4
+   148.0s  live reset: 112 fault and test inputs back to their deployed values
+   180.8s  set {'Fire/Plant/Panel/Reset': 1}
+   190.8s  set {'Fire/Plant/Panel/Reset': 0}
+   221.3s  set {'Fire/Cause/Restart/Restart': 0}
+   351.9s  live reset: normal after 352 s
+   395.9s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   401.3s  duct pressure AH1 147 Pa, AH2 147 Pa
+   408.8s  set {'Fire/Dampers/S3A/Sim/Set/Stuck': 1}
+   408.8s  S3A stuck open
+   413.5s  alarm Z3A
+   538.1s  PASS  T5 S3A failed after its close command (22.5 +- 1 s): 23.2 s (allowed 11.5 .. 98.5 s)
+   540.8s  PASS  T5 S3A cell state failed (4)
+   540.8s  PASS  T5 S3A TRAVEL_FAULT in the log
+   548.9s  PASS  T5 the rest of row Z3A confirmed
+   556.3s  set {'Fire/Dampers/S3A/Sim/Set/Stuck': 0}
+calls 90, answers of another call refused 5
 T5: PASSED

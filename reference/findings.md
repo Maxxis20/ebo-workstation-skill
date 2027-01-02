@@ -1558,9 +1558,9 @@ their own trace before any program was at fault; the layout below replaced it.
 - Ranking N values costs about 4 N blocks (48 prices: 285 blocks). Above about 100 values send the ranks in from outside.
 - **A digital value reaches a graphic's script as `true` / `false`.** `parseFloat` makes not-a-number of it: neither button of an On / Off pair
   was lit, and a toggle would write 1 for ever. `tgml.py` `button()` now keeps such a value as 1 / 0 (buttons on numbers were right all
-  along). An offline preview that feeds numbers cannot show this: click each kind of button once on the server. The shipped graphics of
-  `firematrix`, `confroom`, `fan-sequence` and `spot-price` were drawn before this repair and are not checked again: their buttons on
-  digital values may not light and may only write 1. Draw them again with the present `tgml.py` before use.
+  along). An offline preview that feeds numbers cannot show this: click each kind of button once on the server. Checked on
+  2027-01-02: the pages of `firematrix` and the pop-up of `confroom` are drawn again and were clicked on the server, on and off; `fan-sequence` and `spot-price` have no button on
+  a digital value. A page with a button on a digital value that was drawn with a `tgml.py` of before 2026-12-24 has to be drawn again.
 - **Replace graphics without touching the programs**: cut the graphic objects (with their types and relative references) out of the last bound
   import file, give a changed drawing a new type name, `Ws-Delete` the graphic, `Ws-Import` the small file into its folder. Import the
   pages that link to it again afterwards, in one file. One pop-up file fits every unit folder, as its references are relative.

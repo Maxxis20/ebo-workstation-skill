@@ -1,17 +1,16 @@
-   151.2s  live reset: 112 fault and test inputs back to their deployed values
-   183.9s  set {'Fire/Plant/Panel/Reset': 1}
-   194.6s  set {'Fire/Plant/Panel/Reset': 0}
-   229.8s  set {'Fire/Cause/Restart/Restart': 1}
-   365.3s  live reset: normal after 365 s
-   410.9s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
-   418.4s  duct pressure AH1 147 Pa, AH2 147 Pa
-   453.9s  stimulus seen in the trace at +5.8 s, effect at +27.6 s
-   453.9s  PASS  stair A: within 45 +- 3 Pa after its fan's run feedback: 21.8 s (allowed -10.0 .. 135.0 s)
-   459.6s  stimulus seen in the trace at +33.4 s, effect at +33.4 s
-   459.6s  PASS  stair B: within 45 +- 3 Pa after its fan's run feedback: 0.0 s (allowed -10.0 .. 135.0 s)
-   577.9s  PASS  stair A: 45.0 Pa at the end (+152 s; 45 +- 3), speed 75 %
-   580.7s  PASS  stair A: highest 45.0 Pa in the trace (<= 60; 33 distinct values)
-   580.7s  PASS  stair B: 45.0 Pa at the end (+152 s; 45 +- 3), speed 75 %
-   583.6s  PASS  stair B: highest 45.0 Pa in the trace (<= 60; 33 distinct values)
-calls 102, answers of another call refused 8
+   155.7s  live reset: 112 fault and test inputs back to their deployed values
+   188.5s  set {'Fire/Plant/Panel/Reset': 1}
+   198.5s  set {'Fire/Plant/Panel/Reset': 0}
+   267.5s  live reset: normal after 268 s
+   311.4s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   316.8s  duct pressure AH1 147 Pa, AH2 147 Pa
+   360.9s  stimulus seen in the trace at +5.4 s, effect at +36.7 s
+   360.9s  PASS  stair A: within 45 +- 3 Pa after its fan's run feedback: 31.3 s (allowed -10.0 .. 135.0 s)
+   366.3s  stimulus seen in the trace at +42.1 s, effect at +42.1 s
+   366.3s  PASS  stair B: within 45 +- 3 Pa after its fan's run feedback: 0.0 s (allowed -10.0 .. 135.0 s)
+   476.0s  PASS  stair A: 45.0 Pa at the end (+152 s; 45 +- 3), speed 75 %
+   478.7s  PASS  stair A: highest 45.0 Pa in the trace (<= 60; 37 distinct values)
+   478.7s  PASS  stair B: 45.0 Pa at the end (+152 s; 45 +- 3), speed 75 %
+   481.4s  PASS  stair B: highest 45.0 Pa in the trace (<= 60; 37 distinct values)
+calls 84, answers of another call refused 0
 ST1: PASSED

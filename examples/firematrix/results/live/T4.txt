@@ -1,13 +1,13 @@
-   151.9s  live reset: 112 fault and test inputs back to their deployed values
-   182.7s  set {'Fire/Plant/Panel/Reset': 1}
-   194.4s  set {'Fire/Plant/Panel/Reset': 0}
-   272.5s  live reset: normal after 272 s
-   316.9s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
-   322.4s  duct pressure AH1 147 Pa, AH2 147 Pa
-   327.2s  open circuit on Z2B
-   332.7s  stimulus seen in the trace at +5.5 s, effect at +5.5 s
-   332.7s  PASS  T4 line fault Z2B alarm: 0.0 s (allowed -10.0 .. 77.0 s)
-   560.5s  PASS  T4 only the safe cells of row Z2B act (AHU stop, dampers close, magnets release)
-   573.3s  PASS  T4 no EFB, PFA, PFB, lifts or access
-calls 105, answers of another call refused 10
+   154.6s  live reset: 112 fault and test inputs back to their deployed values
+   187.4s  set {'Fire/Plant/Panel/Reset': 1}
+   197.4s  set {'Fire/Plant/Panel/Reset': 0}
+   266.3s  live reset: normal after 266 s
+   310.3s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   315.6s  duct pressure AH1 147 Pa, AH2 147 Pa
+   320.3s  open circuit on Z2B
+   325.7s  stimulus seen in the trace at +5.4 s, effect at +5.4 s
+   325.7s  PASS  T4 line fault Z2B alarm: 0.0 s (allowed -10.0 .. 77.0 s)
+   526.5s  PASS  T4 only the safe cells of row Z2B act (AHU stop, dampers close, magnets release)
+   529.3s  PASS  T4 no EFB, PFA, PFB, lifts or access
+calls 98, answers of another call refused 0
 T4: PASSED

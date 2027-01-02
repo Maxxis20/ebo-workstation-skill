@@ -1,6 +1,6 @@
-     2.7s  PASS  T9 Z3A / AH2 is '-' before the edit
-     3.5s  PASS  T9 logic sources unchanged after the edit (9 .aut files, sha256 equal)
-     3.5s  PASS  T9 only the instance values changed (instances.json)
+   122.4s  PASS  T9 Z3A / AH2 is '-' before the edit
+   122.9s  PASS  T9 logic sources unchanged after the edit (9 .aut files, sha256 equal)
+   122.9s  PASS  T9 only the instance values changed (instances.json)
     40.0s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
     40.0s  duct pressure AH1 147 Pa, AH2 147 Pa
     40.0s  alarm Z3A

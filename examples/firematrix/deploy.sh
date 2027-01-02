@@ -22,7 +22,8 @@
 # a save: findings "Conference room floor") the script stops with "resume: ./deploy.sh --from N" and that step can
 # simply be run again; stray editor processes (tam32) are stopped first. The script runs from a copy of itself, so
 # an edit of this file while it runs does not change the run (bash reads a script as it goes).
-# Env: EBO_SERVER_PATH (default from effects.json), TRACE (make_iot.py). Needs the ebo-workstation driver (ebo.sh)
+# Env: EBO_SERVER_PATH (default from effects.json), TRACE (make_iot.py), FIRE_WORK (work folder as the server machine sees it, a share
+# works too; also read by set_trace.sh and test.py --live). Needs the ebo-workstation driver (ebo.sh)
 # and a WorkStation that can log on (`ebo.sh logon` before every WorkStation step).
 set -euo pipefail
 if [ -z "${FIRE_DEPLOY_COPY:-}" ]; then
@@ -31,7 +32,7 @@ if [ -z "${FIRE_DEPLOY_COPY:-}" ]; then
 fi
 trap 'rm -f "$FIRE_DEPLOY_COPY"' EXIT
 H=$FIRE_HERE; S=$H/../../scripts; E=$S/ebo.sh
-W='C:\agentwork\ebo\fire'; T=$H/.deploy; mkdir -p "$T"
+W=${FIRE_WORK:-'C:\agentwork\ebo\fire'}; T=$H/.deploy; mkdir -p "$T"
 FROM=1; TO=12; STAGE1=0
 while [ $# -gt 0 ]; do case "$1" in
   --from) FROM=$2; shift 2;; --to) TO=$2; shift 2;; --stage1) STAGE1=1; TO=6; shift;;

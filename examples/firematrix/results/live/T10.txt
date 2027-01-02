@@ -1,20 +1,20 @@
-   153.2s  live reset: 112 fault and test inputs back to their deployed values
-   186.9s  set {'Fire/Plant/Panel/Reset': 1}
-   197.7s  set {'Fire/Plant/Panel/Reset': 0}
-   275.6s  live reset: normal after 276 s
-   322.6s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
-   328.3s  duct pressure AH1 147 Pa, AH2 147 Pa
-   333.1s  alarm Z1A
-   461.9s  read X1A/Damper/State/State=2, EFA/Fb=1
-   461.9s  PASS  T10 Z1A: X1A open, EFA runs
-   469.6s  set {'Fire/Cause/FF/Enable': 1, 'Fire/Cause/FF/Extract_On_2': 1}
-   469.6s  firefighter: extract on Z2A
-   565.4s  PASS  T10 X2A opens, X1A closes
-   565.4s  PASS  T10 source override on X2A
-   565.4s  PASS  T10 EFA runs on throughout
-   573.4s  set {'Fire/Cause/FF/Extract_On_2': 0, 'Fire/Cause/FF/Enable': 0}
-   573.4s  auto
-   671.3s  read X1A/Damper/State/State=2, X2A/Damper/State/State=0, EFA/Fb=1, X1A/Damper/Arb/Source=3
-   671.3s  PASS  T10 auto: the matrix state returns (X1A open, X2A closed, EFA)
-calls 122, answers of another call refused 6
+   154.9s  live reset: 112 fault and test inputs back to their deployed values
+   187.7s  set {'Fire/Plant/Panel/Reset': 1}
+   197.8s  set {'Fire/Plant/Panel/Reset': 0}
+   268.2s  live reset: normal after 268 s
+   312.1s  PASS  stage: normal operation (AHUs run, 16 dampers OPEN)
+   317.5s  duct pressure AH1 147 Pa, AH2 147 Pa
+   322.2s  alarm Z1A
+   450.3s  read X1A/Damper/State/State=2, EFA/Fb=1
+   450.3s  PASS  T10 Z1A: X1A open, EFA runs
+   457.7s  set {'Fire/Cause/FF/Enable': 1, 'Fire/Cause/FF/Extract_On_2': 1}
+   457.7s  firefighter: extract on Z2A
+   551.5s  PASS  T10 X2A opens, X1A closes
+   551.5s  PASS  T10 source override on X2A
+   551.5s  PASS  T10 EFA runs on throughout
+   558.9s  set {'Fire/Cause/FF/Extract_On_2': 0, 'Fire/Cause/FF/Enable': 0}
+   558.9s  auto
+   657.0s  read X1A/Damper/State/State=2, X2A/Damper/State/State=0, EFA/Fb=1, X1A/Damper/Arb/Source=3
+   657.0s  PASS  T10 auto: the matrix state returns (X1A open, X2A closed, EFA)
+calls 121, answers of another call refused 3
 T10: PASSED

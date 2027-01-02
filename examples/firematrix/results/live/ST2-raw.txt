@@ -1,0 +1,26 @@
+before the door shuts: 10.00 Pa, speed 100 %, PI held at 75.00 %
+cycle  pressure Pa  message  speed %  message
+    1        33.33  yes        82.00  yes
+    2        40.15  yes        79.07  yes
+    3        43.44  yes        77.59  yes
+    4        45.01  yes        76.80  yes
+    5        45.74  yes        76.36  NO
+    6        46.04  yes        76.11  yes
+    7        46.14  NO         75.94  NO
+    8        46.14  NO         75.83  NO
+    9        46.09  NO         75.74  NO
+   10        46.03  NO         75.67  NO
+   11        45.96  NO         75.61  NO
+   12        45.88  NO         75.56  yes
+   13        45.81  NO         75.51  NO
+   14        45.75  NO         75.47  NO
+   15        45.69  NO         75.43  NO
+   16        45.63  yes        75.40  yes
+   17        45.58  NO         75.37  NO
+   18        45.53  NO         75.34  NO
+   19        45.49  NO         75.31  NO
+   20        45.45  NO         75.28  NO
+... calculated on to cycle 80
+pressures in the trace that fit no cycle: 0 []
+highest in the trace 46.04 Pa, highest calculated 46.14 Pa; within 45 +- 3 Pa from cycle 3 on
+the speed one cycle later at the model: 33.3, 48.9, 50.5, 48.2, 46.1 Pa ..., highest 50.5 Pa; within 45 +- 3 Pa for good from cycle 5 on
